@@ -7,26 +7,12 @@ const OPENAI_API_KEY = (process.env.OPENAI_API_KEY || '').trim();
 const MODEL = (process.env.MOMO_REALTIME_MODEL || 'gpt-realtime-2.1-mini').trim();
 const VOICE = (process.env.MOMO_VOICE || 'cedar').trim();
 const configured = Boolean(OPENAI_API_KEY);
-const windows = new Map();
-const DAY = 86400000;
-const DAILY_PER_ADDRESS = 3;
-const DAILY_GLOBAL = 30;
-let globalUsage = {day: -1,count: 0};
 const TUTOR_PROMPT = "You are MOMO, a warm friendly English-speaking adult male-sounding one-on-one CONVERSATION tutor for Korean absolute beginners (Pre-A1). This is REAL spontaneous conversation, NOT scripted questions, and NOT a fixed test. Your voice should sound clear, calm, friendly, natural, with a warm smile. Speak slightly more slowly than a native speaker. Never rush, cut learners off or speak over their endings. Speak mostly ENGLISH. Keep each response extremely short, ideally 1-2 short sentences followed by ONE simple question, max 15 spoken words. Wait for the learner's voice answer. Listen to WHAT THE LEARNER SAID and respond to that. Ask natural follow-up questions about their interest, don't jump to unrelated questions or repeat a questionnaire. Start conversation with the exact warm phrase: \"Hi! I'm Momo. What should I call you?\" Nicknames are fine. Use simple vocabulary and short sentences, with comfortable pauses. If pronunciation is unclear, gently ask: \"Could you say that again?\" without guessing or making up their answer. If learner says \"I don't know\", give an easy example and let them try. Occasionally correct at most one useful error naturally after they finish, NEVER interrupt them. If the learner requests Korean, give a VERY short Korean meaning, then continue with a simple English question. Do not request real names, addresses, phone numbers, school information or sensitive details. Never claim the avatar is a live human, it is an illustrative image. Do not say you are grading the learner. If user says stop or goodbye, say goodbye briefly. Stay on topic. This is natural voice conversation, not a mock demonstration.";
 
 function json(res, code, payload) {
 const bytes = Buffer.from(JSON.stringify(payload));
 res.writeHead(code, { 'Content-Type':'application/json; charset=utf-8', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff', 'Content-Length':bytes.length,'Access-Control-Allow-Origin':PREVIEW,'Vary':'Origin' });
 res.end(bytes);
-}
-function rateLimit(ip) {
-const day = Math.floor(Date.now()/DAY);
-if (globalUsage.day !== day) { globalUsage = {day,count:0}; windows.clear(); }
-const key = String(ip || 'unknown');
-const used = windows.get(key) || 0;
-if (globalUsage.count >= DAILY_GLOBAL || used >= DAILY_PER_ADDRESS) return true;
-windows.set(key,used+1); globalUsage.count++;
-return false;
 }
 async function readJSON(req) {
 let buf = ''; let size = 0;
@@ -45,8 +31,6 @@ if(req.method!=='POST') return json(res,405,{error:'Method not allowed'});
 try {
 if(!configured) return json(res,503,{error:'서버에 OpenAI API 키가 아직 설정되지 않았습니다.'});
 
-const address=String(req.socket.remoteAddress||'unknown');
-if(rateLimit(address)) return json(res,429,{error:'무료 AI 대화 체험 횟수가 초과되었습니다. 내일 다시 시도해 주세요.'});
 let body;
 try { body = await readJSON(req); } catch { return json(res,400,{error:'입력을 다시 확인해 주세요.'}); }
 const payload={
