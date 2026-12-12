@@ -1,0 +1,2024 @@
+{
+ "praise": [
+  "excellent.mp3",
+  "wonderful.mp3",
+  "great.mp3"
+ ],
+ "retry": "level12_try.mp3",
+ "fanfare": "level12_victory_fanfare.mp3",
+ "stages": [
+  {
+   "id": 1,
+   "course": "왕초보",
+   "name": "동물 Yes / No",
+   "limit": 7,
+   "intro": [
+    "welcome_soft_v1.mp3",
+    "listen_yes_no.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "dog.jpg",
+     "key": "yes"
+    },
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "rabbit.jpg",
+     "key": "no"
+    },
+    {
+     "q": "Is this a lion?",
+     "audio": "lion.mp3",
+     "img": "lion.jpg",
+     "key": "yes"
+    },
+    {
+     "q": "Is this a lion?",
+     "audio": "lion.mp3",
+     "img": "tiger.jpg",
+     "key": "no"
+    },
+    {
+     "q": "Is this a chicken?",
+     "audio": "chicken.mp3",
+     "img": "chicken.jpg",
+     "key": "yes"
+    },
+    {
+     "q": "Is this a cow?",
+     "audio": "cow.mp3",
+     "img": "cow.jpg",
+     "key": "yes"
+    },
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "monkey.jpg",
+     "key": "no"
+    },
+    {
+     "q": "Is this a pig?",
+     "audio": "pig.mp3",
+     "img": "pig.jpg",
+     "key": "yes"
+    },
+    {
+     "q": "Is this a cow?",
+     "audio": "cow.mp3",
+     "img": "horse.jpg",
+     "key": "no"
+    },
+    {
+     "q": "Is this a cat?",
+     "audio": "cat.mp3",
+     "img": "cat.jpg",
+     "key": "yes"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "course": "왕초보",
+   "name": "동물 세 단어 대답",
+   "limit": 7,
+   "intro": [
+    "momo_stage2_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "dog.jpg",
+     "key": "yes, it is."
+    },
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "rabbit.jpg",
+     "key": "no, it isn't."
+    },
+    {
+     "q": "Is this a lion?",
+     "audio": "lion.mp3",
+     "img": "lion.jpg",
+     "key": "yes, it is."
+    },
+    {
+     "q": "Is this a tiger?",
+     "audio": "tiger.mp3",
+     "img": "tiger.jpg",
+     "key": "yes, it is."
+    },
+    {
+     "q": "Is this a lion?",
+     "audio": "lion.mp3",
+     "img": "chicken.jpg",
+     "key": "no, it isn't."
+    },
+    {
+     "q": "Is this a cow?",
+     "audio": "cow.mp3",
+     "img": "cow.jpg",
+     "key": "yes, it is."
+    },
+    {
+     "q": "Is this a dog?",
+     "audio": "dog.mp3",
+     "img": "monkey.jpg",
+     "key": "no, it isn't."
+    },
+    {
+     "q": "Is this a pig?",
+     "audio": "pig.mp3",
+     "img": "pig.jpg",
+     "key": "yes, it is."
+    },
+    {
+     "q": "Is this a cow?",
+     "audio": "cow.mp3",
+     "img": "horse.jpg",
+     "key": "no, it isn't."
+    },
+    {
+     "q": "Is this a cat?",
+     "audio": "cat.mp3",
+     "img": "cat.jpg",
+     "key": "yes, it is."
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "course": "왕초보",
+   "name": "동물 이름",
+   "limit": 7,
+   "intro": [
+    "momo_stage3_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "dog.jpg",
+     "key": "dog"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "rabbit.jpg",
+     "key": "rabbit"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "lion.jpg",
+     "key": "lion"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "tiger.jpg",
+     "key": "tiger"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "chicken.jpg",
+     "key": "chicken"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "cow.jpg",
+     "key": "cow"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "monkey.jpg",
+     "key": "monkey"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "pig.jpg",
+     "key": "pig"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "horse.jpg",
+     "key": "horse"
+    },
+    {
+     "q": "What animal is this?",
+     "audio": "what.mp3",
+     "img": "cat.jpg",
+     "key": "cat"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "course": "초급",
+   "name": "숫자와 시각",
+   "limit": 7,
+   "intro": [
+    "momo_stage4_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What number is this?",
+     "audio": "what_number.mp3",
+     "label": "1",
+     "type": "number",
+     "key": "one"
+    },
+    {
+     "q": "What number is this?",
+     "audio": "what_number.mp3",
+     "label": "3",
+     "type": "number",
+     "key": "three"
+    },
+    {
+     "q": "What number is this?",
+     "audio": "what_number.mp3",
+     "label": "5",
+     "type": "number",
+     "key": "five"
+    },
+    {
+     "q": "What number is this?",
+     "audio": "what_number.mp3",
+     "label": "7",
+     "type": "number",
+     "key": "seven"
+    },
+    {
+     "q": "What number is this?",
+     "audio": "what_number.mp3",
+     "label": "10",
+     "type": "number",
+     "key": "ten"
+    },
+    {
+     "q": "What time is it?",
+     "audio": "what_time.mp3",
+     "label": "1시 정각",
+     "type": "time",
+     "key": "one"
+    },
+    {
+     "q": "What time is it?",
+     "audio": "what_time.mp3",
+     "label": "3시 정각",
+     "type": "time",
+     "key": "three"
+    },
+    {
+     "q": "What time is it?",
+     "audio": "what_time.mp3",
+     "label": "5시 정각",
+     "type": "time",
+     "key": "five"
+    },
+    {
+     "q": "What time is it?",
+     "audio": "what_time.mp3",
+     "label": "7시 정각",
+     "type": "time",
+     "key": "seven"
+    },
+    {
+     "q": "What time is it?",
+     "audio": "what_time.mp3",
+     "label": "9시 정각",
+     "type": "time",
+     "key": "nine"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "course": "초급",
+   "name": "요일과 날씨",
+   "limit": 7,
+   "intro": [
+    "momo_stage5_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What day is it?",
+     "audio": "what_day.mp3",
+     "label": "월요일",
+     "type": "weekday",
+     "key": "monday"
+    },
+    {
+     "q": "What day is it?",
+     "audio": "what_day.mp3",
+     "label": "화요일",
+     "type": "weekday",
+     "key": "tuesday"
+    },
+    {
+     "q": "What day is it?",
+     "audio": "what_day.mp3",
+     "label": "수요일",
+     "type": "weekday",
+     "key": "wednesday"
+    },
+    {
+     "q": "What day is it?",
+     "audio": "what_day.mp3",
+     "label": "목요일",
+     "type": "weekday",
+     "key": "thursday"
+    },
+    {
+     "q": "What day is it?",
+     "audio": "what_day.mp3",
+     "label": "금요일",
+     "type": "weekday",
+     "key": "friday"
+    },
+    {
+     "q": "How's the weather?",
+     "audio": "how_weather.mp3",
+     "label": "맑음",
+     "type": "weather",
+     "key": "sunny"
+    },
+    {
+     "q": "How's the weather?",
+     "audio": "how_weather.mp3",
+     "label": "비",
+     "type": "weather",
+     "key": "rainy"
+    },
+    {
+     "q": "How's the weather?",
+     "audio": "how_weather.mp3",
+     "label": "흐림",
+     "type": "weather",
+     "key": "cloudy"
+    },
+    {
+     "q": "How's the weather?",
+     "audio": "how_weather.mp3",
+     "label": "눈",
+     "type": "weather",
+     "key": "snowy"
+    },
+    {
+     "q": "How's the weather?",
+     "audio": "how_weather.mp3",
+     "label": "바람",
+     "type": "weather",
+     "key": "windy"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "course": "초급",
+   "name": "가족 호칭",
+   "limit": 7,
+   "intro": [
+    "momo_stage6_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "엄마",
+     "type": "family",
+     "key": "mother"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "아빠",
+     "type": "family",
+     "key": "father"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "여동생·누나",
+     "type": "family",
+     "key": "sister"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "남동생·형",
+     "type": "family",
+     "key": "brother"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "할머니",
+     "type": "family",
+     "key": "grandmother"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "할아버지",
+     "type": "family",
+     "key": "grandfather"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "이모",
+     "type": "family",
+     "key": "aunt"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "고모",
+     "type": "family",
+     "key": "aunt"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "삼촌",
+     "type": "family",
+     "key": "uncle"
+    },
+    {
+     "q": "Who is this?",
+     "audio": "who_family.mp3",
+     "label": "사촌",
+     "type": "family",
+     "key": "cousin"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "course": "초급",
+   "name": "색깔",
+   "limit": 7,
+   "intro": [
+    "momo_stage7_full_instruction_soft_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "빨강",
+     "type": "color",
+     "key": "red"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "파랑",
+     "type": "color",
+     "key": "blue"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "초록",
+     "type": "color",
+     "key": "green"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "노랑",
+     "type": "color",
+     "key": "yellow"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "검정",
+     "type": "color",
+     "key": "black"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "흰색",
+     "type": "color",
+     "key": "white"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "주황",
+     "type": "color",
+     "key": "orange"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "보라",
+     "type": "color",
+     "key": "purple"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "분홍",
+     "type": "color",
+     "key": "pink"
+    },
+    {
+     "q": "What color is this?",
+     "audio": "what_color.mp3",
+     "label": "갈색",
+     "type": "color",
+     "key": "brown"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "course": "초급",
+   "name": "생활 질문",
+   "limit": 7,
+   "intro": [
+    "level8_howto_ko_soft_v1_no_keu_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "How are you today?",
+     "audio": "level8_q01.mp3",
+     "label": "기분 말하기",
+     "icon": "😊☀️",
+     "ko": "오늘 기분이 어떠세요?"
+    },
+    {
+     "q": "Are you hungry?",
+     "audio": "level8_q02.mp3",
+     "label": "배고픔 말하기",
+     "icon": "🥪🍽️",
+     "ko": "배가 고프세요?"
+    },
+    {
+     "q": "Do you like music?",
+     "audio": "level8_q03.mp3",
+     "label": "취향 말하기",
+     "icon": "🎵🎧",
+     "ko": "음악을 좋아하세요?"
+    },
+    {
+     "q": "Can you swim?",
+     "audio": "level8_q04.mp3",
+     "label": "할 수 있는 일",
+     "icon": "🏊🌊",
+     "ko": "수영할 수 있나요?"
+    },
+    {
+     "q": "What do you like to eat?",
+     "audio": "level8_q05.mp3",
+     "label": "좋아하는 음식",
+     "icon": "🍎🍚",
+     "ko": "무엇을 먹는 걸 좋아하세요?"
+    },
+    {
+     "q": "What do you like to drink?",
+     "audio": "level8_q06.mp3",
+     "label": "좋아하는 음료",
+     "icon": "🥛☕",
+     "ko": "무엇을 마시는 걸 좋아하세요?"
+    },
+    {
+     "q": "Where are you going?",
+     "audio": "level8_q07.mp3",
+     "label": "가는 곳 말하기",
+     "icon": "🚶🏡",
+     "ko": "어디에 가고 있나요?"
+    },
+    {
+     "q": "What are you doing?",
+     "audio": "level8_q08.mp3",
+     "label": "지금 하는 일",
+     "icon": "📚✍️",
+     "ko": "무엇을 하고 있나요?"
+    },
+    {
+     "q": "What do you do on weekends?",
+     "audio": "level8_q09.mp3",
+     "label": "주말 생활",
+     "icon": "🚴🌳",
+     "ko": "주말에는 무엇을 하나요?"
+    },
+    {
+     "q": "What time do you go to bed?",
+     "audio": "level8_q10.mp3",
+     "label": "취침 시간",
+     "icon": "🌙🛏️",
+     "ko": "몇 시에 잠자리에 드나요?"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "course": "초급",
+   "name": "신체 부위",
+   "limit": 7,
+   "intro": [
+    "level9_howto_ko_soft_v1_no_keu_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What is the body part above your neck called?",
+     "audio": "level9_q01.mp3",
+     "key": "head",
+     "img": "momo_body_01.jpg",
+     "ko": "목 위에 있는 신체 부위의 영어 이름은 무엇인가요?"
+    },
+    {
+     "q": "What do you use to see things?",
+     "audio": "level9_q02.mp3",
+     "key": "eyes",
+     "img": "momo_body_02.jpg",
+     "ko": "보는 데 사용하는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What do you use to hear sounds?",
+     "audio": "level9_q03.mp3",
+     "key": "ears",
+     "img": "momo_body_03.jpg",
+     "ko": "소리를 듣는 데 사용하는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What do you use to smell flowers?",
+     "audio": "level9_q04.mp3",
+     "key": "nose",
+     "img": "momo_body_04.jpg",
+     "ko": "꽃향기를 맡는 데 사용하는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What do you use to speak?",
+     "audio": "level9_q05.mp3",
+     "key": "mouth",
+     "img": "momo_body_05.jpg",
+     "ko": "말할 때 사용하는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What is between your neck and arms?",
+     "audio": "level9_q06.mp3",
+     "key": "shoulders",
+     "img": "momo_body_06.jpg",
+     "ko": "목과 팔 사이에 있는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "Which body parts connect your shoulders to your hands?",
+     "audio": "level9_q07.mp3",
+     "key": "arms",
+     "img": "momo_body_07.jpg",
+     "ko": "어깨와 손 사이에 있는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "Which body parts do you use to hold a pencil?",
+     "audio": "level9_q08.mp3",
+     "key": "hands",
+     "img": "momo_body_08.jpg",
+     "ko": "연필을 잡는 데 사용하는 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What are the two long body parts used for walking?",
+     "audio": "level9_q09.mp3",
+     "key": "legs",
+     "img": "momo_body_09.jpg",
+     "ko": "걸을 때 사용하는 두 개의 긴 신체 부위는 무엇인가요?"
+    },
+    {
+     "q": "What do you wear your shoes on?",
+     "audio": "level9_q10.mp3",
+     "key": "feet",
+     "img": "momo_body_10.jpg",
+     "ko": "신발을 신는 신체 부위는 무엇인가요?"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "course": "초급",
+   "name": "짧은 회화",
+   "limit": 7,
+   "intro": [
+    "level10_howto_ko_soft_v1_no_keu_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Hi! What's your name?",
+     "audio": "level10_q01.mp3",
+     "label": "자기소개",
+     "icon": "👋🙂",
+     "ko": "이름을 영어로 소개하세요."
+    },
+    {
+     "q": "Nice to meet you. Where are you from?",
+     "audio": "level10_q02.mp3",
+     "label": "출신 지역",
+     "icon": "🌏🏙️",
+     "ko": "출신 나라나 도시를 말하세요."
+    },
+    {
+     "q": "What do you like to do in your free time?",
+     "audio": "level10_q03.mp3",
+     "label": "취미",
+     "icon": "📚⚽",
+     "ko": "취미를 영어로 말하세요."
+    },
+    {
+     "q": "Would you like some water?",
+     "audio": "level10_q04.mp3",
+     "label": "음료 권하기",
+     "icon": "🥤🤝",
+     "ko": "물을 권하는 사람에게 대답하세요."
+    },
+    {
+     "q": "Excuse me, where is the station?",
+     "audio": "level10_q05.mp3",
+     "label": "길 안내",
+     "icon": "🚉🗺️",
+     "ko": "길을 영어로 안내하세요."
+    },
+    {
+     "q": "What would you like for lunch?",
+     "audio": "level10_q06.mp3",
+     "label": "음식 주문",
+     "icon": "🍜🍽️",
+     "ko": "점심 메뉴를 주문하세요."
+    },
+    {
+     "q": "Is this seat free?",
+     "audio": "level10_q07.mp3",
+     "label": "자리 묻기",
+     "icon": "🪑🙂",
+     "ko": "빈자리인지 묻는 사람에게 답하세요."
+    },
+    {
+     "q": "Could you help me with this bag?",
+     "audio": "level10_q08.mp3",
+     "label": "도움 요청",
+     "icon": "👜🙌",
+     "ko": "부탁에 예의 바르게 대답하세요."
+    },
+    {
+     "q": "What are your plans for tomorrow?",
+     "audio": "level10_q09.mp3",
+     "label": "내일 계획",
+     "icon": "📅🌞",
+     "ko": "내일의 계획을 영어로 말하세요."
+    },
+    {
+     "q": "It was nice talking with you. See you later!",
+     "audio": "level10_q10.mp3",
+     "label": "작별 인사",
+     "icon": "👋🌈",
+     "ko": "작별 인사를 영어로 말하세요."
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "course": "초급",
+   "name": "생활 상황 대화",
+   "limit": 7,
+   "intro": [
+    "intro11.mp3"
+   ],
+   "questions": [
+    {
+     "q": "How would you ask for a cup of tea without sugar at a café?",
+     "audio": "level11_q01.mp3",
+     "label": "카페에서 설탕 없는 차 주문하기",
+     "icon": "",
+     "ko": "카페에서 설탕을 넣지 않은 차를 정중하게 주문하세요."
+    },
+    {
+     "q": "How would you politely ask for a vegetarian meal at a restaurant?",
+     "audio": "level11_q02.mp3",
+     "label": "식당에서 채식 메뉴 주문하기",
+     "icon": "",
+     "ko": "식당에서 채식 메뉴를 정중하게 주문해 보세요."
+    },
+    {
+     "q": "What would you say if someone offered you their seat on a bus?",
+     "audio": "level11_q03.mp3",
+     "label": "버스에서 자리를 양보받기",
+     "icon": "",
+     "ko": "버스에서 자리를 양보받으면 어떻게 대답하겠어요?"
+    },
+    {
+     "q": "How would you ask if this train stops at City Hall?",
+     "audio": "level11_q04.mp3",
+     "label": "열차 정차역 확인하기",
+     "icon": "",
+     "ko": "기차가 시청역에 정차하는지 정중하게 물어보세요."
+    },
+    {
+     "q": "What do you usually do to relax before going to sleep?",
+     "audio": "level11_q05.mp3",
+     "label": "잠들기 전 휴식 이야기",
+     "icon": "",
+     "ko": "잠들기 전에 긴장을 풀기 위해 무엇을 하나요?"
+    },
+    {
+     "q": "How would you suggest a weekend activity to your family?",
+     "audio": "level11_q06.mp3",
+     "label": "가족에게 주말 활동 제안하기",
+     "icon": "",
+     "ko": "가족에게 주말 활동을 어떻게 제안하겠어요?"
+    },
+    {
+     "q": "How would you ask to return something you bought at a store?",
+     "audio": "level11_q07.mp3",
+     "label": "매장에서 반품 요청하기",
+     "icon": "",
+     "ko": "매장에서 구입한 물건을 반품하고 싶을 때 정중하게 말해 보세요."
+    },
+    {
+     "q": "How would you invite a friend to join you for lunch?",
+     "audio": "level11_q08.mp3",
+     "label": "친구를 점심 식사에 초대하기",
+     "icon": "",
+     "ko": "친구를 점심 식사에 어떻게 초대하겠어요?"
+    },
+    {
+     "q": "How would you introduce a coworker to someone for the first time?",
+     "audio": "level11_q09.mp3",
+     "label": "직장 동료 소개하기",
+     "icon": "",
+     "ko": "직장 동료를 처음 만나는 사람에게 어떻게 소개하겠어요?"
+    },
+    {
+     "q": "What would you say if you needed to cancel an appointment?",
+     "audio": "level11_q10.mp3",
+     "label": "약속 취소 요청하기",
+     "icon": "",
+     "ko": "약속을 취소해야 한다면 어떻게 이야기하겠어요?"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "course": "초급",
+   "name": "일상 회화 종합",
+   "limit": 7,
+   "intro": [
+    "level12_intro_ko_match810_v16.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What do you usually do after dinner?",
+     "audio": "level12_q01.mp3",
+     "label": "저녁 이후 일상",
+     "icon": "🧑‍🍳",
+     "ko": "저녁을 먹고 보통 무엇을 하나요?"
+    },
+    {
+     "q": "How did you get here today?",
+     "audio": "level12_q02.mp3",
+     "label": "교통수단 이야기",
+     "icon": "🚌",
+     "ko": "오늘 여기까지 어떻게 왔나요?"
+    },
+    {
+     "q": "What did you eat for breakfast?",
+     "audio": "level12_q03.mp3",
+     "label": "아침 식사",
+     "icon": "🥣",
+     "ko": "아침에 무엇을 먹었나요?"
+    },
+    {
+     "q": "What are you going to do tomorrow?",
+     "audio": "level12_q04.mp3",
+     "label": "내일의 계획",
+     "icon": "🗓️",
+     "ko": "내일 무엇을 할 계획인가요?"
+    },
+    {
+     "q": "Which do you prefer, tea or coffee?",
+     "audio": "level12_q05.mp3",
+     "label": "차와 커피 선택",
+     "icon": "☕",
+     "ko": "차와 커피 중 어떤 것을 더 좋아하나요?"
+    },
+    {
+     "q": "Why do you like your favorite season?",
+     "audio": "level12_q06.mp3",
+     "label": "좋아하는 계절",
+     "icon": "🌸",
+     "ko": "좋아하는 계절을 왜 좋아하나요?"
+    },
+    {
+     "q": "Can you tell me where the nearest station is?",
+     "audio": "level12_q07.mp3",
+     "label": "길 안내",
+     "icon": "🚉",
+     "ko": "가장 가까운 역이 어디인지 알려 주세요."
+    },
+    {
+     "q": "What should I do if I have a headache?",
+     "audio": "level12_q08.mp3",
+     "label": "몸이 아플 때",
+     "icon": "🩺",
+     "ko": "머리가 아프다면 어떻게 하는 것이 좋을까요?"
+    },
+    {
+     "q": "Tell me about a place you want to visit.",
+     "audio": "level12_q09.mp3",
+     "label": "가고 싶은 여행지",
+     "icon": "🧳",
+     "ko": "가 보고 싶은 장소에 대해 말해 보세요."
+    },
+    {
+     "q": "What would you say to invite a friend to dinner?",
+     "audio": "level12_q10.mp3",
+     "label": "친구에게 저녁 초대",
+     "icon": "🍽️",
+     "ko": "친구를 저녁 식사에 초대할 때 어떻게 말하겠어요?"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "course": "중급",
+   "name": "생활 습관과 계획",
+   "limit": 14,
+   "intro": [
+    "level13_intro_ko_upbeat_fade_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What do you want to do this weekend?",
+     "audio": "level13_q01.mp3"
+    },
+    {
+     "q": "What do you need to buy at the supermarket?",
+     "audio": "level13_q02.mp3"
+    },
+    {
+     "q": "What do you usually do after work?",
+     "audio": "level13_q03.mp3"
+    },
+    {
+     "q": "What do you have to do before leaving home?",
+     "audio": "level13_q04.mp3"
+    },
+    {
+     "q": "What are you trying to learn these days?",
+     "audio": "level13_q05.mp3"
+    },
+    {
+     "q": "How do you keep your room or workspace organized?",
+     "audio": "level13_q06.mp3"
+    },
+    {
+     "q": "Can you tell me about your morning routine?",
+     "audio": "level13_q07.mp3"
+    },
+    {
+     "q": "What do you plan to cook tonight?",
+     "audio": "level13_q08.mp3"
+    },
+    {
+     "q": "How would you ask a waiter to recommend a popular drink?",
+     "audio": "level13_q09.mp3"
+    },
+    {
+     "q": "What do you prefer to do on rainy days?",
+     "audio": "level13_q10.mp3"
+    },
+    {
+     "q": "How often do you exercise?",
+     "audio": "level13_q11.mp3"
+    },
+    {
+     "q": "What do you do when you feel tired?",
+     "audio": "level13_q12.mp3"
+    },
+    {
+     "q": "What is something you are good at?",
+     "audio": "level13_q13.mp3"
+    },
+    {
+     "q": "What are you interested in learning?",
+     "audio": "level13_q14.mp3"
+    },
+    {
+     "q": "What do you do to save money?",
+     "audio": "level13_q15.mp3"
+    },
+    {
+     "q": "What do you usually have for lunch?",
+     "audio": "level13_q16.mp3"
+    },
+    {
+     "q": "Where do you want to travel next?",
+     "audio": "level13_q17.mp3"
+    },
+    {
+     "q": "What is one habit you want to change?",
+     "audio": "level13_q18.mp3"
+    },
+    {
+     "q": "What do you like about your neighborhood?",
+     "audio": "level13_q19.mp3"
+    },
+    {
+     "q": "What are you going to do after this test?",
+     "audio": "level13_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "course": "중급",
+   "name": "부탁과 질문",
+   "limit": 14,
+   "intro": [
+    "level14_intro_ko_upbeat_fade_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Could you tell me how to get to the bus station?",
+     "audio": "level14_q01.mp3"
+    },
+    {
+     "q": "How would you ask someone to open a window?",
+     "audio": "level14_q02.mp3"
+    },
+    {
+     "q": "What would you say if you wanted to borrow a pen?",
+     "audio": "level14_q03.mp3"
+    },
+    {
+     "q": "How would you order a cup of coffee politely?",
+     "audio": "level14_q04.mp3"
+    },
+    {
+     "q": "What would you say to ask for the price?",
+     "audio": "level14_q05.mp3"
+    },
+    {
+     "q": "How do you ask for a different size in a clothing store?",
+     "audio": "level14_q06.mp3"
+    },
+    {
+     "q": "How would you ask a shopkeeper to check another color?",
+     "audio": "level14_q07.mp3"
+    },
+    {
+     "q": "What would you say if you missed your train?",
+     "audio": "level14_q08.mp3"
+    },
+    {
+     "q": "How would you ask someone to speak more slowly?",
+     "audio": "level14_q09.mp3"
+    },
+    {
+     "q": "How would you ask a waiter for the bill?",
+     "audio": "level14_q10.mp3"
+    },
+    {
+     "q": "How would you ask someone to take your picture?",
+     "audio": "level14_q11.mp3"
+    },
+    {
+     "q": "What would you say if you needed help carrying bags?",
+     "audio": "level14_q12.mp3"
+    },
+    {
+     "q": "How would you ask for a seat on the bus?",
+     "audio": "level14_q13.mp3"
+    },
+    {
+     "q": "How would you ask whether the store is open?",
+     "audio": "level14_q14.mp3"
+    },
+    {
+     "q": "How would you tell a taxi driver your destination?",
+     "audio": "level14_q15.mp3"
+    },
+    {
+     "q": "How would you ask for directions to the nearest bank?",
+     "audio": "level14_q16.mp3"
+    },
+    {
+     "q": "What would you say if your order was wrong?",
+     "audio": "level14_q17.mp3"
+    },
+    {
+     "q": "How would you ask to change your reservation?",
+     "audio": "level14_q18.mp3"
+    },
+    {
+     "q": "How would you ask your coworker to send a file?",
+     "audio": "level14_q19.mp3"
+    },
+    {
+     "q": "What would you say to thank someone for their help?",
+     "audio": "level14_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "course": "중급",
+   "name": "경험 이야기",
+   "limit": 14,
+   "intro": [
+    "level15_intro_ko_upbeat_fade_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Have you ever traveled abroad? Tell me about it.",
+     "audio": "level15_q01.mp3"
+    },
+    {
+     "q": "What was the best trip you have ever taken?",
+     "audio": "level15_q02.mp3"
+    },
+    {
+     "q": "Have you ever tried food from another country?",
+     "audio": "level15_q03.mp3"
+    },
+    {
+     "q": "Tell me about a movie you have seen recently.",
+     "audio": "level15_q04.mp3"
+    },
+    {
+     "q": "Have you ever missed a flight or a train?",
+     "audio": "level15_q05.mp3"
+    },
+    {
+     "q": "What have you learned from a mistake?",
+     "audio": "level15_q06.mp3"
+    },
+    {
+     "q": "What is the most interesting place you have visited?",
+     "audio": "level15_q07.mp3"
+    },
+    {
+     "q": "How long have you lived in your town?",
+     "audio": "level15_q08.mp3"
+    },
+    {
+     "q": "Have you ever met someone famous?",
+     "audio": "level15_q09.mp3"
+    },
+    {
+     "q": "What is something new you have tried this year?",
+     "audio": "level15_q10.mp3"
+    },
+    {
+     "q": "Tell me about a difficult problem you solved.",
+     "audio": "level15_q11.mp3"
+    },
+    {
+     "q": "Have you ever helped a stranger?",
+     "audio": "level15_q12.mp3"
+    },
+    {
+     "q": "When did you last visit a museum?",
+     "audio": "level15_q13.mp3"
+    },
+    {
+     "q": "Have you ever studied another language?",
+     "audio": "level15_q14.mp3"
+    },
+    {
+     "q": "What was your favorite childhood memory?",
+     "audio": "level15_q15.mp3"
+    },
+    {
+     "q": "Have you ever lost something important?",
+     "audio": "level15_q16.mp3"
+    },
+    {
+     "q": "Where did you spend your last holiday?",
+     "audio": "level15_q17.mp3"
+    },
+    {
+     "q": "What was the most exciting event you attended?",
+     "audio": "level15_q18.mp3"
+    },
+    {
+     "q": "Have you ever worked with people from other countries?",
+     "audio": "level15_q19.mp3"
+    },
+    {
+     "q": "What experience would you like to have next?",
+     "audio": "level15_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "course": "중급",
+   "name": "상황별 대처",
+   "limit": 14,
+   "intro": [
+    "level16_intro_ko_upbeat_fade_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What would you do if you lost your phone?",
+     "audio": "level16_q01.mp3"
+    },
+    {
+     "q": "If it rains tomorrow, how will you change your plans?",
+     "audio": "level16_q02.mp3"
+    },
+    {
+     "q": "What would you do if you missed the last bus?",
+     "audio": "level16_q03.mp3"
+    },
+    {
+     "q": "How would you help a friend who feels stressed?",
+     "audio": "level16_q04.mp3"
+    },
+    {
+     "q": "What should you do if you get lost in a new city?",
+     "audio": "level16_q05.mp3"
+    },
+    {
+     "q": "What would you do if your flight was delayed?",
+     "audio": "level16_q06.mp3"
+    },
+    {
+     "q": "If you had one extra hour every day, how would you use it?",
+     "audio": "level16_q07.mp3"
+    },
+    {
+     "q": "What would you say if someone cut in line?",
+     "audio": "level16_q08.mp3"
+    },
+    {
+     "q": "What would you do if you accidentally left your luggage on a bus?",
+     "audio": "level16_q09.mp3"
+    },
+    {
+     "q": "How would you handle a disagreement at work?",
+     "audio": "level16_q10.mp3"
+    },
+    {
+     "q": "If you could learn any skill, what would it be?",
+     "audio": "level16_q11.mp3"
+    },
+    {
+     "q": "What would you do if you forgot an important appointment?",
+     "audio": "level16_q12.mp3"
+    },
+    {
+     "q": "How would you prepare for a job interview?",
+     "audio": "level16_q13.mp3"
+    },
+    {
+     "q": "If you were sick, what would you do?",
+     "audio": "level16_q14.mp3"
+    },
+    {
+     "q": "What would you do if your internet stopped working?",
+     "audio": "level16_q15.mp3"
+    },
+    {
+     "q": "If you could change one thing in your neighborhood, what would it be?",
+     "audio": "level16_q16.mp3"
+    },
+    {
+     "q": "What would you do if you found a wallet on the street?",
+     "audio": "level16_q17.mp3"
+    },
+    {
+     "q": "How would you calm down an angry customer?",
+     "audio": "level16_q18.mp3"
+    },
+    {
+     "q": "If you had to move to another city, what would you prepare first?",
+     "audio": "level16_q19.mp3"
+    },
+    {
+     "q": "What would you do if your friend canceled a plan at the last minute?",
+     "audio": "level16_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "course": "중급",
+   "name": "의견과 이유",
+   "limit": 14,
+   "intro": [
+    "level17_intro_ko_upbeat_fade_v2.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Do you think working from home is a good idea? Why?",
+     "audio": "level17_q01.mp3"
+    },
+    {
+     "q": "Should children learn English early? Explain your opinion.",
+     "audio": "level17_q02.mp3"
+    },
+    {
+     "q": "Is it better to live in a city or the countryside? Why?",
+     "audio": "level17_q03.mp3"
+    },
+    {
+     "q": "Do you agree that exercise is more important than dieting?",
+     "audio": "level17_q04.mp3"
+    },
+    {
+     "q": "Why do you think people like traveling?",
+     "audio": "level17_q05.mp3"
+    },
+    {
+     "q": "Should students be allowed to use phones at school?",
+     "audio": "level17_q06.mp3"
+    },
+    {
+     "q": "Is online shopping better than shopping in stores?",
+     "audio": "level17_q07.mp3"
+    },
+    {
+     "q": "What makes a good friend, in your opinion?",
+     "audio": "level17_q08.mp3"
+    },
+    {
+     "q": "Do you think people should work four days a week?",
+     "audio": "level17_q09.mp3"
+    },
+    {
+     "q": "How can your neighborhood become more environmentally friendly?",
+     "audio": "level17_q10.mp3"
+    },
+    {
+     "q": "What is more important, money or free time? Why?",
+     "audio": "level17_q11.mp3"
+    },
+    {
+     "q": "Do you agree that technology makes life easier?",
+     "audio": "level17_q12.mp3"
+    },
+    {
+     "q": "Should public transportation be free in big cities?",
+     "audio": "level17_q13.mp3"
+    },
+    {
+     "q": "How can people reduce stress in their daily lives?",
+     "audio": "level17_q14.mp3"
+    },
+    {
+     "q": "Do you think social media does more good than harm?",
+     "audio": "level17_q15.mp3"
+    },
+    {
+     "q": "Why is it important to learn from mistakes?",
+     "audio": "level17_q16.mp3"
+    },
+    {
+     "q": "Should people spend more time outdoors?",
+     "audio": "level17_q17.mp3"
+    },
+    {
+     "q": "What is the best way to learn a new language? Why?",
+     "audio": "level17_q18.mp3"
+    },
+    {
+     "q": "Do you think AI will change the way people work?",
+     "audio": "level17_q19.mp3"
+    },
+    {
+     "q": "What advice would you give someone who wants to improve their English?",
+     "audio": "level17_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "course": "고급",
+   "name": "중3 수준 말하기",
+   "limit": 14,
+   "intro": [
+    "level18_intro_ko_fade_v1.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What is your favorite school subject, and why?",
+     "audio": "level18_q01.mp3"
+    },
+    {
+     "q": "How do you usually prepare for an important test?",
+     "audio": "level18_q02.mp3"
+    },
+    {
+     "q": "What should students do to stay safe when using the internet?",
+     "audio": "level18_q03.mp3"
+    },
+    {
+     "q": "How does the weather affect the activities you choose after school?",
+     "audio": "level18_q04.mp3"
+    },
+    {
+     "q": "What is one thing you want to improve about yourself?",
+     "audio": "level18_q05.mp3"
+    },
+    {
+     "q": "How do you feel when you speak English in front of others?",
+     "audio": "level18_q06.mp3"
+    },
+    {
+     "q": "What helps you concentrate when you have several homework assignments?",
+     "audio": "level18_q07.mp3"
+    },
+    {
+     "q": "Do you prefer studying alone or with friends? Why?",
+     "audio": "level18_q08.mp3"
+    },
+    {
+     "q": "What is the most useful thing you have learned at school?",
+     "audio": "level18_q09.mp3"
+    },
+    {
+     "q": "What school event would you like to organize, and why?",
+     "audio": "level18_q10.mp3"
+    },
+    {
+     "q": "How would you plan a class trip with a limited budget?",
+     "audio": "level18_q11.mp3"
+    },
+    {
+     "q": "Why is it important to keep a promise?",
+     "audio": "level18_q12.mp3"
+    },
+    {
+     "q": "What can students do to protect the environment?",
+     "audio": "level18_q13.mp3"
+    },
+    {
+     "q": "Describe a memorable experience you had with your friends.",
+     "audio": "level18_q14.mp3"
+    },
+    {
+     "q": "How would you help a classmate who is having a difficult time?",
+     "audio": "level18_q15.mp3"
+    },
+    {
+     "q": "What are the advantages of exercising regularly?",
+     "audio": "level18_q16.mp3"
+    },
+    {
+     "q": "Would you rather join an art club or a sports club at school? Why?",
+     "audio": "level18_q17.mp3"
+    },
+    {
+     "q": "What do you think makes a good teacher?",
+     "audio": "level18_q18.mp3"
+    },
+    {
+     "q": "What would you do if you saw someone being treated unfairly at school?",
+     "audio": "level18_q19.mp3"
+    },
+    {
+     "q": "What is your biggest goal for the next year?",
+     "audio": "level18_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "course": "고급",
+   "name": "고1 생활영어",
+   "limit": 14,
+   "intro": [
+    "level19_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "How has your daily routine changed over the past few years?",
+     "audio": "level19_q01.mp3"
+    },
+    {
+     "q": "What would you do if you accidentally damaged a book that you borrowed from a friend?",
+     "audio": "level19_q02.mp3"
+    },
+    {
+     "q": "Why do some students find it difficult to manage their time?",
+     "audio": "level19_q03.mp3"
+    },
+    {
+     "q": "What are the advantages of using public transportation?",
+     "audio": "level19_q04.mp3"
+    },
+    {
+     "q": "How would you solve a disagreement with a close friend?",
+     "audio": "level19_q05.mp3"
+    },
+    {
+     "q": "Do you think students should have part-time jobs? Why?",
+     "audio": "level19_q06.mp3"
+    },
+    {
+     "q": "What should you consider when buying an expensive product?",
+     "audio": "level19_q07.mp3"
+    },
+    {
+     "q": "How can learning a foreign language help your future career?",
+     "audio": "level19_q08.mp3"
+    },
+    {
+     "q": "Describe a time when you had to make a difficult choice.",
+     "audio": "level19_q09.mp3"
+    },
+    {
+     "q": "What would you do if you found that your train ticket had the wrong departure date?",
+     "audio": "level19_q10.mp3"
+    },
+    {
+     "q": "Why is communication important when people work together?",
+     "audio": "level19_q11.mp3"
+    },
+    {
+     "q": "How can teenagers develop healthy spending habits?",
+     "audio": "level19_q12.mp3"
+    },
+    {
+     "q": "What are the benefits of traveling to another country?",
+     "audio": "level19_q13.mp3"
+    },
+    {
+     "q": "How would you prepare for a group presentation at school?",
+     "audio": "level19_q14.mp3"
+    },
+    {
+     "q": "How would you decide whether an online product review is trustworthy?",
+     "audio": "level19_q15.mp3"
+    },
+    {
+     "q": "What can people do to avoid wasting food?",
+     "audio": "level19_q16.mp3"
+    },
+    {
+     "q": "How would you give advice to a friend who lacks confidence?",
+     "audio": "level19_q17.mp3"
+    },
+    {
+     "q": "Why do people sometimes regret their decisions?",
+     "audio": "level19_q18.mp3"
+    },
+    {
+     "q": "What qualities should a good team leader have?",
+     "audio": "level19_q19.mp3"
+    },
+    {
+     "q": "If you could change one rule at your school or workplace, what would you change?",
+     "audio": "level19_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 20,
+   "course": "고급",
+   "name": "고2 수능형 스피킹",
+   "limit": 14,
+   "intro": [
+    "level20_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Some students remember lessons better when they teach others. Why might teaching help people learn?",
+     "audio": "level20_q01.mp3"
+    },
+    {
+     "q": "A town has built more bicycle paths to reduce traffic. What positive changes could this bring?",
+     "audio": "level20_q02.mp3"
+    },
+    {
+     "q": "Many people check their phones immediately after waking up. How might this habit affect their day?",
+     "audio": "level20_q03.mp3"
+    },
+    {
+     "q": "A school allows students to choose some of their classes. What are the benefits and possible problems?",
+     "audio": "level20_q04.mp3"
+    },
+    {
+     "q": "Some companies offer flexible working hours. How could this influence employees' lives?",
+     "audio": "level20_q05.mp3"
+    },
+    {
+     "q": "A local library has extended its opening hours during exam periods. Why might students welcome this change?",
+     "audio": "level20_q06.mp3"
+    },
+    {
+     "q": "Research suggests that regular physical activity can improve concentration. How could schools use this information?",
+     "audio": "level20_q07.mp3"
+    },
+    {
+     "q": "Many young people prefer watching short videos to reading long articles. What might explain this preference?",
+     "audio": "level20_q08.mp3"
+    },
+    {
+     "q": "A restaurant has decided to stop using disposable plastic containers. What challenges might it face?",
+     "audio": "level20_q09.mp3"
+    },
+    {
+     "q": "Some people believe that learning from failure is more valuable than avoiding mistakes. Do you agree?",
+     "audio": "level20_q10.mp3"
+    },
+    {
+     "q": "A city plans to turn an empty parking lot into a public park. Who might benefit from this decision?",
+     "audio": "level20_q11.mp3"
+    },
+    {
+     "q": "Many students feel pressure to choose a career early. What advice would you give them?",
+     "audio": "level20_q12.mp3"
+    },
+    {
+     "q": "A new technology makes communication faster but reduces face-to-face interaction. How should people balance these effects?",
+     "audio": "level20_q13.mp3"
+    },
+    {
+     "q": "Some schools are considering replacing printed textbooks with digital materials. What factors should they consider?",
+     "audio": "level20_q14.mp3"
+    },
+    {
+     "q": "A community encourages residents to buy products from local businesses. How could this affect the local economy?",
+     "audio": "level20_q15.mp3"
+    },
+    {
+     "q": "Why do people sometimes believe information that supports their opinions without checking the facts?",
+     "audio": "level20_q16.mp3"
+    },
+    {
+     "q": "A company has introduced a four-day working week. What information would help determine whether the policy is successful?",
+     "audio": "level20_q17.mp3"
+    },
+    {
+     "q": "How can learning about other cultures reduce misunderstandings between people?",
+     "audio": "level20_q18.mp3"
+    },
+    {
+     "q": "Some people prefer spending money on experiences rather than possessions. What might be the reasons?",
+     "audio": "level20_q19.mp3"
+    },
+    {
+     "q": "How would you explain the relationship between personal responsibility and environmental protection?",
+     "audio": "level20_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 21,
+   "course": "고급",
+   "name": "고3 수능 심화",
+   "limit": 14,
+   "intro": [
+    "level21_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "To what extent should schools be responsible for teaching students practical life skills?",
+     "audio": "level21_q01.mp3"
+    },
+    {
+     "q": "How can technological progress create both opportunities and challenges for society?",
+     "audio": "level21_q02.mp3"
+    },
+    {
+     "q": "Should governments invest more in environmental protection than in economic development?",
+     "audio": "level21_q03.mp3"
+    },
+    {
+     "q": "What factors influence people's decisions when reliable information is limited?",
+     "audio": "level21_q04.mp3"
+    },
+    {
+     "q": "How can public education reduce inequality between students from different economic backgrounds?",
+     "audio": "level21_q05.mp3"
+    },
+    {
+     "q": "Do you think competition encourages students to achieve more, or does it create unnecessary pressure?",
+     "audio": "level21_q06.mp3"
+    },
+    {
+     "q": "Why is it important to consider different perspectives before reaching a conclusion?",
+     "audio": "level21_q07.mp3"
+    },
+    {
+     "q": "How can social media influence the way people understand public issues?",
+     "audio": "level21_q08.mp3"
+    },
+    {
+     "q": "Should individuals be expected to change their lifestyles to reduce climate change?",
+     "audio": "level21_q09.mp3"
+    },
+    {
+     "q": "What are the possible consequences of depending too heavily on digital technology?",
+     "audio": "level21_q10.mp3"
+    },
+    {
+     "q": "How can communities support elderly people while respecting their independence?",
+     "audio": "level21_q11.mp3"
+    },
+    {
+     "q": "Do you agree that education should develop creativity as well as academic knowledge?",
+     "audio": "level21_q12.mp3"
+    },
+    {
+     "q": "What responsibilities do businesses have toward the communities in which they operate?",
+     "audio": "level21_q13.mp3"
+    },
+    {
+     "q": "How can people distinguish a convincing argument from one based mainly on emotion?",
+     "audio": "level21_q14.mp3"
+    },
+    {
+     "q": "Should students be encouraged to challenge traditional ideas and established practices?",
+     "audio": "level21_q15.mp3"
+    },
+    {
+     "q": "What problems might arise when economic growth is concentrated in major cities?",
+     "audio": "level21_q16.mp3"
+    },
+    {
+     "q": "How can governments balance public safety with individual freedom?",
+     "audio": "level21_q17.mp3"
+    },
+    {
+     "q": "Why might solutions to social problems produce unexpected consequences?",
+     "audio": "level21_q18.mp3"
+    },
+    {
+     "q": "Do you believe international cooperation is necessary to solve environmental problems? Explain.",
+     "audio": "level21_q19.mp3"
+    },
+    {
+     "q": "Choose one important change in modern society and evaluate its long-term effects.",
+     "audio": "level21_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 22,
+   "course": "고급",
+   "name": "영자신문",
+   "limit": 14,
+   "intro": [
+    "level22_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "A student newspaper reports that more students are using AI to study. What benefits and concerns should the article examine?",
+     "audio": "level22_q01.mp3"
+    },
+    {
+     "q": "A city has introduced electric buses to reduce air pollution. How would you summarize the purpose of this policy?",
+     "audio": "level22_q02.mp3"
+    },
+    {
+     "q": "A student newspaper reports that a school lunch program now uses locally grown ingredients. What information would help determine whether the change is beneficial?",
+     "audio": "level22_q03.mp3"
+    },
+    {
+     "q": "A newspaper reports that young adults are reading fewer printed books. What factors might explain this trend?",
+     "audio": "level22_q04.mp3"
+    },
+    {
+     "q": "A university has opened free online courses to the public. How could this affect access to education?",
+     "audio": "level22_q05.mp3"
+    },
+    {
+     "q": "A news article claims that social media increases loneliness. What evidence would you want to see before accepting this claim?",
+     "audio": "level22_q06.mp3"
+    },
+    {
+     "q": "A community newspaper highlights the success of a local recycling project. What information would make the report more convincing?",
+     "audio": "level22_q07.mp3"
+    },
+    {
+     "q": "An article discusses the growing popularity of plant-based meals. How might different readers respond to this trend?",
+     "audio": "level22_q08.mp3"
+    },
+    {
+     "q": "A university newspaper reports that students are struggling with rising living costs. What practical solutions could it explore?",
+     "audio": "level22_q09.mp3"
+    },
+    {
+     "q": "A report suggests that short breaks improve students' concentration. How would you explain its findings to a friend?",
+     "audio": "level22_q10.mp3"
+    },
+    {
+     "q": "A science article describes a new medical technology. Why should journalists explain both its potential benefits and its limitations?",
+     "audio": "level22_q11.mp3"
+    },
+    {
+     "q": "A local newspaper reports that tourism has increased rapidly. How might this development affect residents and businesses differently?",
+     "audio": "level22_q12.mp3"
+    },
+    {
+     "q": "An article argues that remote learning can make education more accessible. What challenges should also be considered?",
+     "audio": "level22_q13.mp3"
+    },
+    {
+     "q": "A student reporter interviews people with opposing views on environmental policy. How can the reporter present their opinions fairly?",
+     "audio": "level22_q14.mp3"
+    },
+    {
+     "q": "A newspaper claims that learning a second language improves career opportunities. What examples would strengthen this argument?",
+     "audio": "level22_q15.mp3"
+    },
+    {
+     "q": "A news report highlights the achievements of young volunteers. How could their activities influence community service?",
+     "audio": "level22_q16.mp3"
+    },
+    {
+     "q": "An article describes a company that allows employees to work from home. What long-term effects might this policy have?",
+     "audio": "level22_q17.mp3"
+    },
+    {
+     "q": "A report compares two cities' approaches to reducing traffic congestion. How would you decide which is more effective?",
+     "audio": "level22_q18.mp3"
+    },
+    {
+     "q": "A university newspaper discusses whether AI-generated work should be allowed in student assignments. What position would you take, and why?",
+     "audio": "level22_q19.mp3"
+    },
+    {
+     "q": "Imagine you are the editor of a junior English newspaper. Which social issue would you choose for the front page, and why?",
+     "audio": "level22_q20.mp3"
+    }
+   ]
+  },
+  {
+   "id": 23,
+   "course": "최고급",
+   "name": "CNN 뉴스 앵커",
+   "limit": 4,
+   "intro": [
+    "level23_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "A hospital has introduced online medical consultations for people in rural areas. Report the change and explain who may benefit.",
+     "audio": "level23_q01.mp3"
+    },
+    {
+     "q": "Heavy rain has caused flooding in several towns. Present a safety announcement for local residents.",
+     "audio": "level23_q02.mp3"
+    },
+    {
+     "q": "A scientific team has developed a new method of recycling plastic. Explain the discovery in a short news report.",
+     "audio": "level23_q03.mp3"
+    },
+    {
+     "q": "Two experts disagree about the future of artificial intelligence. Present both viewpoints fairly in a television report.",
+     "audio": "level23_q04.mp3"
+    },
+    {
+     "q": "You are the evening news anchor. Deliver a sixty-second report on a major change in education or technology.",
+     "audio": "level23_q05.mp3"
+    }
+   ]
+  },
+  {
+   "id": 24,
+   "course": "최고급",
+   "name": "국제 관광 가이드",
+   "limit": 4,
+   "intro": [
+    "level24_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Welcome a group of international tourists to South Korea and introduce yourself as their tour guide.",
+     "audio": "level24_q01.mp3"
+    },
+    {
+     "q": "Explain why Gyeongbokgung Palace is an important historical site in Korea.",
+     "audio": "level24_q02.mp3"
+    },
+    {
+     "q": "A visitor asks about traditional Korean clothing and food. Introduce hanbok and one Korean dish.",
+     "audio": "level24_q03.mp3"
+    },
+    {
+     "q": "A foreign tourist has lost a passport during the tour. Explain how you would help.",
+     "audio": "level24_q04.mp3"
+    },
+    {
+     "q": "Give a sixty-second guided introduction to Cheongnyeongpo in Yeongwol and explain its connection to King Danjong.",
+     "audio": "level24_q05.mp3"
+    }
+   ]
+  },
+  {
+   "id": 25,
+   "course": "최고급",
+   "name": "IELTS·TOEFL",
+   "limit": 4,
+   "intro": [
+    "level25_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "What is one change you would make to improve student life at a university? Give reasons.",
+     "audio": "level25_q01.mp3"
+    },
+    {
+     "q": "Describe a teacher who had a positive influence on your life and explain what made that teacher special.",
+     "audio": "level25_q02.mp3"
+    },
+    {
+     "q": "Should universities encourage students to study abroad? Discuss one advantage and one challenge.",
+     "audio": "level25_q03.mp3"
+    },
+    {
+     "q": "Listen and repeat this sentence exactly: The university library will remain open until midnight during final examinations.",
+     "audio": "level25_q04.mp3",
+     "read": "The university library will remain open until midnight during final examinations."
+    },
+    {
+     "q": "If your university introduced a new online learning system, what would be its most important benefit? Explain.",
+     "audio": "level25_q05.mp3"
+    }
+   ]
+  },
+  {
+   "id": 26,
+   "course": "최고급",
+   "name": "TOEIC·OPIc",
+   "limit": 4,
+   "intro": [
+    "level26_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "Read this announcement aloud: Our company will hold an international business meeting next Friday at nine o'clock.",
+     "audio": "level26_q01.mp3",
+     "read": "Our company will hold an international business meeting next Friday at nine o'clock."
+    },
+    {
+     "q": "Imagine a busy airport check-in area. Describe what the travelers and staff are doing.",
+     "audio": "level26_q02.mp3"
+    },
+    {
+     "q": "A customer is unhappy because their hotel reservation was changed. Respond professionally and suggest a solution.",
+     "audio": "level26_q03.mp3"
+    },
+    {
+     "q": "You have missed an important business meeting. Call your manager, apologize, and suggest a new schedule.",
+     "audio": "level26_q04.mp3"
+    },
+    {
+     "q": "Imagine you are attending an interview for an international company. Introduce yourself and explain why you are suitable for the position.",
+     "audio": "level26_q05.mp3"
+    }
+   ]
+  },
+  {
+   "id": 27,
+   "course": "최고급",
+   "name": "국제회의 통역",
+   "limit": 4,
+   "intro": [
+    "level27_intro_ko.mp3"
+   ],
+   "questions": [
+    {
+     "q": "We must work together to protect the environment for future generations. Interpret this statement into Korean.",
+     "audio": "level27_q01.mp3",
+     "korean": true
+    },
+    {
+     "q": "우리나라는 과학기술과 교육 분야에서 국제 협력을 확대하고 있습니다. 이 문장을 영어로 통역하세요.",
+     "audio": "level27_q02.mp3"
+    },
+    {
+     "q": "A public health campaign has helped reduce preventable diseases by encouraging vaccinations, clean water, and access to reliable medical information. Interpret this statement into Korean.",
+     "audio": "level27_q03.mp3",
+     "korean": true
+    },
+    {
+     "q": "지속 가능한 발전을 위해서는 경제 성장과 환경 보호가 조화를 이루어야 합니다. 이 연설을 영어로 통역하세요.",
+     "audio": "level27_q04.mp3"
+    },
+    {
+     "q": "Distinguished guests, our world is facing major changes in technology, education, and the environment. These challenges require cooperation between nations. By sharing knowledge and respecting different perspectives, we can build a more peaceful and sustainable future. After the speech ends, interpret these remarks into Korean. Focus on accurate meaning and natural expression.",
+     "audio": "level27_q05.mp3",
+     "korean": true
+    }
+   ]
+  }
+ ]
+}

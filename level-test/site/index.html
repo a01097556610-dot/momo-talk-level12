@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f3f6fd">
+<title>모모 TALK · 영어 레벨테스트</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;height:0;width:0" aria-hidden="true">
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="13" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v4M8 22h8"/></symbol>
+<symbol id="settings" viewBox="0 0 24 24"><path d="M3 7h5m5 0h8M3 17h10m5 0h3"/><circle cx="10.5" cy="7" r="2.5"/><circle cx="15.5" cy="17" r="2.5"/></symbol>
+<symbol id="nextIcon" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M6 6l12 12M6 18 18 6"/></symbol>
+<symbol id="keyboard" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M6 9h.1M10 9h.1M14 9h.1M18 9h.1M6 12h.1M10 12h.1M14 12h.1M18 12h.1M8 15h8"/></symbol>
+</svg>
+<div class="shell">
+<header><div class="brand"><b>M</b>MOMO TALK</div><span>레벨테스트</span><button id="prefs" aria-label="설정"><svg><use href="#settings"/></svg></button></header>
+<main id="quiz" hidden>
+<div class="row stage"><button id="pick"><span id="course"></span><svg><use href="#nextIcon"/></svg></button><span id="title"></span><span id="count"></span></div>
+<div id="bar" aria-hidden="true"></div>
+<article id="card">
+ <div id="visual"></div>
+ <div class="copy">
+  <div id="kind"></div>
+  <h1 id="question" lang="en"></h1>
+  <p id="help"></p>
+ </div>
+</article>
+<div class="action">
+ <div id="feedback" role="status"><span id="dot"></span><span id="message"></span><button id="pause" hidden>멈춤</button></div>
+ <div class="buttons"><button id="listen"><svg><use href="#speaker"/></svg><span>다시 듣기</span></button>
+ <button class="primary" id="speak"><svg><use href="#mic"/></svg><span>말하기</span></button></div>
+ <div class="nav">
+ <button id="prev"><svg><use href="#nextIcon"/></svg>이전</button>
+ <button id="type"><svg><use href="#keyboard"/></svg>직접 입력</button>
+ <button id="next"><span>건너뛰기</span><svg><use href="#nextIcon"/></svg></button></div>
+</div>
+</main>
+<section id="result" hidden>
+ <div class="medal" aria-hidden="true">✓</div>
+ <p id="which"></p><h1 id="decision"></h1><div id="score"></div>
+ <p id="details"></p><div id="history"></div>
+ <div id="resume" role="status"></div>
+ <button id="advance" class="primary">다음 단계</button>
+ <button id="again">다시 응시하기</button>
+ <button id="choose">다른 단계 선택</button>
+</section>
+<div id="loading" role="status">문제를 불러오고 있어요.</div>
+</div>
+<dialog id="chooser" aria-labelledby="chooseTitle">
+ <div class="panel"><div class="row"><h2 id="chooseTitle">단계 선택</h2><button class="exit" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+ <p>다른 단계를 선택하면 새 시험이 시작됩니다.</p><div id="levels"></div></div>
+</dialog>
+<dialog id="options" aria-labelledby="optionTitle">
+ <div class="panel"><div class="row"><h2 id="optionTitle">시험 설정</h2><button class="exit" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+ <h3>질문 재생 속도</h3><div id="rates"></div>
+ <label>정답 5초 뒤 다음 문제로 이동<input id="auto" type="checkbox"></label>
+ <label>합격 12초 뒤 다음 단계로 이동<input id="advanceAuto" type="checkbox"></label>
+ <label>한국어 칭찬과 격려 음성<input id="cheer" type="checkbox"></label>
+ <button id="guide"><svg><use href="#speaker"/></svg>응시 방법 듣기</button>
+ <p id="guideText"></p><p class="fine">1차 개선본 · 27단계 345문항<br>말하기는 기기의 음성 인식 기능을 이용합니다. 8~10단계는 녹음한 답변을 모모 음성 인식 서버로 보냅니다. 직접 입력은 녹음하지 않습니다.<br>축하 음악 음색 · FluidR3 GM (CC BY 3.0)</p></div>
+</dialog>
+<dialog id="entry" aria-labelledby="entryTitle">
+ <form class="panel" id="form"><div class="row"><h2 id="entryTitle">직접 입력</h2><button class="exit" type="button" aria-label="닫기"><svg><use href="#close"/></svg></button></div>
+ <p lang="en" id="prompt"></p>
+ <textarea id="answer" rows="4" maxlength="2800" autocomplete="off" autocapitalize="sentences" aria-label="답변" required></textarea>
+ <button type="submit" class="primary">답변 확인</button></form>
+</dialog>
+</body></html>

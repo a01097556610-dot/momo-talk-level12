@@ -1,0 +1,1330 @@
+{
+ "cat.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/cat.jpg",
+  "sha": "160f7067c88d3a34e1e0d2dda50f2b51a5dfd5c9d22d9841b8fa434874a9403d"
+ },
+ "excellent.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/excellent.mp3?v=ko20261114relatives2",
+  "sha": "8058c03e846d8eef05895e622d1622a440e9261ac504f3a360d14a2918f82cb7"
+ },
+ "wonderful.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/wonderful.mp3?v=ko20261114relatives2",
+  "sha": "da9eecb66855bf912ef8d26de40dea5b70b48372af9c7173fcc4b672cd76bfe4"
+ },
+ "great.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/great.mp3?v=ko20261114relatives2",
+  "sha": "b73ef3ff548ef55d7ed9fd232c829c9eab118abb174396e5509916f375375e96"
+ },
+ "level12_try.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_try.mp3?v=feedbackfix1",
+  "sha": "f4050c3bb290f754b7d2dd020980a9a1cd2a48ffcb97426d04298ecbd3a5a7ba"
+ },
+ "level12_victory_fanfare.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_victory_fanfare.mp3?v=12celebration-b",
+  "sha": "6ff6b991e3f4e8689f47eaf374a5e34f5dbbbe6b25f4e6304c337fcb778154dd"
+ },
+ "welcome_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/welcome_soft_v1.mp3?v=soft-nov16",
+  "sha": "c7588d3af3b29be6c717bb1bb2d697c280bec7cc354e0f32533125e8f10bca25"
+ },
+ "listen_yes_no.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/listen_yes_no.mp3?v=ko20261114order1",
+  "sha": "ecc739a173663863bf7c34606c1a692f62dc7ba185e8477b3c4357c269b20565"
+ },
+ "dog.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/dog.mp3?v=ko20261114relatives2",
+  "sha": "8938c4c3a7849df9ff4da5ed1821bd3f7409c9b5370409ca6835a624ff8b5be5"
+ },
+ "lion.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/lion.mp3?v=ko20261114relatives2",
+  "sha": "3f43496640b8ebfecea88019700142a3df774f948b53f49b065e0d6bb788f40d"
+ },
+ "chicken.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/chicken.mp3?v=ko20261114relatives2",
+  "sha": "cd9a48f1f76a9572d9a74a095e439d3788c5b164779a59503ea4e343460015bf"
+ },
+ "cow.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/cow.mp3?v=ko20261114relatives2",
+  "sha": "e80960c2a1d90dc3af1afbe85b9f2371c8544c18ea8aefb74a741791c83d2655"
+ },
+ "pig.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/pig.mp3?v=ko20261114relatives2",
+  "sha": "60ca19721ecaaa59760f6500ce15763e184483939d81675a092de84024e6a6a4"
+ },
+ "cat.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/cat.mp3?v=ko20261114relatives2",
+  "sha": "0b106f28af24b49210c46179ccb2d04dc3f0e175e26fc47fb4885a7c417178c0"
+ },
+ "momo_stage2_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage2_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "d8c13a23a0e9ae3b8ff3fb7625b2db24883acc7cc87e38877d2a5db3c31a5d48"
+ },
+ "tiger.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/tiger.mp3?v=ko20261114relatives2",
+  "sha": "1daabd7ff7a48212a175b486e13da11780c3f69636fdc204ad4b182b63a3ade8"
+ },
+ "momo_stage3_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage3_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "d72a0486d7e82a6a6de9f9ebcffb954e55ea6545448662028300f4d78c00b46b"
+ },
+ "what.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/what.mp3?v=ko20261114relatives2",
+  "sha": "bd2f7a38753af2c7e7f28b5575e4063ea846b1dbbfd1c3f29aaf370f72b8b694"
+ },
+ "momo_stage4_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage4_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "440062a756a8d98c6813e77d42eedb7cf7fb86967a950266c1cae45898c97307"
+ },
+ "what_number.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/what_number.mp3?v=ko20261114relatives2",
+  "sha": "47d55726ae5117be5c771b155d786c8dee967d6a145e748acb60e38254c3479b"
+ },
+ "what_time.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/what_time.mp3?v=ko20261114relatives2",
+  "sha": "1b7bd1fc2c052c2db6a90b877a96fa321028c5c651a612d4babe92c62fef7077"
+ },
+ "momo_stage5_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage5_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "d022ecd5723ee8cd0636794438ada1f90282b70e914ace0e7f456bb6e035dc2a"
+ },
+ "what_day.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/what_day.mp3?v=ko20261114relatives2",
+  "sha": "b96505a0f3f0c1d911341d7af07a775aeac6976ca53df679469ff5c3ec9e9f68"
+ },
+ "how_weather.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/how_weather.mp3?v=ko20261114relatives2",
+  "sha": "3bb7f4f79c32bfff9c6091910b2fd7f2c8687ce6d653eeaf77517b8f2a6691bb"
+ },
+ "momo_stage6_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage6_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "25f40bbe1fd3aad5823df76b9fb72befaabca6cbcd912bb04d862076682d5a0f"
+ },
+ "who_family.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/who_family.mp3?v=ko20261114relatives2",
+  "sha": "ce09df4d541b976c955460008ce77ad65534e96e784bb66c7bce58f3ed49a870"
+ },
+ "momo_stage7_full_instruction_soft_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/momo_stage7_full_instruction_soft_v1.mp3?v=soft-nov16",
+  "sha": "ae65e486d716d620fafa4a4babe39c18cee98aa9aaa0fc5180de94f170331b39"
+ },
+ "what_color.mp3": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/voices/what_color.mp3?v=ko20261114relatives2",
+  "sha": "1bc1145a29fb5c2f9a2bf2e84e712f0dc080e584d0b3b8bc7b9aaa643a767566"
+ },
+ "level8_howto_ko_soft_v1_no_keu_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_howto_ko_soft_v1_no_keu_v2.mp3?v=no-keu-v2-20261116",
+  "sha": "abd715a3950a97ff3985ad0f0bc540349c4983fb5d74bac9916d38085d1794f1"
+ },
+ "level8_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q01.mp3?v=ko20261114stage8celebrate1",
+  "sha": "f7f17d6b3fb08f26446db35d92c98d850fa1061f3d25f6df5f278f632140ed59"
+ },
+ "level8_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q02.mp3?v=ko20261114stage8celebrate1",
+  "sha": "fd8f770db86decaed24864fae9934c7bf220f9f1823108ac9ff4f31e0f54ead5"
+ },
+ "level8_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q03.mp3?v=ko20261114stage8celebrate1",
+  "sha": "eecf72a1db78a639f223fc0383fe4952641e75bceb54a394e11e2afff52d19d5"
+ },
+ "level8_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q04.mp3?v=ko20261114stage8celebrate1",
+  "sha": "711f2e5f33d4b31cea2e5b597f34499744747be631312932f192cb62851ebb92"
+ },
+ "level8_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q05.mp3?v=ko20261114stage8celebrate1",
+  "sha": "ef09617814cc0388fe47a3eee88ae7ae4cd3b9c82e5f3bb5b59410b5fc02d1e0"
+ },
+ "level8_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q06.mp3?v=ko20261114stage8celebrate1",
+  "sha": "db8fd0c4911755eda3980d30a374e4d99e732a1d7a4c47985e005da9b6c97ec8"
+ },
+ "level8_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q07.mp3?v=ko20261114stage8celebrate1",
+  "sha": "60bac5c358df9b97a1843a58f92c61da3f2412237385109bde77dd213c262150"
+ },
+ "level8_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q08.mp3?v=ko20261114stage8celebrate1",
+  "sha": "24df5cdcae3a77bff5edf17f74250994c56eca86f4978d9edbd7df795d5eda9f"
+ },
+ "level8_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q09.mp3?v=ko20261114stage8celebrate1",
+  "sha": "84d5f7bad3e3f422137a268a08c50c6404694558a850f5b184fd4c6b136df88d"
+ },
+ "level8_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level8_q10.mp3?v=ko20261114stage8celebrate1",
+  "sha": "c0d3d7b9177dda96ee393aa725264e9b798f34a46ace34323b0bcfdf1b2980f8"
+ },
+ "level9_howto_ko_soft_v1_no_keu_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_howto_ko_soft_v1_no_keu_v2.mp3?v=no-keu-v2-20261116",
+  "sha": "cb3e2c68ba1526f480209537e90f020715d9c14091ebb258ab868c026a72850e"
+ },
+ "level9_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q01.mp3?v=momo9-recorded-q-20261118",
+  "sha": "b95b47cab29745a7d92dc48ebd2373491c8db0691fc0280f8798b9f4dfdff5b1"
+ },
+ "momo_body_01.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_01.jpg?v=ko20261114realphotoall10v4",
+  "sha": "6ddb827795153ad1e5a149515c2e53712a798968febd94383020f4048e21c8a4"
+ },
+ "level9_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q02.mp3?v=momo9-recorded-q-20261118",
+  "sha": "bcbcdde9688036b1adef66912ef310ce413e6bbacc724dc5aa120004a51937d7"
+ },
+ "momo_body_02.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_02.jpg?v=ko20261114realphotoall10v4",
+  "sha": "04ce95dd6f3b0698d5d5d0c935dcb163b34b0b60f6ea3f2447004a689cdf853a"
+ },
+ "level9_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q03.mp3?v=momo9-recorded-q-20261118",
+  "sha": "6395501c1bee2ceb650ee1846f4a1ef0e3b6779838e8617015fd8109e856313d"
+ },
+ "momo_body_03.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_03.jpg?v=ko20261114realphotoall10v4",
+  "sha": "994e3b8d0fab2b8f105a64e3bed27bf49c0df4195dfbbeed5984d8ec547043cf"
+ },
+ "level9_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q04.mp3?v=momo9-recorded-q-20261118",
+  "sha": "9492957f6f9750b72243995d160f011b52d7abbefbe54614127a829615f8c387"
+ },
+ "momo_body_04.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_04.jpg?v=ko20261114realphotoall10v4",
+  "sha": "3466d10f8ce1e9ba56c719d4d41e3748c88307d92fc4f59eb5fe44a9cf81b3a0"
+ },
+ "level9_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q05.mp3?v=momo9-recorded-q-20261118",
+  "sha": "d1a667e62599f1e063d6874ed3f5f930e1838131d169530d2aae8fc88b5cce04"
+ },
+ "momo_body_05.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_05.jpg?v=ko20261114realphotoall10v4",
+  "sha": "a53adc4d52efa9da1476114afafe0555bc22f3497e1afae9daa5f82853744d3a"
+ },
+ "level9_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q06.mp3?v=momo9-recorded-q-20261118",
+  "sha": "ebe16efbbc2df075fa1ae46f5d51a8e0479613c3807f820c19d6b601aef43821"
+ },
+ "momo_body_06.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_06.jpg?v=ko20261114realphotoall10v4",
+  "sha": "63fe5aadbbde0f131a011d3bd8c695c926b84078b56743b6c14e735fd80942ce"
+ },
+ "level9_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q07.mp3?v=momo9-recorded-q-20261118",
+  "sha": "ca99d1cea800c96850c77f7644a20ea0144421817867ad5ac92dd251ee4e2699"
+ },
+ "momo_body_07.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_07.jpg?v=ko20261114realphotoall10v4",
+  "sha": "05419eb60c770c6bbe7cb59b62f9ad185e97f696a578b98db364459ca94b31e7"
+ },
+ "level9_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q08.mp3?v=momo9-recorded-q-20261118",
+  "sha": "8d9858f6655f6731719a91efc0a7ffd7b0a625e572682a5bc8eb2b345495c893"
+ },
+ "momo_body_08.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_08.jpg?v=ko20261114realphotoall10v4",
+  "sha": "c81d7f1002f8f2f6e9ec00df58533d244346db2dfe493ffaae6e67aa52e8c7f0"
+ },
+ "level9_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q09.mp3?v=momo9-recorded-q-20261118",
+  "sha": "2093151df75d89419feeb56ec1fb254e2e47f9890353c66e7a7735be131105e0"
+ },
+ "momo_body_09.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_09.jpg?v=ko20261114realphotoall10v4",
+  "sha": "56aff5924696ef59a6273ac0639ed8a11b5f950d9fdfb23c35b6772c4775ed90"
+ },
+ "level9_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level9_q10.mp3?v=momo9-recorded-q-20261118",
+  "sha": "3f371bf20402de162debbf2c8b49c5f875434eadafd46c8d76354b1f8f40c045"
+ },
+ "momo_body_10.jpg": {
+  "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_10.jpg?v=ko20261114realphotoall10v4",
+  "sha": "205c10e52fb47873236f071761d3b03257f11b8d01fccbc45a9b1953303f67d9"
+ },
+ "level10_howto_ko_soft_v1_no_keu_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_howto_ko_soft_v1_no_keu_v2.mp3?v=no-keu-v2-20261116",
+  "sha": "848c5c9d3183d182c159ce292479dc4632f440348039bb0538cab0231214f749"
+ },
+ "level10_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q01.mp3?v=ko20261114stage8celebrate1",
+  "sha": "f14306cc3634e10d1471c9415b29d25904d803112ef488ec08c858f15320442e"
+ },
+ "level10_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q02.mp3?v=ko20261114stage8celebrate1",
+  "sha": "00e2bacbf93eb65338c1fb1e21a41231577e8abd4c61b5b898fe055d802caf8c"
+ },
+ "level10_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q03.mp3?v=ko20261114stage8celebrate1",
+  "sha": "fe294f31675fe5883f0802f7de351e1876eac881a06d1a6e3ac6b17fa2f0a84a"
+ },
+ "level10_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q04.mp3?v=ko20261114stage8celebrate1",
+  "sha": "97fff881fac7309e879d7041a0fe9d6487e9800822e9300e712cc5a918d41b33"
+ },
+ "level10_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q05.mp3?v=ko20261114stage8celebrate1",
+  "sha": "d9810c9d02596037c03ac406b508bd5c82a442a560d090df4b0a7a1c3bb3ebeb"
+ },
+ "level10_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q06.mp3?v=ko20261114stage8celebrate1",
+  "sha": "d079cc1ffc9d5559d506a9631b1823319fe78b01c7f5e4cfae8d45e871056a0d"
+ },
+ "level10_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q07.mp3?v=ko20261114stage8celebrate1",
+  "sha": "5542f217b6267ac82c2f744459b0902c442412acc5b511a024c0352ecf671367"
+ },
+ "level10_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q08.mp3?v=ko20261114stage8celebrate1",
+  "sha": "f9145834c18fc1d833dca8e14bb3ac7e89c64f37026a219139eeea48044ef338"
+ },
+ "level10_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q09.mp3?v=ko20261114stage8celebrate1",
+  "sha": "11df5504c57946bf6f2256041115120fa928b1ab656cd65876da1ac0b9083a00"
+ },
+ "level10_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level10_q10.mp3?v=ko20261114stage8celebrate1",
+  "sha": "c1e4d23557a5569aaf1cb752add4b7754fbef54ff16cd9feff9b218bcc530414"
+ },
+ "level11_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q01.mp3",
+  "sha": "8b5c441fb6d9016dd4edcac69232286dd7dbbba9bafad98114c2bbb3dba16d23"
+ },
+ "level11_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q02.mp3",
+  "sha": "8182f7b80ee6d624bc430a1faca6f27c29f4c5853520f9597e4c59f9335678af"
+ },
+ "level11_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q03.mp3",
+  "sha": "d92e07b8fe6e870cb701154ec728d1482198b7ce5cba9d2cdbc97565029cc843"
+ },
+ "level11_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q04.mp3",
+  "sha": "270ab8b5f854d22ac518986cb905f7b2c39e83c2a46255b708c5d0287a43b3fe"
+ },
+ "level11_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q05.mp3",
+  "sha": "b38e0561c3efafc1a9356ed589e5fb253e186ceeba5c56baf5a3e8f42731436d"
+ },
+ "level11_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q06.mp3",
+  "sha": "9a17f32fd8b9c2e9f50d5e7748a4a01604ddc6aa42e7e9f91fcd8145e53672d2"
+ },
+ "level11_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q07.mp3",
+  "sha": "4c91d6c6d189815cb9917bb44ffb08439f8107ddae4d3c7df0d36190d61a18c8"
+ },
+ "level11_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q08.mp3",
+  "sha": "c1bb93a9526e7d4ba5a3c3efee31dfa2b9e4e4ac3f038e15ab4272abda575f66"
+ },
+ "level11_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q09.mp3",
+  "sha": "1dda90c0e2fcd1c7f1d63becd0c5f6c08a6a9a2a74b76067873472c01a789c83"
+ },
+ "level11_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level11_q10.mp3",
+  "sha": "bce32419fa94b3c52bcb31b44b6adf66786d21639cb95d2e9406920183a73697"
+ },
+ "level12_intro_ko_match810_v16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_intro_ko_match810_v16.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "68dc9c81a4e43b0174166d4b302aa10df892762124d7eb4986e8bd5df4970755"
+ },
+ "level12_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q01.mp3?v=momo12a1",
+  "sha": "3d44c570981181c71a7b954587e04973ff8bc4dd3eeed65e604e70b8263be1ae"
+ },
+ "level12_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q02.mp3?v=momo12a1",
+  "sha": "f62fd85f0397b5ec88f9fcc3f09c5a858fd48e79dfc6435d326e08dd8ce6d548"
+ },
+ "level12_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q03.mp3?v=momo12a1",
+  "sha": "581a8a449bbf70137114a8602e9d0c642b7df08fec77338fd50a01b0e6498bb4"
+ },
+ "level12_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q04.mp3?v=momo12a1",
+  "sha": "cea6c534f1d7be0c7180fd6c5a5369bee48c490ff68b2d3d7c30633bf0381cc4"
+ },
+ "level12_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q05.mp3?v=momo12a1",
+  "sha": "856f2cdf206448957ef43e4243340abeac6fade482a40882d5f29f3992453cb4"
+ },
+ "level12_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q06.mp3?v=momo12a1",
+  "sha": "c826abae379542771a1f0d810ee759bc67360acee18bd6dd3099d969e455c819"
+ },
+ "level12_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q07.mp3?v=momo12a1",
+  "sha": "0114da1eecf7d187b7d1224df5df811264695c494102f03ece769ee79153efb9"
+ },
+ "level12_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q08.mp3?v=momo12a1",
+  "sha": "61c663bbfb6deabcc4b1e844299091015c1f1d11287c578698dc036e869220f0"
+ },
+ "level12_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q09.mp3?v=momo12a1",
+  "sha": "2365f106c21896b9d62ffdec7e3f0af97152c66dca1314d243d6bc92a60af660"
+ },
+ "level12_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level12_q10.mp3?v=momo12a1",
+  "sha": "a5c22981d54787ad1b44dbb5acf5699ecb36396ff074cb79d779b68f5d67f61b"
+ },
+ "level13_intro_ko_upbeat_fade_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_intro_ko_upbeat_fade_v2.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "7764200c622c746d3d9b9c3259617c9988a49283fc2f722e56b6e81dbdaf0739"
+ },
+ "level13_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q01.mp3?v=momo12a1",
+  "sha": "e3f212b9afbf821ee393ddebdae41dd9cea6c83e5025b26445149355674b8326"
+ },
+ "level13_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q02.mp3?v=momo12a1",
+  "sha": "cd706f7f37130e64625911cad4e70350ad592016fcfe07d5d9df63d37ae6df50"
+ },
+ "level13_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q03.mp3?v=momo12a1",
+  "sha": "ac17ac1855ed7455ec7e48b1fd96ccac709abf369b7325d8745b5523af140a82"
+ },
+ "level13_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q04.mp3?v=momo12a1",
+  "sha": "d3810cfb1584d970c395a9540b68dd70f9c0042ba905243b3923eb67498a6822"
+ },
+ "level13_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q05.mp3?v=momo12a1",
+  "sha": "7e358a2e768fd6c223a4ca04df619d9d83b644162f9efbb82b85e424f8f4e8e2"
+ },
+ "level13_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q06.mp3?v=momo12a1",
+  "sha": "ffe6878e04b26e8d3c5c1d1706665df52570ce5c3535f33b7e2eea9647c23d59"
+ },
+ "level13_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q07.mp3?v=momo12a1",
+  "sha": "dc66ae773dbeca5c9dcf5c1c7d089263ef039d9af136951745e1b8446fc05b57"
+ },
+ "level13_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q08.mp3?v=momo12a1",
+  "sha": "5251d20a8e97ad2c400b51b7f42264ae45c71669f5a6a4df0695f7f8cecfa5f4"
+ },
+ "level13_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q09.mp3?v=momo12a1",
+  "sha": "a7e8c1a71a0f65aacbf6793eaf611a5b630c7ec680244312b672e16fcfa44679"
+ },
+ "level13_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q10.mp3?v=momo12a1",
+  "sha": "c5e3c15098e3a3389b00e4845906a2d0b37f4bd50a7a79cd56d9922fb8595b59"
+ },
+ "level13_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q11.mp3?v=momo12a1",
+  "sha": "94d2ccaac4ec70c66fe965f4adec7484b3c5bef080921d6b602dbf9a82090613"
+ },
+ "level13_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q12.mp3?v=momo12a1",
+  "sha": "7ff2c9e90c4e71f1fd3bb6896345ee4d212e31049de298e175917768fde61bb1"
+ },
+ "level13_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q13.mp3?v=momo12a1",
+  "sha": "df188e311f9042bb4958da2e7b5467c54f9fdaf30d7363e2d94c93ff6c534c54"
+ },
+ "level13_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q14.mp3?v=momo12a1",
+  "sha": "c34dc5ff1b2875aa24244ae4a90d8a1d6a1a300880cfb07b4b8e126f6783b861"
+ },
+ "level13_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q15.mp3?v=momo12a1",
+  "sha": "e57d4b338db1ac7dc0a7f76b8918f96ea3c9ed12116d347b2bdc0ef526e915ac"
+ },
+ "level13_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q16.mp3?v=momo12a1",
+  "sha": "1f7937d661d97f3368943a5fd50d81164d7fee43f38f3f1bc339232db4dfd670"
+ },
+ "level13_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q17.mp3?v=momo12a1",
+  "sha": "ff15107b4ff437d6aefdf8508191dde607fab52a8d9afb152a6808ea55099321"
+ },
+ "level13_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q18.mp3?v=momo12a1",
+  "sha": "ca07121aaf7c068a227d458e90202c36c1dcd6918994da8e55a6ee65b860550d"
+ },
+ "level13_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q19.mp3?v=momo12a1",
+  "sha": "32e075038a5a8665000fafdabc9a8beb05de67fa3c239126b304e6435088df53"
+ },
+ "level13_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level13_q20.mp3?v=momo12a1",
+  "sha": "96d2e674deddeab3b7235f17863bc5f9b42c500c78ecf20ff707e0b375ab9ac1"
+ },
+ "level14_intro_ko_upbeat_fade_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_intro_ko_upbeat_fade_v2.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "b1673d8a3f25c4f0ee52946e0cbc7de46153713fa7316f371c9eeb705bae75fb"
+ },
+ "level14_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q01.mp3?v=momo12a1",
+  "sha": "73a17c7bc8177588d108dee42c9c5de8140abda78ca7c14ac8d868441b49f1d8"
+ },
+ "level14_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q02.mp3?v=momo12a1",
+  "sha": "7759b1ebcd76a9d3d1de40c4a9adcbc45015b1c8e2f4b07be3af0d2606641abc"
+ },
+ "level14_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q03.mp3?v=momo12a1",
+  "sha": "5423dcd65d54d71238d87f6cd616e087c393048da9e517d09602562123abc0a1"
+ },
+ "level14_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q04.mp3?v=momo12a1",
+  "sha": "9c2b50dd9962ab815b09655f416b65ff8bf06016881ede41dcd36227d1f062ce"
+ },
+ "level14_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q05.mp3?v=momo12a1",
+  "sha": "a19d27b8dc41565ab1ecb0810c1563160efce50355f7e21dc2e2a705914125f4"
+ },
+ "level14_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q06.mp3?v=momo12a1",
+  "sha": "6cd6b5d8b8e33d2664f47086ca4d66160d8385b0ba988ff10fbed8e057ad1452"
+ },
+ "level14_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q07.mp3?v=momo12a1",
+  "sha": "ec4ce32015e86d5b17561a7205b76ea9457b22bb2fede22bd539b0c588fcd40c"
+ },
+ "level14_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q08.mp3?v=momo12a1",
+  "sha": "0df2622fd619809ab457fbc02245aebd7e560e558ffa33b1a3abd005346c7ed9"
+ },
+ "level14_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q09.mp3?v=momo12a1",
+  "sha": "c413b7321636c23d809a23fd3e32ade5bfbdbae39365d48b99d00ad9897cadbf"
+ },
+ "level14_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q10.mp3?v=momo12a1",
+  "sha": "8f10d79826937ac21202052376fda026d52b15d614294af3b5cffa7f40f9414e"
+ },
+ "level14_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q11.mp3?v=momo12a1",
+  "sha": "35fd2611f1a120ece36388d5343f51254f2be8fe3ef54c13276de7d378f15b3e"
+ },
+ "level14_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q12.mp3?v=momo12a1",
+  "sha": "7116bb2f9d02630cc8907a11987c098ddb5d935eb02bab6394cb6744df358027"
+ },
+ "level14_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q13.mp3?v=momo12a1",
+  "sha": "610cc4f884add6d4d6d6fc3d690d812cfa3240dbb4dd377e9d6ef1b445d0a95f"
+ },
+ "level14_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q14.mp3?v=momo12a1",
+  "sha": "93b582f596cfcc257844621d96ff01442d7056f1947092b8a64e2ded5069a546"
+ },
+ "level14_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q15.mp3?v=momo12a1",
+  "sha": "ad343d12b03e858dbe5281bfbbcee788f9c32b046bafffe9057df1e775876df9"
+ },
+ "level14_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q16.mp3?v=momo12a1",
+  "sha": "78d35c6ed2406edd352bf84767a03b68195146fd291ce79d91a031cf39367cd7"
+ },
+ "level14_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q17.mp3?v=momo12a1",
+  "sha": "13ad6e9e551bf932755362fc2e22dfae409bf17d1a106e3c9970e30921c1d734"
+ },
+ "level14_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q18.mp3?v=momo12a1",
+  "sha": "12d8f8d684e0ac91d2d3cb7b469daf42ddbf8ac36bc09e46bbfd9eeb47eb3a27"
+ },
+ "level14_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q19.mp3?v=momo12a1",
+  "sha": "f8b4aebc2b6d2cf8bc948d998ec6e9949580b905bdbf67fda46d78bc26e72444"
+ },
+ "level14_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level14_q20.mp3?v=momo12a1",
+  "sha": "5f26479bdaaa4f82f2ad9d05f0b3bb0a6f96145fb3689a778d855f8beab650af"
+ },
+ "level15_intro_ko_upbeat_fade_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_intro_ko_upbeat_fade_v2.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "211db0927b1e4fa82de67ff87583eff41bbd9d89537555482ad6957d8e07dcde"
+ },
+ "level15_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q01.mp3?v=momo12a1",
+  "sha": "d67ab78e3b4cb055dbb6df2c341376291a6406fc056b3330c7b62599e1473a03"
+ },
+ "level15_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q02.mp3?v=momo12a1",
+  "sha": "13632afee87d6a032e17dcb823b3c4c85f1fe82474c6f95157d97830fe83f6ed"
+ },
+ "level15_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q03.mp3?v=momo12a1",
+  "sha": "d815fe51b38fd8b92404996104266953d7fb9904177ef42ad62a73f9e7ab3f60"
+ },
+ "level15_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q04.mp3?v=momo12a1",
+  "sha": "cc547b091cfe0ec9fce5983ceb70d6a982b20018da90157171a3b8abfaf2429a"
+ },
+ "level15_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q05.mp3?v=momo12a1",
+  "sha": "48478da0ea6c4b6f79525e5ea2c294ddeb403b0772e2d76de7aafab383e83de4"
+ },
+ "level15_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q06.mp3?v=momo12a1",
+  "sha": "75d6ea58ec03c217f76097a1c54bbcc0fdb7d172b8326dc27daba64dcd1aacb3"
+ },
+ "level15_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q07.mp3?v=momo12a1",
+  "sha": "355f259e064ffccea81d8e047644ad587d7860ef94b4c2b4cfe6248f1a1bc44a"
+ },
+ "level15_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q08.mp3?v=momo12a1",
+  "sha": "719f38cd9417d7e2e1fc5f326791336d869aef025b9101bbb85766eafc288026"
+ },
+ "level15_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q09.mp3?v=momo12a1",
+  "sha": "c5eacf3be10c139d168c4c6634478f700a05adbfeb0fb4aa62df7853e3e8aba0"
+ },
+ "level15_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q10.mp3?v=momo12a1",
+  "sha": "43fd21ca928e3e40ad26071277e160515212d6eab95d48f0ad832c75328e7715"
+ },
+ "level15_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q11.mp3?v=momo12a1",
+  "sha": "09dd7e800fb44dfb02dbea70d4881f85a9b49c2b582fb80f020ce1f0e6ee36dc"
+ },
+ "level15_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q12.mp3?v=momo12a1",
+  "sha": "fe98fec2df7881fd02197e82de13a219666275116875e38541138df4324220a4"
+ },
+ "level15_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q13.mp3?v=momo12a1",
+  "sha": "b13f975e242269c2e74dcecb6c79b927f08fba6bc06514bbe0ac4704bd06d441"
+ },
+ "level15_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q14.mp3?v=momo12a1",
+  "sha": "2921135690820f17c9d8d2f4682410940dc615b009a0ddae500e585241b32cf8"
+ },
+ "level15_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q15.mp3?v=momo12a1",
+  "sha": "00047ea7e7d2582007c9ea828938ea34307e47d0dec1629fb2a3de9b688b03d1"
+ },
+ "level15_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q16.mp3?v=momo12a1",
+  "sha": "eeaa69954b70deea6e9a1aa2152cdcb52beec47e4f11a09551b5db4a4792b085"
+ },
+ "level15_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q17.mp3?v=momo12a1",
+  "sha": "729ebbe90e96f31bac342b34b1e6eb0410915fce889cfda34f872a5105f53f04"
+ },
+ "level15_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q18.mp3?v=momo12a1",
+  "sha": "6247a5bf8c1db2c551eed5924d891fbe1b43e33a90743917570473aa1cb165c4"
+ },
+ "level15_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q19.mp3?v=momo12a1",
+  "sha": "1ab508d9228ad81f88b2bb386984b071b8771ec12042ad08454a60797557392c"
+ },
+ "level15_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level15_q20.mp3?v=momo12a1",
+  "sha": "52e7a29e3f1421c9628239d958d84fd9b0e2bbd518f4f67701e6e3e06f30b22d"
+ },
+ "level16_intro_ko_upbeat_fade_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_intro_ko_upbeat_fade_v2.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "25493222ab4ee48baec26a9f70626a450af355250df95aba194aed4f1090fbcd"
+ },
+ "level16_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q01.mp3?v=momo12a1",
+  "sha": "7ee65314f1a28b75c8395adc635b3ca602bc07253f4c5c0cf0df511d87915b3d"
+ },
+ "level16_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q02.mp3?v=momo12a1",
+  "sha": "9906b9b993bf0163bdb174d47132a5da8b0900fd19dba3c7701be0cb9f534d56"
+ },
+ "level16_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q03.mp3?v=momo12a1",
+  "sha": "e57ccea1bc519d6679817823acf4256e0b8356ce5017454fc887b23fd8e6333e"
+ },
+ "level16_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q04.mp3?v=momo12a1",
+  "sha": "dcd34ee5f422ff483f7c992eba8f513d0a6e9738da4a96daac12b368a01f3d20"
+ },
+ "level16_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q05.mp3?v=momo12a1",
+  "sha": "ad1fd579d83831a28f9fcd751ac37f64f5fceefa5aa5867a1c90fabb49821cb3"
+ },
+ "level16_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q06.mp3?v=momo12a1",
+  "sha": "1818e00f32ed000f38721ebe8b1f5262629addf83a83dad4b6dbe6f1cd454f97"
+ },
+ "level16_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q07.mp3?v=momo12a1",
+  "sha": "d3a0cab5e1f138a2377eea232b8e8a8881ed328dcd2a572750b6924a41615e78"
+ },
+ "level16_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q08.mp3?v=momo12a1",
+  "sha": "7e5d8b4e723ccbfd3eb6a8ec3f8791f029f7ab31502f4b3c16f623ff0b326ce1"
+ },
+ "level16_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q09.mp3?v=momo12a1",
+  "sha": "995ab1a638d60a8ec37dc3ba061fafc8abbbd838ebc14f8a0a44758750419b11"
+ },
+ "level16_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q10.mp3?v=momo12a1",
+  "sha": "a717e885b2bb82d8e3d2c0c2bc3df2037f80855096152b38157c18b600c4903e"
+ },
+ "level16_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q11.mp3?v=momo12a1",
+  "sha": "2e8128a31740885f6a3fb2b737ee175e2abd8517d7621403c472917a5c0f847e"
+ },
+ "level16_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q12.mp3?v=momo12a1",
+  "sha": "893248e141bde377362f9dcad0fd9c60dbc719798f4eb3502c1bbd29c00acc1f"
+ },
+ "level16_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q13.mp3?v=momo12a1",
+  "sha": "2f30a74dab39e800b6d3e27f1b06b29ecd7fe4b251ef62ce954a172fb05d885d"
+ },
+ "level16_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q14.mp3?v=momo12a1",
+  "sha": "c48cc69872da3484df7e8887b0bdaa68445e540b077f6070753850a41099fa27"
+ },
+ "level16_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q15.mp3?v=momo12a1",
+  "sha": "9cec0feecc77ebd1f74e669365b57594382b17e974b3777f9c73dad84b0ea2be"
+ },
+ "level16_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q16.mp3?v=momo12a1",
+  "sha": "308181fac2c57b17c619f29eca25aeb14872c6904729435713fcbe68a8b21939"
+ },
+ "level16_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q17.mp3?v=momo12a1",
+  "sha": "6cf8f7c97a2f64ed08a2b20ccfd6cdc90b33833cfa743b202d7ebba215a17d9a"
+ },
+ "level16_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q18.mp3?v=momo12a1",
+  "sha": "d758e8450b055dbb92671d08ee8c21fbed2478bc57f027c897cd5a0ad0f98174"
+ },
+ "level16_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q19.mp3?v=momo12a1",
+  "sha": "d61da44404bded07c9fdbfb4d085adbb01fff11f776c841bf72e403bad934fa9"
+ },
+ "level16_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level16_q20.mp3?v=momo12a1",
+  "sha": "5d1f43e04b9e4a5eba2ab2c626bb9f44b199f1e7f5726c9cd8c7de248468dc47"
+ },
+ "level17_intro_ko_upbeat_fade_v2.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_intro_ko_upbeat_fade_v2.mp3?v=voice-upbeat-fade-v2-20261118",
+  "sha": "31b3417468e4afc3909e698d26240bc8f24c8c2f63b5794ab661e933a307454f"
+ },
+ "level17_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q01.mp3?v=momo12a1",
+  "sha": "f1a7ad0133262c2fe7a71e30e6ca20e22d51db022c08f723099e0992b57588ff"
+ },
+ "level17_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q02.mp3?v=momo12a1",
+  "sha": "f263a590a1049741629928dd67f3c4b244d81df033ff845ea923e1fc004d0312"
+ },
+ "level17_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q03.mp3?v=momo12a1",
+  "sha": "86fc77058f47ac72d31405ee9e5dfc853de2dd17c40cc137d0a2ca906977f901"
+ },
+ "level17_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q04.mp3?v=momo12a1",
+  "sha": "f17ac4072870ca893eb7dbbc3e5a13e4b6fb7591bb893123163b54fd7ef0d8ac"
+ },
+ "level17_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q05.mp3?v=momo12a1",
+  "sha": "62dedb5896959d0a0c2baccb546b99e6e713d745543a2f0248978ddf4677e69f"
+ },
+ "level17_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q06.mp3?v=momo12a1",
+  "sha": "5edbebc15491b89b642d4cefd121cadc990959ae3c794c9d862c872e93e97983"
+ },
+ "level17_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q07.mp3?v=momo12a1",
+  "sha": "bbfa77bcff519b2c25b34cf5e1c4797f9cedec2643afbb90a7fe5803317206dc"
+ },
+ "level17_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q08.mp3?v=momo12a1",
+  "sha": "7710a9f747962160f822c06c981b3beefd0906ac4007a8381ca308018e49237f"
+ },
+ "level17_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q09.mp3?v=momo12a1",
+  "sha": "3512bd69504ecf33e565035fb5d60d8ab4aa25546088e882976c31643c97dd40"
+ },
+ "level17_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q10.mp3?v=momo12a1",
+  "sha": "cd46ec8fc253e1e98c6b8b5969236a732f9a48aaf429f8c3779688e5941d86b9"
+ },
+ "level17_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q11.mp3?v=momo12a1",
+  "sha": "0246e972e3dada2dc9ba9c01d0469be3bba283cb8c2249a484e763b805cfd908"
+ },
+ "level17_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q12.mp3?v=momo12a1",
+  "sha": "3b803e3af3b8acace20cbea86b0232c9cb0bfbe774b01aa1e3d857ace230f9fd"
+ },
+ "level17_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q13.mp3?v=momo12a1",
+  "sha": "2999c75b83edc1c5c03188210a8372a90e57e13de8b7d31cba9d7990e1bf9870"
+ },
+ "level17_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q14.mp3?v=momo12a1",
+  "sha": "4401d05a96c64f10561df8c37930465a0325be31a310176a00e8d0afa9be9639"
+ },
+ "level17_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q15.mp3?v=momo12a1",
+  "sha": "59e8f5eff46d2340e2e4edc6d346fb0832291353b3f1bc7f0d30fc0f52f106cd"
+ },
+ "level17_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q16.mp3?v=momo12a1",
+  "sha": "972b0e9f17a552807c0096f6a8632913df2883e6270524ec7afcb0275fb715f7"
+ },
+ "level17_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q17.mp3?v=momo12a1",
+  "sha": "ca316bc71829ef123d2baf79d3f3462ad6a39ce642021a323563569d953b5620"
+ },
+ "level17_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q18.mp3?v=momo12a1",
+  "sha": "b7be7585420c14bf7744a2b7b7c469e6643fdb79359bc0ba84c27d342a00ae28"
+ },
+ "level17_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q19.mp3?v=momo12a1",
+  "sha": "e0564d464b4d7161b97b96b4548c1c85c60fe2d4848e1388b10ea490b16a9507"
+ },
+ "level17_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level17_q20.mp3?v=momo12a1",
+  "sha": "739bfeeef0975119ffa56a8574dfa70272ca5ddcb6cec8915f2f9116c92b659a"
+ },
+ "level18_intro_ko_fade_v1.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_intro_ko_fade_v1.mp3?v=guide18-fade-v1-20261118",
+  "sha": "e5755757a195c092d604e790042016b3a2af6969be428e7e279e9edbc509610c"
+ },
+ "level18_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q01.mp3?v=qa3-20261118",
+  "sha": "ab03d55cc471c9ea41a3891002db3191ee5e6aa4d6ba1a647b2049d340a24bee"
+ },
+ "level18_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q02.mp3?v=qa3-20261118",
+  "sha": "8dd28608b73fff20905878832322639f62cfe88d74a9e74ec433d7f8d8e07fc0"
+ },
+ "level18_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q03.mp3?v=qa3-20261118",
+  "sha": "8f05984e4aad946d22e2a09aa775a8105587594af3a3f018773b3f2ea1e858cd"
+ },
+ "level18_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q04.mp3?v=qa3-20261118",
+  "sha": "2e6316dc0e98246787236f1e751b2f515759ec3e9c743da21fe96dd40de20deb"
+ },
+ "level18_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q05.mp3?v=qa3-20261118",
+  "sha": "6241a672c857501ac7a96ecd29c0dd7dd7293521a98d23183adeebadecf15d63"
+ },
+ "level18_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q06.mp3?v=qa3-20261118",
+  "sha": "5c00caa9e3a58d680590631e285b707136abe803d156e2b61fe0a5dbaec41bff"
+ },
+ "level18_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q07.mp3?v=qa3-20261118",
+  "sha": "b11a38a2b140875959f549c7117ee508986096476df4d3a914fa821a35a27045"
+ },
+ "level18_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q08.mp3?v=qa3-20261118",
+  "sha": "6588184d8fb9019eaf0a973a5e3ca9d3371a314e815da3d754084bcde60b30b5"
+ },
+ "level18_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q09.mp3?v=qa3-20261118",
+  "sha": "82ba508f98ee7b5c9c3f1299bafed2a6d5532f7d4cd271be174157d4a21aed21"
+ },
+ "level18_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q10.mp3?v=qa3-20261118",
+  "sha": "69e7d1ac4e053849f1e37b4b98832c251f95c266462bf156024f220013166dc3"
+ },
+ "level18_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q11.mp3?v=qa3-20261118",
+  "sha": "2d4abc8cadfa66971bd2f56b5bc79b7d65d0e2998c042ab241f6d0058dc04bbf"
+ },
+ "level18_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q12.mp3?v=qa3-20261118",
+  "sha": "3646769202b5a38a8440864e25f0640578be7fefe484e4f76301b96ab7a72f2f"
+ },
+ "level18_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q13.mp3?v=qa3-20261118",
+  "sha": "97ba579aa610ff8d2114bcd7afe1ddb14c1ab398db8178a5c335fb7b686c9e70"
+ },
+ "level18_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q14.mp3?v=qa3-20261118",
+  "sha": "62a4132d5d2b66cea1dbb93ccda42b75e86da4e591b34d78ea015e001de22c83"
+ },
+ "level18_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q15.mp3?v=qa3-20261118",
+  "sha": "8e793afacb0e426b20ab6b0c7197479f8f734605a0c48c2d468fe9c8a8e10dc2"
+ },
+ "level18_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q16.mp3?v=qa3-20261118",
+  "sha": "44e1213f2cdcc63409d279594ca5a285701ffcef066ef0f55a06cbbc8de59f97"
+ },
+ "level18_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q17.mp3?v=qa3-20261118",
+  "sha": "13d8fe9db7d99d8afef6e3297dda98a601eb946f7f38d99850ddaab1f8132804"
+ },
+ "level18_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q18.mp3?v=qa3-20261118",
+  "sha": "f37ea82adaad4669a5781a237150d688d79bc6c6a14e4c89e2abd6cce66473ca"
+ },
+ "level18_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q19.mp3?v=qa3-20261118",
+  "sha": "fc912676041d6893d2b1cad4a8683b7030092b8e5e8ae647b7ad04127cb03d2a"
+ },
+ "level18_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level18_q20.mp3?v=qa3-20261118",
+  "sha": "9e604f412029a41c0b7685f422b5f8a5b82e3be548aeecd359b99b3353b205e3"
+ },
+ "level19_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_intro_ko.mp3?v=qa3-20261118",
+  "sha": "c8dd36088a2ab4217b82f5fde08c6dfb0282fd9d067a9566043bb654d0cd5200"
+ },
+ "level19_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q01.mp3?v=qa3-20261118",
+  "sha": "6ce4a473d9a41383de2aa57c2f5bfd3bc8e3ca4c85e507a9ae7082870808da7c"
+ },
+ "level19_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q02.mp3?v=qa3-20261118",
+  "sha": "9d834d9338309fee0ee9945324ae50bb72dc72ef931832086d31f1504bd3553c"
+ },
+ "level19_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q03.mp3?v=qa3-20261118",
+  "sha": "a30e67fc6e5d4f17134ce4fc6b05ef71e0a7b4ff953c0710ef1e687d1be97b38"
+ },
+ "level19_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q04.mp3?v=qa3-20261118",
+  "sha": "bf4ad7dfdfe0bab930df4c314b1edb0fcf4edba28998a7ad417f98d20204c5c8"
+ },
+ "level19_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q05.mp3?v=qa3-20261118",
+  "sha": "0224a3ab53d68fbba938a36d1aa91d350d25b59000005c91928742dd51e4d5b6"
+ },
+ "level19_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q06.mp3?v=qa3-20261118",
+  "sha": "c3a2b7456c4174290cb34c0f8d2f7dd6ae5b771a82347e372ef3e8258bb9fcd2"
+ },
+ "level19_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q07.mp3?v=qa3-20261118",
+  "sha": "8b4b09a37334462ac69e8a0510a10adadfa50a320fd2168176682a9a9ce3e6bd"
+ },
+ "level19_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q08.mp3?v=qa3-20261118",
+  "sha": "f0c5ddf4274f04a59bd35a2ab8260b60ffcfcf256b1c4c0b25647f42474ab631"
+ },
+ "level19_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q09.mp3?v=qa3-20261118",
+  "sha": "674773463fa200dec21e236ef8716f3880f990fd0989f2bc3788e622b18d826b"
+ },
+ "level19_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q10.mp3?v=qa3-20261118",
+  "sha": "9a2131d1a1a36f77f19e51e950ad79ec0e9330d2e8e38dedd052f03fc1702619"
+ },
+ "level19_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q11.mp3?v=qa3-20261118",
+  "sha": "cbb774fa26a165a7640f84e0351342d8659d935d16bf070f85cbe3484146252f"
+ },
+ "level19_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q12.mp3?v=qa3-20261118",
+  "sha": "30e3a16d25f027c340f83b71e216bad3526d797b15e997c72e2beba2c07ba7e9"
+ },
+ "level19_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q13.mp3?v=qa3-20261118",
+  "sha": "5cb066b256130498463f2c64abc8f8a05a38eb76a2d4d1a74d2b7eb71838f538"
+ },
+ "level19_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q14.mp3?v=qa3-20261118",
+  "sha": "f793de1edd09c9dbe59123758499885b2d5c6b53a6be96758f4fa1287631a20a"
+ },
+ "level19_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q15.mp3?v=qa3-20261118",
+  "sha": "5f6ec6ae390a6b7d92aaea41b5c8b5e4de236a4079e350d6c1fdfa8c614a2d5a"
+ },
+ "level19_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q16.mp3?v=qa3-20261118",
+  "sha": "61ed401941a7c8093cd2c2aafa13c29cb5d8f383dc1c54ad3ba01e11014ba0d5"
+ },
+ "level19_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q17.mp3?v=qa3-20261118",
+  "sha": "7c59b3fecfbc55f8ce46c9a0f8bd7f94660e465ee26044c19447b356a8ecbb63"
+ },
+ "level19_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q18.mp3?v=qa3-20261118",
+  "sha": "8295d845a022e813a724260edb95f6d379c8db6a88d5d520b4a9d2dc02318be0"
+ },
+ "level19_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q19.mp3?v=qa3-20261118",
+  "sha": "317312c74d2c475eaa4b735f2f137dd3ad23b619e2b8ac2f8278f88162c9a9fa"
+ },
+ "level19_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level19_q20.mp3?v=qa3-20261118",
+  "sha": "bbbe71d1e969ff40d150125b2a2dcda181e22f2cee6992418db54bdaa1840158"
+ },
+ "level20_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_intro_ko.mp3?v=standard27-repaired-20261118",
+  "sha": "fecb1fb1c1fbbe7295a0cc830949de14497822d44eb73773a87a8c987bdb9afd"
+ },
+ "level20_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q01.mp3?v=standard27-repaired-20261118",
+  "sha": "3ffc8e6105aceba97cf9d87be465e5187b7ba3daf51a9f5969bb866448c846e7"
+ },
+ "level20_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q02.mp3?v=standard27-repaired-20261118",
+  "sha": "01e0869d13823ae96fe5b91cc70a03834526872421dab73df57c829ad5bb6c04"
+ },
+ "level20_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q03.mp3?v=standard27-repaired-20261118",
+  "sha": "a1ed914fd01182f45810cad95daaa7abd978e111e765686572fa40920c201ddd"
+ },
+ "level20_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q04.mp3?v=standard27-repaired-20261118",
+  "sha": "29d0754b388f4fdbce0639f33bfdec3788fecbdc404a3bbe7871ecaf78bd1d63"
+ },
+ "level20_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q05.mp3?v=standard27-repaired-20261118",
+  "sha": "0bd2a0fb4196073efe3d427b15fed1c982b955711ff203cf7b4b1788b1526c84"
+ },
+ "level20_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q06.mp3?v=standard27-repaired-20261118",
+  "sha": "1e47627bd418552a6eea82513513c83e9eebcb8af265a41b438ff761859dcf46"
+ },
+ "level20_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q07.mp3?v=standard27-repaired-20261118",
+  "sha": "87de1aabe2d149af896bc6674c89903de75619d91038c5a05a694e099b6e4cd8"
+ },
+ "level20_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q08.mp3?v=standard27-repaired-20261118",
+  "sha": "dd4829eedcf60bcf2baad0481c538a707cbbaf3fbad493bd742d62c0bd8b07a5"
+ },
+ "level20_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q09.mp3?v=standard27-repaired-20261118",
+  "sha": "046c9414af26f768f5749fc7fcbf294cd0a4ea59373ae8d431c32b75a0ad31eb"
+ },
+ "level20_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q10.mp3?v=standard27-repaired-20261118",
+  "sha": "1475b5a8137ff559647de186ae21b7b21f470959ba0feae5dafdebbca9e83571"
+ },
+ "level20_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q11.mp3?v=standard27-repaired-20261118",
+  "sha": "32247c62c4947dc693542a6299312114b876feb5dd7afc0267d158c6532a2c44"
+ },
+ "level20_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q12.mp3?v=standard27-repaired-20261118",
+  "sha": "b95e94a1ace4cb8fd11fb216b739c5157301391e9e3d51657dc8d46e998af22a"
+ },
+ "level20_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q13.mp3?v=standard27-repaired-20261118",
+  "sha": "dd0a84187dd6a11567491da9c39036ff96164dcd8839b396a6e80f09b7105ebc"
+ },
+ "level20_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q14.mp3?v=standard27-repaired-20261118",
+  "sha": "cbf718748fb26c1465449d329f219d304a5354235559fd1cb2bddca70915081a"
+ },
+ "level20_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q15.mp3?v=standard27-repaired-20261118",
+  "sha": "9080ad5dfae3cf30ec8025e5480615ae3c2f29771436e4afdfbf2b3ae36c1104"
+ },
+ "level20_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q16.mp3?v=standard27-repaired-20261118",
+  "sha": "f1e952e6c04ff3543ccf4d3acf0c817b761dbe445a6989440553e5b8cd8bd094"
+ },
+ "level20_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q17.mp3?v=standard27-repaired-20261118",
+  "sha": "4516f9d839c469c0a749b43043aba977d56d5e7bca6a229af977425ed263bc0d"
+ },
+ "level20_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q18.mp3?v=standard27-repaired-20261118",
+  "sha": "ae4c53819a67c3bbf6ad180d8bcc285e451954dce81a521728e40b03c57822cf"
+ },
+ "level20_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q19.mp3?v=standard27-repaired-20261118",
+  "sha": "e807524d6ce753900e40b0e187f4e7ae4f0461b7ba69b94ceed51450ca95ed45"
+ },
+ "level20_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level20_q20.mp3?v=standard27-repaired-20261118",
+  "sha": "af77cfd14240e428fa691d02c7f73c5db35ace52b39b79f6452c248481004bf6"
+ },
+ "level21_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_intro_ko.mp3?v=standard27-repaired-20261118",
+  "sha": "151adeb61cb3ac6b981376de193669108a033b14715ba8105e805d862feccc1e"
+ },
+ "level21_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q01.mp3?v=standard27-repaired-20261118",
+  "sha": "4507e9496f0eb493d8bd604b1c460bde4bfb3f88d522a3ea8e39729170a92ea8"
+ },
+ "level21_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q02.mp3?v=standard27-repaired-20261118",
+  "sha": "3a94b23ba830dbd99188329b9ba7689d6389f420b02dcb2d0160a7be942d0ba0"
+ },
+ "level21_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q03.mp3?v=standard27-repaired-20261118",
+  "sha": "862bef3e9a589281302f35348f8509592a61d9bd40dbdfaf0d52500d702f2c79"
+ },
+ "level21_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q04.mp3?v=standard27-repaired-20261118",
+  "sha": "953c82f5a2d6b9bdbb7e7762be8d41782a71ab745a92a30828a2e2a6ba79efb5"
+ },
+ "level21_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q05.mp3?v=standard27-repaired-20261118",
+  "sha": "b31ec2f5f31b6534b9f00690c07010090f06e4db361199b0e712f7342585be0d"
+ },
+ "level21_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q06.mp3?v=standard27-repaired-20261118",
+  "sha": "2cb6515525e1be25ecd4ba1898dad775aa401240349a3edea62e09927591b9e6"
+ },
+ "level21_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q07.mp3?v=standard27-repaired-20261118",
+  "sha": "2c15e09e58e17f5f3905078471b14f0dd17a88d87cc65c935136d4a4524043bd"
+ },
+ "level21_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q08.mp3?v=standard27-repaired-20261118",
+  "sha": "adc843493b277bd74755d38c9f6081942c7fce2b925264b48ad16ac20d027197"
+ },
+ "level21_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q09.mp3?v=standard27-repaired-20261118",
+  "sha": "5ac1423bf3700be554b5765bc620f9ac24cbd866dbdebd20cab7ab192280345f"
+ },
+ "level21_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q10.mp3?v=standard27-repaired-20261118",
+  "sha": "a2c28f137a89bb00a67b3c34b2c1d48114c5946fb24de9a2c1ea927eede0ed0a"
+ },
+ "level21_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q11.mp3?v=standard27-repaired-20261118",
+  "sha": "390929b946332289ff5b895033c7bba13f198780d25bbc97f35b327ca5c27769"
+ },
+ "level21_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q12.mp3?v=standard27-repaired-20261118",
+  "sha": "94ff67d1c1b2c392eb4990b7eb768940b59a9ef06e581926357511207945fadc"
+ },
+ "level21_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q13.mp3?v=standard27-repaired-20261118",
+  "sha": "be6c1be4d1df24da6f9ef5f5dead4dba1e12ba0a33c45741a2fee2a58ed762f5"
+ },
+ "level21_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q14.mp3?v=standard27-repaired-20261118",
+  "sha": "8cb78fcd504bd104e903b7c5dc1830d51166825c9ccfd671901a0753eda649ae"
+ },
+ "level21_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q15.mp3?v=standard27-repaired-20261118",
+  "sha": "3ef21bb45db53653e7daeb4af0b6a632a5d8d561876605be34eb610019aefa24"
+ },
+ "level21_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q16.mp3?v=standard27-repaired-20261118",
+  "sha": "ba7dc4eed46f440d3ba1d1e1741ee6d36f768051c2ea7d1f02d2bf041de3f3d5"
+ },
+ "level21_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q17.mp3?v=standard27-repaired-20261118",
+  "sha": "562960925b1972fef578615f3e766720ee684be8da5d5df9a6ac6fe40b9e56fa"
+ },
+ "level21_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q18.mp3?v=standard27-repaired-20261118",
+  "sha": "bf1a8eb56ecc87aeec6308517268b90097b3840b81a03eef58b75b17dcbed5cd"
+ },
+ "level21_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q19.mp3?v=standard27-repaired-20261118",
+  "sha": "9f3107bfadda923a06aa6a2a0bd901ecf3d2113c56caf189204da3ec281e7152"
+ },
+ "level21_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level21_q20.mp3?v=standard27-repaired-20261118",
+  "sha": "85486ff845f90a0b6abcabb4f271d4b9ccd43665cfe35bf537d224a59fdd0a31"
+ },
+ "level22_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_intro_ko.mp3?v=standard27-repaired-20261118",
+  "sha": "ff174d47c915d689ac99994344af58487f82aebea82474c6c54e5f8a9cea1e89"
+ },
+ "level22_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q01.mp3?v=standard27-repaired-20261118",
+  "sha": "bd23be9e081d9322f7d6cd9da546c8d2ee2a770f1b5d7e6a4a33864d8eb96271"
+ },
+ "level22_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q02.mp3?v=standard27-repaired-20261118",
+  "sha": "b6da909c58f911cf90836bd6f3700707205f93a04bec1d8813716bbea59538de"
+ },
+ "level22_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q03.mp3?v=standard27-repaired-20261118",
+  "sha": "866ce7a56184034c8103b05f8d91bec7956c7c058dfa1cd1b49368766c4184a7"
+ },
+ "level22_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q04.mp3?v=standard27-repaired-20261118",
+  "sha": "e123bcfc2bdd1dd20cb6543d428ec0a34647a3f34b7a9eac0690ecb690a1abd1"
+ },
+ "level22_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q05.mp3?v=standard27-repaired-20261118",
+  "sha": "9f6e934233711183ee549d88ceb7ee50b9644aa90f30e6bf35f20a69c857cc0f"
+ },
+ "level22_q06.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q06.mp3?v=standard27-repaired-20261118",
+  "sha": "44e821b05fa6774adc21ff208f03b29d65510337637f945183c539b6a3f39d8b"
+ },
+ "level22_q07.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q07.mp3?v=standard27-repaired-20261118",
+  "sha": "844052a38217ab24fbed9bd7dbbdac63aec20313cba83bd69da5d1d6a62af2d7"
+ },
+ "level22_q08.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q08.mp3?v=standard27-repaired-20261118",
+  "sha": "fa82cac1efd97f8632689141cea94eecfd156f5478202696b3f1e7ad83d8729c"
+ },
+ "level22_q09.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q09.mp3?v=standard27-repaired-20261118",
+  "sha": "1aa0563cb29ea95157c769fc0461db3beddb955c7f8269f084c661bccc6453b5"
+ },
+ "level22_q10.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q10.mp3?v=standard27-repaired-20261118",
+  "sha": "6011e20745dedcc3b2f3443b252714b61c862948410b85d93da7929640d1b45f"
+ },
+ "level22_q11.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q11.mp3?v=standard27-repaired-20261118",
+  "sha": "007e754f770d4de1996d62fa33af0e6397e8c2d539cb3a35a47b622d0ae644f7"
+ },
+ "level22_q12.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q12.mp3?v=standard27-repaired-20261118",
+  "sha": "ca1e06724fba75b59405c6b4b3404163abd93ed21e7998913352bb97910c5d6e"
+ },
+ "level22_q13.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q13.mp3?v=standard27-repaired-20261118",
+  "sha": "e2e5c20ee288539d9661f359284fafeb373883023d21884ccacc11b385c343f3"
+ },
+ "level22_q14.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q14.mp3?v=standard27-repaired-20261118",
+  "sha": "90ef319c95ec86867bb81132d824f981f584d5af35d09c002597adc7230a4b55"
+ },
+ "level22_q15.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q15.mp3?v=standard27-repaired-20261118",
+  "sha": "0788584f5eefc5fffc588c4e3d9ec6ee4c99be754651ce32e5a4034117ec32c6"
+ },
+ "level22_q16.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q16.mp3?v=standard27-repaired-20261118",
+  "sha": "ebddf271863af17a384309d5fa67ae5aa0db8066ed38f731365f286abe4f0210"
+ },
+ "level22_q17.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q17.mp3?v=standard27-repaired-20261118",
+  "sha": "8402b51ac4c7284a27fdb561f66fd245cc167a9563ea84aaeb6eb1e8c672f247"
+ },
+ "level22_q18.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q18.mp3?v=standard27-repaired-20261118",
+  "sha": "9e20ecbbfdd90482dd59e1d5ca01b13683d20d26ce25c450a5d0d8f374bd664e"
+ },
+ "level22_q19.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q19.mp3?v=standard27-repaired-20261118",
+  "sha": "f65d4457fb1b48d87ad05cb44266c0041c7727acea81a8ae238e9e9864547e63"
+ },
+ "level22_q20.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level22_q20.mp3?v=standard27-repaired-20261118",
+  "sha": "e38ca30be7efd0e1cef12a3431956a0f739aa3bf14e8d9d1baedc92b7f9c3b18"
+ },
+ "level23_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_intro_ko.mp3?v=bank-audit-20261118",
+  "sha": "dbf17249e80f6ba65acc3cb6f6ce9fedf92042eb34e601acf34c781283537654"
+ },
+ "level23_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_q01.mp3?v=bank-audit-20261118",
+  "sha": "c0fa2692ebabea01721855e857688e00227b3772b6b1349a48259f3f414cbd44"
+ },
+ "level23_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_q02.mp3?v=bank-audit-20261118",
+  "sha": "b1f19e7b3471f9ef71939df88e5789dd90826b53a240d19a2490b44c9070a3b3"
+ },
+ "level23_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_q03.mp3?v=bank-audit-20261118",
+  "sha": "6b5fed61e87a2570330d0a7d4c7dbabdd0a3451cf6337c2dff1ea30c73ba1812"
+ },
+ "level23_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_q04.mp3?v=bank-audit-20261118",
+  "sha": "7c8aa8e35adcd4ec30782604f611c613aa291e98755a2c64506f3d67d63889cd"
+ },
+ "level23_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level23_q05.mp3?v=bank-audit-20261118",
+  "sha": "2ba7645ea5ff0cd7d48f5bf92f952b69f6566f8f2cdc8677b3ed3d39767115c2"
+ },
+ "level24_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_intro_ko.mp3?v=bank-audit-20261118",
+  "sha": "05b6c5f82d5168a2fb05dd814bb4880a561101a300fbed037c93f6919f4ecbc0"
+ },
+ "level24_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_q01.mp3?v=bank-audit-20261118",
+  "sha": "0f9d4df845c9d6b6d253c0e8c868fd7ff848c22dd2a82438d9c35efd4dee8f7d"
+ },
+ "level24_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_q02.mp3?v=bank-audit-20261118",
+  "sha": "13c0a03c94bedf1aaff04f7cbb6e0f6ccaf2887bb4a0c14cf067dbdb8ec40f3e"
+ },
+ "level24_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_q03.mp3?v=bank-audit-20261118",
+  "sha": "b2ea2dcf25fb1f76facc8cfbc738e9a9484b7ea1ea0e4578938f7c48daa8ee6b"
+ },
+ "level24_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_q04.mp3?v=bank-audit-20261118",
+  "sha": "72d4d6d5e89b8c52dff35bc0b840876742d77c6b7a01f8f9dd0834dd75b69383"
+ },
+ "level24_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level24_q05.mp3?v=bank-audit-20261118",
+  "sha": "591541c16756326cd5db9917019dc3aa07ad3b181ef5885bd276fc9ca75c1471"
+ },
+ "level25_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_intro_ko.mp3?v=qa3-20261118",
+  "sha": "278700ea055b5c8f78302dd61564b279d18a1996a74f0d8daa27c89322618cb1"
+ },
+ "level25_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_q01.mp3?v=qa3-20261118",
+  "sha": "842f4fccdc8bdc401db2358f9da4fee883e96f56b730a77b8fc102507e59daec"
+ },
+ "level25_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_q02.mp3?v=qa3-20261118",
+  "sha": "d5a0073ae9523708270a860b905524210fcde3a9275d59bbc2376ca6f4238673"
+ },
+ "level25_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_q03.mp3?v=qa3-20261118",
+  "sha": "6af2c8a5538e9384ea2a0818a5111f9a9bb6a7ed9f59b022001b02e6e4e3da86"
+ },
+ "level25_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_q04.mp3?v=qa3-20261118",
+  "sha": "28c5d95b1f659b5d7efe795846ce84f95082d19f46b40b67f70edfca559cb513"
+ },
+ "level25_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level25_q05.mp3?v=qa3-20261118",
+  "sha": "cb121a2e355da2d00b2766ea7df5619e3e98ef9a427b0cb2b694e882196c3cb1"
+ },
+ "level26_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_intro_ko.mp3?v=qa3-20261118",
+  "sha": "9604fbc8649c1af38a1a20472c37d85051c36d31416cde2bc68184ff2a631f92"
+ },
+ "level26_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_q01.mp3?v=qa3-20261118",
+  "sha": "243763d3002e376084a27fe403bae7000cebd0eeac0634bb36225fa24999df3c"
+ },
+ "level26_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_q02.mp3?v=qa3-20261118",
+  "sha": "433367cac518487008d5dd467e66ed246edb048e0c8fb543df2986670c56029e"
+ },
+ "level26_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_q03.mp3?v=qa3-20261118",
+  "sha": "69fb61dd4a27000f7d6789e146ea1655450354c633767f7f4665637888a1a680"
+ },
+ "level26_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_q04.mp3?v=qa3-20261118",
+  "sha": "3507a4486c31a664c6057a51881302f569c3ca5b5ffd0722f24dc534561ead0e"
+ },
+ "level26_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level26_q05.mp3?v=qa3-20261118",
+  "sha": "a970ca0890215e6a5aaa0768831d39670a95f6c03cd34495d37b1be5c4587fff"
+ },
+ "level27_intro_ko.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_intro_ko.mp3?v=standard27-repaired-20261118",
+  "sha": "396e96b63bf2e71aa6c65abe17aea0d20d7723580dc871de667b6cc03364e270"
+ },
+ "level27_q01.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_q01.mp3?v=standard27-repaired-20261118",
+  "sha": "39e5fbe3549e67abf1978ad8c00e81ef1b54e8435db538cef8550867a94e13cc"
+ },
+ "level27_q02.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_q02.mp3?v=standard27-repaired-20261118",
+  "sha": "26d6f5ed08f006b944a2c6769b19c0a1a8590fa21e61fa2576fdd05e993781ac"
+ },
+ "level27_q03.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_q03.mp3?v=standard27-repaired-20261118",
+  "sha": "454401e96d5e285e8bc7e85ed0763f62bd7552ae8d1ebc79795d889f654ac85e"
+ },
+ "level27_q04.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_q04.mp3?v=standard27-repaired-20261118",
+  "sha": "e44eecb48a06f0934938247037463f06b0fd2bd0bc7f256a077844cb7d149fce"
+ },
+ "level27_q05.mp3": {
+  "url": "https://momo-test-start-debug.onrender.com/voices/level27_q05.mp3?v=standard27-repaired-20261118",
+  "sha": "a3cdc4fc0c69af95bfdfcc9d756eb3930ab8a33d886e108c76921833dd4d6a7f"
+ }
+}

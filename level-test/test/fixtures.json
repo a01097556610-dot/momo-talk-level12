@@ -1,0 +1,2072 @@
+[
+ {
+  "stage": 1,
+  "index": 0,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 1,
+  "index": 1,
+  "example": "No",
+  "challenge": "no and yes"
+ },
+ {
+  "stage": 1,
+  "index": 2,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 1,
+  "index": 3,
+  "example": "No",
+  "challenge": "no and yes"
+ },
+ {
+  "stage": 1,
+  "index": 4,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 1,
+  "index": 5,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 1,
+  "index": 6,
+  "example": "No",
+  "challenge": "no and yes"
+ },
+ {
+  "stage": 1,
+  "index": 7,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 1,
+  "index": 8,
+  "example": "No",
+  "challenge": "no and yes"
+ },
+ {
+  "stage": 1,
+  "index": 9,
+  "example": "Yes",
+  "challenge": "yes and no"
+ },
+ {
+  "stage": 2,
+  "index": 0,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 2,
+  "index": 1,
+  "example": "No, it isn't.",
+  "challenge": "No, I didn't."
+ },
+ {
+  "stage": 2,
+  "index": 2,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 2,
+  "index": 3,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 2,
+  "index": 4,
+  "example": "No, it isn't.",
+  "challenge": "No, I didn't."
+ },
+ {
+  "stage": 2,
+  "index": 5,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 2,
+  "index": 6,
+  "example": "No, it isn't.",
+  "challenge": "No, I didn't."
+ },
+ {
+  "stage": 2,
+  "index": 7,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 2,
+  "index": 8,
+  "example": "No, it isn't.",
+  "challenge": "No, I didn't."
+ },
+ {
+  "stage": 2,
+  "index": 9,
+  "example": "Yes, it is.",
+  "challenge": "Yes, sir."
+ },
+ {
+  "stage": 3,
+  "index": 0,
+  "example": "dog",
+  "challenge": "It is not a dog"
+ },
+ {
+  "stage": 3,
+  "index": 1,
+  "example": "rabbit",
+  "challenge": "It is not a rabbit"
+ },
+ {
+  "stage": 3,
+  "index": 2,
+  "example": "lion",
+  "challenge": "It is not a lion"
+ },
+ {
+  "stage": 3,
+  "index": 3,
+  "example": "tiger",
+  "challenge": "It is not a tiger"
+ },
+ {
+  "stage": 3,
+  "index": 4,
+  "example": "chicken",
+  "challenge": "It is not a chicken"
+ },
+ {
+  "stage": 3,
+  "index": 5,
+  "example": "cow",
+  "challenge": "It is not a cow"
+ },
+ {
+  "stage": 3,
+  "index": 6,
+  "example": "monkey",
+  "challenge": "It is not a monkey"
+ },
+ {
+  "stage": 3,
+  "index": 7,
+  "example": "pig",
+  "challenge": "It is not a pig"
+ },
+ {
+  "stage": 3,
+  "index": 8,
+  "example": "horse",
+  "challenge": "It is not a horse"
+ },
+ {
+  "stage": 3,
+  "index": 9,
+  "example": "cat",
+  "challenge": "It is not a cat"
+ },
+ {
+  "stage": 4,
+  "index": 0,
+  "example": "one",
+  "challenge": "one hundred"
+ },
+ {
+  "stage": 4,
+  "index": 1,
+  "example": "three",
+  "challenge": "three hundred"
+ },
+ {
+  "stage": 4,
+  "index": 2,
+  "example": "five",
+  "challenge": "five hundred"
+ },
+ {
+  "stage": 4,
+  "index": 3,
+  "example": "seven",
+  "challenge": "seven hundred"
+ },
+ {
+  "stage": 4,
+  "index": 4,
+  "example": "ten",
+  "challenge": "ten thousand"
+ },
+ {
+  "stage": 4,
+  "index": 5,
+  "example": "one",
+  "challenge": "one thirty"
+ },
+ {
+  "stage": 4,
+  "index": 6,
+  "example": "three",
+  "challenge": "three thirty"
+ },
+ {
+  "stage": 4,
+  "index": 7,
+  "example": "five",
+  "challenge": "five thirty"
+ },
+ {
+  "stage": 4,
+  "index": 8,
+  "example": "seven",
+  "challenge": "seven thirty"
+ },
+ {
+  "stage": 4,
+  "index": 9,
+  "example": "nine",
+  "challenge": "nine thirty"
+ },
+ {
+  "stage": 5,
+  "index": 0,
+  "example": "monday",
+  "challenge": "It isn't monday"
+ },
+ {
+  "stage": 5,
+  "index": 1,
+  "example": "tuesday",
+  "challenge": "It isn't tuesday"
+ },
+ {
+  "stage": 5,
+  "index": 2,
+  "example": "wednesday",
+  "challenge": "It isn't wednesday"
+ },
+ {
+  "stage": 5,
+  "index": 3,
+  "example": "thursday",
+  "challenge": "It isn't thursday"
+ },
+ {
+  "stage": 5,
+  "index": 4,
+  "example": "friday",
+  "challenge": "It isn't friday"
+ },
+ {
+  "stage": 5,
+  "index": 5,
+  "example": "sunny",
+  "challenge": "It isn't sunny"
+ },
+ {
+  "stage": 5,
+  "index": 6,
+  "example": "rainy",
+  "challenge": "It isn't rainy"
+ },
+ {
+  "stage": 5,
+  "index": 7,
+  "example": "cloudy",
+  "challenge": "It isn't cloudy"
+ },
+ {
+  "stage": 5,
+  "index": 8,
+  "example": "snowy",
+  "challenge": "It isn't snowy"
+ },
+ {
+  "stage": 5,
+  "index": 9,
+  "example": "windy",
+  "challenge": "It isn't windy"
+ },
+ {
+  "stage": 6,
+  "index": 0,
+  "example": "mother",
+  "challenge": "It isn't my mother"
+ },
+ {
+  "stage": 6,
+  "index": 1,
+  "example": "father",
+  "challenge": "It isn't my father"
+ },
+ {
+  "stage": 6,
+  "index": 2,
+  "example": "sister",
+  "challenge": "It isn't my sister"
+ },
+ {
+  "stage": 6,
+  "index": 3,
+  "example": "brother",
+  "challenge": "It isn't my brother"
+ },
+ {
+  "stage": 6,
+  "index": 4,
+  "example": "grandmother",
+  "challenge": "It isn't my grandmother"
+ },
+ {
+  "stage": 6,
+  "index": 5,
+  "example": "grandfather",
+  "challenge": "It isn't my grandfather"
+ },
+ {
+  "stage": 6,
+  "index": 6,
+  "example": "aunt",
+  "challenge": "It isn't my aunt"
+ },
+ {
+  "stage": 6,
+  "index": 7,
+  "example": "aunt",
+  "challenge": "It isn't my aunt"
+ },
+ {
+  "stage": 6,
+  "index": 8,
+  "example": "uncle",
+  "challenge": "It isn't my uncle"
+ },
+ {
+  "stage": 6,
+  "index": 9,
+  "example": "cousin",
+  "challenge": "It isn't my cousin"
+ },
+ {
+  "stage": 7,
+  "index": 0,
+  "example": "red",
+  "challenge": "It is not red"
+ },
+ {
+  "stage": 7,
+  "index": 1,
+  "example": "blue",
+  "challenge": "It is not blue"
+ },
+ {
+  "stage": 7,
+  "index": 2,
+  "example": "green",
+  "challenge": "It is not green"
+ },
+ {
+  "stage": 7,
+  "index": 3,
+  "example": "yellow",
+  "challenge": "It is not yellow"
+ },
+ {
+  "stage": 7,
+  "index": 4,
+  "example": "black",
+  "challenge": "It is not black"
+ },
+ {
+  "stage": 7,
+  "index": 5,
+  "example": "white",
+  "challenge": "It is not white"
+ },
+ {
+  "stage": 7,
+  "index": 6,
+  "example": "orange",
+  "challenge": "It is not orange"
+ },
+ {
+  "stage": 7,
+  "index": 7,
+  "example": "purple",
+  "challenge": "It is not purple"
+ },
+ {
+  "stage": 7,
+  "index": 8,
+  "example": "pink",
+  "challenge": "It is not pink"
+ },
+ {
+  "stage": 7,
+  "index": 9,
+  "example": "brown",
+  "challenge": "It is not brown"
+ },
+ {
+  "stage": 8,
+  "index": 0,
+  "example": "I'm fine.",
+  "challenge": "I'm doing well, thanks."
+ },
+ {
+  "stage": 8,
+  "index": 1,
+  "example": "Yes, I am.",
+  "challenge": "I'm starving."
+ },
+ {
+  "stage": 8,
+  "index": 2,
+  "example": "Yes, I do.",
+  "challenge": "I love music."
+ },
+ {
+  "stage": 8,
+  "index": 3,
+  "example": "Yes, I can.",
+  "challenge": "I swim every day."
+ },
+ {
+  "stage": 8,
+  "index": 4,
+  "example": "I like rice.",
+  "challenge": "I like dumplings."
+ },
+ {
+  "stage": 8,
+  "index": 5,
+  "example": "I like water.",
+  "challenge": "I like orange juice."
+ },
+ {
+  "stage": 8,
+  "index": 6,
+  "example": "I'm going to the park.",
+  "challenge": "I'm headed home."
+ },
+ {
+  "stage": 8,
+  "index": 7,
+  "example": "I'm reading a book.",
+  "challenge": "I'm writing an email."
+ },
+ {
+  "stage": 8,
+  "index": 8,
+  "example": "I watch TV.",
+  "challenge": "I bake bread."
+ },
+ {
+  "stage": 8,
+  "index": 9,
+  "example": "I go to bed at ten.",
+  "challenge": "I go to bed at midnight."
+ },
+ {
+  "stage": 9,
+  "index": 0,
+  "example": "Head",
+  "challenge": "face"
+ },
+ {
+  "stage": 9,
+  "index": 1,
+  "example": "Eyes",
+  "challenge": "ice"
+ },
+ {
+  "stage": 9,
+  "index": 2,
+  "example": "Ears",
+  "challenge": "ears"
+ },
+ {
+  "stage": 9,
+  "index": 3,
+  "example": "Nose",
+  "challenge": "knows"
+ },
+ {
+  "stage": 9,
+  "index": 4,
+  "example": "Mouth",
+  "challenge": "mouse"
+ },
+ {
+  "stage": 9,
+  "index": 5,
+  "example": "Shoulders",
+  "challenge": "shoulder"
+ },
+ {
+  "stage": 9,
+  "index": 6,
+  "example": "Arms",
+  "challenge": "arms"
+ },
+ {
+  "stage": 9,
+  "index": 7,
+  "example": "Hands",
+  "challenge": "fingers"
+ },
+ {
+  "stage": 9,
+  "index": 8,
+  "example": "Legs",
+  "challenge": "legs"
+ },
+ {
+  "stage": 9,
+  "index": 9,
+  "example": "Feet",
+  "challenge": "feet"
+ },
+ {
+  "stage": 10,
+  "index": 0,
+  "example": "My name is Minho.",
+  "challenge": "My name is Jiho."
+ },
+ {
+  "stage": 10,
+  "index": 1,
+  "example": "I'm from Korea.",
+  "challenge": "I'm from Seoul."
+ },
+ {
+  "stage": 10,
+  "index": 2,
+  "example": "I like reading books.",
+  "challenge": "I usually go hiking."
+ },
+ {
+  "stage": 10,
+  "index": 3,
+  "example": "Yes, please.",
+  "challenge": "Yes, thank you."
+ },
+ {
+  "stage": 10,
+  "index": 4,
+  "example": "Go straight.",
+  "challenge": "It is two blocks away."
+ },
+ {
+  "stage": 10,
+  "index": 5,
+  "example": "I'd like some noodles.",
+  "challenge": "I'll have the pasta, please."
+ },
+ {
+  "stage": 10,
+  "index": 6,
+  "example": "Yes, it is.",
+  "challenge": "No, it is taken."
+ },
+ {
+  "stage": 10,
+  "index": 7,
+  "example": "Sure, I can.",
+  "challenge": "I'm sorry, I can't."
+ },
+ {
+  "stage": 10,
+  "index": 8,
+  "example": "I'm going to work.",
+  "challenge": "I'll go for a walk."
+ },
+ {
+  "stage": 10,
+  "index": 9,
+  "example": "See you later!",
+  "challenge": "See you tomorrow."
+ },
+ {
+  "stage": 11,
+  "index": 0,
+  "example": "Could I have a cup of tea without sugar, please?",
+  "challenge": "Tea without sugar, please."
+ },
+ {
+  "stage": 11,
+  "index": 1,
+  "example": "Could I have a vegetarian meal, please?",
+  "challenge": "A vegetarian meal, please."
+ },
+ {
+  "stage": 11,
+  "index": 2,
+  "example": "Thank you. That's very kind of you.",
+  "challenge": "Thank you!"
+ },
+ {
+  "stage": 11,
+  "index": 3,
+  "example": "Does this train stop at City Hall?",
+  "challenge": "Does this train stop at City Hall?"
+ },
+ {
+  "stage": 11,
+  "index": 4,
+  "example": "I usually read a book before going to sleep.",
+  "challenge": "I meditate each night."
+ },
+ {
+  "stage": 11,
+  "index": 5,
+  "example": "Let's go for a walk on Saturday.",
+  "challenge": "How about a picnic on Sunday?"
+ },
+ {
+  "stage": 11,
+  "index": 6,
+  "example": "I'd like to return this item. I have the receipt.",
+  "challenge": "May I get my money back for this?"
+ },
+ {
+  "stage": 11,
+  "index": 7,
+  "example": "Would you like to have lunch together?",
+  "challenge": "Would you like to have lunch with me?"
+ },
+ {
+  "stage": 11,
+  "index": 8,
+  "example": "This is my coworker, Mina. She works with me.",
+  "challenge": "Meet my colleague, Mina."
+ },
+ {
+  "stage": 11,
+  "index": 9,
+  "example": "I'm sorry, but I need to cancel my appointment.",
+  "challenge": "I'm afraid I cannot come today."
+ },
+ {
+  "stage": 12,
+  "index": 0,
+  "example": "I usually watch TV.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 1,
+  "example": "I came here by bus.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 2,
+  "example": "I had eggs and toast.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 3,
+  "example": "I'm going to visit my friend.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 4,
+  "example": "I prefer coffee.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 5,
+  "example": "Because the weather is warm.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 6,
+  "example": "Go straight and turn left.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 7,
+  "example": "You should drink water and rest.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 8,
+  "example": "I want to visit New York.",
+  "challenge": ""
+ },
+ {
+  "stage": 12,
+  "index": 9,
+  "example": "Would you like to have dinner?",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 0,
+  "example": "I want to visit my parents this weekend.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 1,
+  "example": "I need to buy milk and bread.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 2,
+  "example": "I usually walk home and cook dinner.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 3,
+  "example": "I have to lock the front door.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 4,
+  "example": "I'm learning to play the piano.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 5,
+  "example": "I put everything back in its place.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 6,
+  "example": "I get up at seven and make coffee.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 7,
+  "example": "I'm planning to make tomato soup tonight.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 8,
+  "example": "Which drink would you recommend?",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 9,
+  "example": "I prefer to stay home and read.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 10,
+  "example": "I exercise three times a week.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 11,
+  "example": "I take a short nap.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 12,
+  "example": "I'm good at drawing portraits.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 13,
+  "example": "I'd love to learn how to swim.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 14,
+  "example": "I pack my own lunch every day.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 15,
+  "example": "I usually have rice and chicken.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 16,
+  "example": "I'd like to visit Japan next.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 17,
+  "example": "I want to stop biting my nails.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 18,
+  "example": "I love the quiet parks near my house.",
+  "challenge": ""
+ },
+ {
+  "stage": 13,
+  "index": 19,
+  "example": "I'm going to call my sister.",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 0,
+  "example": "Go straight and turn left at the corner.",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 1,
+  "example": "Could you open the window, please?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 2,
+  "example": "May I borrow your pen?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 3,
+  "example": "Could I have a cup of coffee, please?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 4,
+  "example": "How much does this cost?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 5,
+  "example": "Do you have this in a smaller size?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 6,
+  "example": "Could you check whether this comes in blue?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 7,
+  "example": "I missed my train. When is the next one?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 8,
+  "example": "Could you speak more slowly, please?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 9,
+  "example": "Could we have the bill, please?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 10,
+  "example": "Would you mind taking a photo of me?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 11,
+  "example": "Could you help me carry these bags?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 12,
+  "example": "May I sit here, please?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 13,
+  "example": "Are you open today?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 14,
+  "example": "Please take me to City Hall.",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 15,
+  "example": "How do I get to the nearest bank?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 16,
+  "example": "Excuse me, I ordered soup, not salad.",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 17,
+  "example": "Could I move my reservation to Friday?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 18,
+  "example": "Could you email me that file?",
+  "challenge": ""
+ },
+ {
+  "stage": 14,
+  "index": 19,
+  "example": "Thank you for helping me.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 0,
+  "example": "Yes, I visited Japan last year and loved Kyoto.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 1,
+  "example": "My favorite trip was a week in Italy.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 2,
+  "example": "Yes, I tried Thai food last month.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 3,
+  "example": "I recently watched a movie about a lost dog.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 4,
+  "example": "I missed my train last Friday.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 5,
+  "example": "I learned to check my work twice.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 6,
+  "example": "The most interesting place I've visited is Rome.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 7,
+  "example": "I've lived here for ten years.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 8,
+  "example": "I met a famous singer last summer.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 9,
+  "example": "I tried surfing for the first time this year.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 10,
+  "example": "I fixed a broken laptop by replacing the battery.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 11,
+  "example": "I once helped a tourist find her hotel.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 12,
+  "example": "I visited a museum last Saturday.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 13,
+  "example": "I studied French for three years.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 14,
+  "example": "I loved fishing with my grandfather as a child.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 15,
+  "example": "I once lost my passport at the airport.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 16,
+  "example": "I spent my last holiday in Busan.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 17,
+  "example": "A live concert was the most exciting event for me.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 18,
+  "example": "Yes, I worked with colleagues from Brazil.",
+  "challenge": ""
+ },
+ {
+  "stage": 15,
+  "index": 19,
+  "example": "I'd like to go scuba diving next.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 0,
+  "example": "I would call my phone from another number.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 1,
+  "example": "I will stay home and watch a movie.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 2,
+  "example": "I would take a taxi home instead.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 3,
+  "example": "I would listen and offer to help.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 4,
+  "example": "I would ask a local for directions.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 5,
+  "example": "I would ask the airline about another flight.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 6,
+  "example": "I would use it to practice the guitar.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 7,
+  "example": "Excuse me, the line starts back there.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 8,
+  "example": "I would call the bus company's lost property office.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 9,
+  "example": "I would listen to both sides and suggest a compromise.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 10,
+  "example": "I would learn how to play the violin.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 11,
+  "example": "I would apologize and ask to reschedule.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 12,
+  "example": "I would research the company and practice common questions.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 13,
+  "example": "I would stay home and get some rest.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 14,
+  "example": "I would restart my router and call my provider.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 15,
+  "example": "I would add more trees along the streets.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 16,
+  "example": "I would take it to the nearest police station.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 17,
+  "example": "I would listen carefully and offer a solution.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 18,
+  "example": "I would find a place to live first.",
+  "challenge": ""
+ },
+ {
+  "stage": 16,
+  "index": 19,
+  "example": "I would suggest meeting on a different day.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 0,
+  "example": "I like working from home because I avoid the commute.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 1,
+  "example": "Children should learn English early because they pick up sounds quickly.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 2,
+  "example": "I prefer the countryside because the air is cleaner.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 3,
+  "example": "I think exercise and a balanced diet are equally important.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 4,
+  "example": "People enjoy traveling because they can experience new cultures.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 5,
+  "example": "Students should be allowed to use phones during breaks.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 6,
+  "example": "I prefer stores because I can try things on.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 7,
+  "example": "A good friend listens carefully and keeps your secrets.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 8,
+  "example": "I favor a shorter workweek because families need time together.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 9,
+  "example": "We could plant trees and recycle more household waste.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 10,
+  "example": "I value free time because I can spend it with my family.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 11,
+  "example": "Yes, technology makes it easier to stay in touch with friends.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 12,
+  "example": "I support free buses because they could reduce traffic.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 13,
+  "example": "A short daily walk can help people relax after work.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 14,
+  "example": "I think social media helps people maintain long distance friendships.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 15,
+  "example": "Mistakes show us what to do differently next time.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 16,
+  "example": "People should spend more time outdoors because fresh air feels good.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 17,
+  "example": "Daily conversation works best because it builds confidence quickly.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 18,
+  "example": "AI will change work by handling routine office tasks.",
+  "challenge": ""
+ },
+ {
+  "stage": 17,
+  "index": 19,
+  "example": "Try speaking English with a friend for ten minutes every day.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 0,
+  "example": "I love science because we get to do experiments.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 1,
+  "example": "I usually make a study plan and take practice tests.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 2,
+  "example": "Students should avoid sharing personal information with strangers online.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 3,
+  "example": "I play soccer outside unless it rains.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 4,
+  "example": "I want to become a more patient listener.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 5,
+  "example": "I feel nervous at first but then I relax.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 6,
+  "example": "I turn off my phone and take short breaks.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 7,
+  "example": "I prefer studying alone because it helps me focus.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 8,
+  "example": "I learned how to check whether a source is reliable.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 9,
+  "example": "I would organize a music festival because everyone loves music.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 10,
+  "example": "I would choose a nearby park and pack lunches.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 11,
+  "example": "Keeping a promise helps people trust you.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 12,
+  "example": "Students can recycle bottles and use less paper.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 13,
+  "example": "My friends and I watched the sunrise together.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 14,
+  "example": "I would ask my classmate how I could help.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 15,
+  "example": "Regular exercise helps me sleep and improves my mood.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 16,
+  "example": "I would join an art club because I love painting.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 17,
+  "example": "I think good teachers listen to their students.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 18,
+  "example": "I would speak up and tell a teacher.",
+  "challenge": ""
+ },
+ {
+  "stage": 18,
+  "index": 19,
+  "example": "My goal is to speak English more confidently next year.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 0,
+  "example": "I now get up earlier and walk before breakfast.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 1,
+  "example": "I would apologize and buy my friend a new copy.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 2,
+  "example": "Some students put off assignments until the last minute.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 3,
+  "example": "Public transportation saves money and reduces traffic in busy cities.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 4,
+  "example": "I would listen to my friend and look for common ground.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 5,
+  "example": "Yes, because a part time job can teach responsibility.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 6,
+  "example": "I would compare prices and read the warranty carefully.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 7,
+  "example": "A foreign language helps me communicate with customers overseas.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 8,
+  "example": "I had to choose between moving abroad and staying near family.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 9,
+  "example": "I would ask the ticket office to change the date.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 10,
+  "example": "Good communication helps everyone understand their role on the team.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 11,
+  "example": "Teenagers can track their spending and set a weekly budget.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 12,
+  "example": "Traveling abroad lets us experience other cultures and practice languages.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 13,
+  "example": "I would divide the tasks and rehearse with my classmates.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 14,
+  "example": "I would compare the review with opinions on independent websites.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 15,
+  "example": "People can plan meals and freeze leftovers for later.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 16,
+  "example": "I would remind my friend of past successes and suggest small goals.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 17,
+  "example": "People sometimes make decisions before considering all the consequences.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 18,
+  "example": "A good team leader should listen carefully and share credit.",
+  "challenge": ""
+ },
+ {
+  "stage": 19,
+  "index": 19,
+  "example": "I would let employees choose when to start work.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 0,
+  "example": "Teaching forces us to organize ideas and notice gaps in our understanding.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 1,
+  "example": "More people could cycle to work, reducing traffic and air pollution.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 2,
+  "example": "Checking messages early could make people feel stressed before breakfast.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 3,
+  "example": "Students could pursue their interests, but some might avoid difficult subjects.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 4,
+  "example": "Flexible hours could help parents pick up their children after school.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 5,
+  "example": "Students may finally have a quiet place to study after dinner.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 6,
+  "example": "Schools could add short exercise breaks between lessons to improve concentration.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 7,
+  "example": "Short videos are easy to watch during a quick break.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 8,
+  "example": "The restaurant might have to pay more for reusable containers.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 9,
+  "example": "Yes, because mistakes can teach us how to improve our approach.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 10,
+  "example": "Children and nearby residents would gain a safe place to play.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 11,
+  "example": "I would encourage them to explore different jobs before making a decision.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 12,
+  "example": "People should arrange regular meetings in person and use messages for updates.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 13,
+  "example": "Schools should compare costs, access to devices and effects on learning.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 14,
+  "example": "More spending at local businesses could create jobs in the community.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 15,
+  "example": "People often feel comfortable hearing views that match their own.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 16,
+  "example": "I would compare productivity, staff turnover and employee satisfaction before and after.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 17,
+  "example": "Learning about different customs can prevent us from misreading polite gestures.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 18,
+  "example": "Experiences often create shared memories that last longer than material goods.",
+  "challenge": ""
+ },
+ {
+  "stage": 20,
+  "index": 19,
+  "example": "Our daily choices about transport and waste can help protect the environment.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 0,
+  "example": "Schools should teach budgeting and cooking while families reinforce these skills at home.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 1,
+  "example": "Technology can create new careers but also leave some workers without jobs.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 2,
+  "example": "I favor investing in clean energy because it can create jobs while protecting nature.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 3,
+  "example": "People often rely on previous experiences and advice from friends they trust.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 4,
+  "example": "Public schools could provide free tutoring and meals for students from poorer families.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 5,
+  "example": "Competition can help some students focus, but excessive pressure may discourage others.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 6,
+  "example": "Different perspectives can expose assumptions that would otherwise distort our judgment.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 7,
+  "example": "Social media can spread news quickly while hiding viewpoints that contradict our own.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 8,
+  "example": "Individuals should reduce waste, but governments must also provide cleaner transport options.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 9,
+  "example": "People may lose practical skills and struggle when important digital systems fail.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 10,
+  "example": "Communities could offer optional transport services and let seniors choose their schedules.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 11,
+  "example": "Yes, because creative thinking helps students apply academic knowledge to unfamiliar problems.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 12,
+  "example": "Businesses should protect local resources and provide safe working conditions for residents.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 13,
+  "example": "I would check whether the argument relies on credible evidence and sound reasoning.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 14,
+  "example": "Students should question traditions respectfully because old practices can sometimes become unfair.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 15,
+  "example": "Rural areas may lose skilled workers while city rents rise sharply.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 16,
+  "example": "Governments should limit restrictions to specific risks and allow independent oversight.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 17,
+  "example": "A policy can change incentives in ways its designers failed to anticipate.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 18,
+  "example": "Countries must cooperate because pollution and wildlife often cross national borders.",
+  "challenge": ""
+ },
+ {
+  "stage": 21,
+  "index": 19,
+  "example": "Remote work has reduced commuting, but it may weaken informal professional networks.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 0,
+  "example": "The article should compare personalized feedback with the risk of relying on inaccurate answers.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 1,
+  "example": "The city wants to improve air quality by replacing diesel buses with electric ones.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 2,
+  "example": "I would compare meal costs, nutritional value and student satisfaction before and after the change.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 3,
+  "example": "Young adults may prefer digital books because they are cheaper and easier to carry.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 4,
+  "example": "Free online courses could help people who cannot afford tuition or travel to campus.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 5,
+  "example": "I would look for long term studies that account for existing loneliness.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 6,
+  "example": "The report should include recycling rates from before and after the project started.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 7,
+  "example": "Some readers may welcome the environmental benefits while others worry about higher prices.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 8,
+  "example": "The paper could explore cheaper student housing, shared meals and emergency grants.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 9,
+  "example": "The report suggests that taking short breaks helps students focus when they return.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 10,
+  "example": "Readers need a balanced account so they can judge the evidence without unrealistic expectations.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 11,
+  "example": "Local shops could earn more money while residents face crowds and rising rents.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 12,
+  "example": "Some students lack reliable internet access or a quiet place to work.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 13,
+  "example": "The reporter should quote both sides accurately and verify their factual claims.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 14,
+  "example": "Interviews with bilingual graduates who found jobs abroad would strengthen the argument.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 15,
+  "example": "Their stories could inspire other young people to volunteer in their neighborhoods.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 16,
+  "example": "The company might spend less on office space but face challenges training new employees.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 17,
+  "example": "I would compare changes in travel time and the cost per commuter.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 18,
+  "example": "Students should disclose any use of AI so teachers can assess their own contributions.",
+  "challenge": ""
+ },
+ {
+  "stage": 22,
+  "index": 19,
+  "example": "I would cover rising rent because it affects whether students can stay in college.",
+  "challenge": ""
+ },
+ {
+  "stage": 23,
+  "index": 0,
+  "example": "A hospital has opened an online consultation service so rural patients can see doctors without long journeys.",
+  "challenge": ""
+ },
+ {
+  "stage": 23,
+  "index": 1,
+  "example": "Several towns have flooded after heavy rain, and local residents are urged to follow official evacuation notices.",
+  "challenge": ""
+ },
+ {
+  "stage": 23,
+  "index": 2,
+  "example": "Researchers have announced a new way to recycle plastic, although the team has yet to release cost estimates.",
+  "challenge": ""
+ },
+ {
+  "stage": 23,
+  "index": 3,
+  "example": "One expert expects AI to create new jobs, while the other warns that some workers may lose their livelihoods.",
+  "challenge": ""
+ },
+ {
+  "stage": 23,
+  "index": 4,
+  "example": "Good evening. A new digital learning program is changing how students attend classes and how teachers provide feedback.",
+  "challenge": ""
+ },
+ {
+  "stage": 24,
+  "index": 0,
+  "example": "Welcome to South Korea. My name is Mina, and I will be your guide throughout this tour.",
+  "challenge": ""
+ },
+ {
+  "stage": 24,
+  "index": 1,
+  "example": "Gyeongbokgung Palace is an important historical site because it was the main royal palace of the Joseon dynasty.",
+  "challenge": ""
+ },
+ {
+  "stage": 24,
+  "index": 2,
+  "example": "Hanbok is traditional Korean clothing, and bibimbap is a rice dish served with vegetables and other toppings.",
+  "challenge": ""
+ },
+ {
+  "stage": 24,
+  "index": 3,
+  "example": "I would help you contact your embassy and report the missing passport to the local authorities.",
+  "challenge": ""
+ },
+ {
+  "stage": 24,
+  "index": 4,
+  "example": "Welcome to Cheongnyeongpo in Yeongwol, where King Danjong lived in exile after losing the throne.",
+  "challenge": ""
+ },
+ {
+  "stage": 25,
+  "index": 0,
+  "example": "I would extend library hours because many students need a quiet place to study after work.",
+  "challenge": ""
+ },
+ {
+  "stage": 25,
+  "index": 1,
+  "example": "My English teacher helped me gain confidence because she always gave specific feedback on my writing.",
+  "challenge": ""
+ },
+ {
+  "stage": 25,
+  "index": 2,
+  "example": "Universities should encourage study abroad because it builds independence, although the cost can be a barrier.",
+  "challenge": ""
+ },
+ {
+  "stage": 25,
+  "index": 3,
+  "example": "The university library will remain open until midnight during final examinations.",
+  "challenge": ""
+ },
+ {
+  "stage": 25,
+  "index": 4,
+  "example": "The greatest benefit would be flexible access because students could review lectures whenever their schedules allow.",
+  "challenge": ""
+ },
+ {
+  "stage": 26,
+  "index": 0,
+  "example": "Our company will hold an international business meeting next Friday at nine o'clock.",
+  "challenge": ""
+ },
+ {
+  "stage": 26,
+  "index": 1,
+  "example": "Travelers are weighing their suitcases while airline staff check passports and print boarding passes.",
+  "challenge": ""
+ },
+ {
+  "stage": 26,
+  "index": 2,
+  "example": "I am sorry about the change to your reservation. Could I offer you a similar room at the original price?",
+  "challenge": ""
+ },
+ {
+  "stage": 26,
+  "index": 3,
+  "example": "I apologize for missing our meeting this morning. Could we meet tomorrow afternoon to discuss the proposal?",
+  "challenge": ""
+ },
+ {
+  "stage": 26,
+  "index": 4,
+  "example": "I am a bilingual project manager with experience leading international teams and delivering complex projects on time.",
+  "challenge": ""
+ },
+ {
+  "stage": 27,
+  "index": 0,
+  "example": "우리는 미래 세대를 위해 환경을 보호하는 데 함께 힘을 모아야 합니다.",
+  "challenge": "다음 세대를 위해 힘을 합쳐 환경을 지켜야 합니다."
+ },
+ {
+  "stage": 27,
+  "index": 1,
+  "example": "Our country is expanding international cooperation in science, technology and education.",
+  "challenge": "Our country is expanding its international cooperation in the fields of science, technology and education."
+ },
+ {
+  "stage": 27,
+  "index": 2,
+  "example": "예방 접종과 깨끗한 물 사용, 신뢰할 수 있는 의료 정보 이용을 장려한 공중보건 캠페인이 예방 가능한 질병을 줄이는 데 기여했습니다.",
+  "challenge": "예방 접종과 깨끗한 물, 정확한 의료 정보 보급을 장려한 캠페인으로 예방 가능한 질병이 감소했습니다."
+ },
+ {
+  "stage": 27,
+  "index": 3,
+  "example": "Sustainable development requires a balance between economic growth and environmental protection.",
+  "challenge": "To achieve sustainable development, we must maintain a balance between economic growth and environmental protection."
+ },
+ {
+  "stage": 27,
+  "index": 4,
+  "example": "귀빈 여러분, 세계는 기술과 교육, 환경 분야에서 큰 변화를 겪고 있습니다. 이러한 과제를 해결하려면 국가 간 협력이 필요합니다. 지식을 나누고 서로 다른 관점을 존중함으로써 더 평화롭고 지속 가능한 미래를 만들 수 있습니다.",
+  "challenge": "귀빈 여러분, 급변하는 기술과 교육 및 환경 문제를 함께 해결하려면 국가 간 협력이 필요합니다. 지식을 나누고 다른 관점을 존중해 더 평화롭고 지속 가능한 미래를 만듭시다."
+ }
+]
