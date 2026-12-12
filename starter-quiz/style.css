@@ -1,0 +1,97 @@
+:root{color-scheme:light;--navy:#112a55;--muted:#667b9c;--blue:#2b58c9;--blue2:#6335e8;--bg:#f3f6ff}*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#eff4ff;color:#142b4d;font-family:system-ui,-apple-system,'Noto Sans KR',sans-serif}.app{max-width:520px;min-height:100dvh;margin:auto;background:white;box-shadow:0 0 30px #142f5612}header{height:62px;background:#10234c;color:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 17px}.wordmark{display:flex;align-items:baseline;gap:6px;letter-spacing:-.04em;font-weight:950;font-size:22px}.wordmark .logo{background:linear-gradient(135deg,#662fff,#24b9fa);font-size:13px;letter-spacing:0;border-radius:14px;padding:7px 8px}.wordmark small{font-size:11px;color:#ffd652;letter-spacing:0}.trial{font-size:11px;white-space:nowrap;color:#c5d9ff}.portrait{height:285px;background:linear-gradient(140deg,#246bd3,#e6f5ff);position:relative;overflow:hidden}.portrait img{width:100%;height:100%;object-fit:cover;object-position:center 36%;filter:saturate(1.05)}.photoShine{pointer-events:none;position:absolute;inset:0;background:linear-gradient(0deg,#091a3cdb 0%,#19366125 25%,transparent 55%)}.tutorTag{position:absolute;left:16px;bottom:15px;color:white;font-size:13px;font-weight:750;display:flex;gap:9px;align-items:center}.pulse{width:11px;height:11px;display:inline-block;border-radius:50%;background:#a2b3cf;box-shadow:0 0 0 4px #ffffff22}.pulse.active{background:#22e8a9;box-shadow:0 0 0 5px #22e8a933;animation:pulse 1.3s infinite}.pulse.speaking{background:#4cc6ff;box-shadow:0 0 0 5px #4cc6ff44;animation:pulse .7s infinite}@keyframes pulse{50%{transform:scale(1.25)}}.content{padding:18px 18px 32px}h1{font-size:25px;letter-spacing:-.04em;line-height:1.37;margin:0 0 10px;font-weight:900}.sub{font-size:14px;line-height:1.7;color:#61738e;margin:0 0 14px}.status{background:#eff5ff;border:1px solid #d7e5ff;color:#284a82;border-radius:13px;padding:11px 13px;font-size:13px;line-height:1.5;margin-bottom:14px}.status.err{background:#fff1ef;color:#b0302a;border-color:#ffd7d2}.setup label{display:block;font-size:13px;font-weight:800;margin:0 0 6px}.setup label small{color:#7486a1;font-size:11px;font-weight:400}.setup input{width:100%;border:1px solid #c9d7ee;border-radius:12px;padding:14px 13px;font-size:16px;margin:0 0 13px;outline-color:#4a70dc}.start{width:100%;border:0;border-radius:16px;color:white;background:linear-gradient(100deg,#224af4,#9343e3);padding:19px 12px;font-weight:900;font-size:18px;box-shadow:0 8px 16px #414ed842}.start:disabled{opacity:.45;box-shadow:none}.micIcon{margin-right:3px}.hint{font-size:12px;line-height:1.55;text-align:center;color:#70829e}.chatbox{border:1px solid #d9e3f1;border-radius:14px;margin-top:20px;overflow:hidden}.chathead{display:flex;align-items:center;justify-content:space-between;padding:13px;border-bottom:1px solid #e5ecf5;font-size:14px;background:#f6f9ff}.chathead span{color:#697a90;font-size:12px;font-variant-numeric:tabular-nums}.chatlog{height:195px;overflow:auto;background:#f9fbff;padding:12px}.empty{text-align:center;font-size:13px;color:#8a9ab1;margin:48px 0}.message{margin:8px 0;display:flex;flex-direction:column;gap:3px;align-items:flex-start}.message.mine{align-items:flex-end}.message small{color:#71839f;font-size:11px}.message div{background:#e5efff;border-radius:12px 12px 12px 3px;padding:9px 11px;font-size:14px;line-height:1.5;max-width:91%;word-break:break-word}.message.mine div{background:#e5fff3;border-radius:12px 12px 3px 12px}.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}.control,.end{border:1px solid #cbdcf0;background:white;border-radius:10px;min-height:43px;padding:9px 7px;font-size:13px;font-weight:750;color:#26446b}.end{background:#fff2f2;border-color:#f6cccc;color:#a32a36}.notice{margin-top:18px;font-size:11px;line-height:1.7;color:#8998ac}@media(min-height:790px){.portrait{height:340px}}@media(max-width:360px){.portrait{height:250px}h1{font-size:22px}.wordmark{font-size:19px}.trial{font-size:10px}}
+
+.lessonCard{background:#f6f9ff;border:1px solid #d7e5fa;border-radius:16px;padding:13px;margin:0 0 13px}.lessonTop{display:flex;justify-content:space-between;gap:8px;align-items:center;font-size:12px;color:#486388}.lessonTop strong{font-size:11px;color:#3157bb;white-space:nowrap}.lessonTitle{font-size:18px;font-weight:850;margin:8px 0 3px;color:#1d3560}.lessonTarget{font-size:13px;line-height:1.45;color:#597396}.lessonCard details{border-top:1px solid #dfe8f8;margin-top:10px;padding-top:8px}.lessonCard summary{cursor:pointer;color:#375cac;font-size:12px;font-weight:750}.pickers{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.pickers label{font-size:11px;color:#587095}.pickers select{display:block;width:100%;background:white;border:1px solid #c9d8ec;border-radius:9px;min-height:42px;margin-top:5px;padding:7px 5px;color:#253c64;font-size:13px}.portrait{height:205px}@media(min-height:790px){.portrait{height:245px}}@media(max-width:360px){.portrait{height:185px}}
+
+/* Beginner Mission Game v2 */
+.missionBoard{margin:12px 0 5px;padding:12px;background:white;border:2px solid #d8e8fb;border-radius:17px;text-align:center;box-shadow:0 4px 13px #23436a0e}
+.missionMeta{display:flex;justify-content:space-between;color:#23569b;font-size:13px}
+.missionVisual{font-size:78px;line-height:1.2;margin:8px auto 2px;min-height:90px}
+.missionScene{font-size:14px;font-weight:700;color:#526588}
+.missionQuestion{margin:8px 0 12px;font-size:22px;font-weight:850;color:#173f7b;letter-spacing:.2px}
+.missionActions{display:flex;justify-content:center}
+.missionActions button{min-height:43px;border:0;border-radius:12px;padding:8px 20px;background:#1e5aca;color:white;font-weight:800;font-size:14px}
+.missionActions button:disabled{opacity:.43}
+@media(max-width:360px){.missionVisual{font-size:65px;min-height:72px}.missionQuestion{font-size:18px}}
+
+/* Real-photo mission cards: compact enough that the spoken question stays visible on phones. */
+.portrait{height:94px!important}.portrait img{object-position:center 25%}.content{padding-top:12px}
+.missionBoard{padding:11px;scroll-margin-top:8px}
+.missionVisual{position:relative;display:block;width:100%;height:205px;min-height:0;margin:8px auto 3px;background:#ecf4fb;border-radius:15px;overflow:hidden;font-size:14px;line-height:normal}
+.missionVisual img{height:100%;width:100%;object-fit:cover;display:block;filter:none}
+.missionVisual img:not([src]),.missionVisual img[hidden]{display:none}
+.missionVisual span{position:absolute;inset:0;display:grid;place-items:center;font-size:16px;color:#5f7187}
+.missionVisual span[hidden]{display:none}
+.missionVisual small{position:absolute;right:6px;bottom:6px;padding:4px 8px;border-radius:99px;background:#0008;color:white;font-size:10px;font-weight:550}
+.missionQuestion{font-size:21px;margin:6px 0 9px}
+.missionResult{font-size:13px;font-weight:750;min-height:24px;margin:6px 0;color:#236ab2}
+.missionResult.correct{color:#137e48}.missionResult.wrong{color:#b43630}
+#nextMission{width:100%}.sessionNote{font-size:12px;color:#506b93;margin:6px 0}
+@media(max-width:360px){.missionVisual{height:170px}.missionQuestion{font-size:19px}}
+
+/* v4: remove the large decorative English-tutor portrait.
+   Keep the live microphone/connection indicator accessible and compact. */
+.tutorStatus{display:flex;align-items:center;gap:10px;min-height:38px;
+  padding:8px 18px;background:#f6f9ff;border-bottom:1px solid #e0e9f7;
+  color:#395476;font-size:12px;font-weight:750}
+.tutorStatus .pulse{flex-shrink:0}
+@media(max-width:360px){.tutorStatus{min-height:34px;padding:7px 15px}}
+
+/* MOMO compact lesson-first mobile UI v7 — remove redundant instructional paragraphs rather than just shrinking. */
+.layout-v7 .content{padding:10px 12px 145px}
+.layout-v7 header{height:56px;padding:0 14px}
+.layout-v7 .tutorStatus{display:flex;align-items:center;gap:9px;min-height:34px;padding:7px 14px;background:#f5f8ff;border-bottom:1px solid #e1e9f7;font-size:12px;font-weight:700;color:#32547d}
+.layout-v7 .tutorStatus #status{display:block;flex:1;padding:0;margin:0;border:0;border-radius:0;background:none;color:#32547d;font-size:12px;font-weight:650;line-height:1.35}
+.layout-v7 .tutorStatus #status.err{color:#b32928}
+.layout-v7 .visuallyHidden{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.layout-v7 .lessonTop{padding:2px 2px 8px;color:#496383;font-size:12px}
+.layout-v7 .lessonTop strong{color:#4c63a0;font-size:11px}
+.layout-v7 .start{display:block;margin:0 0 10px;border-radius:13px;font-size:17px;padding:13px 10px;box-shadow:0 4px 12px #414ed835}
+.is-playing .layout-v7 #start{display:none!important}
+.layout-v7 .missionBoard{margin:0 0 10px;padding:10px 10px 9px;border:1px solid #d6e4f6;border-radius:15px;box-shadow:none;scroll-margin-top:5px}
+.layout-v7 .missionMeta{font-size:12px;color:#506da0}
+.layout-v7 .missionQuestion{font-size:clamp(21px,6.5vw,28px);font-weight:900;line-height:1.25;letter-spacing:0;text-align:left;margin:9px 0 8px;color:#153c7d}
+.layout-v7 .missionVisual{height:clamp(178px,49vw,215px);margin:0 auto 4px;border-radius:12px}
+.layout-v7 .missionScene{font-size:12px;color:#576f91}
+.layout-v7 .missionResult{margin:6px 0;min-height:18px;font-size:13px}
+.layout-v7 .missionResult:empty{min-height:0;margin:0}
+.layout-v7 .missionActions{margin-top:6px}
+.layout-v7 .missionActions #nextMission{min-height:40px;font-size:14px}
+.layout-v7 .missionActions #nextMission:disabled{display:none}
+.layout-v7 .chatbox{margin:0 0 8px;border-radius:12px;overflow:visible}
+.layout-v7 .chathead{padding:10px 11px;font-size:13px;border-radius:12px 12px 0 0}
+.layout-v7 .chatHistory{padding:7px 11px 9px}
+.layout-v7 .chatHistory summary{font-size:12px;font-weight:700;color:#49658b;cursor:pointer}
+.layout-v7 .chatlog{height:145px;margin-top:8px;border-radius:9px}
+.layout-v7 .sessionNote{margin:5px 11px 9px;font-size:11px;color:#7184a0}
+.layout-v7 .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;padding:9px}
+.layout-v7 .actions #mute{background:#e8f1ff;color:#16449a;border-color:#c5dcff;font-size:14px}
+.layout-v7 .actions #end{font-size:12px}
+.is-playing .layout-v7 .actions{position:fixed;z-index:30;bottom:0;left:50%;transform:translateX(-50%);width:min(520px,100%);border-radius:14px 14px 0 0;background:#fff;box-shadow:0 -5px 22px #203f7240;border-top:2px solid #d9e6f6;padding:9px 12px calc(10px + env(safe-area-inset-bottom,0px))}
+.layout-v7 .actions .control,.layout-v7 .actions .end{min-height:44px}
+.layout-v7 .lessonPicker{margin:10px 2px;border-top:1px solid #dfe8f6;padding:12px 4px 2px;font-size:12px}
+.layout-v7 .lessonPicker summary{color:#49658b;font-weight:720;cursor:pointer}
+.layout-v7 .lessonPicker .lessonTitle{font-size:14px;margin-top:10px}
+.layout-v7 .lessonPicker .lessonTarget{font-size:12px}
+.layout-v7 .lessonPicker .pickers{padding-bottom:10px}
+.layout-v7 .notice{margin-top:13px;font-size:10px;line-height:1.55;color:#91a0b4}
+@media(max-width:360px){.layout-v7 .missionVisual{height:182px}.layout-v7 .wordmark{font-size:19px}.layout-v7 .trial{font-size:9px}}
+
+/* Design-only audit patch: preserve lesson behavior and existing visual identity */
+.layout-v7 .content{padding:12px 14px 24px;min-width:0}
+.layout-v7 .lessonTop{flex-wrap:wrap;row-gap:3px}
+.layout-v7 .missionBoard,.layout-v7 .missionQuestion,.layout-v7 .missionMeta{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.layout-v7 .missionVisual{height:clamp(185px,52vw,260px);max-width:100%;}
+.layout-v7 .missionVisual img{object-fit:contain;background:#ecf4fb}
+.layout-v7 .chatbox{border:0;background:transparent;box-shadow:none;overflow:visible}
+.layout-v7 .chathead{border:0;border-radius:10px;padding:7px 10px}
+.layout-v7 .actions{padding:8px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.layout-v7 .actions button{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.layout-v7 .chatHistory,.layout-v7 .chatlog{display:none!important}
+.layout-v7 .pickers{grid-template-columns:repeat(2,minmax(0,1fr))}
+.layout-v7 .pickers select{min-width:0;max-width:100%}
+@media(max-width:390px){.layout-v7 header{padding:0 10px}.layout-v7 .trial{white-space:normal;text-align:right}.layout-v7 .missionVisual{height:clamp(170px,50vw,210px)}.layout-v7 .content{padding-inline:10px}}
+@media(max-height:680px){.layout-v7 .missionVisual{height:clamp(155px,40vh,205px)}}
+
+.lesson-tutor-photo{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px}.is-playing .lesson-tutor-photo{display:none}
+
+video.lesson-tutor-photo{width:min(100%,320px);margin-inline:auto}
