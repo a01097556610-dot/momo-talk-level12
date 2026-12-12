@@ -120,7 +120,7 @@ function render(at,autoplay=true){
  const hint=prompts[n]||(n===9?'사진에 나온 신체 부위를 영어로 말해 보세요.':q.ko);
  $('help').hidden=!hint;text('help',hint||'');
  $('kind').hidden=n<=10;
- text('kind',n===27?(q.korean?'한국어로 통역':'영어로 통역'):q.read?'안내 뒤의 문장만 따라 읽기':n>=23&&n<=24&&index===4?'1분 발표':n<=12?q.label:'영어로 답하기');
+ text('kind',n===27?(q.korean?'한국어로 통역':'영어로 통역'):q.read?'안내 뒤의 문장만 따라 읽기':n>=23&&n<=24&&index===4?'1분 발표 · 55단어 이상':n<=12?q.label:'영어로 답하기');
  controls('idle');window.scrollTo(0,0);
  if(autoplay)ask();
  else status(entries[index]?.ok?'정답이 기록됐어요.':'질문을 듣고 말하기를 눌러 주세요.');
@@ -263,7 +263,7 @@ function finish(){
  const next=pass&&n<27;
  $('advance').hidden=!next;text('advance',(n+1)+'단계 시작');
  $('again').className=next?'':'primary';
- const go=()=>{if(next)location.assign(path(n+1))};
+ const go=()=>{if(next){stop();location.assign(path(n+1))}};
  $('advance').onclick=go;
  text('resume','');
  if(pass)play([bank.fanfare],()=>{},()=>{});
@@ -312,7 +312,7 @@ function setup(){
  $('again').onclick=()=>{entries=[];render(0)};
  $('pause').onclick=()=>{stop();ready()};
  $('type').onclick=()=>{
-  const q=cur();$('answer').value='';$('answer').placeholder=q.korean?'한국어로 통역해 주세요.':'영어로 답해 주세요.';
+  const q=cur();$('answer').value='';$('prompt').lang=$('question').lang;$('answer').placeholder=q.korean?'한국어로 통역해 주세요.':'영어로 답해 주세요.';
   text('prompt',q.q);modal($('entry'));$('answer').focus();
  };
  $('form').onsubmit=e=>{e.preventDefault();let s=$('answer').value.trim();if(s){$('answer').value='';$('entry').close();mark(s,true)}};

@@ -8,7 +8,7 @@ const alias={
  sunny:'sunny',rainy:'raining rainy',snowy:'snowy snowing',cloudy:'cloudy overcast',windy:'windy',
  eyes:'eyes eye',ears:'ear ears',shoulders:'shoulders shoulder',arms:'arm arms',hands:'hand hands',legs:'leg legs',feet:'feet foot',
  chicken:'chicken rooster hen',dog:'dog puppy',cat:'cat kitten',rabbit:'rabbit bunny'};
-const food='rice meat bread chicken pork beef vegetables salad pasta pizza noodles eggs fruits sandwiches sandwiches sandwich soup fruit sushi ramen cakes cake tofu toast cereal bananas apples fish dumplings curry burgers chocolate kimchi cheese pancakes yogurt spaghetti tacos eggs hamburger steak seafood bibimbap';
+const food='rice meat bread chicken pork beef vegetables salad pasta pizza noodles eggs fruits sandwiches sandwich soup fruit sushi ramen cakes cake tofu toast cereal bananas apples fish dumplings curry burgers chocolate kimchi cheese pancakes yogurt spaghetti tacos eggs hamburger steak seafood bibimbap';
 const sport='run walk go swim read books paint exercise hike music cook draw watch dance shop play games football soccer basketball movies guitar piano cycling tennis friends family bike relax work sleep tv garden clean bake bread camp ride hiking shopping traveling sing study';
 const trial={
 8:[
@@ -72,7 +72,7 @@ const translation=[
 ];
 function closed(n,q,t){
  const key=q.key;
- if(n===1)return key==='yes'?/^(yes|yeah|yep|yes it is|yes its)$/.test(t):/^(no|nope|no it is not|no it isnt|no its not)$/.test(t);
+ if(n===1)return key==='yes'?/^(yes|yeah|yep|yes it is)$/.test(t):/^(no|nope|no it is not|no it isnt|no its not)$/.test(t);
  if(n===2)return key.startsWith('yes')?/^yes it is$/.test(t):/^no (it isnt|it is not|its not|it isn t)$/.test(t);
  if(n===4){
   const num=parseInt(q.label);
@@ -93,8 +93,10 @@ export function grade(stage,index,raw,entries=[]){
  if(t===prompt || (prompt.length>22&&t.includes(prompt)))return retry('질문을 반복하지 말고 직접 답해 주세요.','echo');
  if(q.read)return t.replace('9 oclock','nine oclock')===normalize(q.read)?pass:retry('안내 문구를 빼고 제시된 문장만 그대로 읽어 주세요.');
  if(n<=7||n===9)return closed(n,q,t)?pass:retry(n===2?'사진을 보고 세 단어로 다시 대답해 보세요.':'사진이나 그림을 보고 다시 말해 보세요.');
- if(n>=13&&entries.some((entry,i)=>i!==index&&entry?.ok&&entry.text===t))return retry('다른 문항과 같은 답입니다. 이번 질문에 맞게 다시 답해 주세요.','duplicate');
+ if(n>=10&&entries.some((entry,i)=>i!==index&&entry?.ok&&entry.text===t))return retry('다른 문항과 같은 답입니다. 이번 질문에 맞게 다시 답해 주세요.','duplicate');
  if(n===27){
+  if(q.korean&&!/(다|요|죠|합니다|됩니다|해|지|음|자|니다|습니다|돼|야|어|라)$/.test(t))return review;
+  if(!q.korean&&!/\b(we|is|are|must|should|has|have|needs?|requires?|calls?|expands?|promotes?|increases?|can|will|balances?|demands?|expanding|increasing|strengthening)\b/.test(t))return review;
   if(q.korean?!/[가-힣]/.test(t):/[가-힣]/.test(t))return retry(q.korean?'한국어로 통역해 주세요.':'영어로 통역해 주세요.');
   if(q.korean?/환경.{0,6}(파괴|훼손)|필요 없|하지 않|말아야|증가했/.test(t):/\b(not|never|reducing|shrinking|less|decreasing|without)\b/.test(t))return review;
   return translation[index].every(re=>re.test(t))?pass:review;
@@ -112,10 +114,11 @@ export function grade(stage,index,raw,entries=[]){
  const promptSet=new Set(prompt.split(' ').map(stem));
  const content=u.filter(x=>!filler.has(x)&&x.length>1);
  const fresh=content.filter(x=>!promptSet.has(stem(x)));
- if(n!==14&&!fresh.length||n>=17&&(content.length<3||fresh.length<(n===18?1:2)))return review;
+ if((n!==14&&!fresh.length)||(n>=17&&(content.length<3||fresh.length<(n===18?1:2))))return review;
  if(n>=13&&n<=16&&w.length>11&&content.filter(a=>concepts([a],spec.replaceAll('/',' '))).length<2)return review;
  if((n===23||n===24)&&index===4&&w.length<55)return retry('1분 발표 과제입니다. 구체적인 설명을 더해 말해 주세요.','short');
  if(!concepts(u,spec))return review;
+ if(n>=23&&n<=24&&index===4&&u.length<28)return review;
  if(n>=17&&!/\b(am|im|is|are|be|can|could|would|should|will|may|might|need|makes?|had|was|has|have|were|must|helps?|i|we|my|they|us|our|because|so|if|while|for|by|lets|but|when|with|and|until|to|than|from|of|in|which|that)\b/.test(t))return review;
  return pass;
 }
