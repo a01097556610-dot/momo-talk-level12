@@ -19,7 +19,7 @@ test('Intermediate opens the archived course without replacing the other rooms',
   for (const [,code] of menu.matchAll(/<script>([\s\S]*?)<\/script>/g)) {
     assert.ok(policy.includes('sha256-' + createHash('sha256').update(code).digest('base64')));
   }
-  assert.match(menu, /level>=1&&level<=17\?'\/move\/'/);
+  assert.match(menu, /level>=1&&level<=22\?'\/move\/'/);
   for (let level = 13; level <= 17; level++) {
     const html = await (await get('/move/?source=momo-26course&level='+level+'&course=intermediate')).text();
     assert.match(html, /패턴영어 500/);
@@ -48,6 +48,6 @@ test('Intermediate opens the archived course without replacing the other rooms',
 test('Preview extends the course route only once and keeps the separate room', () => {
   const transform = fileURLToPath(new URL('../starter-quiz/restore-menu.mjs',import.meta.url));
   const before = 'const e=new URL(level>=1&&level<=12?"https://momo-stt-gpt-lab.onrender.com/move/":"https://momo-private-voice-test-261112.onrender.com/move/");\n<a href="/free-talk/">프리토킹방</a>';
-  const after = before.replace('level<=12?', 'level<=17?');
+  const after = before.replace('level<=12?', 'level<=22?');
   for (const input of [before,after]) assert.equal(execFileSync(process.execPath,[transform],{input,encoding:'utf8'}),after);
 });

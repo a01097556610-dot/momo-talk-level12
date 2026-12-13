@@ -1,4 +1,5 @@
 /** MOMO TALK Mission Game v3 10-minute Korean-guided beginner course, 3 stages x 4 weeks x 5 days. Node 22+. */
+import { isAdvanced, lessonsFor, tutorInstructions } from '../advanced/course.mjs';
 import { readFileSync } from 'node:fs';
 import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
@@ -7,7 +8,14 @@ import { gunzipSync } from 'node:zlib';
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
 const readFile = name => readFileSync(new URL(name, import.meta.url));
 const ASSETS = JSON.parse(readFile('./media.json'));
+const advancedFiles = new Map([
+  ['/advanced/style.css','text/css; charset=utf-8'],
+  ['/advanced/turns.js','text/javascript; charset=utf-8'],
+  ['/advanced/app.js','text/javascript; charset=utf-8']
+]);
 const pages = new Map([
+  ['./advanced.html', readFile('../advanced/index.html')],
+  ...Array.from(advancedFiles.keys(), path => ['.'+path, readFile('..'+path)]),
   ['./intermediate/index.html', readFile('./intermediate/index.html')],
   ['./intermediate/course.js', readFile('./intermediate/course.js')],
   ['./intermediate/style.css', readFile('./intermediate/style.css')],
@@ -75,7 +83,7 @@ res.writeHead(200,{
 'X-Frame-Options':'DENY',
 'Referrer-Policy':'no-referrer',
 'Permissions-Policy':'microphone=(self)',
-'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-ePKsCrJ7AtVpSF4WZJ2IWDQC8yglasKy/XedpUhxyI4=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-oanaW6i9lUiX6MtEHQkcRp9jfThiLW2HK+oaxydwKS4='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
+'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-3u5l0oZ8I9Ot/xk2E+6nAqZi0dmM9dKJ5N073bvhC/Y=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-oanaW6i9lUiX6MtEHQkcRp9jfThiLW2HK+oaxydwKS4='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
 });
 res.end(content);
 }
@@ -94,6 +102,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  }
  if(Object.hasOwn(ELEMENTARY,level)) return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
  if (/^1[3-7]$/.test(level)) return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
+ if(isAdvanced(Number(level)))return serve(res,'./advanced.html','text/html; charset=utf-8');
  return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
 }
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
@@ -105,6 +114,12 @@ if(req.method==='GET' && path==='/api/elementary'){
 }
 if(req.method==='GET' && path==='/elementary.js') return serve(res,'./elementary.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/elementary.css') return serve(res,'./elementary.css','text/css; charset=utf-8');
+if(req.method==='GET' && advancedFiles.has(path))return serve(res,'.'+path,advancedFiles.get(path));
+if(req.method==='GET' && path==='/advanced/course') {
+ const level=Number(new URL(req.url,'http://local').searchParams.get('level'));
+ if(!isAdvanced(level))return json(res,400,{error:'고급 단계만 선택하세요.'});
+ return json(res,200,lessonsFor(level));
+}
 if(req.method==='GET' && path==='/starter-one.js') return serve(res,'./starter-one.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-one.css') return serve(res,'./starter-one.css','text/css; charset=utf-8');
 if(req.method==='GET' && /^\/starter-original-photos\/\d{3}\.webp$/.test(path) && Object.hasOwn(ASSETS,'.'+path)) return await serve(res,'.'+path,'image/webp');
@@ -141,9 +156,9 @@ let body;
 try { body = await readJSON(req); } catch { return json(res,400,{error:'입력을 다시 확인해 주세요.'}); }
 const course=Number(body?.course),day=Number(body?.day);
 const elementary=Object.hasOwn(ELEMENTARY,course);
-if(!Number.isInteger(course)||course<1||(course>3&&!elementary)||!Number.isInteger(day)||day<1||day>20) return json(res,400,{error:'수업 단계와 회차를 확인해 주세요.'});
-const today=elementary?null:CURRICULUM[String(course)][day-1];
-const lessonInstructions=course===1||elementary ?
+if(!Number.isInteger(course)||course<1||(course>3&&!elementary&&!isAdvanced(course))||!Number.isInteger(day)||day<1||day>20) return json(res,400,{error:'수업 단계와 회차를 확인해 주세요.'});
+const today=elementary||isAdvanced(course)?null:CURRICULUM[String(course)][day-1];
+const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : course===1||elementary ?
  "You are Cedar, 모모's friendly Korean-speaking English tutor. Use a bright, lively, clear voice. Follow each turn's exact script once, then stop. Use Korean for feedback and guidance. Read only the supplied English question or answer in English. Do not start a free conversation, greet, grade, or add any words. The lesson controls all turns." :
  TUTOR_PROMPT+`\nSTAGE ${course}, DAY ${day}, GAME ${today.gameType}. CARDS with grounded facts and exact acceptable answers: ${JSON.stringify(today.missions)}. Start only CARD 1; later cards are presented automatically after a correct answer and the praise audio finishes. Never confuse CURRENT CARD with other cards. Speak all explanations, directions, and encouragement in Korean only. Use English only when reading the exact requested lesson question or practice phrase. `;
 const payload={
