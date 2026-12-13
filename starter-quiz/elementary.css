@@ -1,0 +1,21 @@
+.elementary .missionVisual{display:grid;place-items:center;isolation:isolate;background:#edf5ff;height:clamp(162px,34svh,310px)}
+.elementary #missionIcon{position:static;display:block;font:clamp(96px,min(32vw,19svh),158px)/1.2 "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif}
+.elementary .missionScene{margin:8px 0 2px;font-size:16px;color:#355783}
+.elementary .missionQuestion{font-size:clamp(21px,5.9vw,26px);text-wrap:balance;margin:12px 0}
+.elementary .lessonHome{display:inline-block;margin:4px 6px;padding:6px 0;font-size:13px;font-weight:700;color:#375385;text-decoration:none}
+.is-playing .elementary .lessonHome{display:none}
+.is-playing .elementary .missionVisual{height:clamp(110px,calc(100svh - 460px),325px)}
+@media(max-height:700px){
+  .elementary .missionQuestion{margin:5px 0 7px}
+  .elementary .missionScene{margin:4px 0 0;font-size:14px}
+  .elementary .lessonLabel{font-size:11px}
+  .elementary #missionIcon{font-size:clamp(74px,14svh,100px)}
+}
+@media(max-height:450px) and (min-width:510px){
+  .elementary .missionBoard{grid-row:2/6}
+  .elementary #start,.elementary .lessonPicker,.elementary .lessonHome{grid-column:2}
+  .elementary .lessonPicker{margin:0;padding-top:6px}
+  .elementary .missionVisual,.is-playing .elementary .missionVisual{height:clamp(76px,calc(100svh - 255px),185px)}
+  .elementary #missionIcon{font-size:clamp(58px,18svh,95px)}
+  .elementary .missionQuestion{font-size:19px}
+}

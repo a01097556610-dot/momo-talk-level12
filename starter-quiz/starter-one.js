@@ -1,7 +1,9 @@
 'use strict';
-// Only /move/?level=1 loads this controller. Keep progress compatible with the other courses.
+// The existing Starter 1 voice loop also runs the archived Elementary 5–12 lessons.
 const $ = id => document.getElementById(id);
-const STORE = 'momo_beginner_4week_progress_v1';
+const level = Number(document.querySelector('main').dataset.elementary || 1);
+const elementary = level > 1 ? window.momoElementary : null;
+const STORE = level===1 ? 'momo_beginner_4week_progress_v1' : 'momo_elementary_progress_v1_'+level;
 const LIMIT = 600000;
 const audio = $('remoteAudio');
 const lines = [
@@ -72,7 +74,7 @@ function shuffled(cards) {
 function replenish() {
   // Use the current week's material. Avoid a matching scene across the loop boundary.
   const week=days[day-1].week;
-  const pool=days.filter(d=>d.week===week).flatMap(d=>d.missions);
+  const pool=elementary ? days[day-1].missions : days.filter(d=>d.week===week).flatMap(d=>d.missions);
   const last=queue.at(-1).scene;
   const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
   const batch=fresh.length?fresh:shuffled(pool);
@@ -90,6 +92,7 @@ function photoURL(m) {
 }
 function render() {
   const m=current(), count=saved().filter(n=>n<=20).length;
+  if(elementary)return elementary.render(days[day-1],m,index,count,level);
   $('lessonLabel').textContent='왕초보 1단계 · '+day+'회 · '+days[day-1].title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=days[day-1].title;
@@ -115,7 +118,7 @@ function selectDay(n) {
   $('start').textContent='🎤 10분 수업 시작';
   $('lessonPicker').open=false;
   feedback();render();displayTime();controls();
-  status('질문을 듣고 Yes 또는 No로 대답하세요.');
+  status(elementary?'질문을 듣고 자신에게 맞는 답을 영어로 말하세요.':'질문을 듣고 Yes 또는 No로 대답하세요.');
 }
 function finish() {
   const passed=solved>0;
@@ -136,10 +139,14 @@ function finish() {
   }
   const following=days.find(d=>d.day>completed&&!done.includes(d.day)) || days.find(d=>!done.includes(d.day));
   if(!following) {
-    location.assign('/move/?level=2');return;
+    if(elementary && level===12){
+      selectDay(1);history.replaceState(null,'','/move/?level=12&day=1');
+      status('초급 12단계 20회를 모두 마쳤어요! 원하는 회차를 복습할 수 있어요.','active');
+    }else location.assign('/move/?level='+(level+1));
+    return;
   }
   selectDay(following.day);
-  history.replaceState(null,'','/move/?level=1&day='+day);
+  history.replaceState(null,'','/move/?level='+level+'&day='+day);
   status(completed+'회 완료! 다음은 '+day+'회 '+days[day-1].title+'입니다.','active');
 }
 function tick() {
@@ -166,6 +173,7 @@ function interrupt(s,reason) {
   disconnect(true);status(reason+' 이어하기를 눌러 주세요.','error');
 }
 function judge(text,m) {
+  if(elementary)return elementary.judge(text,m);
   // Require a complete answer, never a prefix such as “no” in “no idea”.
   const clean=x=>String(x||'').normalize('NFKC').toLowerCase()
     .replace(/[’‘]/g,"'").replace(/[^a-z가-힣' ]/g,' ').replace(/\s+/g,' ').trim();
@@ -269,6 +277,10 @@ function review() {
 }
 function explain(repeat=false) {
   const m=current();
+  if(elementary){
+    requestVoice('hint','자신에게 맞는 대답을 골라 보세요. '+m.answers.join(' ')+' '+m.question);
+    return;
+  }
   const line=repeat?'사진을 다시 볼까요? ':wrong===1?'괜찮아요. ':'한 번 더 해 볼까요? ';
   requestVoice('hint',line+m.hint+' '+m.question);
 }
@@ -286,6 +298,7 @@ function answer(text) {
   clearTimeout(session.answerTimeout);
   const ok=judge(text,current());
   if(ok===null){repeatUnclear(text);return;}
+  if(elementary&&!ok){explain();return;}
   misses=0;
   if(reviews){
     if(ok && --reviews===0){wrong=0;ask();return;}
@@ -398,7 +411,7 @@ async function start() {
   if(!paused)selectDay(day);
   const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
   phase='connecting';controls();
-  $('lessonTutorVideo').pause();$('lessonPicker').open=false;
+  $('lessonTutorVideo')?.pause();$('lessonPicker').open=false;
   window.scrollTo(0,0);
   status('마이크와 시다 선생님을 연결하고 있어요.');
   try{
@@ -415,7 +428,7 @@ async function start() {
     mic.onended=()=>interrupt(s,'마이크 연결이 끊겼어요.');
     s.connectTimeout=setTimeout(()=>interrupt(s,'연결 시간이 초과됐어요.'),30000);
     const signal=s.abort.signal;
-    const r=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:1,day})});
+    const r=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:level,day})});
     if(!valid(s))return;
     if(!r.ok)throw failure('선생님과 연결하지 못했어요. 잠시 뒤 다시 시작해 주세요.');
     const data=await r.json();if(!valid(s))return;
@@ -481,14 +494,18 @@ $('sound').onclick=async()=>{
 $('nextMission').onclick=()=>{if(phase==='manual')advance();};
 $('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
 $('day').onchange=()=>{
-  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level=1&day='+day);}
+  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);}
 };
 window.addEventListener('pagehide',()=>{if(session)disconnect(true);});
 async function boot(){
   try{
-    const [r,info]=await Promise.all(['/api/curriculum','/api/status'].map(url=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(16000)})));
+    if(level!==1&&!elementary)throw Error('Elementary lessons failed to load');
+    const curriculumPath=elementary?'/api/elementary?level='+level:'/api/curriculum';
+    const [r,info]=await Promise.all([curriculumPath,'/api/status'].map(url=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(16000)})));
     if(!r.ok||!info.ok)throw Error();
-    days=(await r.json())['1'];
+    const raw=await r.json();
+    days=elementary?elementary.unpack(raw):raw['1'];
+    $('course').value=String(level);
     const done=saved(),n=Number(new URLSearchParams(location.search).get('day'));
     $('day').replaceChildren(...days.map(d=>new Option(d.week+'주 '+d.weekday+'요일 · '+d.title,d.day)));
     loaded=(await info.json()).ready;
