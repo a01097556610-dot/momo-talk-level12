@@ -94,6 +94,7 @@ function checkAnswer(s){
 function chime(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;const c=new AudioCtx();if(c.state==='suspended')c.resume();const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(620,c.currentTime);osc.frequency.exponentialRampToValueAtTime(880,c.currentTime+.13);gain.gain.setValueAtTime(.045,c.currentTime);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);osc.connect(gain);gain.connect(c.destination);osc.start();osc.stop(c.currentTime+.18);setTimeout(()=>c.close(),400)}catch{}}
 function selectLesson(course,day){
  if(state.running)return;
+ if(course===1){location.replace('/move/?level=1&day='+day);return;}
  if(state.paused){state.paused=false;state.elapsedMs=0;state.activeSince=0;}chosenCourse=course;chosenDay=day;missionIndex=0;buildMissionQueue();messageResult('',null);
  const items=lessons?.[String(course)]||[];
  $('day').replaceChildren(...items.map(t=>{const op=document.createElement('option');op.value=String(t.day);op.textContent=`${t.week}주 ${t.weekday}요일 · ${t.title}`;return op}));

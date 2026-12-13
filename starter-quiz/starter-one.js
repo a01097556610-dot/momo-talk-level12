@@ -1,0 +1,499 @@
+'use strict';
+// Only /move/?level=1 loads this controller. Keep progress compatible with the other courses.
+const $ = id => document.getElementById(id);
+const STORE = 'momo_beginner_4week_progress_v1';
+const LIMIT = 600000;
+const audio = $('remoteAudio');
+const lines = [
+  '맞았어요! 잘했어요!', '정답이에요! 좋아요!', '바로 그거예요!', '네, 딱 맞았어요!',
+  '잘했어요! 정답이에요!', '맞아요! 멋져요!', '좋아요! 바로 그거예요!', '정확해요! 잘했어요!',
+  '와, 맞혔어요!', '정답이에요! 멋져요!', '그렇죠! 잘했어요!', '맞아요! 아주 좋아요!'
+];
+let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed;
+let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
+let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
+const current = () => queue[index];
+const track = () => session?.stream?.getAudioTracks()[0];
+const valid = s => !!s && s === session;
+function saved() {
+  try {
+    const list = JSON.parse(localStorage.getItem(STORE) || '{}').done;
+    return Array.isArray(list) ? [...new Set(list.filter(n => Number.isInteger(n) && n>=1 && n<=60))] : [];
+  } catch { return []; }
+}
+function status(text, mode='') {
+  $('status').textContent = text;
+  $('faceStatus').textContent = session ? '모모 AI 튜터 · 수업 중' : '모모 AI 튜터 · 연결 전';
+  $('status').classList.toggle('err', mode === 'error');
+  $('ring').className = 'pulse ' + mode;
+}
+function feedback(text='', style='') {
+  $('missionResult').className = 'missionResult ' + style;
+  $('missionResult').textContent = text;
+}
+function displayTime() {
+  const seconds = Math.floor(total()/1000);
+  const format = n => String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+  $('clock').textContent = '남은 시간 '+format(600-seconds);
+}
+function total() {
+  return Math.min(LIMIT, elapsed + (clockStart===null ? 0 : performance.now()-clockStart));
+}
+function pauseTime() {
+  elapsed=total(); clockStart=null;
+}
+function resumeTime() {
+  if (session && !session.muted && clockStart===null) clockStart=performance.now();
+}
+function clearPending() {
+  if (pending) clearTimeout(pending.timer);
+  pending=null;
+}
+function controls() {
+  const ready = phase==='listen';
+  const enabled = ready && session && !session.muted;
+  if (track()) track().enabled=!!enabled;
+  $('mute').disabled=!ready;
+  $('repeat').disabled=!ready || session.muted;
+  $('mute').textContent=session?.muted?'🎤 마이크 켜기':'🔇 마이크 끄기';
+  $('nextMission').hidden=phase!=='manual';
+  $('nextMission').disabled=phase!=='manual';
+  $('start').disabled=!!session || !loaded;
+  $('chatSection').hidden=!session;
+  $('course').disabled=$('day').disabled=!!session;
+  $('lessonPicker').hidden=!!session;
+  document.body.classList.toggle('is-playing',!!session);
+}
+function shuffled(cards) {
+  const a=cards.slice();
+  for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}
+  return a;
+}
+function replenish() {
+  // Use the current week's material. Avoid a matching scene across the loop boundary.
+  const week=days[day-1].week;
+  const pool=days.filter(d=>d.week===week).flatMap(d=>d.missions);
+  const last=queue.at(-1).scene;
+  const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
+  const batch=fresh.length?fresh:shuffled(pool);
+  let previous=last;
+  while(batch.length) {
+    let j=batch.findIndex(m=>m.scene!==previous);
+    if(j<0) break;
+    const [card]=batch.splice(j,1);
+    queue.push(card); previous=card.scene;
+  }
+  if(index>=queue.length) queue.push(...pool);
+}
+function photoURL(m) {
+  return (m.photo==='momo-tiger-card.webp'?'/':'/starter-original-photos/')+m.photo;
+}
+function render() {
+  const m=current(), count=saved().filter(n=>n<=20).length;
+  $('lessonLabel').textContent='왕초보 1단계 · '+day+'회 · '+days[day-1].title;
+  $('progressLabel').textContent=count+' / 20회 완료';
+  $('lessonTitle').textContent=days[day-1].title;
+  $('lessonTarget').textContent='Yes / No · '+(saved().includes(day)?'복습':'10분 수업');
+  $('day').value=String(day);
+  $('missionKind').textContent=index<5 ? m.type : days[day-1].week+'주차 복습';
+  $('missionCounter').textContent=index<5 ? '기본 '+(index+1)+' / 5' : '보너스 '+(index-4);
+  $('missionQuestion').textContent=m.question;
+  $('missionScene').textContent=m.scene;
+  const img=$('missionPhoto');
+  img.alt=m.scene;
+  $('missionVisual').setAttribute('aria-label',m.scene);
+  $('missionFallback').hidden=true;
+  img.hidden=false;
+  img.onerror=()=>{if(current()===m){img.hidden=true;$('missionFallback').hidden=false;$('missionFallback').textContent=m.visual+' '+m.scene;}};
+  img.src=photoURL(m);
+  if(queue[index+1]) new Image().src=photoURL(queue[index+1]);
+}
+function selectDay(n) {
+  if(session)return;
+  day=n;queue=days[day-1].missions.slice();index=0;solved=0;wrong=reviews=misses=0;
+  elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
+  $('start').textContent='🎤 10분 수업 시작';
+  $('lessonPicker').open=false;
+  feedback();render();displayTime();controls();
+  status('질문을 듣고 Yes 또는 No로 대답하세요.');
+}
+function finish() {
+  const passed=solved>0;
+  const completed=day;
+  disconnect(false);
+  if(!passed) {
+    selectDay(completed);
+    status('정답을 확인하지 못해 완료로 기록하지 않았어요. 다시 도전해 주세요.','error');
+    return;
+  }
+  const done=saved();
+  if(!done.includes(completed))done.push(completed);
+  try {
+    localStorage.setItem(STORE,JSON.stringify({done:done.sort((a,b)=>a-b)}));
+    if(!saved().includes(completed))throw Error();
+  } catch {
+    status('수업을 마쳤지만 기기에 진도를 저장하지 못했어요. 저장 설정을 확인해 주세요.','error');return;
+  }
+  const following=days.find(d=>d.day>completed&&!done.includes(d.day)) || days.find(d=>!done.includes(d.day));
+  if(!following) {
+    location.assign('/move/?level=2');return;
+  }
+  selectDay(following.day);
+  history.replaceState(null,'','/move/?level=1&day='+day);
+  status(completed+'회 완료! 다음은 '+day+'회 '+days[day-1].title+'입니다.','active');
+}
+function tick() {
+  displayTime();
+  if(session && total()>=LIMIT && phase!=='praise')finish();
+}
+function disconnect(canResume) {
+  const s=session;session=null;
+  pauseTime();clearInterval(clockTimer);clearInterval(nextTimer);clearPending();
+  clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);
+  s?.abort.abort();
+  if(s?.dc) {s.dc.onclose=s.dc.onmessage=s.dc.onopen=null;s.dc.close();}
+  if(s?.pc){s.pc.onconnectionstatechange=s.pc.ontrack=null;s.pc.close();}
+  s?.stream?.getTracks().forEach(t=>{t.onended=null;t.stop();});
+  audio.pause(); audio.srcObject=null;
+  $('sound').hidden=true;
+  paused=canResume;phase='idle';
+  $('start').textContent=paused?'🔁 남은 수업 이어하기':'🎤 10분 수업 다시 시작';
+  document.body.classList.remove('celebrating');
+  feedback();controls();displayTime();
+}
+function interrupt(s,reason) {
+  if(!valid(s))return;
+  disconnect(true);status(reason+' 이어하기를 눌러 주세요.','error');
+}
+function judge(text,m) {
+  // Require a complete answer, never a prefix such as “no” in “no idea”.
+  const clean=x=>String(x||'').normalize('NFKC').toLowerCase()
+    .replace(/[’‘]/g,"'").replace(/[^a-z가-힣' ]/g,' ').replace(/\s+/g,' ').trim();
+  const answer=clean(text);
+  const noun=clean(m.question).replace(/^is it /,'');
+  if(!answer)return null;
+  const yes=['yes','yeah','yep','yup','예스','예쓰'];
+  const no=['no','nope','노','노우'];
+  const words=answer.split(' ');
+  let phrase=answer, lead=null;
+  if(yes.includes(words[0])||no.includes(words[0])){
+    lead=yes.includes(words[0]);phrase=words.slice(1).join(' ');
+    if(!phrase||words.every(w=>(lead?yes:no).includes(w)))return lead===m.correct;
+  }
+  const positive=['it is',"it's"].some(x=>phrase===x||phrase===x+' '+noun);
+  const negative=["it isn't",'it is not',"it's not",'it isnt'].some(x=>phrase===x||phrase===x+' '+noun);
+  if((!positive&&!negative)||(lead!==null&&lead!==positive))return null;
+  return positive===m.correct;
+}
+function celebrate() {
+  const panel=$('missionBoard');
+  const colors=['#2f63ec','#e76348','#0eaa88','#f6be32','#8454df'];
+  if(!matchMedia('(prefers-reduced-motion: reduce)').matches && panel.animate){
+    for(let i=0;i<34;i++){
+      const flake=document.createElement('i');
+      flake.className='spark';flake.setAttribute('aria-hidden','true');panel.append(flake);
+      const dx=(i%2?1:-1)*(15+Math.random()*145),dy=25+Math.random()*110;
+      const animation=flake.animate([
+        {transform:'translate(0,0)',background:colors[i%5],opacity:1},
+        {transform:'translate('+dx+'px,-'+dy+'px) rotate(170deg)',opacity:1,offset:0.5},
+        {transform:'translate('+dx*1.4+'px,85px) rotate(420deg)',background:colors[i%5],opacity:0}
+      ],{duration:720+Math.random()*320,easing:'ease-out'});
+      animation.onfinish=()=>flake.remove();
+    }
+  }
+  const c=audioContext;
+  if(!c)return;
+  try{
+    [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
+      const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.085;
+      o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);
+      g.gain.exponentialRampToValueAtTime(.075,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
+      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.26);
+    });
+  } catch {}
+}
+function listen() {
+  phase='listen';controls();
+  if(!session.muted)resumeTime();
+  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
+}
+function requestVoice(kind,script,retry=0) {
+  const s=session;
+  if(!valid(s)||s.dc?.readyState!=='open')return interrupt(s,'음성 연결이 끊겼어요.');
+  if(pending)return;
+  if(s.blocked){waitForSound(s,{kind,script,retry});return;}
+  phase=kind;controls();
+  const key='starter-'+(++turnSeq);
+  const speech=pending={key,id:null,kind,script,done:false,played:false,retry};
+  status(kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':'시다 선생님이 말하고 있어요.','speaking');
+  const instructions='다음 따옴표 안의 내용만 그대로 한 번 밝고 또렷하게 읽으세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사까지 자연스럽게 읽고 멈추세요. “'+script+'”';
+  speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},12000);
+  try{
+    s.dc.send(JSON.stringify({type:'response.create',response:{
+      conversation:'none',input:[],metadata:{turn:key},output_modalities:['audio'],instructions
+    }}));
+  } catch { interrupt(s,'음성 요청이 끊겼어요.'); }
+}
+function voiceFailed(turn) {
+  if(!session||pending!==turn)return;
+  clearPending();pauseTime();
+  if(turn.id)session.finished.add(turn.id);
+  if(session.dc.readyState==='open'){
+    if(!turn.done&&turn.id)session.dc.send(JSON.stringify({type:'response.cancel',response_id:turn.id}));
+    if(!turn.played)session.dc.send(JSON.stringify({type:'output_audio_buffer.clear'}));
+  }
+  if(turn.retry<1) {
+    const s=session;
+    status('재생이 끊겼어요. 한 번 더 들려드릴게요.','error');
+    clearTimeout(s.retryTimer);
+    s.retryTimer=setTimeout(()=>{if(valid(s))requestVoice(turn.kind,turn.script,turn.retry+1);},600);
+  } else if(turn.kind==='praise'){
+    phase='manual';controls();
+    status('칭찬을 재생하지 못했어요. 다음 미션을 눌러 주세요.','error');
+  } else {
+    interrupt(session,'음성 재생이 멈춰 시간을 일시 정지했어요.');
+  }
+}
+function speechFinished(turn) {
+  if(!turn.done || !turn.played || pending!==turn)return;
+  session.finished.add(turn.id); clearPending();
+  if(turn.kind==='praise'){countdown();return;}
+  listen();
+}
+function ask() {
+  feedback();requestVoice('question',current().question);
+}
+function review() {
+  feedback('복습 '+(4-reviews)+' / 3  ·  '+current().expected);
+  requestVoice('review','따라 말해 보세요. '+current().expected);
+}
+function explain(repeat=false) {
+  const m=current();
+  const line=repeat?'사진을 다시 볼까요? ':wrong===1?'괜찮아요. ':'한 번 더 해 볼까요? ';
+  requestVoice('hint',line+m.hint+' '+m.question);
+}
+function repeatUnclear(text='') {
+  // A recognition failure never advances the wrong-answer or review counters.
+  ++misses;
+  if(misses%3===0 || /no idea|don[’']?t know|모르겠/i.test(text)) {
+    if(reviews)review();else explain(true);
+  } else if(text) {
+    requestVoice('unclear','한 가지 답만 짧게 말해 주세요. '+current().question);
+  } else requestVoice('unclear','잘 못 들었어요. 다시 한 번 말해 주세요.');
+}
+function answer(text) {
+  if(!session||phase!=='listen'||session.muted||earned)return;
+  clearTimeout(session.answerTimeout);
+  const ok=judge(text,current());
+  if(ok===null){repeatUnclear(text);return;}
+  misses=0;
+  if(reviews){
+    if(ok && --reviews===0){wrong=0;ask();return;}
+    if(!ok && ++wrong>=3){
+      // Return to the question instead of trapping the learner in a repetition loop.
+      wrong=reviews=0;explain(true);return;
+    }
+    review();return;
+  }
+  if(!ok){
+    if(++wrong>=3){reviews=3;wrong=0;review();}
+    else explain();
+    return;
+  }
+  earned=true;solved++;phase='praise';controls();
+  celebrate();feedback('정답이에요!','correct');
+  requestVoice('praise',lines[praiseIndex++%lines.length]);
+}
+function countdown() {
+  phase='countdown';controls();resumeTime();
+  const deadline=performance.now()+5000;
+  status('잠시 후 다음 문제가 시작됩니다.');
+  const update=()=>{
+    if(!session||phase!=='countdown')return;
+    const left=Math.ceil((deadline-performance.now())/1000);
+    if(left<=0){advance();return;}
+    feedback('다음 문제까지 '+left+'초','correct');
+  };
+  clearInterval(nextTimer);update();nextTimer=setInterval(update,100);
+}
+function advance() {
+  if(!session || !earned || !['manual','countdown'].includes(phase))return;
+  clearInterval(nextTimer);
+  earned=false;wrong=reviews=misses=0;
+  index++;
+  if(index>=queue.length)replenish();
+  render();ask();
+}
+function receive(s,e) {
+  if(!valid(s))return;
+  const turn=pending;
+  if(e.type==='input_audio_buffer.speech_started' && e.item_id) {
+    if(phase!=='listen'||s.muted)handled.add(e.item_id);
+    else s.items.set(e.item_id,turnSeq);
+  }
+  if(e.type==='input_audio_buffer.speech_started'&&phase==='listen'&&!s.muted) {
+    status('듣고 있어요.','active');return;
+  }
+  if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted){
+    if(e.item_id&&handled.has(e.item_id))return;
+    status('답변을 확인하고 있어요.');
+    clearTimeout(s.answerTimeout);
+    s.answerTimeout=setTimeout(()=>{
+      if(e.item_id)handled.add(e.item_id);
+      if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();
+    },8000);
+    return;
+  }
+  if(e.type==='conversation.item.input_audio_transcription.completed'||e.type==='conversation.item.input_audio_transcription.failed'){
+    const id=e.item_id||e.event_id;
+    if(id && handled.has(id))return;
+    if(id)handled.add(id);
+    if(s.items.has(id)&&s.items.get(id)!==turnSeq)return;
+    answer(e.type.endsWith('.completed')?e.transcript:'');return;
+  }
+  if(e.type==='error'){
+    if(/cancel|buffer_clear/.test(e.error?.code||''))return;
+    if(turn)voiceFailed(turn);else if(phase==='listen')interrupt(s,'음성 연결 오류가 발생했어요.');
+    return;
+  }
+  if(!turn)return;
+  const id=e.response?.id||e.response_id;
+  if(!id||s.finished.has(id))return;
+  if(e.type==='response.created'){
+    if(e.response.metadata?.turn && e.response.metadata.turn!==turn.key){s.finished.add(id);return;}
+    if(!turn.id)turn.id=id;
+    return;
+  }
+  if(id!==turn.id)return;
+  if(e.type==='response.done'){
+    if(e.response.status!=='completed'){turn.done=true;voiceFailed(turn);return;}
+    turn.done=true;
+  }else if(e.type==='output_audio_buffer.stopped'){
+    turn.played=true;
+  }else return;
+  speechFinished(turn);
+}
+function explainError(e) {
+  if(e.name==='NotAllowedError'||e.name==='SecurityError')return '마이크 권한을 허용한 뒤 다시 시작하세요.';
+  if(e.name==='NotFoundError'||e.name==='DevicesNotFoundError')return '마이크를 찾을 수 없어요. 연결 상태를 확인해 주세요.';
+  if(e.name==='NotReadableError')return '다른 앱에서 마이크를 사용 중인지 확인해 주세요.';
+  if(e.name==='AbortError'||e.name==='TimeoutError')return '연결 시간이 초과됐어요. 다시 시작해 주세요.';
+  return e.notice||'음성 연결에 실패했어요. 네트워크를 확인하고 다시 시작해 주세요.';
+}
+function failure(notice){return Object.assign(new Error(notice),{notice});}
+function waitForSound(s,turn) {
+  s.blocked=true;
+  if(turn){
+    s.deferred=turn;
+    if(turn.id)s.finished.add(turn.id);
+    clearPending();
+    phase='sound';
+  }
+  pauseTime();controls();
+  $('sound').hidden=false;
+  status('선생님 목소리를 들으려면 소리 켜기를 눌러 주세요.');
+}
+async function start() {
+  if(session||!loaded)return;
+  if(!paused)selectDay(day);
+  const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
+  phase='connecting';controls();
+  $('lessonTutorVideo').pause();$('lessonPicker').open=false;
+  window.scrollTo(0,0);
+  status('마이크와 시다 선생님을 연결하고 있어요.');
+  try{
+    if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw failure('최신 Chrome 또는 Safari에서 다시 열어 주세요.');
+    try{
+      audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
+      audioContext.resume().catch(()=>{});
+    }catch{}
+    // Request the microphone before creating a billable voice connection.
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if(!valid(s)){stream.getTracks().forEach(t=>t.stop());return;}
+    s.stream=stream;
+    const mic=track();mic.enabled=false;
+    mic.onended=()=>interrupt(s,'마이크 연결이 끊겼어요.');
+    s.connectTimeout=setTimeout(()=>interrupt(s,'연결 시간이 초과됐어요.'),30000);
+    const signal=s.abort.signal;
+    const r=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:1,day})});
+    if(!valid(s))return;
+    if(!r.ok)throw failure('선생님과 연결하지 못했어요. 잠시 뒤 다시 시작해 주세요.');
+    const data=await r.json();if(!valid(s))return;
+    if(!data.value)throw failure('수업 연결 정보를 다시 확인해 주세요.');
+    const pc=s.pc=new RTCPeerConnection();
+    pc.addTrack(mic,stream);
+    pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))interrupt(s,'연결이 끊겨 시간을 멈췄어요.');};
+    pc.ontrack=e=>{
+      if(!valid(s))return;
+      audio.srcObject=e.streams[0]||new MediaStream([e.track]);
+      audio.play().catch(()=>{if(valid(s))waitForSound(s,pending);});
+    };
+    const dc=s.dc=pc.createDataChannel('oai-events');
+    dc.onmessage=e=>{let msg;try{msg=JSON.parse(e.data);}catch{return;}receive(s,msg);};
+    dc.onclose=()=>interrupt(s,'연결이 끊겨 시간을 멈췄어요.');
+    dc.onerror=()=>interrupt(s,'음성 데이터 연결을 확인해 주세요.');
+    dc.onopen=()=>{
+      if(!valid(s)||phase!=='connecting')return;
+      clearTimeout(s.connectTimeout);
+      clockTimer=setInterval(tick,250);displayTime();
+      if(earned)countdown();else if(reviews)review();else ask();
+    };
+    const offer=await pc.createOffer();if(!valid(s))return;
+    await pc.setLocalDescription(offer);if(!valid(s))return;
+    const response=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',signal,headers:{Authorization:'Bearer '+data.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
+    if(!response.ok)throw failure('음성 수업에 연결하지 못했어요. 잠시 뒤 다시 시작해 주세요.');
+    const sdp=await response.text();
+    if(valid(s))await pc.setRemoteDescription({type:'answer',sdp});
+  }catch(e){
+    if(!valid(s))return;
+    disconnect(paused||elapsed>0);status(explainError(e),'error');
+  }
+}
+$('start').onclick=start;
+$('end').onclick=()=>{
+  disconnect(false);selectDay(day);status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
+};
+$('repeat').onclick=()=>{
+  if(phase!=='listen'||session.muted)return;
+  clearTimeout(session.answerTimeout);
+  if(reviews)review();else explain(true);
+};
+$('mute').onclick=()=>{
+  if(phase!=='listen')return;
+  session.muted=!session.muted;
+  clearTimeout(session.answerTimeout);
+  if(session.muted)pauseTime();
+  listen();
+};
+$('sound').onclick=async()=>{
+  const s=session;
+  if(!s?.blocked)return;
+  try {
+    await audio.play();
+    if(!valid(s))return;
+    $('sound').hidden=true;
+    s.blocked=false;
+    const turn=s.deferred;s.deferred=null;
+    if(turn)requestVoice(turn.kind,turn.script,turn.retry);
+    else if(phase==='listen'){if(reviews)review();else ask();}
+  } catch {if(valid(s))status('브라우저의 소리 권한을 확인해 주세요.','error');}
+};
+$('nextMission').onclick=()=>{if(phase==='manual')advance();};
+$('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
+$('day').onchange=()=>{
+  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level=1&day='+day);}
+};
+window.addEventListener('pagehide',()=>{if(session)disconnect(true);});
+async function boot(){
+  try{
+    const [r,info]=await Promise.all(['/api/curriculum','/api/status'].map(url=>fetch(url,{cache:'no-store',signal:AbortSignal.timeout(16000)})));
+    if(!r.ok||!info.ok)throw Error();
+    days=(await r.json())['1'];
+    const done=saved(),n=Number(new URLSearchParams(location.search).get('day'));
+    $('day').replaceChildren(...days.map(d=>new Option(d.week+'주 '+d.weekday+'요일 · '+d.title,d.day)));
+    loaded=(await info.json()).ready;
+    selectDay(Number.isInteger(n)&&n>0&&n<=20?n:days.find(d=>!done.includes(d.day))?.day||1);
+    if(!loaded)status('수업 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.','error');
+  }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
+}
+boot();

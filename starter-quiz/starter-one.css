@@ -1,0 +1,53 @@
+/* Level 1 only. Keep controls in document flow so they never cover the clock. */
+.starter-one [hidden]{display:none!important}
+.starter-one .content{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.starter-one video.lesson-tutor-photo{
+  height:clamp(140px,32svh,302px);width:auto;max-width:100%;
+  aspect-ratio:480/624;object-fit:contain;background:#10234c;
+}
+.starter-one .missionBoard{position:relative;overflow:hidden}
+.starter-one .missionQuestion{text-align:center}
+.starter-one .missionVisual{height:clamp(142px,26svh,255px)}
+.starter-one .missionScene{font-size:14px}
+.starter-one .missionActions:has([hidden]){display:none}
+.starter-one .missionResult{font-size:16px;font-weight:750;color:#264a9f}
+.starter-one .missionResult.correct{color:#00704c}
+.starter-one .spark{position:absolute;top:62%;left:50%;width:7px;height:11px;pointer-events:none;border-radius:2px;z-index:3}
+.starter-one .notice{color:#526687}
+.starter-one .pickers label{min-width:0}
+.is-playing .starter-one .missionVisual{height:clamp(150px,calc(100svh - 390px),350px)}
+.is-playing .starter-one .sessionNote,.is-playing .starter-one .notice{display:none}
+.is-playing .starter-one .actions{
+  position:static;transform:none;width:100%;border:0;box-shadow:none;padding:8px 0 0;
+}
+.is-playing .starter-one .chathead{display:flex;justify-content:space-between;gap:5px;flex-wrap:wrap}
+.starter-one #clock{font-variant-numeric:tabular-nums;color:#163e83;font-weight:800}
+.starter-one .actions #end{grid-column:1/-1;font-size:14px}
+.starter-one .actions #sound{grid-row:1;grid-column:1/-1;background:#ffefbd;color:#6a4400}
+.starter-one .actions button:disabled{opacity:.58}
+@media(max-height:700px){
+  .starter-one header{height:44px}
+  .starter-one .content{padding-top:7px}
+  .starter-one .missionQuestion{margin:5px 0 7px}
+  .starter-one .missionBoard{padding:7px;margin-bottom:6px}
+  .starter-one .missionResult{margin:3px 0}
+  .starter-one video.lesson-tutor-photo{height:26svh;margin-bottom:8px}
+  .starter-one .missionVisual{height:clamp(110px,23svh,165px)}
+}
+@media(max-height:450px) and (min-width:510px){
+  .app.starter-one{max-width:940px}
+  .starter-one header{height:36px}
+  .starter-one .content{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);column-gap:14px;align-items:start;padding:6px 14px}
+  .starter-one .lessonTop,.starter-one .notice,.starter-one .lessonPicker{grid-column:1/-1}
+  .starter-one .missionBoard{grid-column:1;grid-row:2/4}
+  .starter-one .missionQuestion{font-size:21px;margin:3px 0}
+  .starter-one .missionVisual,.is-playing .starter-one .missionVisual{height:clamp(86px,calc(100svh - 239px),214px)}
+  .starter-one video.lesson-tutor-photo{height:clamp(110px,calc(100svh - 195px),208px)}
+  .starter-one #start,.starter-one .chatbox,.starter-one video.lesson-tutor-photo{grid-column:2}
+  .starter-one .missionResult{font-size:14px}
+  .starter-one .missionScene{font-size:12px}
+  .starter-one .chathead{font-size:12px}
+}
+@media(max-height:365px){
+  .is-playing .starter-one header{display:none}
+}
