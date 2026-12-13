@@ -8,6 +8,9 @@ import { gunzipSync } from 'node:zlib';
 const readFile = name => readFileSync(new URL(name, import.meta.url));
 const ASSETS = JSON.parse(readFile('./media.json'));
 const pages = new Map([
+  ['./intermediate/index.html', readFile('./intermediate/index.html')],
+  ['./intermediate/course.js', readFile('./intermediate/course.js')],
+  ['./intermediate/style.css', readFile('./intermediate/style.css')],
   ['./index.html', readFile('./index.html')],
   ['./style.css', readFile('./style.css')],
   ['./app.js', readFile('./app.js')],
@@ -72,7 +75,7 @@ res.writeHead(200,{
 'X-Frame-Options':'DENY',
 'Referrer-Policy':'no-referrer',
 'Permissions-Policy':'microphone=(self)',
-'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-OlLdaMw/zZUvOVRe31Fnw467XFuFm2FFeX7gzqv+FXA=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-oanaW6i9lUiX6MtEHQkcRp9jfThiLW2HK+oaxydwKS4='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
+'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-ePKsCrJ7AtVpSF4WZJ2IWDQC8yglasKy/XedpUhxyI4=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-oanaW6i9lUiX6MtEHQkcRp9jfThiLW2HK+oaxydwKS4='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
 });
 res.end(content);
 }
@@ -90,8 +93,11 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
    res.writeHead(302,{Location:numberLesson,'Cache-Control':'no-store'}); return res.end();
  }
  if(Object.hasOwn(ELEMENTARY,level)) return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
+ if (/^1[3-7]$/.test(level)) return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
  return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
 }
+if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
+if(req.method==='GET' && path==='/intermediate/style.css') return serve(res,'./intermediate/style.css','text/css; charset=utf-8');
 if(req.method==='GET' && path==='/api/elementary'){
  const level=new URL(req.url,'http://local').searchParams.get('level');
  if(!Object.hasOwn(ELEMENTARY,level))return json(res,404,{error:'초급 수업을 찾을 수 없습니다.'});

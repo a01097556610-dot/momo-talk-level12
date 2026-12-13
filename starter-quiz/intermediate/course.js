@@ -1,0 +1,255 @@
+// MOMO TALK, 2026-11-18 intermediate lesson screen. Keep the original
+// topics, order, 20 practice turns and completion keys across both menus.
+(() => {
+'use strict';
+const LESSONS = [
+  {"n": 1, "stage": 13, "day": 1, "topic": "자기소개와 관심사", "patterns": ["I'm interested in ...", "I'm good at ...", "I'm not good at ...", "My favorite ... is ...", "I enjoy ...-ing"]},
+  {"n": 2, "stage": 13, "day": 2, "topic": "일상 습관", "patterns": ["I usually ...", "I often ...", "I sometimes ...", "I hardly ever ...", "I never ..."]},
+  {"n": 3, "stage": 13, "day": 3, "topic": "꿈과 희망", "patterns": ["I want to ...", "I hope to ...", "I'd like to ...", "I plan to ...", "I dream of ...-ing"]},
+  {"n": 4, "stage": 13, "day": 4, "topic": "감정 표현", "patterns": ["I feel ... when ...", "It makes me ...", "I'm excited about ...", "I'm nervous about ...", "I'm proud of ..."]},
+  {"n": 5, "stage": 13, "day": 5, "topic": "취향과 선택", "patterns": ["I prefer ... to ...", "I'd rather ...", "I don't mind ...", "I can't stand ...", "I'm really into ..."]},
+  {"n": 6, "stage": 13, "day": 6, "topic": "공부와 숙제", "patterns": ["I have trouble with ...", "I need help with ...", "I'm working on ...", "I forgot to ...", "I finished ...-ing"]},
+  {"n": 7, "stage": 13, "day": 7, "topic": "수업 중 질문", "patterns": ["Could you explain ...?", "What does ... mean?", "How do you spell ...?", "How do you pronounce ...?", "Could you say that again?"]},
+  {"n": 8, "stage": 13, "day": 8, "topic": "교실 물건과 부탁", "patterns": ["I'm looking for ...", "Do you have ...?", "Can I borrow ...?", "May I use ...?", "I'll give it back ..."]},
+  {"n": 9, "stage": 13, "day": 9, "topic": "학교 규칙", "patterns": ["We have to ...", "We don't have to ...", "We're supposed to ...", "We're allowed to ...", "We aren't allowed to ..."]},
+  {"n": 10, "stage": 13, "day": 10, "topic": "생각과 동의", "patterns": ["I agree with ...", "I disagree with ...", "I think ...", "In my opinion, ...", "That's a good point"]},
+  {"n": 11, "stage": 13, "day": 11, "topic": "친구 알아가기", "patterns": ["What are you into?", "What do you do for fun?", "Do you feel like ...-ing?", "Why don't we ...?", "Let's ..."]},
+  {"n": 12, "stage": 13, "day": 12, "topic": "약속 잡기", "patterns": ["Are you free ...?", "Can you make it ...?", "How about ...?", "Does ... work for you?", "See you ..."]},
+  {"n": 13, "stage": 13, "day": 13, "topic": "첫인상 묘사", "patterns": ["That sounds ...", "It looks ...", "It seems ...", "You look ...", "I feel like ..."]},
+  {"n": 14, "stage": 13, "day": 14, "topic": "감정 설명", "patterns": ["That's why ...", "The reason is ...", "I'm glad that ...", "I'm sorry that ...", "I didn't know that ..."]},
+  {"n": 15, "stage": 13, "day": 15, "topic": "감사와 사과", "patterns": ["Thanks for ...", "Sorry for ...", "Don't worry about ...", "It's okay to ...", "I appreciate ..."]},
+  {"n": 16, "stage": 13, "day": 16, "topic": "가족과 집안일", "patterns": ["I have to take care of ...", "I help ... with ...", "It's my turn to ...", "I'm in charge of ...", "I share ... with ..."]},
+  {"n": 17, "stage": 13, "day": 17, "topic": "등하교와 시간", "patterns": ["I usually get up at ...", "It takes me ... to ...", "I'm on my way to ...", "I'm running late for ...", "I get home around ..."]},
+  {"n": 18, "stage": 13, "day": 18, "topic": "집과 동네", "patterns": ["There is ... in ...", "There are ... near ...", "It's next to ...", "It's across from ...", "It's between ... and ..."]},
+  {"n": 19, "stage": 13, "day": 19, "topic": "음식 주문", "patterns": ["I'm in the mood for ...", "I'm thirsty for ...", "I'd like some ...", "Can I have ...?", "No ... for me, thanks"]},
+  {"n": 20, "stage": 13, "day": 20, "topic": "돈과 가격", "patterns": ["I spent ... on ...", "I saved ... for ...", "It costs ...", "That's too expensive for me", "Do you have anything cheaper?"]},
+  {"n": 21, "stage": 14, "day": 1, "topic": "관심사 질문", "patterns": ["What kind of ... do you like?", "Which ... do you prefer?", "Who do you ... with?", "Where do you usually ...?", "When was the last time you ...?"]},
+  {"n": 22, "stage": 14, "day": 2, "topic": "빈도와 수량", "patterns": ["How often do you ...?", "How long do you ...?", "How far is ...?", "How much does ... cost?", "How many ... do you need?"]},
+  {"n": 23, "stage": 14, "day": 3, "topic": "이유와 차이", "patterns": ["Why do you think ...?", "What makes you ...?", "What's wrong with ...?", "What's the difference between ... and ...?", "What's the best way to ...?"]},
+  {"n": 24, "stage": 14, "day": 4, "topic": "간접 질문", "patterns": ["Can you tell me where ... is?", "Do you know when ... starts?", "Could you tell me how to ...?", "Do you know who ... is?", "Can you explain why ...?"]},
+  {"n": 25, "stage": 14, "day": 5, "topic": "공손한 질문", "patterns": ["Would you like to ...?", "Would you mind ...-ing?", "Could I ask you ...?", "Is it okay if I ...?", "Do you happen to know ...?"]},
+  {"n": 26, "stage": 14, "day": 6, "topic": "지금 하는 일", "patterns": ["I'm ...-ing right now", "I'm not ...-ing anymore", "Are you ...-ing now?", "What are you ...-ing?", "Who are you ...-ing with?"]},
+  {"n": 27, "stage": 14, "day": 7, "topic": "변화와 성장", "patterns": ["I'm getting ...", "It's becoming ...", "Things are changing ...", "My ... is improving", "It's starting to ..."]},
+  {"n": 28, "stage": 14, "day": 8, "topic": "과거와 현재의 습관", "patterns": ["I used to ...", "I didn't use to ...", "Did you use to ...?", "I'm used to ...-ing", "I'm getting used to ...-ing"]},
+  {"n": 29, "stage": 14, "day": 9, "topic": "반복 행동", "patterns": ["I keep ...-ing", "I avoid ...-ing", "I practice ...-ing", "I spend time ...-ing", "I stopped ...-ing"]},
+  {"n": 30, "stage": 14, "day": 10, "topic": "좋은 습관", "patterns": ["I always make sure ...", "I try not to ...", "I tend to ...", "I make time for ...", "I stick to ..."]},
+  {"n": 31, "stage": 14, "day": 11, "topic": "친구와 활동 계획", "patterns": ["Let's meet at ...", "Shall we ...?", "Would you rather ... or ...?", "We could ...", "What if we ...?"]},
+  {"n": 32, "stage": 14, "day": 12, "topic": "옷 쇼핑", "patterns": ["Can I try ... on?", "Do you have this in ...?", "I'm looking for a ...", "Is this on sale?", "Can I pay by ...?"]},
+  {"n": 33, "stage": 14, "day": 13, "topic": "구매와 교환", "patterns": ["I'll take ...", "I'd like to return ...", "Could I exchange ...?", "Can I get a receipt?", "It doesn't fit me"]},
+  {"n": 34, "stage": 14, "day": 14, "topic": "추천하기", "patterns": ["Can you recommend ...?", "What do you suggest?", "I'd go with ...", "It's worth ...-ing", "It's not worth ...-ing"]},
+  {"n": 35, "stage": 14, "day": 15, "topic": "대화 연결", "patterns": ["That reminds me of ...", "Speaking of ...", "By the way, ...", "Actually, ...", "To be honest, ..."]},
+  {"n": 36, "stage": 14, "day": 16, "topic": "길 묻기", "patterns": ["How do I get to ...?", "Go straight until ...", "Turn left at ...", "Take ... to ...", "Get off at ..."]},
+  {"n": 37, "stage": 14, "day": 17, "topic": "거리와 교통", "patterns": ["It's about ... minutes away", "It takes ... by ...", "Is ... within walking distance?", "I think we're lost", "Could you show me on the map?"]},
+  {"n": 38, "stage": 14, "day": 18, "topic": "시간표 묻기", "patterns": ["What time does ... open?", "What time does ... close?", "When does ... leave?", "When does ... arrive?", "Is ... on time?"]},
+  {"n": 39, "stage": 14, "day": 19, "topic": "일정 조율", "patterns": ["I'm available after ...", "I'm busy until ...", "I'm free between ... and ...", "I have plans for ...", "I can make time for ..."]},
+  {"n": 40, "stage": 14, "day": 20, "topic": "연락하기", "patterns": ["Just in case, ...", "Please let me know if ...", "I'll text you when ...", "Call me as soon as ...", "Keep me posted on ..."]},
+  {"n": 41, "stage": 15, "day": 1, "topic": "여행 경험", "patterns": ["I went to ...", "I stayed at ...", "I visited ...", "I met ...", "I tried ... for the first time"]},
+  {"n": 42, "stage": 15, "day": 2, "topic": "추억 이야기", "patterns": ["I was ... when ...", "While I was ...-ing, ...", "It happened ... ago", "I remember ...-ing", "I'll never forget ..."]},
+  {"n": 43, "stage": 15, "day": 3, "topic": "과거의 문제 해결", "patterns": ["I couldn't ... because ...", "I had to ...", "I managed to ...", "I almost ...", "I ended up ...-ing"]},
+  {"n": 44, "stage": 15, "day": 4, "topic": "지나간 감정", "patterns": ["I was surprised to ...", "I was disappointed with ...", "I felt proud when ...", "It turned out that ...", "I learned that ..."]},
+  {"n": 45, "stage": 15, "day": 5, "topic": "실수와 아쉬움", "patterns": ["I regret ...-ing", "I missed ...", "I lost ...", "I finally found ...", "I left ... behind"]},
+  {"n": 46, "stage": 15, "day": 6, "topic": "미래 계획", "patterns": ["I'm going to ...", "I'm not going to ...", "Are you going to ...?", "I'm thinking of ...-ing", "I'm planning on ...-ing"]},
+  {"n": 47, "stage": 15, "day": 7, "topic": "미래 예상", "patterns": ["I'll probably ...", "I might ...", "I may ...", "I won't ...", "I promise I'll ..."]},
+  {"n": 48, "stage": 15, "day": 8, "topic": "기대와 준비", "patterns": ["I'm looking forward to ...-ing", "I can't wait to ...", "I'm excited to ...", "I'm preparing to ...", "I'm saving up to ..."]},
+  {"n": 49, "stage": 15, "day": 9, "topic": "미래 조건", "patterns": ["If it rains, ...", "If I have time, ...", "Unless ... , ...", "As soon as ... , ...", "Before I ... , ..."]},
+  {"n": 50, "stage": 15, "day": 10, "topic": "가능성과 기대", "patterns": ["I expect ... to ...", "I hope ... will ...", "I'm sure ... will ...", "I don't think ... will ...", "It depends on ..."]},
+  {"n": 51, "stage": 15, "day": 11, "topic": "비교 기본", "patterns": ["... is bigger than ...", "... is as ... as ...", "... isn't as ... as ...", "... is the most ...", "... is one of the ..."]},
+  {"n": 52, "stage": 15, "day": 12, "topic": "선호 비교", "patterns": ["I like ... better than ...", "I like ... the best", "... is more ... than ...", "... is less ... than ...", "... is much ...-er than ..."]},
+  {"n": 53, "stage": 15, "day": 13, "topic": "정도 표현", "patterns": ["... is too ... to ...", "... is ... enough to ...", "... is not ... enough", "... is so ... that ...", "... is such a ... that ..."]},
+  {"n": 54, "stage": 15, "day": 14, "topic": "특징 비교", "patterns": ["... looks like ...", "... reminds me of ...", "... is different from ...", "... is similar to ...", "... has something in common with ..."]},
+  {"n": 55, "stage": 15, "day": 15, "topic": "변화 비교", "patterns": ["The more ..., the more ...", "... is getting better and better", "... is becoming more and more ...", "Compared with ..., ...", "Unlike ..., ..."]},
+  {"n": 56, "stage": 15, "day": 16, "topic": "몸 상태", "patterns": ["I have a headache", "My ... hurts", "I have a sore ...", "I'm not feeling well", "I think I caught ..."]},
+  {"n": 57, "stage": 15, "day": 17, "topic": "건강 조언", "patterns": ["I need to rest", "I should drink ...", "I ought to ...", "It's better to ...", "You'd better ..."]},
+  {"n": 58, "stage": 15, "day": 18, "topic": "스트레스와 감정", "patterns": ["I'm stressed out about ...", "I'm fed up with ...", "I'm afraid of ...", "I'm relieved that ...", "I feel better after ...-ing"]},
+  {"n": 59, "stage": 15, "day": 19, "topic": "친구 위로", "patterns": ["What's bothering you?", "Do you want to talk about it?", "I'm here for you", "You can count on me", "Things will get better"]},
+  {"n": 60, "stage": 15, "day": 20, "topic": "조언 이어가기", "patterns": ["If I were you, I'd ...", "Why not try ...-ing?", "You should avoid ...-ing", "It might help to ...", "Don't be too hard on yourself"]},
+  {"n": 61, "stage": 16, "day": 1, "topic": "사람에게 부탁하기", "patterns": ["I need you to ...", "I'd like you to ...", "I want ... to ...", "My parents want me to ...", "The teacher asked us to ..."]},
+  {"n": 62, "stage": 16, "day": 2, "topic": "허락과 도움", "patterns": ["Let me ...", "Let him ...", "Please allow me to ...", "Help me ...", "I can help you ..."]},
+  {"n": 63, "stage": 16, "day": 3, "topic": "to부정사 평가", "patterns": ["It's easy to ...", "It's hard to ...", "It's important to ...", "It's fun to ...", "It isn't necessary to ..."]},
+  {"n": 64, "stage": 16, "day": 4, "topic": "의문사와 to부정사", "patterns": ["I know how to ...", "I don't know what to ...", "Tell me when to ...", "Show me where to ...", "I can't decide which ... to ..."]},
+  {"n": 65, "stage": 16, "day": 5, "topic": "목적 말하기", "patterns": ["I went there to ...", "I need ... to ...", "I came here to ...", "I study hard to ...", "I brought ... to ..."]},
+  {"n": 66, "stage": 16, "day": 6, "topic": "좋아하는 활동", "patterns": ["I like ...-ing", "I love ...-ing", "I hate ...-ing", "I enjoy spending time ...-ing", "I feel like ...-ing"]},
+  {"n": 67, "stage": 16, "day": 7, "topic": "동명사 전치사", "patterns": ["I'm interested in ...-ing", "I'm tired of ...-ing", "I'm thinking about ...-ing", "I'm good at ...-ing", "I'm responsible for ...-ing"]},
+  {"n": 68, "stage": 16, "day": 8, "topic": "행동과 이유", "patterns": ["Thank you for ...-ing", "Sorry about ...-ing", "How about ...-ing?", "Instead of ...-ing, ...", "Without ...-ing, ..."]},
+  {"n": 69, "stage": 16, "day": 9, "topic": "to부정사 감정", "patterns": ["I'm afraid to ...", "I'm happy to ...", "I'm ready to ...", "I'm lucky to ...", "I'm willing to ..."]},
+  {"n": 70, "stage": 16, "day": 10, "topic": "결정과 선택", "patterns": ["I prefer ...-ing to ...-ing", "I would rather ... than ...", "I decided to ...", "I refused to ...", "I promised to ..."]},
+  {"n": 71, "stage": 16, "day": 11, "topic": "이유와 대조", "patterns": ["... because ...", "... so ...", "... but ...", "... although ...", "... even though ..."]},
+  {"n": 72, "stage": 16, "day": 12, "topic": "원인 설명", "patterns": ["Since ..., ...", "As ..., ...", "Because of ..., ...", "Thanks to ..., ...", "That's because ..."]},
+  {"n": 73, "stage": 16, "day": 13, "topic": "사건 순서", "patterns": ["First ..., then ...", "After ..., ...", "Before ..., ...", "When ..., ...", "While ..., ..."]},
+  {"n": 74, "stage": 16, "day": 14, "topic": "시점 연결", "patterns": ["... until ...", "... as soon as ...", "... whenever ...", "Once ..., ...", "By the time ..., ..."]},
+  {"n": 75, "stage": 16, "day": 15, "topic": "목적과 결과", "patterns": ["I was so ... that ...", "... so that I can ...", "In order to ..., ...", "... was too ... for me", "... was ... enough for me to ..."]},
+  {"n": 76, "stage": 16, "day": 16, "topic": "규칙과 충고", "patterns": ["You must ...", "You mustn't ...", "You should ...", "You shouldn't ...", "You don't need to ..."]},
+  {"n": 77, "stage": 16, "day": 17, "topic": "권한과 금지", "patterns": ["You can ...", "You can't ...", "You may ...", "You may not ...", "You're required to ..."]},
+  {"n": 78, "stage": 16, "day": 18, "topic": "정중한 부탁", "patterns": ["Could you please ...?", "Would you please ...?", "Do you mind if I ...?", "Would it be possible to ...?", "I was wondering if ..."]},
+  {"n": 79, "stage": 16, "day": 19, "topic": "주의와 기억", "patterns": ["You'd better not ...", "Make sure you ...", "Be careful not to ...", "Remember to ...", "Don't forget to ..."]},
+  {"n": 80, "stage": 16, "day": 20, "topic": "상황 대처", "patterns": ["What should I do if ...?", "What happens if ...?", "What would you do if ...?", "Is there anything I can do?", "What can I do to ...?"]},
+  {"n": 81, "stage": 17, "day": 1, "topic": "상상과 가정", "patterns": ["If I were ..., I would ...", "If I could ..., I would ...", "If I had ..., I would ...", "I wish I could ...", "I wish I were ..."]},
+  {"n": 82, "stage": 17, "day": 2, "topic": "조건에 따라 결정", "patterns": ["If ... happens, I'll ...", "If ... doesn't work, I'll ...", "Unless ..., I'll ...", "Even if ..., I'll ...", "As long as ..., I'll ..."]},
+  {"n": 83, "stage": 17, "day": 3, "topic": "의견 확신", "patterns": ["I believe that ...", "I doubt that ...", "I suppose ...", "I guess ...", "I'm convinced that ..."]},
+  {"n": 84, "stage": 17, "day": 4, "topic": "토론 표현", "patterns": ["I agree that ...", "I disagree because ...", "I see your point, but ...", "From my point of view, ...", "What matters most is ..."]},
+  {"n": 85, "stage": 17, "day": 5, "topic": "예시와 요약", "patterns": ["For example, ...", "For instance, ...", "... such as ...", "In other words, ...", "To sum up, ..."]},
+  {"n": 86, "stage": 17, "day": 6, "topic": "관계대명사 who", "patterns": ["The person who ...", "The friend who ...", "The teacher who ...", "The girl who ...", "Anyone who ..."]},
+  {"n": 87, "stage": 17, "day": 7, "topic": "관계대명사 that", "patterns": ["The book that ...", "The movie that ...", "The place that ...", "Something that ...", "Everything that ..."]},
+  {"n": 88, "stage": 17, "day": 8, "topic": "관계부사 표현", "patterns": ["This is where ...", "This is when ...", "That's the reason why ...", "I remember the day when ...", "I know a place where ..."]},
+  {"n": 89, "stage": 17, "day": 9, "topic": "수동태 현재", "patterns": ["... is made of ...", "... is made from ...", "... is used for ...", "... is known for ...", "... is called ..."]},
+  {"n": 90, "stage": 17, "day": 10, "topic": "수동태 과거", "patterns": ["... was invented by ...", "... was built in ...", "... was written by ...", "... was discovered in ...", "... was designed for ..."]},
+  {"n": 91, "stage": 17, "day": 11, "topic": "현재완료 경험", "patterns": ["Have you ever ...?", "I've never ...", "I've already ...", "I haven't ... yet", "I've just ..."]},
+  {"n": 92, "stage": 17, "day": 12, "topic": "현재완료 지속", "patterns": ["I've been to ...", "I've lived here for ...", "I've known ... since ...", "I've had ... for ...", "How long have you ...?"]},
+  {"n": 93, "stage": 17, "day": 13, "topic": "정보 전달", "patterns": ["According to ..., ...", "I heard that ...", "I read that ...", "It says that ...", "The news reported that ..."]},
+  {"n": 94, "stage": 17, "day": 14, "topic": "발표하기", "patterns": ["The main point is ...", "What I mean is ...", "Let me explain ...", "I'd like to add ...", "Here's my idea ..."]},
+  {"n": 95, "stage": 17, "day": 15, "topic": "문제 분석", "patterns": ["We should consider ...", "The problem is ...", "One solution is ...", "The advantage is ...", "The disadvantage is ..."]},
+  {"n": 96, "stage": 17, "day": 16, "topic": "문제 해결 대화", "patterns": ["Could you help me solve ...?", "I'm having trouble ...-ing", "Let's figure out ...", "We need to decide ...", "How can we improve ...?"]},
+  {"n": 97, "stage": 17, "day": 17, "topic": "대안 제시", "patterns": ["If we ..., we can ...", "We should ... instead of ...", "It's better to ... than ...", "We can either ... or ...", "We have no choice but to ..."]},
+  {"n": 98, "stage": 17, "day": 18, "topic": "성장 돌아보기", "patterns": ["I used to think ..., but ...", "Now I realize that ...", "I've learned how to ...", "I'm getting better at ...", "I still need to work on ..."]},
+  {"n": 99, "stage": 17, "day": 19, "topic": "목표 발표", "patterns": ["My goal is to ...", "What I want to achieve is ...", "The first step is to ...", "I'll keep trying until ...", "I won't give up on ..."]},
+  {"n": 100, "stage": 17, "day": 20, "topic": "최종 발표", "patterns": ["Looking back, ...", "I'm most proud of ...", "The most useful ... was ...", "Next time, I'll ...", "I'm ready for ..."]}
+];
+const $=id=>document.getElementById(id), PAGES=['course','lesson','finish'];
+const LEVELS={13:{name:'중급 1',grade:'중학교 1학년',desc:'기초 회화 확장 · 관심사와 학교생활을 자신의 문장으로 말하기'},14:{name:'중급 2',grade:'중학교 1~2학년',desc:'과거와 미래 · 비교, 선택, 쇼핑과 여행 회화'},15:{name:'중급 3',grade:'중학교 2학년',desc:'경험과 의견 · 이유 설명, 생활 속 조언'},16:{name:'중급 4',grade:'중학교 2~3학년',desc:'조건문·관계절·수동태를 이용한 문장 확장'},17:{name:'중급 5',grade:'중학교 3학년',desc:'자신의 의견과 근거를 이야기하며 1분 발표하기'}};
+const PHASES=[{title:'환영 · 복습',minutes:2},{title:'오늘의 새 패턴',minutes:5},{title:'다르게 말하기',minutes:5},{title:'상황별 대화',minutes:6},{title:'마무리 점검',minutes:2}];
+const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,recognizer:null};
+const lesson=()=>LESSONS.find(x=>x.stage===state.level&&x.day===state.day);
+const stepGlobal=()=> (state.level-13)*20+state.day;
+function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
+function stopAudio(){state.speechToken++;try{speechSynthesis.cancel()}catch(e){}state.speakBusy=false;}
+function clearClock(){if(state.interval)clearInterval(state.interval);state.interval=null}
+function leave(){
+  clearClock();
+  stopAudio();
+  state.run=false;
+  if (state.recognizer) {
+    state.recognizer.onresult = state.recognizer.onerror = state.recognizer.onend = null;
+    try { state.recognizer.abort(); } catch {}
+    state.recognizer=null;
+    $('mic').disabled=false;
+    $('mic').textContent='🎙 영어로 대답하기';
+  }
+}
+function syncSelection(){
+  const url = new URL(location.href);
+  url.searchParams.set('level', String(state.level));
+  url.searchParams.set('day', String(state.day));
+  history.replaceState({fromPreview: returnToPreview}, '', url);
+}
+function openCourse(){leave();state.phase=0;state.task=0;state.answerReady=false;buildCourse();shown('course')}
+const previewMenu = 'https://momo-level21-layout-preview.onrender.com/';
+const returnToPreview = document.referrer.startsWith(previewMenu) || history.state?.fromPreview === true;
+function goHome(){
+  leave();
+  location.assign(returnToPreview ? previewMenu : '/');
+}
+function buildCourse(){
+ const info=LEVELS[state.level];$('stageTabs').innerHTML=Object.keys(LEVELS).map(v=>`<button type="button" class="stage-tab ${state.level===+v?'active':''}" data-stage="${v}" aria-pressed="${state.level===+v}"><span>${v}</span>LEVEL</button>`).join('');
+ document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{state.level=Number(b.dataset.stage);state.day=1;buildCourse()});
+ $('stageName').textContent=info.name+' · '+info.grade;
+ $('stageDescription').textContent=info.desc;
+ $('daySelect').innerHTML=LESSONS.filter(x=>x.stage===state.level).map(x=>`<option value="${x.day}">${x.day}일차 · ${safe(x.topic)}</option>`).join('');
+ $('daySelect').value=String(state.day);
+ renderDay();
+}
+function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function renderDay(){
+ syncSelection();
+ const x=lesson();$('todayTitle').textContent=x.topic; $('todayIndex').textContent=`${state.level}단계 · ${x.day}일차 / 20일`; $('previewList').innerHTML=x.patterns.map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=`${x.n}/100차시`;
+ let completed=false;try{completed=localStorage.getItem('momo500-completed-'+x.n)==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
+}
+function goLesson(){leave();state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
+function updateClock(){const x=state.seconds;$('timeSpent').textContent=`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
+function tasks(){let x=lesson(),p=x.patterns;const mk=(i,ko,mission)=>({pattern:p[i],korean:ko,mission});
+ if(state.phase===0){if(x.n===1)return [{pattern:'Hello! I am your English teacher.',korean:'안녕하세요! 모모 AI 영어선생입니다. 오늘부터 중급 패턴영어 500을 하루 20분씩 연습합니다.',mission:'영어로 인사해 보세요.'},{pattern:'I am ready!',korean:'오늘은 '+x.topic+'을 배워요. 제 소개를 듣고, 영어로 준비됐다고 말해 주세요.',mission:'영어로 준비됐다고 말해 보세요.'}];
+ const prev=LESSONS[x.n-2];return [{pattern:prev.patterns[1],korean:'안녕하세요! 오늘은 '+x.topic+'을 배워요. 먼저 어제 표현을 기억해 볼까요?',mission:'전날 배운 문장 만들기'},{pattern:prev.patterns[4],korean:'좋아요! 이번에는 어제 배운 다른 표현으로 말해 보세요.',mission:'다른 단어를 넣어 말하기'}]}
+ if(state.phase===1)return p.map((_,i)=>mk(i,`${i+1}번째 핵심 패턴입니다. 설명을 듣고 자신의 이야기를 담아 말해 보세요.`,'새 패턴으로 내 문장 만들기'));
+ if(state.phase===2)return p.map((_,i)=>mk(i,['이번에는 학교생활에 어울리는 문장을 말해 보세요.','친구에게 이야기하는 것처럼 표현해 보세요.','오늘 좋아하는 활동을 넣어서 말해 보세요.','단어를 바꿔서 새로운 내용을 말해 보세요.','자신의 실제 경험을 담아 말해 보세요.'][i],'문장 바꾸어 말하기'));
+ if(state.phase===3)return [0,1,2,3,4,0].map((i,j)=>mk(i,['친구가 질문합니다. 자연스럽게 대답해 보세요.','선생님에게 설명하는 상황이에요.','새로 만난 친구에게 이야기해 보세요.','친구에게 묻고 싶은 말을 해 보세요.','여행 중 만난 사람과 대화해 보세요.','마지막으로 이전과 다른 문장을 말해 보세요.'][j],'상황별 역할극 '+(j+1)+' / 6'));
+ return [2,4].map((i,j)=>mk(i,j===0?'오늘 배운 표현을 혼자 말해 볼까요?':'마지막 도전입니다. 더 자연스럽게 한 문장을 만들어 보세요.','오늘의 패턴 확인 '+(j+1)+' / 2'));
+}
+const EXAMPLES={
+"I'm interested in ...":"I'm interested in science.","I'm good at ...":"I'm good at math.","I'm not good at ...":"I'm not good at cooking.","My favorite ... is ...":"My favorite subject is English.","I enjoy ...-ing":"I enjoy reading books.",
+"I usually ...":"I usually get up at seven.","I often ...":"I often play soccer.","I sometimes ...":"I sometimes visit my grandma.","I hardly ever ...":"I hardly ever watch TV.","I never ...":"I never skip breakfast.",
+"I want to ...":"I want to learn English.","I hope to ...":"I hope to travel abroad.","I'd like to ...":"I'd like to play basketball.","I plan to ...":"I plan to study tonight.","I dream of ...-ing":"I dream of becoming a teacher.",
+"I feel ... when ...":"I feel happy when I sing.","It makes me ...":"It makes me happy.","I'm excited about ...":"I'm excited about the trip.","I'm nervous about ...":"I'm nervous about the test.","I'm proud of ...":"I'm proud of my sister.",
+"I prefer ... to ...":"I prefer tea to coffee.","I'd rather ...":"I'd rather stay home.","I don't mind ...":"I don't mind the rain.","I can't stand ...":"I can't stand loud noise.","I'm really into ...":"I'm really into music.",
+};
+function sample(p){
+ if(EXAMPLES[p])return EXAMPLES[p];
+ if(!p.includes('...'))return p;
+ // Unknown slots deliberately remain as slots rather than teaching invented ungrammatical examples.
+ return p;
+}
+function renderLesson(){
+ const t=tasks()[state.task],x=lesson();
+ $('lessonHeading').textContent=`중급 ${state.level-12} · ${state.level}단계`; $('lessonSub').textContent=`${state.day}일차 · ${x.topic}`;
+ $('phaseTitle').textContent=PHASES[state.phase].title;
+ $('progressCounter').textContent=`${state.task+1} / ${tasks().length}`;
+ $('pattern').textContent=t.pattern;
+ const ex=sample(t.pattern);$('example').textContent=ex===t.pattern?'빈칸에는 나만의 표현을 넣으세요.':'예문 · '+ex;
+ $('koreanPrompt').textContent=t.korean;
+ $('mission').textContent=t.mission;
+ $('answerResult').textContent='';$('feedback').hidden=true;$('typed').value='';$('advance').disabled=!state.answerReady;
+ $('advance').textContent=state.phase===4&&state.task===1?'오늘 수업 마치기':state.task===tasks().length-1?'다음 수업 구간':'다음 연습으로';
+ const n=[2,5,5,6,2];const prev=n.slice(0,state.phase).reduce((a,b)=>a+b,0);const total=n.reduce((a,b)=>a+b,0);
+ $('progressFill').style.width=((prev+state.task/Math.max(tasks().length,1)*n[state.phase])/total*100)+'%';
+ $('phaseSteps').innerHTML=PHASES.map((p,i)=>`<span class="${i<state.phase?'passed':i===state.phase?'active':''}" title="${p.title}"></span>`).join('');
+}
+async function speak(text,locale,token){return new Promise(resolve=>{
+ if(!window.speechSynthesis||!state.run||token!==state.speechToken){resolve();return}
+ try{const utter=new SpeechSynthesisUtterance(text);utter.lang=locale;utter.pitch=locale==='ko-KR'?1.08:1.02;utter.rate=state.rate*(locale==='en-US'?.88:1.04);
+ let voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(locale.slice(0,2).toLowerCase()));
+ let male=voices.find(v=>/male|daniel|david|alex|guy|george|ryan|james|thomas|jun/i.test(v.name));if(male)utter.voice=male;else if(voices.length)utter.voice=voices[0];
+ let settled=false;const finish=()=>{if(settled)return;settled=true;resolve()};utter.onend=finish;utter.onerror=finish;
+ speechSynthesis.speak(utter);setTimeout(finish,Math.min(14000,Math.max(3500,text.length*150)));
+ }catch(e){resolve()}
+})}
+async function speakCurrent(){if(!state.run||state.speakBusy)return;state.speakBusy=true;const token=++state.speechToken;
+ $('relisten').disabled=true;const t=tasks()[state.task];try{speechSynthesis.cancel()}catch(e){}
+ await speak(t.korean,'ko-KR',token);
+ if(state.run&&token===state.speechToken){await new Promise(r=>setTimeout(r,240));await speak(sample(t.pattern).replace(/\.\.-ing/g,'blank').replace(/\.\.\./g,'blank'),'en-US',token)}
+ if(token===state.speechToken){state.speakBusy=false;$('relisten').disabled=false;}
+}
+function normalized(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function matchTemplate(answer,pattern){
+ if(!pattern.includes('...'))return normalized(answer)===normalized(pattern);
+ const parts=pattern.split('...').map(x=>normalized(x.replace(/-ing/g,''))).filter(Boolean),a=normalized(answer);return !!parts.length&&a.includes(parts[0]);
+}
+function acceptAnswer(answer){if(!String(answer).trim()){showFeedback('말을 인식하지 못했어요. 다시 말하거나 영어로 입력해 보세요.',true);return}
+ state.answerReady=true;$('advance').disabled=false;$('answerResult').textContent='내가 말한 영어: '+answer.trim();
+ let ok=matchTemplate(answer,tasks()[state.task].pattern);
+ showFeedback(ok?'좋습니다! 패턴에 맞추어 말했어요. 다음에는 내용이나 단어를 바꾸어 말해 보세요.':'말하기 시도가 기록됐어요. 화면의 패턴과 비교해 보세요. 정확한 문법 판정은 아직 지원하지 않습니다.',!ok);
+}
+function showFeedback(text,warn){$('feedback').textContent=text;$('feedback').className='feedback'+(warn?' warn':'');$('feedback').hidden=false}
+function advance(){if(!state.answerReady)return;stopAudio();state.answerReady=false;
+ if(state.task<tasks().length-1){state.task++;renderLesson();speakCurrent();return}
+ if(state.phase<4){state.phase++;state.task=0;renderLesson();speakCurrent();return}
+ finishLesson();
+}
+function finishLesson(){leave();try{localStorage.setItem('momo500-completed-'+stepGlobal(),'yes')}catch(e){}
+ $('finishTitle').textContent=`${state.level}단계 · ${state.day}일차 완료`;
+ $('finishText').textContent=`신규 패턴 5개와 여러 상황별 연습을 마쳤어요. 실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
+ $('nextDayBtn').disabled=stepGlobal()===100;shown('finish');
+}
+function startListening(){if(state.speakBusy){showFeedback('선생님 음성이 끝나면 마이크를 눌러 주세요.',true);return}
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showFeedback('이 브라우저에서 음성 인식을 지원하지 않습니다. 아래에서 영어로 입력해 주세요.',true);return}
+ try{stopAudio();let rec=new SR();state.recognizer=rec;rec.lang='en-US';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;
+ rec.onresult=e=>acceptAnswer(e.results[0][0].transcript);
+ rec.onerror=e=>showFeedback(e.error==='not-allowed'?'마이크 권한을 허용해 주세요.':'음성을 듣지 못했어요. 다시 시도해 주세요.',true);
+ rec.onend=()=>{$('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';state.recognizer=null};
+ rec.start();$('mic').disabled=true;$('mic').textContent='듣고 있습니다…';
+ }catch(e){showFeedback('마이크를 실행하지 못했습니다. 다시 시도하거나 글자로 입력하세요.',true)}
+}
+function nextDay(){if(stepGlobal()===100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
+$('courseBack').onclick=goHome;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;
+$('daySelect').onchange=e=>{state.day=Number(e.target.value);renderDay()};
+$('lessonStart').onclick=goLesson;$('relisten').onclick=()=>{if(state.speakBusy){stopAudio()}speakCurrent()};
+$('mic').onclick=startListening;$('submitText').onclick=()=>acceptAnswer($('typed').value);
+$('advance').onclick=advance;$('stopLesson').onclick=openCourse;
+$('speed').onchange=e=>state.rate=Number(e.target.value);
+$('tryAgain').onclick=goLesson;$('nextDayBtn').onclick=nextDay;
+window.addEventListener('pagehide',()=>{leave()});
+window.addEventListener('pageshow', e => { if (e.persisted) openCourse(); });
+const params = new URLSearchParams(location.search);
+const level = Number(params.get('level'));
+const day = Number(params.get('day'));
+if (Object.hasOwn(LEVELS, level)) state.level = level;
+if (Number.isInteger(day) && day >= 1 && day <= 20) state.day = day;
+openCourse();
+})();

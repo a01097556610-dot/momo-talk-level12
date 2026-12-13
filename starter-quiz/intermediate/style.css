@@ -1,0 +1,84 @@
+
+:root{--ink:#171c49;--secondary:#62657f;--violet:#722de1;--blue:#3178d0;--gold:#f5b41c;--bg:#faf8fd;--radius:20px;--edge:#e9e0f4;color-scheme:light}
+
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer}
+button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #cf93ff;outline-offset:2px}
+
+[hidden]{display:none!important}
+.app-page{min-height:100vh;max-width:660px;margin:0 auto;padding-bottom:54px}
+.gradient-header{background:linear-gradient(130deg,#4131a8 0%,#7739db 52%,#ab4adf 100%);color:white;border-radius:0 0 28px 28px;padding:18px 17px 26px;box-shadow:0 9px 25px #863cd02a}
+.nav-back{border:1px solid #ffffff40;background:#ffffff21;color:white;padding:8px 13px;border-radius:100px;font-size:13px;font-weight:700}
+.eyebrow{margin-top:16px;font-size:12px;letter-spacing:.8px;color:#f6e6ff;font-weight:750}
+.gradient-header h1{font-size:28px;line-height:1.24;letter-spacing:-.8px;margin:6px 0 8px}
+.gradient-header p{font-size:13px;color:#f5e7ff;line-height:1.6;margin:0}
+
+.mini-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}
+.mini-stats span{background:#ffffff25;padding:10px 4px;text-align:center;border-radius:12px;font-size:12px}
+.mini-stats strong{display:block;font-size:18px;line-height:1.3;margin-bottom:3px}
+
+.page-body{padding:0 13px}
+.panel{background:white;border-radius:18px;padding:17px;margin-top:13px;border:1px solid var(--edge);box-shadow:0 3px 14px #32245a08}
+.panel.overlap{margin-top:-13px;position:relative;z-index:1}
+.panel h2{margin:0 0 12px;font-size:18px;line-height:1.4}
+.hint{color:var(--secondary);font-size:13px;line-height:1.65;margin:6px 0}
+.label{color:#6c5c92;font-size:12px;font-weight:750;margin-bottom:7px}
+.stage-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.stage-tab{border:1px solid #dcd4ee;border-radius:11px;padding:10px 1px;background:#faf8fe;text-align:center;min-width:0;color:#62517c;font-size:12px}
+.stage-tab span{display:block;font-size:16px;font-weight:850;margin-bottom:2px}
+.stage-tab.active{color:#fff;background:linear-gradient(130deg,#6330b6,#9057e9);border-color:#7135d6;box-shadow:0 3px 9px #7236db44}
+
+.stage-desc{padding:12px;border-radius:12px;background:#fbf6e9;margin-top:13px;border:1px solid #f9edd0}
+.stage-desc strong{font-size:14px}
+.stage-desc p{font-size:12px;color:#766a52;margin:3px 0 0;line-height:1.6}
+.day-select{width:100%;padding:13px 12px;border:1px solid #d7ccea;background:#fff;border-radius:12px;color:var(--ink);font-weight:650}
+.selected-title{font-size:21px;font-weight:850;line-height:1.3;margin:9px 0 12px}
+.patterns{list-style:none;padding:0;margin:0;display:grid;gap:7px}
+.patterns li{display:flex;align-items:center;gap:10px;background:#f9f7fd;padding:10px 11px;border-radius:11px;font-size:14px;color:#24234b}
+.patterns li b{background:#e9dafe;color:#6a39af;display:flex;width:23px;height:23px;justify-content:center;align-items:center;border-radius:50%;flex-shrink:0;font-size:12px}
+.main-btn{width:100%;border:0;border-radius:14px;color:white;background:linear-gradient(100deg,#a53bf0,#6532ce 54%,#34319b);font-size:18px;font-weight:850;padding:15px 12px;box-shadow:0 6px 18px #6f37cb3b}
+.main-btn:disabled{opacity:.43;box-shadow:none}
+.minor-btn{border-radius:12px;border:1px solid #d9d0eb;color:#59428b;background:white;font-weight:750;padding:12px}
+.actions{display:flex;gap:8px;margin-top:13px}
+.actions>*{flex:1;min-width:0}
+.status-pill{border-radius:80px;font-size:12px;font-weight:800;color:#6943b2;background:#f1e6ff;padding:7px 9px;display:inline-block}
+
+.class-head{display:flex;justify-content:space-between;gap:10px;align-items:center;margin-bottom:12px}
+.clock{font-size:21px;font-weight:850;color:#643bc9;font-variant-numeric:tabular-nums}
+.progress-track{height:7px;background:#eee8f8;border-radius:9px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:linear-gradient(90deg,#83d1ee,#8b47ee);transition:width .2s}
+.teacher-label{color:#7841bc;font-size:13px;font-weight:800}
+.teacher-prompt{background:#f6f0ff;border:1px solid #e8ddff;border-radius:13px;padding:14px;line-height:1.66;font-size:14px}
+.phrase{font-weight:850;font-size:clamp(22px,5.6vw,31px);line-height:1.45;letter-spacing:-.4px;word-break:break-word;margin:13px 0;color:#11174a}
+.phrase-note{font-size:13px;color:#5b6f83;line-height:1.6}
+.card-control{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.card-control button{flex:1;padding:12px 9px;font-weight:800;border-radius:12px;border:1px solid #e0d3f0;background:#fff;color:#533c92;min-width:120px}
+.card-control .record{background:#743dde;color:white;border-color:#743dde}
+.card-control button:disabled{opacity:.45}
+.student-answer{font-size:13px;color:#3e5578;margin-top:11px;line-height:1.6;min-height:18px}
+.feedback{margin-top:9px;background:#e9f9f2;color:#116748;border:1px solid #c9ecd8;border-radius:12px;padding:12px;font-size:13px;line-height:1.65}
+.feedback.warn{background:#fff6ec;color:#8d5824;border-color:#f1dfc9}
+textarea{display:block;resize:vertical;width:100%;min-height:70px;padding:10px 12px;border:1px solid #d5cbe5;border-radius:10px;margin:8px 0}
+details{margin:13px 0}
+summary{font-size:13px;color:#7042ad;font-weight:750;cursor:pointer}
+.phase-title{font-size:17px;font-weight:850;margin-bottom:7px}
+.task-counter{font-size:12px;color:#786b8a;font-weight:800}
+.breakdown{display:flex;gap:5px;margin-top:9px}
+.breakdown span{flex:1;height:5px;border-radius:5px;background:#e8e1f3}
+.breakdown span.active{background:#803de2}
+.breakdown span.passed{background:#29b7a2}
+.shimmer{background:linear-gradient(90deg,#fff6dd,#fff,#fff2de)}
+.result-emoji{font-size:39px;text-align:center;margin:14px 0}
+.strong{font-weight:800;color:#31235b}
+
+.day-meta{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-top:13px}
+#dayBadge{margin:0}
+.phrase-label{margin-top:19px}
+#mission{font-size:13px;line-height:1.65}
+.speed-label{margin:12px 0 6px}
+#finishTitle{text-align:center}
+#finishText{text-align:center}
+select, textarea, .panel {min-width:0;max-width:100%}
+.phrase,.patterns span,.student-answer {overflow-wrap:anywhere}

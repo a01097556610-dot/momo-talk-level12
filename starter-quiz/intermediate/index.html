@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7938cc">
+<title>모모 TALK | 중급 LEVEL 13–17 · 패턴영어 500</title>
+<link rel="stylesheet" href="/intermediate/style.css">
+<script defer src="/intermediate/course.js"></script>
+</head>
+<body>
+<div id="course" class="app-page" hidden>
+<header class="gradient-header"><button class="nav-back" id="courseBack">← 과정 선택</button><div class="eyebrow">MOMO TALK · INTERMEDIATE</div>
+<h1>패턴영어 500</h1>
+<p>중학교 수준 · 중급 13~17단계<br>한국어로 설명하고, 영어로 말하는 실전 수업</p>
+<div class="mini-stats">
+<span><strong>500개</strong>핵심 패턴</span><span><strong>100일</strong>전체 차시</span><span><strong>20분</strong>하루 학습</span>
+</div></header>
+<div class="page-body">
+<section class="panel overlap"><h2>중급 단계를 선택하세요</h2>
+<div id="stageTabs" class="stage-grid"></div>
+<div class="stage-desc">
+<strong id="stageName"></strong><p id="stageDescription"></p>
+</div></section>
+<section class="panel"><div class="label">수업 선택 · 각 단계 4주 × 주 5일</div>
+<select id="daySelect" class="day-select" aria-label="중급 수업 일차 선택"></select><div class="day-meta">
+<span class="status-pill" id="todayIndex"></span><span class="label" id="dayBadge"></span>
+</div>
+<div class="selected-title" id="todayTitle"></div>
+<button type="button" id="lessonStart" class="main-btn">▶ 오늘의 20분 수업 시작</button><p id="doneHint" class="hint"></p></section>
+<section class="panel"><h2>오늘 배울 핵심 패턴 5개</h2>
+<ol id="previewList" class="patterns"></ol>
+<p class="hint">패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 다음 구간은 수강생이 직접 눌러 진행합니다.</p></section>
+</div>
+</div>
+<div id="lesson" class="app-page" hidden>
+<header class="gradient-header"><button type="button" class="nav-back" id="lessonBack">← 수업 선택</button><div class="eyebrow">MOMO TALK · LIVE PRACTICE</div>
+<h1 id="lessonHeading"></h1>
+<p id="lessonSub"></p></header>
+<div class="page-body">
+<section class="panel overlap"><div class="class-head">
+<strong>20분 수업 · 말하기 연습</strong><span id="timeSpent" class="clock">00:00</span>
+</div>
+<div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
+<div id="phaseSteps" class="breakdown"></div>
+<p class="hint">20분은 권장 수업 시간입니다. 실제 발화 속도에 따라 달라질 수 있습니다.</p></section>
+<section class="panel"><div class="class-head">
+<span id="phaseTitle" class="phase-title"></span><span id="progressCounter" class="task-counter"></span>
+</div>
+<p class="teacher-label">🎙 모모 영어선생의 안내</p>
+<p id="koreanPrompt" class="teacher-prompt"></p>
+<p class="teacher-label phrase-label">오늘 말할 영어 표현</p>
+<div id="pattern" class="phrase"></div>
+<div id="example" class="phrase-note"></div>
+<div id="mission" class="stage-desc"></div>
+<div class="card-control">
+<button id="relisten" type="button">🔊 안내 다시 듣기</button><button id="mic" class="record" type="button">🎙 영어로 대답하기</button>
+</div>
+<div id="answerResult" class="student-answer" aria-live="polite"></div>
+<div id="feedback" class="feedback" aria-live="polite" hidden></div>
+<details><summary>마이크가 작동하지 않으면 글자로 답하기</summary><textarea id="typed" placeholder="영어 문장을 입력하세요"></textarea><button id="submitText" class="minor-btn" type="button">이대로 제출하기</button></details>
+<div class="label speed-label">목소리 속도</div>
+<select id="speed" class="day-select"><option value="0.82">느리게</option>
+<option value="1" selected>보통</option>
+<option value="1.18">빠르게</option></select>
+<div class="actions">
+<button id="stopLesson" class="minor-btn" type="button">수업 중단</button><button id="advance" class="main-btn" type="button" disabled>다음 연습으로</button>
+</div></section>
+</div>
+</div>
+<div id="finish" class="app-page" hidden>
+<header class="gradient-header"><button class="nav-back" id="finishBack">← 수업 선택</button><div class="eyebrow">MOMO TALK · NICE WORK!</div>
+<h1>오늘도 잘했어요!</h1></header><div class="page-body"><section class="panel overlap shimmer"><div class="result-emoji">🎉</div>
+<h2 id="finishTitle"></h2>
+<p id="finishText" class="hint"></p>
+<div class="actions">
+<button id="tryAgain" class="minor-btn">같은 수업 복습</button><button id="nextDayBtn" class="main-btn">다음 수업 선택</button>
+</div></section></div>
+</div>
+</body>
+</html>
