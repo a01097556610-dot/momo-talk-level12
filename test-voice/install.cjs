@@ -186,10 +186,15 @@ async function prepare(root) {
  const homeCheck=await read('','',true);
  console.log('Original index: '+(!homeCheck?'missing':(/welcomeScreen|momo-level1\.html/i.test(homeCheck.toString())?'test':'other')));
  console.log('Legacy generator: '+(process.env.MOMO_DEBUG_BUILD?.trim()?'configured':'empty')+', test HTML: '+(!process.env.MOMO_UNIFIED_HTML?.trim()?'empty':/<(?:html|head)\b/i.test(process.env.MOMO_UNIFIED_HTML)?'available':'encoded'));
+ const template=process.env.MOMO_UNIFIED_HTML||'';
+ const markers=['welcomeScreen','momo-level','MOMO TALK LEVEL','Is this a dog?', 'momo-guide-once','음성시험','11단계','23단계','/voices/','27단계','MISSION ','Is this one?','MOMO TALK ELEMENTARY','momo-prev','말하기','getUserMedia','SpeechRecognition','모모 TALK','3단계','모모 선생님','grade(','next()','level27_q','level13_q','momo_stage2','listen_yes_no','level8_howto','level18_intro','level21_q','level27','level1'];
+ console.log('Level template coverage: '+markers.filter(x=>template.includes(x)).join(' | '));
+ console.log('Source layout: '+(existing('index.html')?'index present':'no index')+' total '+fs.readdirSync(root).length+' local entries, '+(existing('voices')?'voice folder present':'no voices'));
  const probes=await Promise.all([pages[0],pages[1],pages[10],pages[26],'voices/welcome_soft_v1.mp3'].map(async file=>{
    const b=await read(file,'',true);return b&&b.length>700?'available':'missing';
  }));
  console.log('Current base files: '+probes.join(', '));
+ if(probes[0]==='missing')throw Error('Missing published entry, holding changes until the backup is ready.');
  await page(pages[0]);
  await batch(pages.slice(1),page);
  console.log('Recovered '+hashes.size+' distinct public exam pages, '+matched+' with explicit audio instructions.');
