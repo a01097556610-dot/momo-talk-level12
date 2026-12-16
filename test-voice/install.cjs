@@ -182,12 +182,20 @@ async function prepare(root) {
    if(intros.some(f=>s.includes(f)))matched++;
    keep(file,b);collect(s,file);
  }
+ // Confirm whether the site index still has the original template.
+ const homeCheck=await read('','',true);
+ console.log('Original index: '+(!homeCheck?'missing':(/welcomeScreen|momo-level1\.html/i.test(homeCheck.toString())?'test':'other')));
+ console.log('Legacy generator: '+(process.env.MOMO_DEBUG_BUILD?.trim()?'configured':'empty')+', test HTML: '+(!process.env.MOMO_UNIFIED_HTML?.trim()?'empty':/<(?:html|head)\b/i.test(process.env.MOMO_UNIFIED_HTML)?'available':'encoded'));
+ const probes=await Promise.all([pages[0],pages[1],pages[10],pages[26],'voices/welcome_soft_v1.mp3'].map(async file=>{
+   const b=await read(file,'',true);return b&&b.length>700?'available':'missing';
+ }));
+ console.log('Current base files: '+probes.join(', '));
  await page(pages[0]);
  await batch(pages.slice(1),page);
  console.log('Recovered '+hashes.size+' distinct public exam pages, '+matched+' with explicit audio instructions.');
  assert(hashes.size===27,'Incomplete or duplicate public test pages');
  assert(matched>0,'Expected teacher recordings not found');
- const home=await read('','',true);
+ const home=homeCheck;
  if(home&&/<(?:html|head)\b/i.test(home.toString())&&/momo|모모/i.test(home.toString())){
    keep('index.html',home);collect(home.toString(),'index.html');
  }else fs.copyFileSync(path.join(root,pages[0]),path.join(root,'index.html'));
