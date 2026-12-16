@@ -2,7 +2,7 @@
 // Apply only after the original test site has been generated.
 const fs=require('node:fs'), path=require('node:path'), crypto=require('node:crypto'), assert=require('node:assert/strict');
 const sha=b=>crypto.createHash('sha256').update(b).digest('hex');
-const version='sida-20261216-v1';
+const version='sida-20261216-v2';
 const index=require('./manifest.json');
 const aliases = Object.create(null);
 const levels=Array.from({length:27},(_,i)=>i+1);
@@ -15,7 +15,7 @@ for(const n of levels){
   }
 }
 const source = Buffer.concat(Array.from({length:13},(_,i)=>fs.readFileSync(path.join(__dirname,'voice.part'+String(i).padStart(2,'0')))));
-assert.equal(sha(source),'730c1673bb49726d36bac056166a5910206d2a8796411759058f1f309255c322');
+assert.equal(sha(source),'2ce1fac104dce0b14dd213995878aaa30dd5ff9fa7d9d73cb4fd114dc1859b3b');
 assert.equal(Object.keys(index).length,322);
 const clips=new Map();
 for(const [name,[pos,size,hash]] of Object.entries(index)){
@@ -113,10 +113,14 @@ function install(root,preserveIndex=false){
  const out=path.join(root,version),dir=path.join(out,'voices');
  fs.mkdirSync(dir,{recursive:true});
  for(const [name,data] of clips)fs.writeFileSync(path.join(dir,name),data);
+ // Keep existing open v1 tabs on the new audio on their next uncached request.
+ const previous=path.join(root,'sida-20261216-v1','voices');
+ fs.mkdirSync(previous,{recursive:true});
+ for(const [name,data] of clips)fs.writeFileSync(path.join(previous,name),data);
  const runtime='('+activate.toString()+')('+JSON.stringify(aliases)+','+JSON.stringify(version)+');';
  new Function(runtime);
  fs.writeFileSync(path.join(out,'audio.js'),runtime);
- fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({version,files:clips.size,levels:27,questions:345}));
+ fs.writeFileSync(path.join(out,'manifest.json'),JSON.stringify({version,files:clips.size,levels:27,questions:345,voice:"Sida",greeting:sha(clips.get("welcome_soft_v1.mp3")),question:sha(clips.get("dog.mp3"))}));
  for(const [file,data] of htmls)fs.writeFileSync(file,data);
  console.log('Verified '+clips.size+' teacher recordings, 27 levels, '+htmls.length+' pages. Build '+version);
 }

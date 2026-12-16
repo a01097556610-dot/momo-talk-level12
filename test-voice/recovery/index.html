@@ -7,8 +7,8 @@
 <meta name="theme-color" content="#f3f6fd">
 <title>모모 TALK · 영어 레벨테스트</title>
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="/sida-20261216-v1/style.css">
-<script type="module" src="/sida-20261216-v1/app.js"></script>
+<link rel="stylesheet" href="/sida-20261216-v2/style.css">
+<script type="module" src="/sida-20261216-v2/app.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;height:0;width:0" aria-hidden="true">
@@ -53,15 +53,19 @@
 </section>
 <div id="loading" role="status">문제를 불러오고 있어요.</div>
 </div>
-<dialog id="welcomeScreen" aria-labelledby="introName">
- <div class="welcomeBody">
-  <div class="brand"><b>M</b>MOMO TALK</div>
-  <div class="introLabel" id="introStage"></div>
-  <h2 id="introName"></h2>
-  <p class="introTeacher">안녕하세요. 모모톡 영어 선생님 시다예요.</p>
-  <div class="brief"><p id="introHelp"></p><p id="introCount"></p></div>
-  <button id="welcomeBegin" class="primary" autofocus><svg aria-hidden="true"><use href="#speaker"/></svg>레벨테스트 시작</button>
-  <button id="introChange">1~27단계 선택</button>
+<dialog id="welcomeScreen" class="welcomeScreen" aria-labelledby="welcomeTitle">
+ <div class="welcomeCard">
+  <div aria-hidden="true" class="cap">🎓</div>
+  <h2 id="welcomeTitle">모모 TALK LEVEL 27에<br>오신 것을 환영합니다!</h2>
+  <p id="introStage">안녕하세요! 저는 영어 선생님 시다입니다.</p>
+  <div class="welcomeSteps">
+   <p id="introHelp">📸 사진을 보고 영어 질문을 들어 주세요.</p>
+   <p>🎤 질문이 끝나면 <b>말하기</b>를 눌러 <span id="introLanguage">영어로 대답하세요.</span></p>
+   <p>🔊 잘 못 들으면 다시 듣고, 모르면 건너뛸 수 있어요.</p>
+   <p><b id="introCount"></b> 🎉</p>
+   <p><button id="introChange" aria-label="1~27단계 선택">현재 1~27단계 음성시험을 체험할 수 있습니다.</button></p>
+  </div>
+  <button id="welcomeBegin" class="primary">🎤 레벨테스트 시작</button>
  </div>
 </dialog>
 <dialog id="chooser" aria-labelledby="chooseTitle">

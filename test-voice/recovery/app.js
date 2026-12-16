@@ -4,12 +4,12 @@ const text=(id,v)=>$(id).textContent=v;
 const btn=(id,v)=>$(id).querySelector('span').textContent=v;
 const icon=(id,k)=>$(id).querySelector('use').setAttribute('href','#'+k);
 const num=Number(location.pathname.match(/momo-level(\d+)(?:\.html)?$/)?.[1]||new URLSearchParams(location.search).get('level')||1);
-const path=n=>'./momo-level'+n+'.html?v=sida-20261216-v1';
+const path=n=>'./momo-level'+n+'.html?v=sida-20261216-v2';
 const assets=new URL('./',import.meta.url);
 const voiceAliases={'intro11.mp3':'level11_originalvoice_no_welcome_20261118_v26.mp3','level12_try.mp3':'try.mp3'};
 const media=f=>new URL((f.endsWith('.mp3')?'voices/':'images/')+(voiceAliases[f]||f),assets).href;
 const API='https://momo-talk-ai-stt-api.onrender.com';
-const opts={rate:1.08,auto:true,advanceAuto:true,cheer:true};
+const opts={rate:1,auto:true,advanceAuto:true,cheer:true};
 try{Object.assign(opts,JSON.parse(localStorage.getItem('momo-test-r1')||'{}'))}catch{}
 function persist(){try{localStorage.setItem('momo-test-r1',JSON.stringify(opts))}catch{}}
 const player=new Audio();
@@ -332,15 +332,20 @@ function setup(){
  $('loading').hidden=true;
  render(0,false);
  const welcome=$('welcomeScreen');
- text('introStage',stage.course+' '+n+'단계');
- text('introName',stage.name);
- text('introCount',stage.questions.length+'문항 중 '+stage.limit+'문항 이상 맞히면 합격입니다.');
- text('introHelp',$('help').textContent||$('kind').textContent);
- $('introHelp').hidden=!$('introHelp').textContent;
+ if(n>1){
+   text('introStage',stage.course+' '+n+'단계 · '+stage.name);
+   text('introHelp',(n<4||n===9?'📸 ':'🔊 ')+($('help').textContent||'영어 질문을 끝까지 들어 주세요.'));
+   if(n===27){
+     text('introHelp','🔊 질문을 끝까지 들어 주세요.');
+     text('introLanguage','지시한 언어로 통역하세요.');
+   }
+ }
+ text('introCount','이번 단계는 '+stage.questions.length+'문항이며, '+stage.limit+'문항 이상 맞히면 합격입니다.');
  $('welcomeBegin').onclick=()=>{welcome.close();ask(true)};
  $('introChange').onclick=()=>{welcome.close();$('chooser').showModal()};
- $('chooser').addEventListener('close',()=>{if(!started&&!entries.length&&index===0&&!welcome.open) welcome.showModal()});
- welcome.showModal();
+ const openWelcome=()=>{welcome.showModal();welcome.focus({preventScroll:true})};
+ $('chooser').addEventListener('close',()=>{if(!started&&!entries.length&&index===0&&!welcome.open)openWelcome()});
+ openWelcome();
 }
 try{
  const res=await fetch(new URL('bank.json',assets));if(!res.ok)throw Error('문항 불러오기 실패');
