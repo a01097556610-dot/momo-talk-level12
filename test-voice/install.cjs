@@ -95,14 +95,15 @@ function replaceText(html) {
         return '/'+version+'/voices/'+aliases[name];
       });
 }
-function install(root){
+function install(root,preserveIndex=false){
  const files=levels.map(n=>'momo-level'+n+'.html');
- if(fs.existsSync(path.join(root,'index.html'))) files.push('index.html');
+ if(!preserveIndex&&fs.existsSync(path.join(root,'index.html'))) files.push('index.html');
  const htmls=files.map(name=>{
     const target=path.join(root,name);
     const before=fs.readFileSync(target,'utf8');
     if(name==='index.html'&&!/(welcomeScreen|momo-level1\.html|MOMO TALK LEVEL)/i.test(before))return null;
     assert(before.length>700&&/<head(?:\s+[^>]*)?>/i.test(before),'Unrecognized test page '+name);
+    if(before.includes('/'+version+'/app.js'))return [target,before];
     if(before.includes('data-sida-build="'+version+'"'))return [target,before];
     const html=replaceText(before).replace(/<head(?:\s+[^>]*)?>/i,m=>m+'\n<script data-sida-build="'+version+'" src="/'+version+'/audio.js"></script>\n');
     assert(html.includes('data-sida-build="'+version+'"'));
@@ -119,119 +120,71 @@ function install(root){
  for(const [file,data] of htmls)fs.writeFileSync(file,data);
  console.log('Verified '+clips.size+' teacher recordings, 27 levels, '+htmls.length+' pages. Build '+version);
 }
-// Restore only the currently published static test files if the legacy generator is absent.
-async function prepare(root) {
- const origin='https://momo-test-start-debug.onrender.com';
- const pages=levels.map(n=>'momo-level'+n+'.html');
- const files=new Map(), seen=new Set();
- const existing=f=>fs.existsSync(path.join(root,f));
- const generated=pages.filter(existing).length;
- console.log('Test build: '+generated+' of 27 local level pages');
- if(generated===27)return;
- assert.equal(generated,0,'Refusing to mix versions of the level test');
- async function batch(items,job) {
-   const pending=[...items];
-   await Promise.all(Array.from({length:Math.min(items.length,5)},async()=>{
-     while(pending.length)await job(pending.shift());
-   }));
+// Recovery for the current Render source: it builds only the separate course home.
+// Use the existing 27-level assessment from the test branch without touching that home.
+async function restoreExam(root,offline=false){
+ const base=path.join(__dirname,'recovery');
+ const out=path.join(root,version);
+ const table=fs.readFileSync(path.join(base,'bank.json'));
+ assert.equal(sha(table),'eaa6314d4d09e80ac1543a14652a6476b0305e1aabbf5a14fb459e05535d3b9d');
+ const bank=JSON.parse(table);
+ const routes=require('./routes.json');
+ const audioName=url=>path.basename(new URL(url).pathname);
+ assert.deepEqual(bank.stages.map(s=>s.id),levels);
+ const questions=bank.stages.flatMap(s=>s.questions);
+ assert.equal(questions.length,345);
+ assert.deepEqual(questions.map(q=>q.audio),routes.questions.map(audioName));
+ const replacements={'intro11.mp3':'level11_originalvoice_no_welcome_20261118_v26.mp3'};
+ for(const stage of bank.stages){
+   assert.equal(stage.questions.length,stage.id<13?10:stage.id<23?20:5);
+   assert.equal(stage.limit,stage.id<13?7:stage.id<23?14:4);
+   stage.intro=stage.intro.map(f=>replacements[f]||f);
  }
- async function read(file,query='',optional=false) {
-   assert(/^[a-zA-Z0-9_./-]*$/.test(file)&&!file.includes('..')&&!file.startsWith('/'));
-   const url=new URL('/'+file+query,origin);
-   assert.equal(url.origin,origin);
-   for(let tries=0;;tries++) {
+ assert.deepEqual(bank.stages.flatMap(s=>s.intro),routes.intros.map(audioName));
+ bank.retry=aliases[bank.retry];
+ for(const fn of [...bank.stages.flatMap(s=>s.intro),...questions.map(q=>q.audio),...bank.praise,bank.retry])assert(clips.has(fn),'Missing '+fn);
+ fs.mkdirSync(path.join(out,'voices'),{recursive:true});
+ fs.mkdirSync(path.join(out,'images'),{recursive:true});
+ const media=require('./recovery/images.json');
+ const assets=new Set(questions.map(q=>q.img).filter(Boolean));assets.add(bank.fanfare);
+ assert.equal(assets.size,21);
+ let fetched=0,backups=0;
+ await Promise.all([...assets].map(async name=>{
+   assert(/^[a-z0-9_]+\.(jpg|mp3)$/i.test(name));
+   const src=media[name];
+   let buf=fs.readFileSync(path.join(base,'images',name));assert.equal(sha(buf),src.sha);
+   if(src.original&&!offline){
      try{
-       const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000)});
-       if(optional&&r.status===404)return null;
-       if(!r.ok)throw Error('HTTP '+r.status);
-       const b=Buffer.from(await r.arrayBuffer());
-       assert(b.length>0&&b.length<24000000,'unexpected asset size');
-       if(file&&!file.endsWith('.html'))assert(!/^\s*(?:<!doctype|<html)/i.test(b.subarray(0,320).toString()),'unexpected HTML response');
-       return b;
-     }catch(err) {
-       if(tries>=2)throw Error('Original test asset '+(file||'index')+' unavailable: '+err.message+' '+(err.cause?.code||''));
-       await new Promise(r=>setTimeout(r,700*(tries+1)));
-     }
+       const url=new URL(src.original.url);
+       assert.equal(url.origin,'https://momo-male-recorded-audio-test.onrender.com');
+       assert.equal(url.pathname,'/images/'+name);
+       const res=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(8500)});
+       assert(res.ok);
+       const file=Buffer.from(await res.arrayBuffer());
+       assert.equal(sha(file),src.original.sha);
+       buf=file;fetched++;
+     }catch{backups++}
    }
- }
- function keep(file,b) {
-   const dest=path.resolve(root,file);
-   assert(dest.startsWith(root+path.sep));
-   fs.mkdirSync(path.dirname(dest),{recursive:true});
-   fs.writeFileSync(dest,b);
- }
- function collect(s,file) {
-   const re=/(?:^|[\s"'(=\x60:,])((?:https?:\/\/[a-zA-Z0-9.-]+\/|\/|\.\/|\.\.\/)?(?:[\w.-]+\/)*[\w.-]+\.(?:mp3|ogg|wav|m4a|mp4|webm|jpg|jpeg|png|webp|svg|gif|ico|woff2?|ttf|js|mjs|json|css))(?=[?#\s"'\x60),;]|$)/gi;
-   for(const m of s.matchAll(re)) {
-     const u=new URL(m[1],origin+'/'+file);
-     if(u.origin!==origin)continue;
-     const f=u.pathname.slice(1);
-     if(!/^[\w./-]+$/.test(f)||f.includes('..')||seen.has(f)||f.startsWith(version+'/'))continue;
-     if(f.startsWith('voices/')&&aliases[path.basename(f)])continue;
-     if(!existing(f))files.set(f,1);
-   }
- }
- const hashes=new Set();
- const intros=require('./routes.json').intros.map(x=>path.basename(new URL(x).pathname));
- let matched=0;
- async function page(file) {
-   const b=await read(file,'?v=standard27-repaired-20261118');
-   const s=b.toString();
-   assert(s.length>700&&/<head(?:\s+[^>]*)?>/i.test(s)&&/momo|모모/i.test(s)&&/<script/i.test(s),'Unrecognized live page '+file);
-   hashes.add(sha(b));
-   if(intros.some(f=>s.includes(f)))matched++;
-   keep(file,b);collect(s,file);
- }
- // Confirm whether the site index still has the original template.
- const homeCheck=await read('','',true);
- console.log('Original index: '+(!homeCheck?'missing':(/welcomeScreen|momo-level1\.html/i.test(homeCheck.toString())?'test':'other')));
- console.log('Legacy generator: '+(process.env.MOMO_DEBUG_BUILD?.trim()?'configured':'empty')+', test HTML: '+(!process.env.MOMO_UNIFIED_HTML?.trim()?'empty':/<(?:html|head)\b/i.test(process.env.MOMO_UNIFIED_HTML)?'available':'encoded'));
- const template=process.env.MOMO_UNIFIED_HTML||'';
- const markers=['welcomeScreen','momo-level','MOMO TALK LEVEL','Is this a dog?', 'momo-guide-once','음성시험','11단계','23단계','/voices/','27단계','MISSION ','Is this one?','MOMO TALK ELEMENTARY','momo-prev','말하기','getUserMedia','SpeechRecognition','모모 TALK','3단계','모모 선생님','grade(','next()','level27_q','level13_q','momo_stage2','listen_yes_no','level8_howto','level18_intro','level21_q','level27','level1'];
- console.log('Level template coverage: '+markers.filter(x=>template.includes(x)).join(' | '));
- console.log('Source layout: '+(existing('index.html')?'index present':'no index')+' total '+fs.readdirSync(root).length+' local entries, '+(existing('voices')?'voice folder present':'no voices'));
- const probes=await Promise.all([pages[0],pages[1],pages[10],pages[26],'voices/welcome_soft_v1.mp3'].map(async file=>{
-   const b=await read(file,'',true);return b&&b.length>700?'available':'missing';
+   fs.writeFileSync(path.join(out,name.endsWith('.jpg')?'images':'voices',name),buf);
  }));
- console.log('Current base files: '+probes.join(', '));
- if(probes[0]==='missing')throw Error('Missing published entry, holding changes until the backup is ready.');
- await page(pages[0]);
- await batch(pages.slice(1),page);
- console.log('Recovered '+hashes.size+' distinct public exam pages, '+matched+' with explicit audio instructions.');
- assert(hashes.size===27,'Incomplete or duplicate public test pages');
- assert(matched>0,'Expected teacher recordings not found');
- const home=homeCheck;
- if(home&&/<(?:html|head)\b/i.test(home.toString())&&/momo|모모/i.test(home.toString())){
-   keep('index.html',home);collect(home.toString(),'index.html');
- }else fs.copyFileSync(path.join(root,pages[0]),path.join(root,'index.html'));
- for(const name of ['voices/level12_victory_fanfare.mp3','momo10_congratulations_voice_fixed.mp3'])if(!existing(name))files.set(name,1);
- // Keep the old local audio paths functional for cached pages and computed source names.
- const legacy=new Set([...clips.keys()]);
- for(const url of Object.values(require('./routes.json')).flat()) {
-   const p=new URL(url);if(p.origin===origin&&p.pathname.startsWith('/voices/'))legacy.add(path.basename(p.pathname));
- }
- for(const name of legacy) {
-    assert(aliases[name],'Unmapped teacher audio '+name);
-    keep('voices/'+name,clips.get(aliases[name]));
- }
- while(files.size) {
-   const batchFiles=Array.from(files.keys());files.clear();
-   for(const f of batchFiles)seen.add(f);
-   assert(seen.size<1500,'Unexpected number of dependencies');
-   console.log('Checking '+batchFiles.length+' original local dependencies');
-   await batch(batchFiles,async f=>{
-     const b=await read(f);
-     keep(f,b);
-     if(/\.(?:css|m?js|json)$/i.test(f))collect(b.toString(),f);
-   });
- }
- console.log('Preserved '+seen.size+' local dependencies and '+legacy.size+' old teacher audio paths.');
+ console.log('20 photos and original fanfare verified. Remote images restored: '+fetched+'; matching-question backup photos: '+backups);
+ for(const file of ['app.js','grade.js','topics.js','style.css'])fs.copyFileSync(path.join(base,file),path.join(out,file));
+ fs.writeFileSync(path.join(out,'bank.json'),table);
+ const html=fs.readFileSync(path.join(base,'index.html'),'utf8');
+ assert(html.includes('welcomeBegin')&&html.includes('/'+version+'/app.js'));
+ for(const stage of bank.stages)fs.writeFileSync(path.join(root,'momo-level'+stage.id+'.html'),html);
+ console.log('Exam backup validated: 27 stages, 345 questions in order, passing thresholds, 28 guidance clips.');
 }
-async function main() {
- const root=path.resolve('public');
- fs.mkdirSync(root,{recursive:true});
- await prepare(root);
- install(root);
+async function build(root,offline=false){
+ const pages=levels.filter(n=>fs.existsSync(path.join(root,'momo-level'+n+'.html')));
+ assert(pages.length===27||pages.length===0,'Partial original exam; not overwriting');
+ const home=path.join(root,'index.html');
+ const recovery=pages.length===0||levels.every(n=>fs.readFileSync(path.join(root,'momo-level'+n+'.html'),'utf8').includes('/'+version+'/app.js'));
+ const preserve=recovery?sha(fs.readFileSync(home)):null;
+ if(preserve)await restoreExam(root,offline);
+ install(root,!!preserve);
+ if(preserve)assert.equal(sha(fs.readFileSync(home)),preserve);
+ console.log('Course home retained. Verified all 27 exam routes.');
 }
-if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
-module.exports={install,replaceText,activate,version,aliases};
+if(require.main===module)build(path.resolve('public')).catch(e=>{console.error(e.message);process.exitCode=1});
+module.exports={install,replaceText,activate,version,aliases,build};

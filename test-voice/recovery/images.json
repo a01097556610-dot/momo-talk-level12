@@ -1,0 +1,101 @@
+{
+ "cat.jpg": {
+  "sha": "160f7067c88d3a34e1e0d2dda50f2b51a5dfd5c9d22d9841b8fa434874a9403d"
+ },
+ "chicken.jpg": {
+  "sha": "573b169d6d9f7ffc63b868967e9991e55266a395ecbd34846ab437e0b145556f"
+ },
+ "cow.jpg": {
+  "sha": "bca20126c5a7cb7c225806366e2b974eaf45b5914657373b6bc5234be74a1acd"
+ },
+ "dog.jpg": {
+  "sha": "6b34e7c108a30fbb5588ac9bab5f65f61fe7007906ff10c7d2fee0cb9721b785"
+ },
+ "horse.jpg": {
+  "sha": "77f03a3d81457b411ba939c7cbf512afe910fd2888c7a11a70b616eb9f47c00d"
+ },
+ "level12_victory_fanfare.mp3": {
+  "sha": "6ff6b991e3f4e8689f47eaf374a5e34f5dbbbe6b25f4e6304c337fcb778154dd"
+ },
+ "lion.jpg": {
+  "sha": "0d3845f52fe94b0582111dadf880efde98555b9c2c8065749e2e1f7418306d1d"
+ },
+ "momo_body_01.jpg": {
+  "sha": "6ddb827795153ad1e5a149515c2e53712a798968febd94383020f4048e21c8a4"
+ },
+ "momo_body_02.jpg": {
+  "sha": "b2eab883289a33d208c7a36d147043f233239d914e07a74f9dd5c8b93eb02bd6",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_02.jpg?v=ko20261114realphotoall10v4",
+   "sha": "04ce95dd6f3b0698d5d5d0c935dcb163b34b0b60f6ea3f2447004a689cdf853a"
+  }
+ },
+ "momo_body_03.jpg": {
+  "sha": "2c550b12e964d8ec90b01d0fbad6676166bbdf33e3f70cc522a23aaf1e3e3f17",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_03.jpg?v=ko20261114realphotoall10v4",
+   "sha": "994e3b8d0fab2b8f105a64e3bed27bf49c0df4195dfbbeed5984d8ec547043cf"
+  }
+ },
+ "momo_body_04.jpg": {
+  "sha": "e79fbb4ae487911e18cb5add9057c9868dee0d1bc322b97fc733325827d6fac7",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_04.jpg?v=ko20261114realphotoall10v4",
+   "sha": "3466d10f8ce1e9ba56c719d4d41e3748c88307d92fc4f59eb5fe44a9cf81b3a0"
+  }
+ },
+ "momo_body_05.jpg": {
+  "sha": "7e0c49835363c7cc5eb4bf13aab6867f0613f086324c1d90ec80acda593e1690",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_05.jpg?v=ko20261114realphotoall10v4",
+   "sha": "a53adc4d52efa9da1476114afafe0555bc22f3497e1afae9daa5f82853744d3a"
+  }
+ },
+ "momo_body_06.jpg": {
+  "sha": "e1c9c99fd619da751dca877489b65b9f8139968116a21360ac1032e865a4b49c",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_06.jpg?v=ko20261114realphotoall10v4",
+   "sha": "63fe5aadbbde0f131a011d3bd8c695c926b84078b56743b6c14e735fd80942ce"
+  }
+ },
+ "momo_body_07.jpg": {
+  "sha": "520dba122d5c1ae3899cca1a09af6fdc601122fe9c906a48ba306006152c7444",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_07.jpg?v=ko20261114realphotoall10v4",
+   "sha": "05419eb60c770c6bbe7cb59b62f9ad185e97f696a578b98db364459ca94b31e7"
+  }
+ },
+ "momo_body_08.jpg": {
+  "sha": "b5bd539eb94281a0fa88cbd35de8c1c1561ac9924edf8e81f5309c497670ebce",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_08.jpg?v=ko20261114realphotoall10v4",
+   "sha": "c81d7f1002f8f2f6e9ec00df58533d244346db2dfe493ffaae6e67aa52e8c7f0"
+  }
+ },
+ "momo_body_09.jpg": {
+  "sha": "dd77ad5b2711a64ee0a2abb80e9cc85ef04772ba1d097d2fe515d4910d6f7cee",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_09.jpg?v=ko20261114realphotoall10v4",
+   "sha": "56aff5924696ef59a6273ac0639ed8a11b5f950d9fdfb23c35b6772c4775ed90"
+  }
+ },
+ "momo_body_10.jpg": {
+  "sha": "ce72cf47318c536bee384b02d362c8ea1f480f32ea3c1089b2159d19e9c762d1",
+  "original": {
+   "url": "https://momo-male-recorded-audio-test.onrender.com/images/momo_body_10.jpg?v=ko20261114realphotoall10v4",
+   "sha": "205c10e52fb47873236f071761d3b03257f11b8d01fccbc45a9b1953303f67d9"
+  }
+ },
+ "monkey.jpg": {
+  "sha": "59a1137a0aa24d76a315c47747d9bd4d6efedfa2ea753f5d94a1d4d0dcbe41a2"
+ },
+ "pig.jpg": {
+  "sha": "3dbb50ffbe1385131683241c259b4bf53fdf77b984ccb313134a3102f1b1069d"
+ },
+ "rabbit.jpg": {
+  "sha": "0a426cfc2ddd1c0a9f725aea7327d1da62b98b904eefa737d8ea056e97124cf7"
+ },
+ "tiger.jpg": {
+  "sha": "31e22e27baa5f2ec893c164f5bc7218c36360849901973983f53596863a91b74"
+ }
+}
