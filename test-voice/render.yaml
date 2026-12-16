@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: momo-test-start-debug
+    runtime: static
+    repo: https://github.com/a01097556610-dot/momo-talk-level12
+    branch: test/level-sida-20261216
+    autoDeployTrigger: 'off'
+    buildCommand: >-
+      mkdir -p public && printf '%s' "$MOMO_DEBUG_BUILD" > /tmp/momo_dbg.cjs && node /tmp/momo_dbg.cjs
+      && env -u NODE_OPTIONS node test-voice/install.cjs
+    staticPublishPath: public
