@@ -119,5 +119,106 @@ function install(root){
  for(const [file,data] of htmls)fs.writeFileSync(file,data);
  console.log('Verified '+clips.size+' teacher recordings, 27 levels, '+htmls.length+' pages. Build '+version);
 }
-if(require.main===module)install(path.resolve('public'));
+// Restore only the currently published static test files if the legacy generator is absent.
+async function prepare(root) {
+ const origin='https://momo-test-start-debug.onrender.com';
+ const pages=levels.map(n=>'momo-level'+n+'.html');
+ const files=new Map(), seen=new Set();
+ const existing=f=>fs.existsSync(path.join(root,f));
+ const generated=pages.filter(existing).length;
+ console.log('Test build: '+generated+' of 27 local level pages');
+ if(generated===27)return;
+ assert.equal(generated,0,'Refusing to mix versions of the level test');
+ async function batch(items,job) {
+   const pending=[...items];
+   await Promise.all(Array.from({length:Math.min(items.length,5)},async()=>{
+     while(pending.length)await job(pending.shift());
+   }));
+ }
+ async function read(file,query='',optional=false) {
+   assert(/^[a-zA-Z0-9_./-]*$/.test(file)&&!file.includes('..')&&!file.startsWith('/'));
+   const url=new URL('/'+file+query,origin);
+   assert.equal(url.origin,origin);
+   for(let tries=0;;tries++) {
+     try{
+       const r=await fetch(url,{redirect:'error',signal:AbortSignal.timeout(20000)});
+       if(optional&&r.status===404)return null;
+       if(!r.ok)throw Error('HTTP '+r.status);
+       const b=Buffer.from(await r.arrayBuffer());
+       assert(b.length>0&&b.length<24000000,'unexpected asset size');
+       if(file&&!file.endsWith('.html'))assert(!/^\s*(?:<!doctype|<html)/i.test(b.subarray(0,320).toString()),'unexpected HTML response');
+       return b;
+     }catch(err) {
+       if(tries>=2)throw Error('Original test asset '+(file||'index')+' unavailable: '+err.message+' '+(err.cause?.code||''));
+       await new Promise(r=>setTimeout(r,700*(tries+1)));
+     }
+   }
+ }
+ function keep(file,b) {
+   const dest=path.resolve(root,file);
+   assert(dest.startsWith(root+path.sep));
+   fs.mkdirSync(path.dirname(dest),{recursive:true});
+   fs.writeFileSync(dest,b);
+ }
+ function collect(s,file) {
+   const re=/(?:^|[\s"'(=\x60:,])((?:https?:\/\/[a-zA-Z0-9.-]+\/|\/|\.\/|\.\.\/)?(?:[\w.-]+\/)*[\w.-]+\.(?:mp3|ogg|wav|m4a|mp4|webm|jpg|jpeg|png|webp|svg|gif|ico|woff2?|ttf|js|mjs|json|css))(?=[?#\s"'\x60),;]|$)/gi;
+   for(const m of s.matchAll(re)) {
+     const u=new URL(m[1],origin+'/'+file);
+     if(u.origin!==origin)continue;
+     const f=u.pathname.slice(1);
+     if(!/^[\w./-]+$/.test(f)||f.includes('..')||seen.has(f)||f.startsWith(version+'/'))continue;
+     if(f.startsWith('voices/')&&aliases[path.basename(f)])continue;
+     if(!existing(f))files.set(f,1);
+   }
+ }
+ const hashes=new Set();
+ const intros=require('./routes.json').intros.map(x=>path.basename(new URL(x).pathname));
+ let matched=0;
+ async function page(file) {
+   const b=await read(file,'?v=standard27-repaired-20261118');
+   const s=b.toString();
+   assert(s.length>700&&/<head(?:\s+[^>]*)?>/i.test(s)&&/momo|모모/i.test(s)&&/<script/i.test(s),'Unrecognized live page '+file);
+   hashes.add(sha(b));
+   if(intros.some(f=>s.includes(f)))matched++;
+   keep(file,b);collect(s,file);
+ }
+ await page(pages[0]);
+ await batch(pages.slice(1),page);
+ console.log('Recovered '+hashes.size+' distinct public exam pages, '+matched+' with explicit audio instructions.');
+ assert(hashes.size===27,'Incomplete or duplicate public test pages');
+ assert(matched>0,'Expected teacher recordings not found');
+ const home=await read('','',true);
+ if(home&&/<(?:html|head)\b/i.test(home.toString())&&/momo|모모/i.test(home.toString())){
+   keep('index.html',home);collect(home.toString(),'index.html');
+ }else fs.copyFileSync(path.join(root,pages[0]),path.join(root,'index.html'));
+ for(const name of ['voices/level12_victory_fanfare.mp3','momo10_congratulations_voice_fixed.mp3'])if(!existing(name))files.set(name,1);
+ // Keep the old local audio paths functional for cached pages and computed source names.
+ const legacy=new Set([...clips.keys()]);
+ for(const url of Object.values(require('./routes.json')).flat()) {
+   const p=new URL(url);if(p.origin===origin&&p.pathname.startsWith('/voices/'))legacy.add(path.basename(p.pathname));
+ }
+ for(const name of legacy) {
+    assert(aliases[name],'Unmapped teacher audio '+name);
+    keep('voices/'+name,clips.get(aliases[name]));
+ }
+ while(files.size) {
+   const batchFiles=Array.from(files.keys());files.clear();
+   for(const f of batchFiles)seen.add(f);
+   assert(seen.size<1500,'Unexpected number of dependencies');
+   console.log('Checking '+batchFiles.length+' original local dependencies');
+   await batch(batchFiles,async f=>{
+     const b=await read(f);
+     keep(f,b);
+     if(/\.(?:css|m?js|json)$/i.test(f))collect(b.toString(),f);
+   });
+ }
+ console.log('Preserved '+seen.size+' local dependencies and '+legacy.size+' old teacher audio paths.');
+}
+async function main() {
+ const root=path.resolve('public');
+ fs.mkdirSync(root,{recursive:true});
+ await prepare(root);
+ install(root);
+}
+if(require.main===module)main().catch(e=>{console.error(e.message);process.exitCode=1;});
 module.exports={install,replaceText,activate,version,aliases};
