@@ -59,7 +59,7 @@ function renderMission(){
  const p=$('missionPhoto'), visual=$('missionVisual'),fallback=$('missionFallback'),credit=$('photoCredit');
  const showTutorCard=chosenCourse===1 && chosenDay===2 && missionIndex===0 &&
   mission.scene==='호랑이' && mission.question==='Is it a tiger?';
- const url=showTutorCard?'/momo-tiger-card.webp':photoUrl(mission.scene);
+ const url=showTutorCard?'/momo-tiger-card.webp':mission.photo ? '/starter-original-photos/'+mission.photo : photoUrl(mission.scene);
  const currentScene=mission.scene;
  visual.setAttribute('aria-label',showTutorCard?'모모 선생님이 든 호랑이 카드':currentScene+' 실제 사진');
  if(url){
@@ -92,8 +92,8 @@ function checkAnswer(s){
  if(/^(yes|no)$/.test(expected))return ans===expected;
  const short=expected.replace(/^(yes|no) /,'');
  const prefix=expected.startsWith('yes')?'yes':'no';
- const noun=norm(m.question).replace(/^(?:is it|is there|are they|are there) /,'');
- return ans===expected||ans===short||ans===short+' '+noun||ans===prefix+' '+short+' '+noun;
+ const noun=norm(m.question).replace(/^(?:is it|is this|is there|are they|are there) /,'');
+ return ans===expected||ans===short+' '+noun||ans===prefix+' '+short+' '+noun;
 }
 function chime(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;const c=new AudioCtx();if(c.state==='suspended')c.resume();const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(620,c.currentTime);osc.frequency.exponentialRampToValueAtTime(880,c.currentTime+.13);gain.gain.setValueAtTime(.045,c.currentTime);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);osc.connect(gain);gain.connect(c.destination);osc.start();osc.stop(c.currentTime+.18);setTimeout(()=>c.close(),400)}catch{}}
 function selectLesson(course,day){

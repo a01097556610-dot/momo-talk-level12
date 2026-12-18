@@ -28,7 +28,7 @@ test('Intermediate opens the archived course without replacing the other rooms',
   }
   assert.equal((await get('/intermediate/style.css')).status,200);
   const script = await (await get('/intermediate/course.js')).text();
-  const lessons = JSON.parse(script.match(/const LESSONS = (\[[\s\S]*?\n\]);/)[1]);
+  const lessons = JSON.parse(script.match(/const LESSONS = (\[[\s\S]*?\]);/)[1]);
   assert.equal(lessons.length,100);
   assert.equal(lessons.flatMap(day=>day.patterns).length,500);
   for (const [i,x] of lessons.entries()) {

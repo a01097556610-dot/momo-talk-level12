@@ -98,8 +98,8 @@ function render() {
   $('lessonTitle').textContent=days[day-1].title;
   $('lessonTarget').textContent='Yes / No · '+(saved().includes(day)?'복습':'10분 수업');
   $('day').value=String(day);
-  $('missionKind').textContent=index<5 ? m.type : days[day-1].week+'주차 복습';
-  $('missionCounter').textContent=index<5 ? '기본 '+(index+1)+' / 5' : '보너스 '+(index-4);
+  $('missionKind').textContent=index<days[day-1].missions.length ? m.type : days[day-1].week+'주차 복습';
+  $('missionCounter').textContent=index<days[day-1].missions.length ? '기본 '+(index+1)+' / '+days[day-1].missions.length : '보너스 '+(index-days[day-1].missions.length+1);
   $('missionQuestion').textContent=m.question;
   $('missionScene').textContent=m.scene;
   const img=$('missionPhoto');
