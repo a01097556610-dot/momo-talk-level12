@@ -48,8 +48,8 @@ const LESSONS = [
   {"n": 43, "stage": 15, "day": 3, "topic": "과거의 문제 해결", "patterns": ["I couldn't ... because ...", "I had to ...", "I managed to ...", "I almost ...", "I ended up ...-ing"]},
   {"n": 44, "stage": 15, "day": 4, "topic": "지나간 감정", "patterns": ["I was surprised to ...", "I was disappointed with ...", "I felt proud when ...", "It turned out that ...", "I learned that ..."]},
   {"n": 45, "stage": 15, "day": 5, "topic": "실수와 아쉬움", "patterns": ["I regret ...-ing", "I missed ...", "I lost ...", "I finally found ...", "I left ... behind"]},
-  {"n": 46, "stage": 15, "day": 6, "topic": "미래 계획", "patterns": ["I'm going to ...", "I'm not going to ...", "Are you going to ...?", "I'm thinking of ...-ing", "I'm planning on ...-ing"]},
-  {"n": 47, "stage": 15, "day": 7, "topic": "미래 예상", "patterns": ["I'll probably ...", "I might ...", "I may ...", "I won't ...", "I promise I'll ..."]},
+  {"n": 46, "stage": 15, "day": 6, "topic": "여행 경험과 현재완료", "patterns": ["Have you ever ...?", "I have been to ...", "I have never been to ...", "I have already ...", "I have not ... yet"]},
+  {"n": 47, "stage": 15, "day": 7, "topic": "최근 경험과 기간", "patterns": ["I have learned ...", "I have lived in ... for ...", "I have studied ... since ...", "I have just ...", "I have tried ... before"]},
   {"n": 48, "stage": 15, "day": 8, "topic": "기대와 준비", "patterns": ["I'm looking forward to ...-ing", "I can't wait to ...", "I'm excited to ...", "I'm preparing to ...", "I'm saving up to ..."]},
   {"n": 49, "stage": 15, "day": 9, "topic": "미래 조건", "patterns": ["If it rains, ...", "If I have time, ...", "Unless ... , ...", "As soon as ... , ...", "Before I ... , ..."]},
   {"n": 50, "stage": 15, "day": 10, "topic": "가능성과 기대", "patterns": ["I expect ... to ...", "I hope ... will ...", "I'm sure ... will ...", "I don't think ... will ...", "It depends on ..."]},
@@ -81,8 +81,8 @@ const LESSONS = [
   {"n": 76, "stage": 16, "day": 16, "topic": "규칙과 충고", "patterns": ["You must ...", "You mustn't ...", "You should ...", "You shouldn't ...", "You don't need to ..."]},
   {"n": 77, "stage": 16, "day": 17, "topic": "권한과 금지", "patterns": ["You can ...", "You can't ...", "You may ...", "You may not ...", "You're required to ..."]},
   {"n": 78, "stage": 16, "day": 18, "topic": "정중한 부탁", "patterns": ["Could you please ...?", "Would you please ...?", "Do you mind if I ...?", "Would it be possible to ...?", "I was wondering if ..."]},
-  {"n": 79, "stage": 16, "day": 19, "topic": "주의와 기억", "patterns": ["You'd better not ...", "Make sure you ...", "Be careful not to ...", "Remember to ...", "Don't forget to ..."]},
-  {"n": 80, "stage": 16, "day": 20, "topic": "상황 대처", "patterns": ["What should I do if ...?", "What happens if ...?", "What would you do if ...?", "Is there anything I can do?", "What can I do to ...?"]},
+  {"n": 79, "stage": 16, "day": 19, "topic": "가능한 상황에서 대처", "patterns": ["If I lose ..., I will ...", "If it rains, I will ...", "If I need help, I will ...", "I will ... if ...", "What will you do if ...?"]},
+  {"n": 80, "stage": 16, "day": 20, "topic": "가상의 상황과 해결", "patterns": ["If I lost ..., I would ...", "If I were ..., I would ...", "I would ... if ...", "What would you do if ...?", "I might ... if ..."]},
   {"n": 81, "stage": 17, "day": 1, "topic": "상상과 가정", "patterns": ["If I were ..., I would ...", "If I could ..., I would ...", "If I had ..., I would ...", "I wish I could ...", "I wish I were ..."]},
   {"n": 82, "stage": 17, "day": 2, "topic": "조건에 따라 결정", "patterns": ["If ... happens, I'll ...", "If ... doesn't work, I'll ...", "Unless ..., I'll ...", "Even if ..., I'll ...", "As long as ..., I'll ..."]},
   {"n": 83, "stage": 17, "day": 3, "topic": "의견 확신", "patterns": ["I believe that ...", "I doubt that ...", "I suppose ...", "I guess ...", "I'm convinced that ..."]},
@@ -156,7 +156,7 @@ function renderDay(){
 function goLesson(){leave();state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
 function updateClock(){const x=state.seconds;$('timeSpent').textContent=`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
 function tasks(){let x=lesson(),p=x.patterns;const mk=(i,ko,mission)=>({pattern:p[i],korean:ko,mission});
- if(state.phase===0){if(x.n===1)return [{pattern:'Hello! I am your English teacher.',korean:'안녕하세요! 모모 AI 영어선생입니다. 오늘부터 중급 패턴영어 500을 하루 20분씩 연습합니다.',mission:'영어로 인사해 보세요.'},{pattern:'I am ready!',korean:'오늘은 '+x.topic+'을 배워요. 제 소개를 듣고, 영어로 준비됐다고 말해 주세요.',mission:'영어로 준비됐다고 말해 보세요.'}];
+ if(state.phase===0){if(x.n===1)return [{pattern:'Hello!',korean:'안녕하세요! 모모 AI 영어선생입니다. 오늘부터 중급 패턴영어 500을 하루 20분씩 연습합니다.',mission:'영어로 인사해 보세요.'},{pattern:'I am ready!',korean:'오늘은 '+x.topic+'을 배워요. 제 소개를 듣고, 영어로 준비됐다고 말해 주세요.',mission:'영어로 준비됐다고 말해 보세요.'}];
  const prev=LESSONS[x.n-2];return [{pattern:prev.patterns[1],korean:'안녕하세요! 오늘은 '+x.topic+'을 배워요. 먼저 어제 표현을 기억해 볼까요?',mission:'전날 배운 문장 만들기'},{pattern:prev.patterns[4],korean:'좋아요! 이번에는 어제 배운 다른 표현으로 말해 보세요.',mission:'다른 단어를 넣어 말하기'}]}
  if(state.phase===1)return p.map((_,i)=>mk(i,`${i+1}번째 핵심 패턴입니다. 설명을 듣고 자신의 이야기를 담아 말해 보세요.`,'새 패턴으로 내 문장 만들기'));
  if(state.phase===2)return p.map((_,i)=>mk(i,['이번에는 학교생활에 어울리는 문장을 말해 보세요.','친구에게 이야기하는 것처럼 표현해 보세요.','오늘 좋아하는 활동을 넣어서 말해 보세요.','단어를 바꿔서 새로운 내용을 말해 보세요.','자신의 실제 경험을 담아 말해 보세요.'][i],'문장 바꾸어 말하기'));
@@ -206,15 +206,31 @@ async function speakCurrent(){if(!state.run||state.speakBusy)return;state.speakB
  if(state.run&&token===state.speechToken){await new Promise(r=>setTimeout(r,240));await speak(sample(t.pattern).replace(/\.\.-ing/g,'blank').replace(/\.\.\./g,'blank'),'en-US',token)}
  if(token===state.speechToken){state.speakBusy=false;$('relisten').disabled=false;}
 }
-function normalized(s){return s.toLowerCase().replace(/[’‘]/g,"'").replace(/[^a-z0-9' ]/g,' ').replace(/\s+/g,' ').trim()}
+function normalized(s){return String(s||'').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bim\b/g,'i am').replace(/\bid\b/g,'i would').replace(/\bill\b/g,'i will').replace(/\bive\b/g,'i have').replace(/\bdont\b/g,'do not').replace(/\bcant\b/g,'cannot').replace(/\bdidnt\b/g,'did not').replace(/\bthats\b/g,'that is').replace(/\bits\b/g,'it is')}
 function matchTemplate(answer,pattern){
- if(!pattern.includes('...'))return normalized(answer)===normalized(pattern);
- const parts=pattern.split('...').map(x=>normalized(x.replace(/-ing/g,''))).filter(Boolean),a=normalized(answer);return !!parts.length&&a.includes(parts[0]);
+ const a=normalized(answer);if(!a||/\b(?:no idea|do not know)\b/.test(a))return false;
+ const parts=pattern.split('...');
+ if(parts.length===1)return a===normalized(pattern);
+ const literal=s=>normalized(s).replace(/[.*+?^\x24{}()|[\]\\]/g,'\\$&');
+ let rx='^';
+ for(let i=0;i<parts.length;i++){
+   let part=parts[i];
+   if(i>0){
+     const ing=part.startsWith('-ing');
+     if(ing){rx+='(?:[a-z0-9]+ )*[a-z]+ing(?: [a-z0-9]+)*';part=part.slice(4);}
+     else rx+='[a-z0-9]+(?: [a-z0-9]+)*';
+   }
+   const fixed=literal(part);
+   if(fixed){if(i>0)rx+=' ';rx+=fixed;if(i<parts.length-1)rx+=' ';}
+ }
+ try{return new RegExp(rx+'$').test(a)}catch{return false}
 }
-function acceptAnswer(answer){if(!String(answer).trim()){showFeedback('말을 인식하지 못했어요. 다시 말하거나 영어로 입력해 보세요.',true);return}
- state.answerReady=true;$('advance').disabled=false;$('answerResult').textContent='내가 말한 영어: '+answer.trim();
- let ok=matchTemplate(answer,tasks()[state.task].pattern);
- showFeedback(ok?'좋습니다! 패턴에 맞추어 말했어요. 다음에는 내용이나 단어를 바꾸어 말해 보세요.':'말하기 시도가 기록됐어요. 화면의 패턴과 비교해 보세요. 정확한 문법 판정은 아직 지원하지 않습니다.',!ok);
+function acceptAnswer(answer){
+ const value=String(answer||'').trim();
+ if(!value){showFeedback('말을 인식하지 못했어요. 다시 말하거나 영어로 입력해 보세요.',true);return}
+ const ok=matchTemplate(value,tasks()[state.task].pattern);
+ state.answerReady=ok;$('advance').disabled=!ok;$('answerResult').textContent='내가 말한 영어: '+value;
+ showFeedback(ok?'좋습니다! 핵심 패턴을 완성했어요.':'빈칸과 이어지는 표현을 모두 확인해 다시 말해 보세요. 자동 판정은 패턴 구조를 확인하며, 모든 문법과 의미를 평가하지는 못합니다.',!ok);
 }
 function showFeedback(text,warn){$('feedback').textContent=text;$('feedback').className='feedback'+(warn?' warn':'');$('feedback').hidden=false}
 function advance(){if(!state.answerReady)return;stopAudio();state.answerReady=false;

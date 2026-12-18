@@ -16,7 +16,7 @@ test('Advanced guided course, all 100 sessions and stage boundaries',async t=>{
   const js=readFileSync(new URL('../advanced/turns.js',import.meta.url),'utf8');
   const turns=runInNewContext(js+'\nbuildTurns');
   const seen=new Set();
-  for(let level=18;level<=22;level++){
+  for(let level=18;level<=27;level++){
     const page=await (await get('/move/?level='+level+'&course=advanced')).text();
     assert.match(page,/src="\/advanced\/app.js"/);
     assert.doesNotMatch(page,/프리토킹|free-talk|starter-one|elementary|intermediate|레벨테스트/);
@@ -36,9 +36,9 @@ test('Advanced guided course, all 100 sessions and stage boundaries',async t=>{
       seen.add(lesson.passage);
     }
   }
-  assert.equal(seen.size,100);
+  assert.equal(seen.size,200);
   for(const route of ['/advanced/app.js','/advanced/turns.js','/advanced/style.css'])assert.equal((await get(route)).status,200);
-  for(const n of [17,18.5,23,27]){
+  for(const n of [17,18.5,28,29]){
     assert.equal((await get('/advanced/course?level='+n)).status,400);
     assert.doesNotMatch(await (await get('/move/?level='+n)).text(),/advanced\/app.js/);
   }

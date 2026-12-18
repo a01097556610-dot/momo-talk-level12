@@ -1,3 +1,4 @@
+import {expertLessons} from './expert.mjs';
 // The archived app has no working advanced lesson runner. These practice examples
 // follow the original level themes, without loading or altering placement items.
 // Rows: lesson title | model or passage | guided question | useful expression | gloss.
@@ -115,9 +116,10 @@ AI와 사회|New Translation Tool Divides Editors|A student newspaper began usin
 `]
 };
 
-export const isAdvanced = n => Number.isInteger(n) && n >= 18 && n <= 22;
+export const isAdvanced = n => Number.isInteger(n) && n >= 18 && n <= 27;
 export function lessonsFor(level) {
   if (!isAdvanced(level)) return null;
+  if(level>=23)return expertLessons(level);
   const [name, rows] = course[level];
   const lessons = rows.trim().split('\n').map((line, i) => {
     const fields = line.split('|');

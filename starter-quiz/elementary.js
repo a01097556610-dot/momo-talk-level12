@@ -33,20 +33,54 @@ window.momoElementary = (() => {
   function normalize(s) {
     return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘']/g,'')
       .replace(/[^a-z가-힣0-9]+/g,' ').trim()
-      .replace(/^예(?:스|쓰)$|^(?:yeah|yep|yup)$/,'yes')
-      .replace(/^노우?$|^nope$/,'no')
-      .replace(/\bdo not\b/g,'dont').replace(/\bdid not\b/g,'didnt')
-      .replace(/\bcan ?not\b/g,'cant').replace(/\bwill not\b/g,'wont')
-      .replace(/\bi am not\b/g,'im not').replace(/\bthanks\b/g,'thank you');
+      .replace(/\b(?:i am|im)\b/g,'i am')
+      .replace(/\b(?:it is|its)\b/g,'it is')
+      .replace(/\b(?:dont|do not)\b/g,'do not')
+      .replace(/\b(?:didnt|did not)\b/g,'did not')
+      .replace(/\b(?:cant|can not|cannot)\b/g,'cannot')
+      .replace(/\b(?:wont|will not)\b/g,'will not')
+      .replace(/\b(?:isnt|is not)\b/g,'is not')
+      .replace(/\b(?:id|i would)\b/g,'i would')
+      .replace(/\b(?:ill|i will)\b/g,'i will')
+      .replace(/\b(?:lets|let us)\b/g,'let us')
+      .replace(/\b(?:thanks)\b/g,'thank you')
+      .replace(/^(?:예스|예쓰|yeah|yep|yup)$/,'yes')
+      .replace(/^(?:노|노우|nope)$/,'no');
   }
+  const past={eat:'ate',drink:'drank',go:'went',get:'got',wake:'woke',have:'had',do:'did',make:'made',take:'took',see:'saw',buy:'bought',read:'read',write:'wrote',run:'ran',swim:'swam',come:'came',meet:'met',sleep:'slept',ride:'rode',say:'said',feel:'felt',find:'found',give:'gave',drive:'drove',leave:'left',sing:'sang',wear:'wore',sit:'sat',stand:'stood',think:'thought',teach:'taught',bring:'brought',speak:'spoke',learn:'learned',study:'studied',try:'tried'};
+  function pastForm(w){return past[w]||(w.endsWith('e')?w+'d':/[^aeiou]y$/.test(w)?w.slice(0,-1)+'ied':w+'ed')}
   function judge(text,m) {
-    const phrase=normalize(text);
-    if(!phrase||/\b(no idea|dont know|yes (or )?no|no (or )?yes)\b/.test(phrase))return null;
-    if(phrase==='yes'||phrase==='no')return true;
-    return m.answers.some(a=>{
-      const full=normalize(a);
-      return phrase===full||phrase===full.replace(/^(yes|no) /,'');
-    });
+    const a=normalize(text);
+    if(!a)return null;
+    if(/\b(no idea|do not know|yes (or )?no|no (or )?yes)\b/.test(a)||a==='yes'||a==='no')return false;
+    const q=normalize(m.question);
+    const answers=m.answers.map(normalize);
+    if(q==='what number is this'&&answers.includes('four')&&a==='for')return true;
+    if(answers.includes(a)||answers.some(x=>a===x.replace(/^(yes|no) /,'')))return true;
+    let lead=/^(yes|no) /.exec(a)?.[1], phrase=a.replace(/^(yes|no) /,'');
+    if(lead==='yes'&&/\b(not|cannot|never)\b/.test(phrase)||lead==='no'&&!/\b(not|cannot|never|thank you)\b/.test(phrase)&&phrase!=='no')return false;
+    const aux=/^(do|did|can|will|are) you (.+)$/.exec(q);
+    if(aux){
+      const [,v,body]=aux;
+      const target=body.replace(/\b(your)\b/g,'my').replace(/\b(yours)\b/g,'mine').replace(/\b(you)\b/g,'me');
+      let [verb,...rest]=target.split(' ');
+      let yes=[],no=[];
+      if(v==='do'){yes=['i '+target];no=['i do not '+target]}
+      if(v==='did'){yes=['i '+[pastForm(verb),...rest].join(' '),'i did '+target];no=['i did not '+target]}
+      if(v==='can'){yes=['i can '+target];no=['i cannot '+target]}
+      if(v==='will'){yes=['i will '+target,'i am going to '+target];no=['i will not '+target,'i am not going to '+target]}
+      if(v==='are'){yes=['i am '+target];no=['i am not '+target]}
+      const compact=x=>x.replace(/\b(now|right now|today|yesterday|last weekend|last week|next weekend|next week|tomorrow|every day|often|well)\b/g,'').replace(/\s+/g,' ').trim();
+      if(lead!=='no'&&yes.some(x=>phrase===x||compact(phrase)===compact(x)))return true;
+      if(lead!=='yes'&&no.some(x=>phrase===x||compact(phrase)===compact(x)))return true;
+    }
+    if(q.startsWith('would you like ')){const item=q.slice(15);if(lead!=='no'&&['i would like '+item,'i would like some '+item].includes(phrase))return true;if(lead!=='yes'&&['i would not like '+item,'i do not want '+item].includes(phrase))return true;}
+    // Open personal questions: require a relevant construction, not just an isolated keyword.
+    const valid=/\b(?:i|my|we)\b/.test(a)&&a.split(' ').length>=3;
+    if(valid&&q==='what food do you enjoy'&&/^i (?:like|love|enjoy|prefer) (?:some |the )?(?:rice|pizza|fruit|noodles|chicken|salad|fish|bread|pasta|soup|vegetables|eggs|beef|tofu|kimchi|sushi|sandwiches|apples|bananas|burgers|curry)(?: porridge| and (?:rice|fruit|vegetables))?$/.test(a))return true;
+    if(valid&&q==='what do you usually drink'&&/^i (?:usually |often )?(?:drink|like|prefer) (?:water|tea|milk|coffee|juice|lemonade|soda|orange juice|green tea)$/.test(a))return true;
+    if(valid&&q==='what are you doing right now'&&/^i am (?:currently )?(?:studying|reading|working|writing|walking|running|cooking|learning english|listening to music|watching tv|speaking english)$/.test(a))return true;
+    return false;
   }
   return {unpack,render,judge};
 })();

@@ -6,6 +6,7 @@ const restored = 'const e=new URL(level>=1&&level<=22?"https://momo-stt-gpt-lab.
 const starterOnly = restored.replace('level<=22?', 'level<=3?');
 const throughElementary = restored.replace('level<=22?', 'level<=12?');
 const throughIntermediate = restored.replace('level<=22?', 'level<=17?');
-const source = [original,starterOnly,throughElementary,throughIntermediate,restored].filter(route => html.includes(route));
+const unified=restored.replace('level<=22?', 'level<=27?');
+const source = [original,starterOnly,throughElementary,throughIntermediate,restored,unified].filter(route => html.includes(route));
 if (source.length !== 1 || html.split(source[0]).length !== 2) throw Error('Unexpected course navigation markup');
-process.stdout.write(html.replace(source[0],restored));
+process.stdout.write(html.replace(source[0],unified));

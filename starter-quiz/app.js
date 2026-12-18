@@ -81,15 +81,19 @@ function renderMission(){
 }
 function messageResult(s,ok){const el=$('missionResult');el.textContent=s;el.className='missionResult'+(ok===true?' correct':ok===false?' wrong':'')}
 function checkAnswer(s){
- const mission=missionNow();
- if(!mission)return null;
- const words=String(s||'').normalize('NFKC').toLowerCase().match(/[a-z]+|[가-힣]+/g)||[];
- const phrase=words.join(' ');
- const positive=/^(yes|yeah|yep|예스|예쓰)( |$)/.test(phrase)||phrase==='it is';
- const negative=/^(no|nope|노|노우)( |$)/.test(phrase)||/^(it is not|it isn t|it s not)$/.test(phrase);
- if(positive===negative || (positive && / (not|isn t)( |$)/.test(phrase)))return null;
- const affirmative=positive;
- return affirmative===String(mission.expected).toLowerCase().startsWith('yes');
+ const m=missionNow();if(!m)return null;
+ const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/[^a-z가-힣 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bit is not\b/g,'it isnt').replace(/\bthere is not\b/g,'there isnt').replace(/\bthey are not\b/g,'they arent').replace(/\bits\b/g,'it is');
+ const ans=norm(s), expected=norm(m.expected);if(!ans)return null;
+ if(m.answerType==='name'){
+  const aliases={dog:['dog','puppy'],cat:['cat','kitten'],rabbit:['rabbit','bunny'],chicken:['chicken','hen','rooster']};
+  const noun=ans.replace(/^(?:it is|this is|there is) /,'').replace(/^(?:a|an|the) /,'');
+  return (aliases[expected]||[expected]).includes(noun);
+ }
+ if(/^(yes|no)$/.test(expected))return ans===expected;
+ const short=expected.replace(/^(yes|no) /,'');
+ const prefix=expected.startsWith('yes')?'yes':'no';
+ const noun=norm(m.question).replace(/^(?:is it|is there|are they|are there) /,'');
+ return ans===expected||ans===short||ans===short+' '+noun||ans===prefix+' '+short+' '+noun;
 }
 function chime(){try{const AudioCtx=window.AudioContext||window.webkitAudioContext;if(!AudioCtx)return;const c=new AudioCtx();if(c.state==='suspended')c.resume();const osc=c.createOscillator(),gain=c.createGain();osc.type='sine';osc.frequency.setValueAtTime(620,c.currentTime);osc.frequency.exponentialRampToValueAtTime(880,c.currentTime+.13);gain.gain.setValueAtTime(.045,c.currentTime);gain.gain.exponentialRampToValueAtTime(.001,c.currentTime+.18);osc.connect(gain);gain.connect(c.destination);osc.start();osc.stop(c.currentTime+.18);setTimeout(()=>c.close(),400)}catch{}}
 function selectLesson(course,day){
@@ -361,7 +365,7 @@ function onEvent(e){
     handleUnsuccessfulAnswer(ok);
     break;
    }
-   if(ok===true){if(!state.answeredMission){state.answeredMission=true;correctCount++;chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
+   if(ok===true){if(!state.answeredMission){state.answeredMission=true;if(missionIndex<(lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5))correctCount++;chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
    renderMission();break;
   }
   case 'conversation.item.input_audio_transcription.failed':{
@@ -429,7 +433,7 @@ function pauseClock(){if(state.activeSince){state.elapsedMs=Math.min(SESSION_SEC
 function tickClock(){
  const total=Math.floor(elapsed()/1000),remain=Math.max(0,SESSION_SECONDS-total);
  $('clock').textContent=`${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')} / 10:00 · 남은 ${Math.floor(remain/60)}분 ${String(remain%60).padStart(2,'0')}초`;
- if(total>=SESSION_SECONDS && state.running){completeLesson();cleanup('completed');status('🎉 실제 10분 수업을 완료했습니다! 진도가 저장되었습니다.');selectNextLesson();}
+ if(total>=SESSION_SECONDS && state.running){const need=Math.ceil((lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5)*.7);if(correctCount>=need){completeLesson();cleanup('completed');status('🎉 수업 완료! 진도가 저장되었습니다.');selectNextLesson();}else{cleanup('incomplete');status('기본 미션 '+need+'개 이상 정답이어야 완료됩니다. 다시 도전해 주세요.',true);}}
 }
 function cleanup(reason='manual'){
  if(nextQuestionAudio)clearTimeout(nextQuestionAudio.timer);

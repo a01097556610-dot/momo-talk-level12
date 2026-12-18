@@ -118,15 +118,16 @@ function selectDay(n) {
   $('start').textContent='🎤 10분 수업 시작';
   $('lessonPicker').open=false;
   feedback();render();displayTime();controls();
-  status(elementary?'질문을 듣고 자신에게 맞는 답을 영어로 말하세요.':'질문을 듣고 Yes 또는 No로 대답하세요.');
+  status(elementary?'질문을 듣고 단어 또는 단계에 맞는 영어 문장으로 말하세요.':'질문을 듣고 Yes 또는 No로 대답하세요.');
 }
 function finish() {
-  const passed=solved>0;
+  const required=Math.ceil(days[day-1].missions.length*0.7);
+  const passed=solved>=required;
   const completed=day;
   disconnect(false);
   if(!passed) {
     selectDay(completed);
-    status('정답을 확인하지 못해 완료로 기록하지 않았어요. 다시 도전해 주세요.','error');
+    status('완료 기준은 기본 미션 '+required+'개 정답입니다. 다시 도전해 주세요.','error');
     return;
   }
   const done=saved();
@@ -278,7 +279,7 @@ function review() {
 function explain(repeat=false) {
   const m=current();
   if(elementary){
-    requestVoice('hint','자신에게 맞는 대답을 골라 보세요. '+m.answers.join(' ')+' '+m.question);
+    requestVoice('hint','예시를 듣고 질문에 맞게 말해 보세요. '+m.answers.join(' ')+' '+m.question);
     return;
   }
   const line=repeat?'사진을 다시 볼까요? ':wrong===1?'괜찮아요. ':'한 번 더 해 볼까요? ';
@@ -313,7 +314,7 @@ function answer(text) {
     else explain();
     return;
   }
-  earned=true;solved++;phase='praise';controls();
+  earned=true;if(index<days[day-1].missions.length)solved++;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
   requestVoice('praise',lines[praiseIndex++%lines.length]);
 }

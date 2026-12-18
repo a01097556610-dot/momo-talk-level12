@@ -7,6 +7,42 @@ function buildTurns(level, lesson) {
   function add(name, guide, task, read='', rule='') {
     tasks.push({name, task, script:[guide,read,task].filter(Boolean).join(' '), rule});
   }
+  if(level>=23){
+    if(level===27){
+      add('영→한 1차 통역','영어 원문이 끝나면 한국어로 통역하세요.',question,passage,'Require Korean; preserve every meaning unit, modality, time and negation. Compare to koModel; allow equivalent translations.');
+      add('영→한 재구성','같은 의미를 자연스러운 한국어 문장으로 다시 통역하세요.',question,passage,'Require Korean, complete and accurate. Do not reward a keyword list.');
+      add('한→영 1차 통역','한국어 원문을 듣고 영어로 통역하세요.','Interpret the Korean statement into English.',lesson.koSource,'Require English; preserve entire meaning, modality, time and negation; compare to enModel.');
+      add('한→영 재구성','원문의 뜻을 모두 살려 다시 통역해 보세요.','Interpret the Korean statement into English.',lesson.koSource,'Require English, all meaning units; allow natural alternatives.');
+      add('종합 통역','원문을 듣고 지체 없이 한국어로 전달해 보세요.',question,passage,'Require accurate, natural Korean; content fidelity before fluency.');
+      return tasks;
+    }
+    if(level===23){
+      add('원고 청취','학습용 가상 기사입니다. 내용을 듣고 핵심 사실을 말하세요.','What happened?',passage,'Require the actual central event, not invented facts.');
+      add('사실 검증','누가 영향을 받는지 설명하세요.','Who may be affected, and how?','','Ground inference in the passage and label uncertainty.');
+      add('앵커 원고','중립적인 영어로 뉴스 원고를 구성하세요.',question,'','Require event, impact, and clear separation of fact and uncertainty.');
+      add('현장 연결','추가 확인이 필요한 사항을 기자에게 질문하세요.','Ask two follow-up questions.');
+      add('최종 보도','45초 이상 뉴스 브리핑을 연습하세요.','Give a complete news briefing with at least three connected sentences.','','Require coherent news report, no unsupported factual claims.');
+    }else if(level===24){
+      add('안내 표현','예시 안내를 들어 보세요. 이어 같은 뜻을 자신의 말로 말하세요.','Paraphrase the guide’s introduction.',passage);
+      add('가이드 실전','여행객에게 자연스럽게 안내하세요.',question,'','Require the task’s requested details, appropriate politeness and clear guidance.');
+      add('여행객 질문','여행객의 질문에 답하세요.','What should visitors know before this activity?');
+      add('상황 변경','일정 변경을 안내하고 대안을 제시하세요.','Explain an unexpected delay and offer an alternative.');
+      add('마무리 안내','여행객에게 핵심 내용을 정리하세요.','Give a short closing announcement in three complete sentences.');
+    }else if(level===25){
+      add('주제 청취','지문을 듣고 핵심 문제를 영어로 정리하세요.','Summarize the issue in one or two sentences.',passage);
+      add('의견 구성','입장과 이유를 명확히 표현하세요.',question,'','Require a direct response and specific supporting evidence; not isolated keywords.');
+      add('구체적 근거','이유와 사례를 연결하세요.','Give a specific example and explain how it supports your answer.');
+      add('반대 관점','다른 관점도 고려하세요.','Describe one alternative viewpoint and respond to it.');
+      add('독립 말하기','45~90초를 목표로 말하세요.','Answer the main question again in a structured response.','','Require position, connected reasons, example and conclusion; practice rubric, not official test scoring.');
+    }else{
+      add('정확히 전달','상황을 듣고 핵심 정보를 말하세요.','Repeat or summarize the important details.',passage);
+      add('업무 상황','제시된 업무 또는 일상 상황에서 영어로 답하세요.',question,'','Require the requested actions and context, not just a topic word.');
+      add('추가 질문','상대에게 확인할 사항을 물으세요.','Ask two relevant questions.');
+      add('요청과 해결','상황에 적절한 제안이나 해결책을 말하세요.','Offer a practical next step and explain why.');
+      add('종합 응답','정확한 정보와 자연스러운 표현으로 다시 답하세요.',question,'','Require complete relevant response in connected English; practice rubric, not official score.');
+    }
+    return tasks;
+  }
   if(article) {
     add('헤드라인', '학습용 가상 기사입니다. 제목을 듣고 내용을 짐작해 보세요.',
         'What do you expect this story to be about?',headline,'Accept a plausible prediction based on the headline alone.');
