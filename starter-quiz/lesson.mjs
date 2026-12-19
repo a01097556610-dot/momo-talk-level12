@@ -100,18 +100,27 @@ function middleAllowed(req){
 function wavPCM(pcm){
  const h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(pcm.length+36,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(24000,24);h.writeUInt32LE(48000,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(pcm.length,40);return Buffer.concat([h,pcm]);
 }
-function renderMiddleVoice(script,speed){
+// Independent monolingual utterances, with the original Cedar voice fixed for this course.
+const MIDDLE_VOICE='cedar';
+function renderMiddleUtterance(text,speed,language){
  return new Promise((resolve,reject)=>{
-  let finished=false,started=false,bytes=0;const chunks=[];
+  let finished=false,started=false,bytes=0,transcript='';const chunks=[];
+  const ko=language==='ko';
+  const role=ko?'당신은 한국인 성인 영어 교사 시다입니다. 표준 한국어를 모국어 화자처럼 자연스럽고 밝게 말합니다. 외국어 억양이나 영어 발음으로 한국어를 읽지 마세요. 주어진 한국어 안내문만 정확히 한 번 낭독하고 멈추세요.':'You are Sida, a clear, friendly English tutor. Read only the supplied English sentence once, using natural English pronunciation. No additional words.';
   const ws=new WebSocket('wss://api.openai.com/v1/realtime?model='+encodeURIComponent(MODEL),{headers:{Authorization:'Bearer '+OPENAI_API_KEY}});
   const timer=setTimeout(()=>end(Error('timeout')),45000);
-  function end(err){if(finished)return;finished=true;clearTimeout(timer);try{ws.close()}catch{};if(err)reject(err);else resolve(wavPCM(Buffer.concat(chunks)))}
+  function end(err){if(finished)return;finished=true;clearTimeout(timer);try{ws.close()}catch{};if(err)reject(err);else resolve({pcm:Buffer.concat(chunks),transcript})}
   const send=x=>ws.send(JSON.stringify(x));
-  ws.addEventListener('open',()=>send({type:'session.update',session:{type:'realtime',output_modalities:['audio'],instructions:'You are Cedar, a bright friendly Korean-speaking English tutor. Read the exact prescribed Korean and English scripts in order, without adding anything.',audio:{input:{turn_detection:null},output:{voice:VOICE,speed,format:{type:'audio/pcm',rate:24000}}}}}));
+  ws.addEventListener('open',()=>send({type:'session.update',session:{type:'realtime',output_modalities:['audio'],instructions:role,audio:{input:{turn_detection:null},output:{voice:MIDDLE_VOICE,speed,format:{type:'audio/pcm',rate:24000}}}}}));
   ws.addEventListener('message',event=>{
    try{const e=JSON.parse(event.data);
-    if(e.type==='session.updated'&&!started){started=true;send({type:'response.create',response:{conversation:'none',input:[],output_modalities:['audio'],instructions:'Read these two exact utterances, in order, with a brief pause. Korean first, English second. Add no text or filler. '+JSON.stringify(script)}})}
+    if(e.type==='session.updated'&&!started){
+     const actual=e.session?.audio?.output?.voice;
+     if(actual&&actual!==MIDDLE_VOICE)return end(Error('unexpected voice'));
+     started=true;send({type:'response.create',response:{conversation:'none',input:[],output_modalities:['audio'],instructions:(ko?'다음 한국어 안내문을 한국어로만, 정확히 한 번, 자연스러운 호흡과 표준 발음으로 읽으세요. 숫자는 문맥에 맞는 한국어로 읽으세요. 문장 앞뒤에 다른 말은 넣지 마세요. 안내문: ':'Read the following English expression only once, in English. No translation or explanation: ')+JSON.stringify(text)}})
+    }
     else if(e.type==='response.output_audio.delta'){const chunk=Buffer.from(e.delta,'base64');bytes+=chunk.length;if(bytes>2400000)end(Error('audio too long'));else chunks.push(chunk)}
+    else if(e.type==='response.output_audio_transcript.done')transcript=String(e.transcript||'');
     else if(e.type==='response.done'){if(e.response?.status==='completed'&&bytes>0)end();else end(Error('response '+e.response?.status))}
     else if(e.type==='error')end(Error('realtime '+(e.error?.code||e.error?.type||'error')+' '+String(e.error?.message||'').slice(0,120)));
    }catch(e){end(e)}
@@ -119,6 +128,23 @@ function renderMiddleVoice(script,speed){
   ws.addEventListener('error',()=>end(Error('websocket error')));
   ws.addEventListener('close',()=>end(Error('websocket closed')));
  });
+}
+async function verifyMiddleKoreanSample(pcm){
+ const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('language','ko');form.append('file',new Blob([wavPCM(pcm)],{type:'audio/wav'}),'sida-ko.wav');
+ try{
+  const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(20000)});
+  if(r.ok){const x=await r.json();console.info('MOMO_MIDDLE_KO_SAMPLE:',String(x.text||'').slice(0,300))}
+  else console.warn('MOMO_MIDDLE_KO_SAMPLE_STT_STATUS:',r.status);
+ }catch(e){console.warn('MOMO_MIDDLE_KO_SAMPLE_STT_ERROR:',e.name)}
+}
+async function renderMiddleVoice(script,speed,checkSample){
+ // Separate sessions avoid cross-language conditioning. Leave a short silence
+ // between the Korean guide and English model, preserving the original UI.
+ const koSpeed=speed===.9?.9:speed===1.25?1.15:1.0;
+ const [ko,en]=await Promise.all([renderMiddleUtterance(script[0],koSpeed,'ko'),renderMiddleUtterance(script[1],speed,'en')]);
+ if(!/[가-힣]/.test(ko.transcript))throw Error('Korean audio transcript missing');
+ if(checkSample){console.info('MOMO_MIDDLE_VOICE_SAMPLE:',MIDDLE_VOICE,MODEL,'Korean transcript:',ko.transcript.slice(0,300),'English transcript:',en.transcript.slice(0,160));void verifyMiddleKoreanSample(ko.pcm)}
+ return wavPCM(Buffer.concat([ko.pcm,Buffer.alloc(14400),en.pcm]));
 }
 async function middleAudio(req,res,recognition){
  if(!configured)return json(res,503,{error:'음성 서버 미설정'});
@@ -141,11 +167,11 @@ async function middleAudio(req,res,recognition){
   const script=voiceScript(level,day,phase,task);if(!script)return json(res,400,{error:'수업 선택 오류'});
   const key=JSON.stringify([script,speed]);let audio=middleCache.get(key);
   if(!audio){
-   if(!middlePending.has(key)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(key,renderMiddleVoice(script,speed))}
+   if(!middlePending.has(key)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(key,renderMiddleVoice(script,speed,level===13&&day===1&&phase===0&&task===0))}
    try{audio=await middlePending.get(key)}finally{middlePending.delete(key)}
    if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(key,audio);
   }
-  res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(audio);
+  res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':MIDDLE_VOICE});return res.end(audio);
  }catch(e){console.warn('MOMO_MIDDLE_AUDIO',String(e.message).slice(0,180));return json(res,502,{error:'시다 음성 서버 연결 실패'})}
 }
 export async function handleRequest(req,res) {
