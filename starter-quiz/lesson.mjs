@@ -5,7 +5,8 @@ import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { voiceScript, feedbackScript, lessonTurn } from './intermediate/voice-data.mjs';
-import { pilotTurn, pilotBgm } from './intermediate/pilot-data.mjs';
+import { pilotTurn } from './intermediate/pilot-data.mjs';
+import { pilotMusic } from './intermediate/pilot-music.mjs';
 import { PRACTICE_EXAMPLES, staticGuide } from './intermediate/guide-data.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
@@ -311,7 +312,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
 }
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
-if(req.method==='GET' && path==='/intermediate/pilot-bgm.mp3'){const audio=Buffer.from(pilotBgm,'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'public,max-age=3600'});return res.end(audio)}
+if(req.method==='GET' && ['/intermediate/pilot-bgm-mid.mp3','/intermediate/pilot-bgm-final.mp3'].includes(path)){const audio=Buffer.from(pilotMusic[path],'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'});return res.end(audio)}
 if(req.method==='GET' && path==='/intermediate/style.css') return serve(res,'./intermediate/style.css','text/css; charset=utf-8');
 if(req.method==='GET' && path==='/api/elementary'){
  const level=new URL(req.url,'http://local').searchParams.get('level');
