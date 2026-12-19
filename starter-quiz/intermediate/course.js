@@ -109,7 +109,7 @@ function finishListen(p){
 }
 function onSidaEvent(p,e){
  if(state.sida!==p)return;
- if(e.type==='error'){voiceFailure(p);return}
+ if(e.type==='error'){console.warn('MOMO_SIDA_EVENT_ERROR',e.error?.code||e.error?.type||'unknown',String(e.error?.message||'').slice(0,250));voiceFailure(p);return}
  if(e.type==='input_audio_buffer.speech_started'&&p.listening&&!p.item){p.item=e.item_id;return}
  if(e.type==='input_audio_buffer.speech_stopped'&&p.listening&&e.item_id===p.item){
   if(p.mic)p.mic.enabled=false;$('mic').textContent='답변 확인 중…';return;
@@ -119,10 +119,10 @@ function onSidaEvent(p,e){
   else acceptAnswer(e.transcript);return;
  }
  const t=p.pending;if(!t)return;
- if(e.type==='response.created'&&e.response?.metadata?.turn===t.key)t.id=e.response.id;
+ if(e.type==='response.created'&&(!e.response?.metadata?.turn||e.response.metadata.turn===t.key))t.id=e.response.id;
  if(!t.id||t.id!==(e.response?.id||e.response_id))return;
  if(e.type==='response.done'){
-  if(e.response.status!=='completed'){voiceFailure(p);return}t.done=true;
+  if(e.response.status!=='completed'){console.warn('MOMO_SIDA_RESPONSE_STATUS',e.response.status,e.response.status_details?.reason||e.response.status_details?.error?.code||'unknown');voiceFailure(p);return}t.done=true;
  }else if(e.type==='output_audio_buffer.stopped')t.stopped=true;
  if(t.done&&t.stopped){clearTimeout(t.timer);p.pending=null;t.resolve(true)}
 }
@@ -145,19 +145,19 @@ async function openSida(){
   if(state.sida!==p)throw Error('closed');
   const pc=p.pc=new RTCPeerConnection();
   if(p.mic)pc.addTrack(p.mic,p.stream);else pc.addTransceiver('audio',{direction:'recvonly'});
-  pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))voiceFailure(p)};
+  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)){console.warn('MOMO_SIDA_PC',pc.connectionState);voiceFailure(p)}};
   const audio=p.audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
   pc.ontrack=e=>{if(state.sida!==p)return;audio.srcObject=e.streams[0]||new MediaStream([e.track]);audio.play().catch(()=>voiceFailure(p,'시다의 음성 재생이 막혔습니다. 안내 다시 듣기를 눌러 주세요.'))};
   const dc=p.dc=pc.createDataChannel('oai-events');
-  const opened=new Promise((resolve,reject)=>{p.openReject=reject;dc.onopen=()=>{clearTimeout(p.connectTimer);resolve(p)};dc.onerror=dc.onclose=()=>{reject(Error('channel'));voiceFailure(p)}});
+  const opened=new Promise((resolve,reject)=>{p.openReject=reject;dc.onopen=()=>{clearTimeout(p.connectTimer);resolve(p)};dc.onerror=dc.onclose=()=>{console.warn('MOMO_SIDA_CHANNEL',dc.readyState);reject(Error('channel'));voiceFailure(p)}});
   opened.catch(()=>{});
-  dc.onmessage=e=>{try{onSidaEvent(p,JSON.parse(e.data))}catch{voiceFailure(p)}};
+  dc.onmessage=e=>{try{onSidaEvent(p,JSON.parse(e.data))}catch(e){console.warn('MOMO_SIDA_PARSE',e.name);voiceFailure(p)}};
   const offer=await pc.createOffer();await pc.setLocalDescription(offer);
   const answer=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',signal,headers:{Authorization:'Bearer '+data.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
   if(!answer.ok)throw Error('connection');const sdp=await answer.text();if(state.sida!==p)throw Error('closed');
   await pc.setRemoteDescription({type:'answer',sdp});return opened;
  };
- p.ready=run().catch(e=>{voiceFailure(p);throw e});return p.ready;
+ p.ready=run().catch(e=>{console.warn('MOMO_SIDA_CONNECT',e.name,e.message);voiceFailure(p);throw e});return p.ready;
 }
 async function speak(text,locale,token){
  if(!state.run||token!==state.speechToken)return false;
