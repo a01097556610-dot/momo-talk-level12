@@ -5,6 +5,7 @@ import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { voiceScript, feedbackScript, lessonTurn } from './intermediate/voice-data.mjs';
+import { pilotTurn, pilotBgm } from './intermediate/pilot-data.mjs';
 import { PRACTICE_EXAMPLES, staticGuide } from './intermediate/guide-data.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
@@ -160,7 +161,7 @@ async function middleAudio(req,res,recognition){
    if(!ext)return json(res,415,{error:'지원되지 않는 녹음 형식'});
    let size=0;const chunks=[];for await(const b of req){size+=b.length;if(size>3000000)return json(res,413,{error:'녹음이 너무 큽니다.'});chunks.push(b)}
    if(size<500)return json(res,400,{error:'녹음이 너무 짧습니다.'});
-   const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('language','en');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
+   const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('language',new URL(req.url,'http://local').searchParams.get('pilot')==='1'&&new URL(req.url,'http://local').searchParams.get('language')==='ko'?'ko':'en');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
    const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(30000)});
    if(!r.ok){console.warn('MOMO_MIDDLE_STT',r.status);return json(res,502,{error:'음성 인식 연결 실패'})}
    return json(res,200,{text:String((await r.json()).text||'')});
@@ -205,8 +206,16 @@ async function middleGuide(req,res){
  guideActive++;
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
-  const t=lessonTurn(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>(b.pilot===true?6:4)||task<0||task>(b.pilot===true?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
+  const t=(b.pilot===true?pilotTurn:lessonTurn)(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
+  if(b.pilot===true){
+    const script=[t.korean,t.mode==='koen'?'':t.english,t.mode==='repeat'||t.mode==='roleplay'?'우리말로는, '+t.targetKo:''];
+    // Substitution is a recall exercise: no spoken answer before the attempt.
+    if(t.mode==='substitute')script[1]='';
+    const cacheKey=JSON.stringify([script,speed]);let audio=middleCache.get(cacheKey);
+    if(!audio){audio=await renderMiddleVoice(script,speed,false);if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(cacheKey,audio)}
+    return json(res,200,{patternKo:'관심이 있어요',spoken:t.mode==='enko'?t.english:'',spokenKo:'',examples:t.examples,audio:audio.toString('base64')});
+  }
   const key=JSON.stringify([t.pattern,t.english||t.example,t.topic,phase]);
   let material=guideMaterials.get(key);
   if(!material){
@@ -237,15 +246,17 @@ async function middleCoach(req,res){
  coachActive++;
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
-  const turn=lessonTurn(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
-  const now=Date.now(), key=[level,day,phase,task].join(':');
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>(b.pilot===true?6:4)||task<0||task>(b.pilot===true?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
+  const turn=(b.pilot===true?pilotTurn:lessonTurn)(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
+  const now=Date.now(), key=[b.pilot===true,level,day,phase,task].join(':');
   for(const [id,v] of coachSessions)if(now-v.time>30*60000)coachSessions.delete(id);
   const prior=b.conversationId?coachSessions.get(b.conversationId):null;
   if(b.conversationId&&(!prior||prior.key!==key))return json(res,409,{error:'대화가 만료되었습니다.'});
-  const canFollowup=phase===3&&(prior?.turns||0)<2;
+  const canFollowup=(b.pilot===true?turn.mode==='roleplay':phase===3)&&(prior?.turns||0)<2;
   const prompt={topic:turn.topic,phase,pattern:turn.pattern,guide:turn.korean,mission:turn.mission,question:prior?.question||turn.english||turn.mission,example:turn.example,history:prior?.history||[],answer:b.answer.trim(),canFollowup,finalTask:phase===4&&task===1};
-  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.2,max_tokens:450,response_format:{type:'json_object'},messages:[{role:'system',content:COACH_PROMPT},{role:'user',content:JSON.stringify(prompt)}]}),signal:AbortSignal.timeout(22000)});
+  if(b.pilot===true)Object.assign(prompt,{practiceMode:turn.mode,targetEnglish:turn.english,targetKorean:turn.targetKo,finalTask:turn.mode==='roleplay'&&!canFollowup});
+  const extra=b.pilot===true?' PILOT: practiceMode repeat requires all words of targetEnglish in correct order, tolerating punctuation, contractions and clearly equivalent transcription. substitute and koen require the target meaning in English and the taught pattern where applicable; accept natural equivalents. enko expects Korean, accepts natural Korean equivalents of targetKorean, and does not require English. For enko errors give the English source as correction and correct Korean meaning as correctionKo, with Korean explanation. The pilot rules override conflicting general instructions. For every accepted pilot answer give the target English and exact Korean in correction and correctionKo except free conversation; this is the answer reveal. Respond to learner content in roleplay and use canFollowup. Never treat a displayed prompt or example as the learner response.':'';
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.2,max_tokens:450,response_format:{type:'json_object'},messages:[{role:'system',content:COACH_PROMPT+extra},{role:'user',content:JSON.stringify(prompt)}]}),signal:AbortSignal.timeout(22000)});
   if(!r.ok){console.warn('MOMO_COACH_MODEL',r.status);return json(res,502,{error:'AI 교정 연결 실패'})}
   const result=JSON.parse((await r.json()).choices[0].message.content);
   const safe=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
@@ -253,6 +264,7 @@ async function middleCoach(req,res){
   if(turn.pattern==='Hello!'&&result.accepted===false){korean='인사할 때는 주어와 동사를 붙이지 않고 간단하게 인사 표현만 말하면 돼요. 다시 인사해 볼까요?';correction='Hello!';correctionKo='안녕하세요!';}
   if(typeof result.accepted!=='boolean'||!/[가-힣]/.test(korean)||(!result.accepted&&!correction))throw Error('invalid coach response');
   const accepted=result.accepted;
+  if(b.pilot===true&&accepted&&turn.mode!=='roleplay'){correction=turn.english;correctionKo=turn.targetKo;}
   let followup=accepted&&canFollowup?safe(result.followup,180):'',followupKo=followup?safe(result.followupKo,160):'';
   if(accepted&&canFollowup&&(!followup||!/[가-힣]/.test(followupKo)))throw Error('missing follow-up');
   const examples=followup&&Array.isArray(result.examples)?result.examples.map(v=>({english:safe(v?.english,150),korean:safe(v?.korean,180)})).filter(v=>v.english&&/[가-힣]/.test(v.korean)).slice(0,3):[];
@@ -292,6 +304,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
 }
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
+if(req.method==='GET' && path==='/intermediate/pilot-bgm.mp3'){const audio=Buffer.from(pilotBgm,'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'public,max-age=3600'});return res.end(audio)}
 if(req.method==='GET' && path==='/intermediate/style.css') return serve(res,'./intermediate/style.css','text/css; charset=utf-8');
 if(req.method==='GET' && path==='/api/elementary'){
  const level=new URL(req.url,'http://local').searchParams.get('level');
