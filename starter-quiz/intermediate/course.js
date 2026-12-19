@@ -86,98 +86,31 @@ function renderLesson(){
  $('phaseSteps').innerHTML=PHASES.map((p,i)=>`<span class="${i<state.phase?'passed':i===state.phase?'active':''}" title="${p.title}"></span>`).join('');
 }
 
-// Use the identical Realtime Cedar teacher configured on the lesson server.
-// No browser speech synthesizer or default device voice can run here.
+// Use server-rendered Cedar audio, never a browser/default voice.
 function closeSida(){
  const p=state.sida;state.sida=null;if(!p)return;
- clearTimeout(p.listenTimer);clearTimeout(p.connectTimer);
- if(p.pending){clearTimeout(p.pending.timer);p.pending.resolve(false);p.pending=null}
- p.abort.abort();try{p.dc?.close()}catch{}try{p.pc?.close()}catch{}
- p.stream?.getTracks().forEach(t=>t.stop());if(p.audio){p.audio.pause();p.audio.srcObject=null;p.audio.remove()}
- p.openReject?.(Error('closed'));
+ p.abort?.abort();clearTimeout(p.timer);clearInterval(p.silence);
+ if(p.recorder?.state==='recording'){p.recorder.onstop=null;p.recorder.stop()}
+ p.stream?.getTracks().forEach(t=>t.stop());p.ctx?.close().catch(()=>{});
+ if(p.audio){p.audio.pause();p.audio.remove()}if(p.url)URL.revokeObjectURL(p.url);
+ p.resolve?.(false);
  $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
 }
-function voiceFailure(p,message){
- if(state.sida!==p)return;closeSida();
- if(state.run){showFeedback(message||'시다 음성 연결에 실패했습니다. 안내 다시 듣기를 눌러 재연결해 주세요.',true);
- $('relisten').disabled=false;state.speakBusy=false;}
-}
-function finishListen(p){
- clearTimeout(p.listenTimer);p.listening=false;p.item=null;
- if(p.mic)p.mic.enabled=false;
- $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
-}
-function onSidaEvent(p,e){
- if(state.sida!==p)return;
- if(e.type==='error'){console.warn('MOMO_SIDA_EVENT_ERROR',e.error?.code||e.error?.type||'unknown',String(e.error?.message||'').slice(0,250));voiceFailure(p);return}
- if(e.type==='input_audio_buffer.speech_started'&&p.listening&&!p.item){p.item=e.item_id;return}
- if(e.type==='input_audio_buffer.speech_stopped'&&p.listening&&e.item_id===p.item){
-  if(p.mic)p.mic.enabled=false;$('mic').textContent='답변 확인 중…';return;
- }
- if((e.type==='conversation.item.input_audio_transcription.completed'||e.type==='conversation.item.input_audio_transcription.failed')&&p.listening&&p.item&&p.item===e.item_id){
-  finishListen(p);if(e.type.endsWith('failed'))showFeedback('말을 인식하지 못했어요. 다시 말해 주세요.',true);
-  else acceptAnswer(e.transcript);return;
- }
- const t=p.pending;if(!t)return;
- if(e.type==='response.created'&&(!e.response?.metadata?.turn||e.response.metadata.turn===t.key))t.id=e.response.id;
- if(!t.id||t.id!==(e.response?.id||e.response_id))return;
- if(e.type==='response.done'){
-  if(e.response.status!=='completed'){console.warn('MOMO_SIDA_RESPONSE_STATUS',e.response.status,e.response.status_details?.reason||e.response.status_details?.error?.code||'unknown');voiceFailure(p);return}t.done=true;
- }else if(e.type==='output_audio_buffer.stopped')t.stopped=true;
- if(t.done&&t.stopped){clearTimeout(t.timer);p.pending=null;t.resolve(true)}
-}
-async function openSida(){
- if(state.sida)return state.sida.ready;
- const p=state.sida={abort:new AbortController(),seq:0,listening:false,pending:null};
- const run=async()=>{
-  if(!window.RTCPeerConnection)throw Error('WebRTC unsupported');
-  // Start with receive-only when a microphone is absent or denied; still let
-  // students hear the actual teacher and answer by typing.
-  try{p.stream=await navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
-    if(state.sida!==p){p.stream?.getTracks().forEach(t=>t.stop());throw Error('closed')}
-    p.mic=p.stream?.getAudioTracks()[0];if(p.mic)p.mic.enabled=false;
-  }catch(e){if(state.sida!==p)throw e}
-  if(state.sida!==p)throw Error('closed');
-  const signal=p.abort.signal;
-  p.connectTimer=setTimeout(()=>voiceFailure(p),35000);
-  const token=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:state.level,day:state.day})});
-  if(!token.ok)throw Error('token');const data=await token.json();if(!data.value)throw Error('token missing');
-  if(state.sida!==p)throw Error('closed');
-  const pc=p.pc=new RTCPeerConnection();
-  if(p.mic)pc.addTrack(p.mic,p.stream);else pc.addTransceiver('audio',{direction:'recvonly'});
-  pc.onconnectionstatechange=()=>{if(['failed','closed'].includes(pc.connectionState)){console.warn('MOMO_SIDA_PC',pc.connectionState);voiceFailure(p)}};
-  const audio=p.audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
-  pc.ontrack=e=>{if(state.sida!==p)return;audio.srcObject=e.streams[0]||new MediaStream([e.track]);audio.play().catch(()=>voiceFailure(p,'시다의 음성 재생이 막혔습니다. 안내 다시 듣기를 눌러 주세요.'))};
-  const dc=p.dc=pc.createDataChannel('oai-events');
-  const opened=new Promise((resolve,reject)=>{p.openReject=reject;dc.onopen=()=>{clearTimeout(p.connectTimer);resolve(p)};dc.onerror=dc.onclose=()=>{console.warn('MOMO_SIDA_CHANNEL',dc.readyState);reject(Error('channel'));voiceFailure(p)}});
-  opened.catch(()=>{});
-  dc.onmessage=e=>{try{onSidaEvent(p,JSON.parse(e.data))}catch(e){console.warn('MOMO_SIDA_PARSE',e.name);voiceFailure(p)}};
-  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
-  const answer=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',signal,headers:{Authorization:'Bearer '+data.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
-  if(!answer.ok)throw Error('connection');const sdp=await answer.text();if(state.sida!==p)throw Error('closed');
-  await pc.setRemoteDescription({type:'answer',sdp});return opened;
- };
- p.ready=run().catch(e=>{console.warn('MOMO_SIDA_CONNECT',e.name,e.message);voiceFailure(p);throw e});return p.ready;
-}
-async function speak(text,locale,token){
- if(!state.run||token!==state.speechToken)return false;
- try{
-  const p=await openSida();if(state.sida!==p||!state.run||token!==state.speechToken)return false;
-  if(p.listening)finishListen(p);
-  const speed=state.rate===.82?'느리게':state.rate===1.18?'빠르게':'보통 속도로';
-  const instructions='Read only the exact quoted text once in '+(locale==='ko-KR'?'natural Korean':'natural English')+'. Use the same bright, clear, friendly Cedar voice, '+speed+'. Do not add, translate, or explain any words. Text: '+JSON.stringify(text);
-  return await new Promise(resolve=>{
-   const key='sida-'+(++p.seq);const t=p.pending={key,resolve,timer:setTimeout(()=>voiceFailure(p,'시다 음성이 지연됩니다. 안내 다시 듣기로 재시도해 주세요.'),65000)};
-   try{p.dc.send(JSON.stringify({type:'response.create',response:{conversation:'none',input:[],output_modalities:['audio'],metadata:{turn:key},instructions}}))}catch{voiceFailure(p)}
-  });
- }catch{return false}
-}
+function finishListen(p){if(p.recorder?.state==='recording')p.recorder.stop()}
 async function speakCurrent(){
- if(!state.run||state.speakBusy)return;state.speakBusy=true;const token=++state.speechToken;
- $('relisten').disabled=true;$('mic').disabled=true;const t=tasks()[state.task];
- const ok=await speak(t.korean,'ko-KR',token);
- if(ok&&state.run&&token===state.speechToken){await new Promise(r=>setTimeout(r,240));await speak(sample(t.pattern).replace(/\.\.\.-ing/g,'blank').replace(/\.\.\./g,'blank'),'en-US',token)}
- if(token===state.speechToken){state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false;}
+ if(!state.run||state.speakBusy)return;
+ closeSida();state.speakBusy=true;const token=++state.speechToken;
+ const p=state.sida={pending:true,abort:new AbortController()};
+ $('relisten').disabled=true;$('mic').disabled=true;
+ try{
+  const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
+  const r=await fetch('/api/intermediate/voice',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed})});
+  if(!r.ok)throw Error('voice '+r.status);
+  const blob=await r.blob();if(state.sida!==p||token!==state.speechToken)return;
+  p.url=URL.createObjectURL(blob);const audio=p.audio=document.createElement('audio');audio.src=p.url;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
+  await new Promise((resolve,reject)=>{p.resolve=resolve;audio.onended=resolve;audio.onerror=reject;audio.play().catch(reject)});
+ }catch(e){if(state.sida===p&&state.run)showFeedback('시다 음성을 연결하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true);console.warn('MOMO_SIDA_HTTP',e.name,e.message)}
+ finally{if(state.sida===p){p.pending=false;state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false}}
 }
 function normalized(s){return String(s||'').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bim\b/g,'i am').replace(/\bid\b/g,'i would').replace(/\bill\b/g,'i will').replace(/\bive\b/g,'i have').replace(/\bdont\b/g,'do not').replace(/\bcant\b/g,'cannot').replace(/\bdidnt\b/g,'did not').replace(/\bthats\b/g,'that is').replace(/\bits\b/g,'it is')}
 function matchTemplate(answer,pattern){
@@ -217,15 +150,33 @@ function finishLesson(){leave();try{localStorage.setItem('momo500-completed-'+st
  $('nextDayBtn').disabled=stepGlobal()===100;shown('finish');
 }
 async function startListening(){
- if(state.speakBusy){showFeedback('선생님 음성이 끝나면 마이크를 눌러 주세요.',true);return}
+ if(state.speakBusy||!state.run)return;
+ if(state.sida?.listening){finishListen(state.sida);return}
+ closeSida();const p=state.sida={abort:new AbortController(),listening:true};
+ $('mic').disabled=true;
  try{
-  const p=await openSida();if(state.sida!==p||!state.run)return;
-  if(!p.mic){showFeedback('마이크를 찾을 수 없거나 권한이 없습니다. 수업을 다시 시작하거나 영어로 입력하세요.',true);return}
-  if(p.listening)return;
-  p.dc.send(JSON.stringify({type:'input_audio_buffer.clear'}));p.item=null;p.listening=true;p.mic.enabled=true;
-  $('mic').disabled=true;$('mic').textContent='듣고 있습니다…';
-  p.listenTimer=setTimeout(()=>{if(state.sida===p&&p.listening){finishListen(p);showFeedback('답변을 듣지 못했어요. 다시 말해 주세요.',true)}},30000);
- }catch{showFeedback('시다 음성 연결을 확인하고 다시 말해 주세요.',true)}
+  p.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+  if(state.sida!==p){p.stream.getTracks().forEach(t=>t.stop());return}
+  const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>MediaRecorder.isTypeSupported(t));
+  if(!type)throw Error('format');
+  const rec=p.recorder=new MediaRecorder(p.stream,{mimeType:type});const chunks=[];
+  rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+  rec.onstop=async()=>{
+   clearInterval(p.silence);clearTimeout(p.timer);p.stream.getTracks().forEach(t=>t.stop());p.ctx?.close().catch(()=>{});
+   if(state.sida!==p||!state.run)return;
+   p.listening=false;$('mic').disabled=true;$('mic').textContent='답변 확인 중…';
+   try{const r=await fetch('/api/intermediate/transcribe',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':rec.mimeType.split(';')[0]},body:new Blob(chunks,{type:rec.mimeType})});
+    if(!r.ok)throw Error('transcription '+r.status);const result=await r.json();
+    if(state.sida===p&&state.run)acceptAnswer(result.text);
+   }catch(e){if(state.sida===p&&state.run)showFeedback('음성 인식에 실패했어요. 다시 말해 주세요.',true)}
+   finally{if(state.sida===p){$('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기'}}
+  };
+  rec.start();$('mic').disabled=false;$('mic').textContent='■ 답변 완료';
+  p.timer=setTimeout(()=>finishListen(p),30000);
+  try{const ctx=p.ctx=new AudioContext();await ctx.resume();const source=ctx.createMediaStreamSource(p.stream),analyser=ctx.createAnalyser();source.connect(analyser);const values=new Float32Array(analyser.fftSize);let voiced=false,last=Date.now(),start=last;
+   p.silence=setInterval(()=>{analyser.getFloatTimeDomainData(values);const rms=Math.sqrt(values.reduce((sum,x)=>sum+x*x,0)/values.length);if(rms>.018){voiced=true;last=Date.now()}if(voiced&&Date.now()-last>1400&&Date.now()-start>1600)finishListen(p)},100);
+  }catch{}
+ }catch(e){if(state.sida===p){closeSida();showFeedback('마이크 권한 또는 연결을 확인하거나 영어로 입력하세요.',true)}}
 }
 function nextDay(){if(stepGlobal()===100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
 $('courseBack').onclick=goHome;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;

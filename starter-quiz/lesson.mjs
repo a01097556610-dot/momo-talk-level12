@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
+import { voiceScript } from './intermediate/voice-data.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
 const readFile = name => readFileSync(new URL(name, import.meta.url));
@@ -88,11 +89,72 @@ res.writeHead(200,{
 res.end(content);
 }
 
+// Only fixed course scripts are rendered; no arbitrary client-supplied text.
+const middleCache=new Map(), middlePending=new Map(), middleQuota=new Map();
+function middleAllowed(req){
+ const ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'local').split(',')[0].trim();
+ const now=Date.now();for(const [key,v] of middleQuota)if(now-v.time>60000)middleQuota.delete(key);
+ const v=middleQuota.get(ip)||{time:now,count:0};if(v.count>=25||middleQuota.size>=2000&&!middleQuota.has(ip))return false;
+ v.count++;middleQuota.set(ip,v);return true;
+}
+function wavPCM(pcm){
+ const h=Buffer.alloc(44);h.write('RIFF',0);h.writeUInt32LE(pcm.length+36,4);h.write('WAVEfmt ',8);h.writeUInt32LE(16,16);h.writeUInt16LE(1,20);h.writeUInt16LE(1,22);h.writeUInt32LE(24000,24);h.writeUInt32LE(48000,28);h.writeUInt16LE(2,32);h.writeUInt16LE(16,34);h.write('data',36);h.writeUInt32LE(pcm.length,40);return Buffer.concat([h,pcm]);
+}
+function renderMiddleVoice(script,speed){
+ return new Promise((resolve,reject)=>{
+  let finished=false,started=false,bytes=0;const chunks=[];
+  const ws=new WebSocket('wss://api.openai.com/v1/realtime?model='+encodeURIComponent(MODEL),{headers:{Authorization:'Bearer '+OPENAI_API_KEY}});
+  const timer=setTimeout(()=>end(Error('timeout')),45000);
+  function end(err){if(finished)return;finished=true;clearTimeout(timer);try{ws.close()}catch{};if(err)reject(err);else resolve(wavPCM(Buffer.concat(chunks)))}
+  const send=x=>ws.send(JSON.stringify(x));
+  ws.addEventListener('open',()=>send({type:'session.update',session:{type:'realtime',output_modalities:['audio'],instructions:'You are Cedar, a bright friendly Korean-speaking English tutor. Read the exact prescribed Korean and English scripts in order, without adding anything.',audio:{input:{turn_detection:null},output:{voice:VOICE,speed,format:{type:'audio/pcm',rate:24000}}}}}));
+  ws.addEventListener('message',event=>{
+   try{const e=JSON.parse(event.data);
+    if(e.type==='session.updated'&&!started){started=true;send({type:'response.create',response:{conversation:'none',input:[],output_modalities:['audio'],instructions:'Read these two exact utterances, in order, with a brief pause. Korean first, English second. Add no text or filler. '+JSON.stringify(script)}})}
+    else if(e.type==='response.output_audio.delta'){const chunk=Buffer.from(e.delta,'base64');bytes+=chunk.length;if(bytes>2400000)end(Error('audio too long'));else chunks.push(chunk)}
+    else if(e.type==='response.done'){if(e.response?.status==='completed'&&bytes>0)end();else end(Error('response '+e.response?.status))}
+    else if(e.type==='error')end(Error('realtime '+(e.error?.code||e.error?.type||'error')+' '+String(e.error?.message||'').slice(0,120)));
+   }catch(e){end(e)}
+  });
+  ws.addEventListener('error',()=>end(Error('websocket error')));
+  ws.addEventListener('close',()=>end(Error('websocket closed')));
+ });
+}
+async function middleAudio(req,res,recognition){
+ if(!configured)return json(res,503,{error:'음성 서버 미설정'});
+ if(!sameOrigin(req))return json(res,403,{error:'허용되지 않은 접근'});
+ if(!middleAllowed(req))return json(res,429,{error:'잠시 후 다시 시도하세요.'});
+ try{
+  if(recognition){
+   const type=String(req.headers['content-type']||'').split(';')[0];
+   const ext={'audio/webm':'webm','audio/mp4':'mp4','audio/ogg':'ogg','audio/wav':'wav'}[type];
+   if(!ext)return json(res,415,{error:'지원되지 않는 녹음 형식'});
+   let size=0;const chunks=[];for await(const b of req){size+=b.length;if(size>3000000)return json(res,413,{error:'녹음이 너무 큽니다.'});chunks.push(b)}
+   if(size<500)return json(res,400,{error:'녹음이 너무 짧습니다.'});
+   const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('language','en');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
+   const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(30000)});
+   if(!r.ok){console.warn('MOMO_MIDDLE_STT',r.status);return json(res,502,{error:'음성 인식 연결 실패'})}
+   return json(res,200,{text:String((await r.json()).text||'')});
+  }
+  const b=await readJSON(req);const level=Number(b.level),day=Number(b.day),phase=Number(b.phase),task=Number(b.task),speed=Number(b.speed);
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
+  const script=voiceScript(level,day,phase,task);if(!script)return json(res,400,{error:'수업 선택 오류'});
+  const key=JSON.stringify([script,speed]);let audio=middleCache.get(key);
+  if(!audio){
+   if(!middlePending.has(key)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(key,renderMiddleVoice(script,speed))}
+   try{audio=await middlePending.get(key)}finally{middlePending.delete(key)}
+   if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(key,audio);
+  }
+  res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(audio);
+ }catch(e){console.warn('MOMO_MIDDLE_AUDIO',String(e.message).slice(0,180));return json(res,502,{error:'시다 음성 서버 연결 실패'})}
+}
 export async function handleRequest(req,res) {
 let path;
 try { path = new URL(req.url||'/', 'http://local').pathname; }
 catch { return json(res,400,{error:'Bad request'}); }
 try {
+if(req.method==='POST'&&path==='/api/intermediate/voice')return middleAudio(req,res,false);
+if(req.method==='POST'&&path==='/api/intermediate/transcribe')return middleAudio(req,res,true);
 if(await handleFreeTalk(req,res,path,{sameOrigin,apiKey:OPENAI_API_KEY,model:MODEL})) return;
 if(req.method==='GET' && (path==='/' || path==='/index.html')) return await serve(res,'./stage-home.html','text/html; charset=utf-8');
 if(req.method==='GET' && (path==='/move' || path==='/move/')) {
