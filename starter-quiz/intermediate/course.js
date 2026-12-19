@@ -6,7 +6,7 @@ const LESSONS = [{"n":1,"stage":13,"day":1,"topic":"자기소개와 관심사","
 const $=id=>document.getElementById(id), PAGES=['course','lesson','finish'];
 const LEVELS={13:{name:'중급 1',grade:'중학교 1학년',desc:'기초 회화 확장 · 관심사와 학교생활을 자신의 문장으로 말하기'},14:{name:'중급 2',grade:'중학교 1~2학년',desc:'과거와 미래 · 비교, 선택, 쇼핑과 여행 회화'},15:{name:'중급 3',grade:'중학교 2학년',desc:'경험과 의견 · 이유 설명, 생활 속 조언'},16:{name:'중급 4',grade:'중학교 2~3학년',desc:'조건문·관계절·수동태를 이용한 문장 확장'},17:{name:'중급 5',grade:'중학교 3학년',desc:'자신의 의견과 근거를 이야기하며 1분 발표하기'}};
 const PHASES=[{title:'환영 · 복습',minutes:2},{title:'오늘의 새 패턴',minutes:5},{title:'다르게 말하기',minutes:5},{title:'상황별 대화',minutes:6},{title:'마무리 점검',minutes:2}];
-const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true};
+const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true,conversationId:null,lastCoach:null};
 const lesson=()=>LESSONS.find(x=>x.stage===state.level&&x.day===state.day);
 const stepGlobal=()=> (state.level-13)*20+state.day;
 function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
@@ -15,9 +15,9 @@ function clearClock(){if(state.interval)clearInterval(state.interval);state.inte
 function leave(){
   clearClock();
   stopAudio();
-  state.run=false;
+  state.run=false;state.conversationId=null;state.lastCoach=null;
   closeSida();
-  $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
+  $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';$('relisten').disabled=false;$('submitText').disabled=false;
 }
 function syncSelection(){
   const url = new URL(location.href);
@@ -143,23 +143,62 @@ function matchTemplate(answer,pattern){
  }
  try{return new RegExp(rx+'$').test(a)}catch{return false}
 }
+async function audioCoach(p,b64){
+ const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
+ p.url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
+ const audio=p.audio=document.createElement('audio');audio.src=p.url;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
+ await new Promise((resolve,reject)=>{p.resolve=resolve;audio.onended=resolve;audio.onerror=reject;audio.play().catch(reject)});
+ return state.sida===p&&state.run;
+}
+async function replayCoach(){
+ if(!state.run||state.speakBusy||!state.lastCoach)return;
+ closeSida();state.speakBusy=true;
+ const p=state.sida={abort:new AbortController()}, result=state.lastCoach;
+ $('mic').disabled=true;$('relisten').disabled=true;$('submitText').disabled=true;
+ let played=false;
+ try{played=await audioCoach(p,result.audio)}
+ catch(e){if(state.sida===p)showFeedback('시다 음성을 재생하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true)}
+ finally{if(state.sida===p){state.speakBusy=false;$('mic').disabled=false;$('relisten').disabled=false;$('submitText').disabled=false}}
+ if(played&&state.sida===p){if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance()}else if(state.autoMic)void startListening(true)}
+}
 async function acceptAnswer(answer){
  if(!state.run||state.speakBusy||state.answerReady)return;
  const value=String(answer||'').trim();
  if(!value){showFeedback('말을 인식하지 못했어요. 다시 말하거나 영어로 입력해 보세요.',true);return}
- closeSida();
- const t=tasks()[state.task],ok=matchTemplate(value,t.pattern);
- state.answerReady=ok;$('advance').disabled=true;$('answerResult').textContent='내가 말한 영어: '+value;
- showFeedback(ok?'좋아요! 핵심 표현을 말했어요.':'괜찮아요. 시다의 한국어 설명과 예문을 다시 듣고 말해 보세요.',!ok);
- const level=state.level,day=state.day,phase=state.phase,task=state.task;
- const final=ok&&phase===4&&task===tasks().length-1;
- const promise=playSida(ok?(final?'finish':'pass'):'retry'),token=state.speechToken;
- await promise;
- if(!state.run||token!==state.speechToken||level!==state.level||day!==state.day||phase!==state.phase||task!==state.task)return;
- if(ok){$('advance').disabled=false;advance()}else void speakCurrent();
+ if(value.length>400){showFeedback('한두 문장으로 짧게 말해 주세요.',true);return}
+ closeSida();state.speakBusy=true;state.answerReady=false;state.lastCoach=null;
+ const p=state.sida={abort:new AbortController()};
+ $('advance').disabled=true;$('mic').disabled=true;$('relisten').disabled=true;$('submitText').disabled=true;
+ $('answerResult').textContent='내가 말한 영어: '+value;
+ showFeedback('시다가 답변을 듣고 확인하는 중이에요.',false);
+ let result,played=false;
+ try{
+  const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
+  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,answer:value,conversationId:state.conversationId})});
+  if(r.status===409){state.conversationId=null;renderLesson();throw Error('expired')}
+  if(!r.ok)throw Error('coach '+r.status);
+  result=await r.json();if(state.sida!==p||!state.run)return;
+  state.lastCoach=result;
+  state.conversationId=result.conversationId||null;
+  showFeedback(result.korean+(result.correction?' · 올바른 표현: '+result.correction:''),!result.accepted);
+  if(result.followup){
+   $('koreanPrompt').textContent=result.followupKo;
+   $('pattern').textContent=result.followup;
+   $('mission').textContent='시다의 질문에 자유롭게 영어로 대답해 보세요.';
+   $('example').textContent=result.examples?.length?'예문 · 참고해서 말해 보세요\n'+result.examples.join('\n'):'자신의 생각을 영어로 자유롭게 말해 보세요.';
+  }
+  $('typed').value='';
+  played=await audioCoach(p,result.audio);
+ }catch(e){
+  if(state.sida===p&&state.run)showFeedback(state.lastCoach?'시다 음성을 재생하지 못했어요. 안내 다시 듣기를 눌러 주세요.':'AI 교정을 연결하지 못했어요. 답변을 다시 말하거나 입력해 주세요.',true);
+  console.warn('MOMO_COACH_HTTP',e.message);
+ }finally{if(state.sida===p){state.speakBusy=false;$('mic').disabled=false;$('relisten').disabled=false;$('submitText').disabled=false}}
+ if(!played||state.sida!==p||!state.run)return;
+ if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance()}
+ else if(state.autoMic)void startListening(true);
 }
 function showFeedback(text,warn){$('feedback').textContent=text;$('feedback').className='feedback'+(warn?' warn':'');$('feedback').hidden=false}
-function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio();state.answerReady=false;
+function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio();state.answerReady=false;state.conversationId=null;state.lastCoach=null;
  if(state.task<tasks().length-1){state.task++;renderLesson();speakCurrent();return}
  if(state.phase<4){state.phase++;state.task=0;renderLesson();speakCurrent();return}
  finishLesson();
@@ -204,7 +243,7 @@ async function startListening(automatic=false){
 function nextDay(){if(stepGlobal()===100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
 $('courseBack').onclick=goHome;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;
 $('daySelect').onchange=e=>{state.day=Number(e.target.value);renderDay()};
-$('lessonStart').onclick=goLesson;$('relisten').onclick=()=>{if(state.speakBusy){stopAudio()}speakCurrent()};
+$('lessonStart').onclick=goLesson;$('relisten').onclick=()=>{if(state.speakBusy)return;if(state.lastCoach)replayCoach();else speakCurrent()};
 $('mic').onclick=()=>startListening(false);$('submitText').onclick=()=>acceptAnswer($('typed').value);
 $('advance').onclick=()=>{if(state.sida?.listening)finishListen(state.sida);advance()};$('stopLesson').onclick=openCourse;
 $('speed').onchange=e=>state.rate=Number(e.target.value);
