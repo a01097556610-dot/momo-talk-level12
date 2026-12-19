@@ -103,21 +103,23 @@ function closeSida(){
  $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
 }
 function finishListen(p){if(p.recorder?.state==='recording')p.recorder.stop()}
-async function playSida(feedback){
+function showBilingualExamples(examples){
+ return '예문 · 우리말 해석\n'+examples.map(x=>x.english+'\n'+x.korean).join('\n\n');
+}
+async function playSida(){
  if(!state.run||state.speakBusy)return false;
  closeSida();state.speakBusy=true;const token=++state.speechToken;
  const p=state.sida={pending:true,abort:new AbortController()};
- $('relisten').disabled=true;$('mic').disabled=true;
+ $('relisten').disabled=true;$('mic').disabled=true;$('submitText').disabled=true;
  try{
   const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
-  const r=await fetch('/api/intermediate/voice',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,...(feedback?{feedback}:{})})});
-  if(!r.ok)throw Error('voice '+r.status);
-  const blob=await r.blob();if(state.sida!==p||token!==state.speechToken)return false;
-  p.url=URL.createObjectURL(blob);const audio=p.audio=document.createElement('audio');audio.src=p.url;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
-  await new Promise((resolve,reject)=>{p.resolve=resolve;audio.onended=resolve;audio.onerror=reject;audio.play().catch(reject)});
- return state.sida===p&&state.run&&token===state.speechToken;
- }catch(e){if(state.sida===p&&state.run)showFeedback('시다 음성을 연결하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true);console.warn('MOMO_SIDA_HTTP',e.name,e.message);return false}
- finally{if(state.sida===p){p.pending=false;state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false}}
+  const r=await fetch('/api/intermediate/guide',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed})});
+  if(!r.ok)throw Error('guide '+r.status);
+  const g=await r.json();if(state.sida!==p||token!==state.speechToken)return false;
+  $('example').textContent='핵심 표현 뜻: '+g.patternKo+'\n'+(g.spoken!==tasks()[state.task].pattern?'\n시다가 읽는 문장\n'+g.spoken+'\n'+g.spokenKo+'\n\n':'\n')+showBilingualExamples(g.examples);
+  return await audioCoach(p,g.audio)&&token===state.speechToken;
+ }catch(e){if(state.sida===p&&state.run)showFeedback('해석이나 시다 음성을 연결하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true);console.warn('MOMO_GUIDE_HTTP',e.message);return false}
+ finally{if(state.sida===p){p.pending=false;state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false;$('submitText').disabled=false}}
 }
 async function speakCurrent(){const played=await playSida();if(played&&state.run&&state.autoMic&&!state.answerReady)void startListening(true)}
 function normalized(s){return String(s||'').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bim\b/g,'i am').replace(/\bid\b/g,'i would').replace(/\bill\b/g,'i will').replace(/\bive\b/g,'i have').replace(/\bdont\b/g,'do not').replace(/\bcant\b/g,'cannot').replace(/\bdidnt\b/g,'did not').replace(/\bthats\b/g,'that is').replace(/\bits\b/g,'it is')}
@@ -180,12 +182,12 @@ async function acceptAnswer(answer){
   result=await r.json();if(state.sida!==p||!state.run)return;
   state.lastCoach=result;
   state.conversationId=result.conversationId||null;
-  showFeedback(result.korean+(result.correction?' · 올바른 표현: '+result.correction:''),!result.accepted);
+  showFeedback(result.korean+(result.correction?' · 올바른 표현: '+result.correction+(result.correctionKo?' — '+result.correctionKo:''):''),!result.accepted);
   if(result.followup){
    $('koreanPrompt').textContent=result.followupKo;
    $('pattern').textContent=result.followup;
    $('mission').textContent='시다의 질문에 자유롭게 영어로 대답해 보세요.';
-   $('example').textContent=result.examples?.length?'예문 · 참고해서 말해 보세요\n'+result.examples.join('\n'):'자신의 생각을 영어로 자유롭게 말해 보세요.';
+   $('example').textContent=result.examples?.length?'예문 · 참고해서 말해 보세요\n'+result.examples.map(x=>x.english+'\n'+x.korean).join('\n\n'):'자신의 생각을 영어로 자유롭게 말해 보세요.';
   }
   $('typed').value='';
   played=await audioCoach(p,result.audio);
