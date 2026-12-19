@@ -52,7 +52,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .teacher-label{color:#7841bc;font-size:13px;font-weight:800}
 .teacher-prompt{background:#f6f0ff;border:1px solid #e8ddff;border-radius:13px;padding:14px;line-height:1.66;font-size:14px}
 .phrase{font-weight:850;font-size:clamp(22px,5.6vw,31px);line-height:1.45;letter-spacing:-.4px;word-break:break-word;margin:13px 0;color:#11174a}
-.phrase-note{font-size:13px;color:#5b6f83;line-height:1.6}
+.phrase-note{font-size:clamp(18px,4.8vw,22px);font-weight:650;color:#243d61;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
 .card-control{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
 .card-control button{flex:1;padding:12px 9px;font-weight:800;border-radius:12px;border:1px solid #e0d3f0;background:#fff;color:#533c92;min-width:120px}
 .card-control .record{background:#743dde;color:white;border-color:#743dde}
@@ -82,3 +82,4 @@ summary{font-size:13px;color:#7042ad;font-weight:750;cursor:pointer}
 #finishText{text-align:center}
 select, textarea, .panel {min-width:0;max-width:100%}
 .phrase,.patterns span,.student-answer {overflow-wrap:anywhere}
+
