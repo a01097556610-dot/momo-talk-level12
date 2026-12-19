@@ -262,12 +262,19 @@ async function middleCoach(req,res){
   const safe=(v,n)=>typeof v==='string'?v.trim().slice(0,n):'';
   let korean=safe(result.korean,240),correction=safe(result.correction,220),correctionKo=safe(result.correctionKo,220);
   if(turn.pattern==='Hello!'&&result.accepted===false){korean='인사할 때는 주어와 동사를 붙이지 않고 간단하게 인사 표현만 말하면 돼요. 다시 인사해 볼까요?';correction='Hello!';correctionKo='안녕하세요!';}
-  if(typeof result.accepted!=='boolean'||!/[가-힣]/.test(korean)||(!result.accepted&&!correction))throw Error('invalid coach response');
-  const accepted=result.accepted;
+  if(typeof result.accepted!=='boolean')throw Error('invalid coach response');
+  let accepted=result.accepted;
+  if(b.pilot===true&&['repeat','substitute','koen'].includes(turn.mode)&&/^I(?:'m| am)? interested in\b/i.test(turn.english)){
+   const a=b.answer.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');
+   const missingVerb=/^i interested\b/.test(a);
+   const missingPrep=/^(?:i interested|i'm interested|i am interested)\b(?! in\b)/.test(a);
+   if(missingVerb||missingPrep){accepted=false;korean=missingVerb&&missingPrep?'주어 뒤에 필요한 동사가 빠졌고, 관심사 앞에 전치사도 빠졌어요. 다시 말해 보세요.':missingVerb?'주어 뒤에 필요한 동사가 빠졌어요. 다시 말해 보세요.':'관심사 앞에 전치사가 빠졌어요. 다시 말해 보세요.';correction=turn.english;correctionKo=turn.targetKo;}
+  }
   if(b.pilot===true&&accepted&&turn.mode!=='roleplay'){correction=turn.english;correctionKo=turn.targetKo;}
   let followup=accepted&&canFollowup?safe(result.followup,180):'',followupKo=followup?safe(result.followupKo,160):'';
   if(accepted&&canFollowup&&(!followup||!/[가-힣]/.test(followupKo)))throw Error('missing follow-up');
   const examples=followup&&Array.isArray(result.examples)?result.examples.map(v=>({english:safe(v?.english,150),korean:safe(v?.korean,180)})).filter(v=>v.english&&/[가-힣]/.test(v.korean)).slice(0,3):[];
+  if(!/[가-힣]/.test(korean)||(!accepted&&!correction))throw Error('invalid coach response');
   if(correction&&!/[가-힣]/.test(correctionKo))throw Error('missing correction meaning');
   if(followup&&examples.length!==3)throw Error('missing followup translations');
   // Never advance before the learner hears the actual feedback.
