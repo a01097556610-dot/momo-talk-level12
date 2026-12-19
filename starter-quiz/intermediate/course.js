@@ -6,23 +6,18 @@ const LESSONS = [{"n":1,"stage":13,"day":1,"topic":"자기소개와 관심사","
 const $=id=>document.getElementById(id), PAGES=['course','lesson','finish'];
 const LEVELS={13:{name:'중급 1',grade:'중학교 1학년',desc:'기초 회화 확장 · 관심사와 학교생활을 자신의 문장으로 말하기'},14:{name:'중급 2',grade:'중학교 1~2학년',desc:'과거와 미래 · 비교, 선택, 쇼핑과 여행 회화'},15:{name:'중급 3',grade:'중학교 2학년',desc:'경험과 의견 · 이유 설명, 생활 속 조언'},16:{name:'중급 4',grade:'중학교 2~3학년',desc:'조건문·관계절·수동태를 이용한 문장 확장'},17:{name:'중급 5',grade:'중학교 3학년',desc:'자신의 의견과 근거를 이야기하며 1분 발표하기'}};
 const PHASES=[{title:'환영 · 복습',minutes:2},{title:'오늘의 새 패턴',minutes:5},{title:'다르게 말하기',minutes:5},{title:'상황별 대화',minutes:6},{title:'마무리 점검',minutes:2}];
-const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,recognizer:null};
+const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null};
 const lesson=()=>LESSONS.find(x=>x.stage===state.level&&x.day===state.day);
 const stepGlobal=()=> (state.level-13)*20+state.day;
 function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
-function stopAudio(){state.speechToken++;try{speechSynthesis.cancel()}catch(e){}state.speakBusy=false;}
+function stopAudio(){state.speechToken++;state.speakBusy=false;if(state.sida?.pending)closeSida();}
 function clearClock(){if(state.interval)clearInterval(state.interval);state.interval=null}
 function leave(){
   clearClock();
   stopAudio();
   state.run=false;
-  if (state.recognizer) {
-    state.recognizer.onresult = state.recognizer.onerror = state.recognizer.onend = null;
-    try { state.recognizer.abort(); } catch {}
-    state.recognizer=null;
-    $('mic').disabled=false;
-    $('mic').textContent='🎙 영어로 대답하기';
-  }
+  closeSida();
+  $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
 }
 function syncSelection(){
   const url = new URL(location.href);
@@ -90,20 +85,99 @@ function renderLesson(){
  $('progressFill').style.width=((prev+state.task/Math.max(tasks().length,1)*n[state.phase])/total*100)+'%';
  $('phaseSteps').innerHTML=PHASES.map((p,i)=>`<span class="${i<state.phase?'passed':i===state.phase?'active':''}" title="${p.title}"></span>`).join('');
 }
-async function speak(text,locale,token){return new Promise(resolve=>{
- if(!window.speechSynthesis||!state.run||token!==state.speechToken){resolve();return}
- try{const utter=new SpeechSynthesisUtterance(text);utter.lang=locale;utter.pitch=locale==='ko-KR'?1.08:1.02;utter.rate=state.rate*(locale==='en-US'?.88:1.04);
- let voices=speechSynthesis.getVoices().filter(v=>v.lang.toLowerCase().startsWith(locale.slice(0,2).toLowerCase()));
- let male=voices.find(v=>/male|daniel|david|alex|guy|george|ryan|james|thomas|jun/i.test(v.name));if(male)utter.voice=male;else if(voices.length)utter.voice=voices[0];
- let settled=false;const finish=()=>{if(settled)return;settled=true;resolve()};utter.onend=finish;utter.onerror=finish;
- speechSynthesis.speak(utter);setTimeout(finish,Math.min(14000,Math.max(3500,text.length*150)));
- }catch(e){resolve()}
-})}
-async function speakCurrent(){if(!state.run||state.speakBusy)return;state.speakBusy=true;const token=++state.speechToken;
- $('relisten').disabled=true;const t=tasks()[state.task];try{speechSynthesis.cancel()}catch(e){}
- await speak(t.korean,'ko-KR',token);
- if(state.run&&token===state.speechToken){await new Promise(r=>setTimeout(r,240));await speak(sample(t.pattern).replace(/\.\.-ing/g,'blank').replace(/\.\.\./g,'blank'),'en-US',token)}
- if(token===state.speechToken){state.speakBusy=false;$('relisten').disabled=false;}
+
+// Use the identical Realtime Cedar teacher configured on the lesson server.
+// No browser speech synthesizer or default device voice can run here.
+function closeSida(){
+ const p=state.sida;state.sida=null;if(!p)return;
+ clearTimeout(p.listenTimer);clearTimeout(p.connectTimer);
+ if(p.pending){clearTimeout(p.pending.timer);p.pending.resolve(false);p.pending=null}
+ p.abort.abort();try{p.dc?.close()}catch{}try{p.pc?.close()}catch{}
+ p.stream?.getTracks().forEach(t=>t.stop());if(p.audio){p.audio.pause();p.audio.srcObject=null;p.audio.remove()}
+ p.openReject?.(Error('closed'));
+ $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
+}
+function voiceFailure(p,message){
+ if(state.sida!==p)return;closeSida();
+ if(state.run){showFeedback(message||'시다 음성 연결에 실패했습니다. 안내 다시 듣기를 눌러 재연결해 주세요.',true);
+ $('relisten').disabled=false;state.speakBusy=false;}
+}
+function finishListen(p){
+ clearTimeout(p.listenTimer);p.listening=false;p.item=null;
+ if(p.mic)p.mic.enabled=false;
+ $('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';
+}
+function onSidaEvent(p,e){
+ if(state.sida!==p)return;
+ if(e.type==='error'){voiceFailure(p);return}
+ if(e.type==='input_audio_buffer.speech_started'&&p.listening&&!p.item){p.item=e.item_id;return}
+ if(e.type==='input_audio_buffer.speech_stopped'&&p.listening&&e.item_id===p.item){
+  if(p.mic)p.mic.enabled=false;$('mic').textContent='답변 확인 중…';return;
+ }
+ if((e.type==='conversation.item.input_audio_transcription.completed'||e.type==='conversation.item.input_audio_transcription.failed')&&p.listening&&p.item&&p.item===e.item_id){
+  finishListen(p);if(e.type.endsWith('failed'))showFeedback('말을 인식하지 못했어요. 다시 말해 주세요.',true);
+  else acceptAnswer(e.transcript);return;
+ }
+ const t=p.pending;if(!t)return;
+ if(e.type==='response.created'&&e.response?.metadata?.turn===t.key)t.id=e.response.id;
+ if(!t.id||t.id!==(e.response?.id||e.response_id))return;
+ if(e.type==='response.done'){
+  if(e.response.status!=='completed'){voiceFailure(p);return}t.done=true;
+ }else if(e.type==='output_audio_buffer.stopped')t.stopped=true;
+ if(t.done&&t.stopped){clearTimeout(t.timer);p.pending=null;t.resolve(true)}
+}
+async function openSida(){
+ if(state.sida)return state.sida.ready;
+ const p=state.sida={abort:new AbortController(),seq:0,listening:false,pending:null};
+ const run=async()=>{
+  if(!window.RTCPeerConnection)throw Error('WebRTC unsupported');
+  // Start with receive-only when a microphone is absent or denied; still let
+  // students hear the actual teacher and answer by typing.
+  try{p.stream=await navigator.mediaDevices?.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if(state.sida!==p){p.stream?.getTracks().forEach(t=>t.stop());throw Error('closed')}
+    p.mic=p.stream?.getAudioTracks()[0];if(p.mic)p.mic.enabled=false;
+  }catch(e){if(state.sida!==p)throw e}
+  if(state.sida!==p)throw Error('closed');
+  const signal=p.abort.signal;
+  p.connectTimer=setTimeout(()=>voiceFailure(p),35000);
+  const token=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:state.level,day:state.day})});
+  if(!token.ok)throw Error('token');const data=await token.json();if(!data.value)throw Error('token missing');
+  if(state.sida!==p)throw Error('closed');
+  const pc=p.pc=new RTCPeerConnection();
+  if(p.mic)pc.addTrack(p.mic,p.stream);else pc.addTransceiver('audio',{direction:'recvonly'});
+  pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))voiceFailure(p)};
+  const audio=p.audio=document.createElement('audio');audio.autoplay=true;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
+  pc.ontrack=e=>{if(state.sida!==p)return;audio.srcObject=e.streams[0]||new MediaStream([e.track]);audio.play().catch(()=>voiceFailure(p,'시다의 음성 재생이 막혔습니다. 안내 다시 듣기를 눌러 주세요.'))};
+  const dc=p.dc=pc.createDataChannel('oai-events');
+  const opened=new Promise((resolve,reject)=>{p.openReject=reject;dc.onopen=()=>{clearTimeout(p.connectTimer);resolve(p)};dc.onerror=dc.onclose=()=>{reject(Error('channel'));voiceFailure(p)}});
+  opened.catch(()=>{});
+  dc.onmessage=e=>{try{onSidaEvent(p,JSON.parse(e.data))}catch{voiceFailure(p)}};
+  const offer=await pc.createOffer();await pc.setLocalDescription(offer);
+  const answer=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',signal,headers:{Authorization:'Bearer '+data.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
+  if(!answer.ok)throw Error('connection');const sdp=await answer.text();if(state.sida!==p)throw Error('closed');
+  await pc.setRemoteDescription({type:'answer',sdp});return opened;
+ };
+ p.ready=run().catch(e=>{voiceFailure(p);throw e});return p.ready;
+}
+async function speak(text,locale,token){
+ if(!state.run||token!==state.speechToken)return false;
+ try{
+  const p=await openSida();if(state.sida!==p||!state.run||token!==state.speechToken)return false;
+  if(p.listening)finishListen(p);
+  const speed=state.rate===.82?'느리게':state.rate===1.18?'빠르게':'보통 속도로';
+  const instructions='Read only the exact quoted text once in '+(locale==='ko-KR'?'natural Korean':'natural English')+'. Use the same bright, clear, friendly Cedar voice, '+speed+'. Do not add, translate, or explain any words. Text: '+JSON.stringify(text);
+  return await new Promise(resolve=>{
+   const key='sida-'+(++p.seq);const t=p.pending={key,resolve,timer:setTimeout(()=>voiceFailure(p,'시다 음성이 지연됩니다. 안내 다시 듣기로 재시도해 주세요.'),65000)};
+   try{p.dc.send(JSON.stringify({type:'response.create',response:{conversation:'none',input:[],output_modalities:['audio'],metadata:{turn:key},instructions}}))}catch{voiceFailure(p)}
+  });
+ }catch{return false}
+}
+async function speakCurrent(){
+ if(!state.run||state.speakBusy)return;state.speakBusy=true;const token=++state.speechToken;
+ $('relisten').disabled=true;$('mic').disabled=true;const t=tasks()[state.task];
+ const ok=await speak(t.korean,'ko-KR',token);
+ if(ok&&state.run&&token===state.speechToken){await new Promise(r=>setTimeout(r,240));await speak(sample(t.pattern).replace(/\.\.\.-ing/g,'blank').replace(/\.\.\./g,'blank'),'en-US',token)}
+ if(token===state.speechToken){state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false;}
 }
 function normalized(s){return String(s||'').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bim\b/g,'i am').replace(/\bid\b/g,'i would').replace(/\bill\b/g,'i will').replace(/\bive\b/g,'i have').replace(/\bdont\b/g,'do not').replace(/\bcant\b/g,'cannot').replace(/\bdidnt\b/g,'did not').replace(/\bthats\b/g,'that is').replace(/\bits\b/g,'it is')}
 function matchTemplate(answer,pattern){
@@ -142,21 +216,23 @@ function finishLesson(){leave();try{localStorage.setItem('momo500-completed-'+st
  $('finishText').textContent=`신규 패턴 5개와 여러 상황별 연습을 마쳤어요. 실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
  $('nextDayBtn').disabled=stepGlobal()===100;shown('finish');
 }
-function startListening(){if(state.speakBusy){showFeedback('선생님 음성이 끝나면 마이크를 눌러 주세요.',true);return}
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR){showFeedback('이 브라우저에서 음성 인식을 지원하지 않습니다. 아래에서 영어로 입력해 주세요.',true);return}
- try{stopAudio();let rec=new SR();state.recognizer=rec;rec.lang='en-US';rec.interimResults=false;rec.continuous=false;rec.maxAlternatives=1;
- rec.onresult=e=>acceptAnswer(e.results[0][0].transcript);
- rec.onerror=e=>showFeedback(e.error==='not-allowed'?'마이크 권한을 허용해 주세요.':'음성을 듣지 못했어요. 다시 시도해 주세요.',true);
- rec.onend=()=>{$('mic').disabled=false;$('mic').textContent='🎙 영어로 대답하기';state.recognizer=null};
- rec.start();$('mic').disabled=true;$('mic').textContent='듣고 있습니다…';
- }catch(e){showFeedback('마이크를 실행하지 못했습니다. 다시 시도하거나 글자로 입력하세요.',true)}
+async function startListening(){
+ if(state.speakBusy){showFeedback('선생님 음성이 끝나면 마이크를 눌러 주세요.',true);return}
+ try{
+  const p=await openSida();if(state.sida!==p||!state.run)return;
+  if(!p.mic){showFeedback('마이크를 찾을 수 없거나 권한이 없습니다. 수업을 다시 시작하거나 영어로 입력하세요.',true);return}
+  if(p.listening)return;
+  p.dc.send(JSON.stringify({type:'input_audio_buffer.clear'}));p.item=null;p.listening=true;p.mic.enabled=true;
+  $('mic').disabled=true;$('mic').textContent='듣고 있습니다…';
+  p.listenTimer=setTimeout(()=>{if(state.sida===p&&p.listening){finishListen(p);showFeedback('답변을 듣지 못했어요. 다시 말해 주세요.',true)}},30000);
+ }catch{showFeedback('시다 음성 연결을 확인하고 다시 말해 주세요.',true)}
 }
 function nextDay(){if(stepGlobal()===100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
 $('courseBack').onclick=goHome;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;
 $('daySelect').onchange=e=>{state.day=Number(e.target.value);renderDay()};
 $('lessonStart').onclick=goLesson;$('relisten').onclick=()=>{if(state.speakBusy){stopAudio()}speakCurrent()};
 $('mic').onclick=startListening;$('submitText').onclick=()=>acceptAnswer($('typed').value);
-$('advance').onclick=advance;$('stopLesson').onclick=openCourse;
+$('advance').onclick=()=>{if(state.sida?.listening)finishListen(state.sida);advance()};$('stopLesson').onclick=openCourse;
 $('speed').onchange=e=>state.rate=Number(e.target.value);
 $('tryAgain').onclick=goLesson;$('nextDayBtn').onclick=nextDay;
 window.addEventListener('pagehide',()=>{leave()});

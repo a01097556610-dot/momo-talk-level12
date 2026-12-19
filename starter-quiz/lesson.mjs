@@ -153,9 +153,10 @@ let body;
 try { body = await readJSON(req); } catch { return json(res,400,{error:'입력을 다시 확인해 주세요.'}); }
 const course=Number(body?.course),day=Number(body?.day);
 const elementary=Object.hasOwn(ELEMENTARY,course);
-if(!Number.isInteger(course)||course<1||(course>3&&!elementary&&!isAdvanced(course))||!Number.isInteger(day)||day<1||day>20) return json(res,400,{error:'수업 단계와 회차를 확인해 주세요.'});
-const today=elementary||isAdvanced(course)?null:CURRICULUM[String(course)][day-1];
-const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : course===1||elementary ?
+const intermediate=Number.isInteger(course)&&course>=13&&course<=17;
+if(!Number.isInteger(course)||course<1||(course>3&&!elementary&&!intermediate&&!isAdvanced(course))||!Number.isInteger(day)||day<1||day>20) return json(res,400,{error:'수업 단계와 회차를 확인해 주세요.'});
+const today=elementary||intermediate||isAdvanced(course)?null:CURRICULUM[String(course)][day-1];
+const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : course===1||elementary||intermediate ?
  "You are Cedar, 모모's friendly Korean-speaking English tutor. Use a bright, lively, clear voice. Follow each turn's exact script once, then stop. Use Korean for feedback and guidance. Read only the supplied English question or answer in English. Do not start a free conversation, greet, grade, or add any words. The lesson controls all turns." :
  TUTOR_PROMPT+`\nSTAGE ${course}, DAY ${day}, GAME ${today.gameType}. CARDS with grounded facts and exact acceptable answers: ${JSON.stringify(today.missions)}. Start only CARD 1; later cards are presented automatically after a correct answer and the praise audio finishes. Never confuse CURRENT CARD with other cards. Speak all explanations, directions, and encouragement in Korean only. Use English only when reading the exact requested lesson question or practice phrase. `;
 const payload={
