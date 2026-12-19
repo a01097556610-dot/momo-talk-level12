@@ -25,7 +25,7 @@ const LESSONS = [{"n":1,"stage":13,"day":1,"topic":"자기소개와 관심사","
 const $=id=>document.getElementById(id), PAGES=['course','lesson','finish'];
 const LEVELS={13:{name:'중급 1',grade:'중학교 1학년',desc:'기초 회화 확장 · 관심사와 학교생활을 자신의 문장으로 말하기'},14:{name:'중급 2',grade:'중학교 1~2학년',desc:'과거와 미래 · 비교, 선택, 쇼핑과 여행 회화'},15:{name:'중급 3',grade:'중학교 2학년',desc:'경험과 의견 · 이유 설명, 생활 속 조언'},16:{name:'중급 4',grade:'중학교 2~3학년',desc:'조건문·관계절·수동태를 이용한 문장 확장'},17:{name:'중급 5',grade:'중학교 3학년',desc:'자신의 의견과 근거를 이야기하며 1분 발표하기'}};
 const PHASES=[{title:'환영 · 복습',minutes:2},{title:'오늘의 새 패턴',minutes:5},{title:'다르게 말하기',minutes:5},{title:'상황별 대화',minutes:6},{title:'마무리 점검',minutes:2}];
-const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true,conversationId:null,lastCoach:null};
+const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true,conversationId:null,lastCoach:null,reviewed:0,dialogueRetries:0};
 const lesson=()=>LESSONS.find(x=>x.stage===state.level&&x.day===state.day);
 const stepGlobal=()=> (state.level-13)*20+state.day;
 function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
@@ -66,7 +66,7 @@ function renderDay(){
  const x=lesson();$('todayTitle').textContent=x.topic; $('todayIndex').textContent=`${state.level}단계 · ${x.day}일차 / 20일`; $('previewList').innerHTML=(isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=`${x.n}/100차시`;
  if(PILOT){$('previewList').previousElementSibling.textContent=isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개';} let completed=false;try{completed=localStorage.getItem((isPilot()?'momo-pilot-completed-':'momo500-completed-')+x.n)==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
 }
-function goLesson(){leave();state.autoMic=true;state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
+function goLesson(){leave();state.autoMic=true;state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;state.reviewed=0;state.dialogueRetries=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
 function updateClock(){const x=state.seconds;$('timeSpent').textContent=`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
 const FIRST_LESSON=[[["Hello!", "안녕하세요! 모모토크의 영어 선생님 시다예요. 오늘은 자기소개와 관심사를 표현하는 다섯 가지 문장을 배울 거예요. 먼저 저와 영어로 인사해 볼까요?", "Hello!", "영어로 인사해 보세요."], ["I am ready!", "반가워요! 준비되셨나요? 준비됐다는 영어 표현을 먼저 듣고 따라 말해 보세요.", "I'm ready!", "영어로 준비됐다고 말해 보세요."]], [["I'm interested in ...", "첫 번째 표현은 무엇에 관심이 있다고 말하는 방법이에요. 뒤에 관심 분야나 활동을 넣으면 돼요. 저는 음악에 관심이 있어요. 영어 예문을 듣고 소리 내어 따라 말해 보세요.", "I'm interested in music.", "예문 따라 말하기"], ["I'm good at ...", "두 번째 표현은 무엇을 잘한다고 말하는 방법이에요. 뒤에 잘하는 일이나 활동을 넣어요. 저는 요리를 잘해요. 영어 예문을 듣고 따라 말해 보세요.", "I'm good at cooking.", "예문 따라 말하기"], ["I'm not good at ...", "세 번째 표현은 무엇을 잘하지 못한다고 말하는 방법이에요. 앞에서 배운 표현을 부정하면 돼요. 저는 춤을 잘 추지 못해요. 영어 예문을 듣고 따라 말해 보세요.", "I'm not good at dancing.", "예문 따라 말하기"], ["My favorite ... is ...", "네 번째 표현은 가장 좋아하는 것이 무엇인지 말하는 방법이에요. 좋아하는 대상과 그 이름을 넣어 문장을 완성해요. 제가 가장 좋아하는 음식은 피자예요. 영어 예문을 듣고 따라 말해 보세요.", "My favorite food is pizza.", "예문 따라 말하기"], ["I enjoy ...-ing", "다섯 번째 표현은 어떤 활동을 즐긴다고 말하는 방법이에요. 즐기는 활동을 뒤에 붙여요. 저는 책 읽기를 즐겨요. 영어 예문을 듣고 따라 말해 보세요.", "I enjoy reading books.", "예문 따라 말하기"]], [["I'm interested in ...", "이제 단어를 바꾸어 말해 볼까요? 여행에 관심이 있다고 영어로 말해 보세요.", "I'm interested in traveling.", "여행에 관심이 있어요."], ["I'm good at ...", "이번에는 사진 찍기를 잘한다고 말해 보세요.", "I'm good at taking pictures.", "사진 찍기를 잘해요."], ["I'm not good at ...", "수영을 잘하지 못한다고 말해 보세요.", "I'm not good at swimming.", "수영을 잘하지 못해요."], ["My favorite ... is ...", "가장 좋아하는 계절은 봄이라고 말해 보세요.", "My favorite season is spring.", "가장 좋아하는 계절은 봄이에요."], ["I enjoy ...-ing", "산책을 즐긴다고 말해 보세요.", "I enjoy taking walks.", "산책을 즐겨요."]], [["I'm interested in ...", "이제 저와 대화해요. 질문의 뜻은 무엇에 관심이 있나요, 입니다. 실제 관심사를 영어 문장으로 말해 보세요.", "What are you interested in?", "관심사를 말해 보세요."], ["I'm good at ...", "이번 질문은 무엇을 잘하시나요, 입니다. 자신이 잘하는 활동을 영어 문장으로 말해 보세요.", "What are you good at?", "잘하는 일을 말해 보세요."], ["I'm not good at ...", "이번에는 무엇을 잘하지 못하시나요, 라고 묻겠습니다. 자신이 어려워하는 활동을 영어로 말해 보세요.", "What aren't you good at?", "잘하지 못하는 일을 말해 보세요."], ["My favorite ... is ...", "이번 질문은 가장 좋아하는 음식이 무엇인가요, 입니다. 좋아하는 음식을 영어 문장으로 말해 주세요. 김치찌개처럼 한국 음식 이름을 말해도 괜찮아요.", "What's your favorite food?", "가장 좋아하는 음식을 말해 보세요."], ["I enjoy ...-ing", "여가 시간에 무엇을 즐기시나요? 평소 즐기는 활동을 영어 문장으로 이야기해 주세요.", "What do you enjoy doing in your free time?", "즐기는 활동을 말해 보세요."], ["I'm interested in ...", "앞으로 무엇을 배우는 데 관심이 있나요? 관심 있는 분야를 영어 문장으로 답해 주세요.", "What are you interested in learning?", "배우고 싶은 분야를 말해 보세요."]], [["I'm not good at ...", "이제 복습할 시간이에요. 무엇을 잘하지 못하는지 영어로 말해 보세요.", "What aren't you good at?", "복습: 잘하지 못하는 활동"], ["I enjoy ...-ing", "마지막 질문이에요. 평소 무엇을 즐기시는지 영어로 소개해 주세요.", "What do you enjoy doing?", "복습: 즐기는 활동"]]];
 function tasks(){if(isPilot())return PILOT_TURNS[state.phase];if(state.level===13&&state.day===1)return FIRST_LESSON[state.phase].map(([pattern,korean,english,mission])=>({pattern,korean,english,mission}));let x=lesson(),p=x.patterns;const mk=(i,ko,mission)=>({pattern:p[i],korean:ko,mission});
@@ -187,9 +187,9 @@ async function replayCoach(){
  try{played=await audioCoach(p,result.audio)}
  catch(e){if(state.sida===p)showFeedback('시다 음성을 재생하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true)}
  finally{if(state.sida===p){state.speakBusy=false;$('mic').disabled=false;$('relisten').disabled=false;$('submitText').disabled=false}}
- if(played&&state.sida===p){if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance()}else if(state.autoMic)void startListening(true)}
+ if(played&&state.sida===p)afterFeedback(result)
 }
-async function acceptAnswer(answer){
+async function acceptAnswer(answer,source='typed'){
  if(!state.run||state.speakBusy||state.answerReady)return;
  const value=String(answer||'').trim();
  if(!value){showFeedback('말을 인식하지 못했어요. 다시 말하거나 영어로 입력해 보세요.',true);return}
@@ -202,7 +202,7 @@ async function acceptAnswer(answer){
  let result,played=false;
  try{
   const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
-  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot(),answer:value,conversationId:state.conversationId})});
+  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot(),answer:value,source,conversationId:state.conversationId})});
   if(r.status===409){state.conversationId=null;renderLesson();throw Error('expired')}
   if(!r.ok)throw Error('coach '+r.status);
   result=await r.json();if(state.sida!==p||!state.run)return;
@@ -222,18 +222,26 @@ async function acceptAnswer(answer){
   console.warn('MOMO_COACH_HTTP',e.message);
  }finally{if(state.sida===p){state.speakBusy=false;$('mic').disabled=false;$('relisten').disabled=false;$('submitText').disabled=false}}
  if(!played||state.sida!==p||!state.run)return;
- if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance()}
- else if(state.autoMic)void startListening(true);
+ afterFeedback(result);
+}
+function afterFeedback(result){
+ if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance();return}
+ if(isPilot()&&!result.accepted&&(!result.followup)){
+  // Practice is formative, not a test: reveal correction once, then continue.
+  const roleplay=activeTurn()?.mode==='roleplay';
+  if(!roleplay||++state.dialogueRetries>=2){state.reviewed++;state.answerReady=true;$('advance').disabled=false;advance();return}
+ }
+ if(state.autoMic)void startListening(true);
 }
 function showFeedback(text,warn){$('feedback').textContent=text;$('feedback').className='feedback'+(warn?' warn':'');$('feedback').hidden=false}
-function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio(true);state.answerReady=false;state.conversationId=null;state.lastCoach=null;
+function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio(true);state.answerReady=false;state.conversationId=null;state.lastCoach=null;state.dialogueRetries=0;
  if(state.task<tasks().length-1){state.task++;renderLesson();speakCurrent();return}
  if(state.phase<phases().length-1){state.phase++;state.task=0;renderLesson();speakCurrent();return}
  finishLesson();
 }
 function finishLesson(){leave();try{localStorage.setItem((isPilot()?'momo-pilot-completed-':'momo500-completed-')+stepGlobal(),'yes')}catch(e){}
  $('finishTitle').textContent=`${state.level}단계 · ${state.day}일차 완료`;
- $('finishText').textContent=`${isPilot()?'한 패턴의 의미 덩어리, 바꿔 말하기, 양방향 통역과 대화를 마쳤어요.':'신규 패턴 5개와 여러 상황별 연습을 마쳤어요.'} 실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
+ $('finishText').textContent=`${isPilot()?'한 패턴의 의미 덩어리, 바꿔 말하기, 양방향 통역과 대화를 마쳤어요.':'신규 패턴 5개와 여러 상황별 연습을 마쳤어요.'} ${isPilot()&&state.reviewed?'교정 후 다음으로 넘어간 연습: '+state.reviewed+'개. ':''}실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
  $('nextDayBtn').disabled=stepGlobal()===100;$('nextDayBtn').textContent=isPilot()?'기존 2일차 선택':'다음 수업 선택';shown('finish');
 }
 async function startListening(automatic=false){
@@ -256,7 +264,7 @@ async function startListening(automatic=false){
    p.listening=false;syncBgm();if(p.hasDetector&&!p.heard&&!p.manual){$('mic').disabled=false;$('mic').textContent=language()==='ko'?'🎙 우리말로 통역하기':'🎙 영어로 대답하기';showFeedback('답변을 듣지 못했어요. 다시 말해 주세요.',true);return}$('mic').disabled=true;$('mic').textContent='답변 확인 중…';
    try{const r=await fetch('/api/intermediate/transcribe'+(language()==='ko'?'?language=ko&pilot=1':''),{method:'POST',signal:p.abort.signal,headers:{'Content-Type':rec.mimeType.split(';')[0]},body:new Blob(chunks,{type:rec.mimeType})});
     if(!r.ok)throw Error('transcription '+r.status);const result=await r.json();
-    if(state.sida===p&&state.run)acceptAnswer(result.text);
+    if(state.sida===p&&state.run)acceptAnswer(result.text,'voice');
    }catch(e){if(state.sida===p&&state.run)showFeedback('음성 인식에 실패했어요. 다시 말해 주세요.',true)}
    finally{if(state.sida===p){$('mic').disabled=false;$('mic').textContent=language()==='ko'?'🎙 우리말로 통역하기':'🎙 영어로 대답하기'}}
   };
