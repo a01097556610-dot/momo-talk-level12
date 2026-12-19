@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs';
 import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
-import { voiceScript } from './intermediate/voice-data.mjs';
+import { voiceScript, feedbackScript } from './intermediate/voice-data.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
 const readFile = name => readFileSync(new URL(name, import.meta.url));
@@ -141,7 +141,7 @@ async function renderMiddleVoice(script,speed,checkSample){
  // Separate sessions avoid cross-language conditioning. Leave a short silence
  // between the Korean guide and English model, preserving the original UI.
  const koSpeed=speed===.9?.9:speed===1.25?1.15:1.0;
- const [ko,en]=await Promise.all([renderMiddleUtterance(script[0],koSpeed,'ko'),renderMiddleUtterance(script[1],speed,'en')]);
+ const [ko,en]=await Promise.all([renderMiddleUtterance(script[0],koSpeed,'ko'),script[1]?renderMiddleUtterance(script[1],speed,'en'):Promise.resolve({pcm:Buffer.alloc(0),transcript:''})]);
  if(!/[가-힣]/.test(ko.transcript))throw Error('Korean audio transcript missing');
  if(checkSample){console.info('MOMO_MIDDLE_VOICE_SAMPLE:',MIDDLE_VOICE,MODEL,'Korean transcript:',ko.transcript.slice(0,300),'English transcript:',en.transcript.slice(0,160));void verifyMiddleKoreanSample(ko.pcm)}
  return wavPCM(Buffer.concat([ko.pcm,Buffer.alloc(14400),en.pcm]));
@@ -164,10 +164,10 @@ async function middleAudio(req,res,recognition){
   }
   const b=await readJSON(req);const level=Number(b.level),day=Number(b.day),phase=Number(b.phase),task=Number(b.task),speed=Number(b.speed);
   if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
-  const script=voiceScript(level,day,phase,task);if(!script)return json(res,400,{error:'수업 선택 오류'});
+  const script=b.feedback?feedbackScript(level,day,phase,task,b.feedback):voiceScript(level,day,phase,task);if(!script)return json(res,400,{error:'수업 선택 오류'});
   const key=JSON.stringify([script,speed]);let audio=middleCache.get(key);
   if(!audio){
-   if(!middlePending.has(key)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(key,renderMiddleVoice(script,speed,level===13&&day===1&&phase===0&&task===0))}
+   if(!middlePending.has(key)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(key,renderMiddleVoice(script,speed,!b.feedback&&level===13&&day===1&&phase===0&&task===0))}
    try{audio=await middlePending.get(key)}finally{middlePending.delete(key)}
    if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(key,audio);
   }
@@ -263,3 +263,4 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
