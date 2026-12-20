@@ -222,9 +222,121 @@ export const VIDEO_PRACTICE={
       "example": "I don't usually stay up late on weekdays.",
       "examples": []
     }
+  ],
+  "3": [
+    {
+      "mode": "substitute",
+      "pattern": "I want to ...",
+      "korean": "먼저 긍정문 다섯 가지를 연습해 봐요. 저는 언젠가 해외여행을 가고 싶어요. 영어로 말해 보세요.",
+      "english": "I want to travel abroad someday.",
+      "targetKo": "저는 언젠가 해외여행을 가고 싶어요.",
+      "mission": "긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I want to travel abroad someday.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I want to ...",
+      "korean": "저는 다양한 배경을 가진 사람들을 만나고 싶어요. 영어로 말해 보세요.",
+      "english": "I want to meet people from different backgrounds.",
+      "targetKo": "저는 다양한 배경을 가진 사람들을 만나고 싶어요.",
+      "mission": "긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I want to meet people from different backgrounds.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I want to ...",
+      "korean": "저는 다른 문화에 대해 배우고 싶어요. 영어로 말해 보세요.",
+      "english": "I want to learn about other cultures.",
+      "targetKo": "저는 다른 문화에 대해 배우고 싶어요.",
+      "mission": "긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I want to learn about other cultures.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I want to ...",
+      "korean": "저는 자신 있게 영어를 말하고 싶어요. 영어로 말해 보세요.",
+      "english": "I want to speak English with confidence.",
+      "targetKo": "저는 자신 있게 영어를 말하고 싶어요.",
+      "mission": "긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I want to speak English with confidence.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I want to ...",
+      "korean": "저는 세상에 긍정적인 변화를 일으키고 싶어요. 영어로 말해 보세요.",
+      "english": "I want to make a difference in the world.",
+      "targetKo": "저는 세상에 긍정적인 변화를 일으키고 싶어요.",
+      "mission": "긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I want to make a difference in the world.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't want to ...",
+      "korean": "이제 부정문 다섯 가지를 연습해 봐요. 저는 제 꿈을 포기하고 싶지 않아요. 영어로 말해 보세요.",
+      "english": "I don't want to give up on my dreams.",
+      "targetKo": "저는 제 꿈을 포기하고 싶지 않아요.",
+      "mission": "부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I don't want to give up on my dreams.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't want to ...",
+      "korean": "저는 이 기회를 놓치고 싶지 않아요. 영어로 말해 보세요.",
+      "english": "I don't want to miss this opportunity.",
+      "targetKo": "저는 이 기회를 놓치고 싶지 않아요.",
+      "mission": "부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I don't want to miss this opportunity.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't want to ...",
+      "korean": "저는 시간을 낭비하고 싶지 않아요. 영어로 말해 보세요.",
+      "english": "I don't want to waste my time.",
+      "targetKo": "저는 시간을 낭비하고 싶지 않아요.",
+      "mission": "부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I don't want to waste my time.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't want to ...",
+      "korean": "저는 혼자 여행하고 싶지 않아요. 영어로 말해 보세요.",
+      "english": "I don't want to travel alone.",
+      "targetKo": "저는 혼자 여행하고 싶지 않아요.",
+      "mission": "부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I don't want to travel alone.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't want to ...",
+      "korean": "저는 실수하는 것을 두려워하고 싶지 않아요. 영어로 말해 보세요.",
+      "english": "I don't want to be afraid of making mistakes.",
+      "targetKo": "저는 실수하는 것을 두려워하고 싶지 않아요.",
+      "mission": "부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "꿈과 희망",
+      "example": "I don't want to be afraid of making mistakes.",
+      "examples": []
+    }
   ]
 };
 export function videoPracticeTurn(level,day,phase,task){return level===13&&phase===0?VIDEO_PRACTICE[day]?.[task]||null:null;}
 export function normalizeVideoAnswer(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\bi(?:'m|m)\b/g,'i am').replace(/\bdon(?:'t|t)\b/g,'do not').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-export function videoPracticePolarityOK(turn,answer){const a=normalizeVideoAnswer(answer),t=normalizeVideoAnswer(turn.english);const prefix=t.startsWith('i am not interested in ')?'i am not interested in ':t.startsWith('i am interested in ')?'i am interested in ':t.startsWith('i do not usually ')?'i do not usually ':'i usually ';return a.startsWith(prefix)&&a.length>prefix.length&&!(prefix==='i usually '&&/^(?:do not|never|not)\b/.test(a.slice(prefix.length)))}
+export function videoPracticePolarityOK(turn,answer){const a=normalizeVideoAnswer(answer),t=normalizeVideoAnswer(turn.english);const prefix=t.startsWith('i am not interested in ')?'i am not interested in ':t.startsWith('i am interested in ')?'i am interested in ':t.startsWith('i do not want to ')?'i do not want to ':t.startsWith('i want to ')?'i want to ':t.startsWith('i do not usually ')?'i do not usually ':'i usually ';return a.startsWith(prefix)&&a.length>prefix.length&&!((prefix==='i usually '||prefix==='i want to ')&&/^(?:do not|never|not)\b/.test(a.slice(prefix.length)))}
 export function fixedVideoAnswer(turn,answer){return normalizeVideoAnswer(answer)===normalizeVideoAnswer(turn.english)?{accepted:true,korean:'좋아요! 정확하게 말하셨어요.',correction:turn.english,correctionKo:turn.targetKo,followup:'',followupKo:'',examples:[]}:null;}
