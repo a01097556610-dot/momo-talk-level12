@@ -26,7 +26,9 @@ const course=readFileSync(new URL('../starter-quiz/intermediate/course.js',impor
 const client=JSON.parse(course.match(/const VIDEO_PRACTICE=(\{.*?\});\n/)[1]);
 assert.deepEqual(client,VIDEO_PRACTICE);
 assert(course.includes("key===2?'?v=immigration-20261221'"));
-assert(course.includes("$('videoNext').hidden=false"));
+assert(!course.includes('videoNext'));
+assert(course.includes("$('lessonVideo').addEventListener('ended'"));
+assert.match(course,/activeVideoSource=null;\s*goLesson\(\);/);
 assert(course.includes("if(result.accepted&&!result.followup){state.answerReady=true;"));
 assert(course.includes('momo500-completed-immigration-day2'));
 const source=Buffer.concat(Array.from({length:6},(_,i)=>readFileSync(new URL('../starter-quiz/intermediate/media/immigration-day2-'+String(i).padStart(2,'0')+'.bin',import.meta.url))));

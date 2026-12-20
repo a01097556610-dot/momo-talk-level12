@@ -38,7 +38,9 @@ const dayLabel=()=>archiveDay()?'보충 수업':state.day+'일차';
 function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
 function stopAudio(keepMusic=false){if(!keepMusic)stopBgm();state.speechToken++;state.speakBusy=false;closeSida();}
 function clearClock(){if(state.interval)clearInterval(state.interval);state.interval=null}
+let activeVideoSource=null;
 function leave(){
+  activeVideoSource=null;
   $('lessonVideo')?.pause();
   clearClock();
   stopAudio();
@@ -75,12 +77,12 @@ function renderDay(){
  const expected=showVideo?videoSource():null;
  if(video.getAttribute('src')&&video.getAttribute('src')!==expected){video.pause();video.removeAttribute('src');video.load();resetVideoStage();}
  $('lessonStart').textContent='▶ 오늘의 20분 수업 시작';
- $('previewHint').textContent=showVideo?'영상 수업 후 시다와 긍정문 5개, 부정문 5개를 연습합니다.':'패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 시다의 안내가 끝나면 대답하고, 정답이면 다음 연습으로 자동 진행합니다.';
+ $('previewHint').textContent=showVideo?'영상이 끝나면 시다와 긍정문 5개, 부정문 5개 연습이 자동으로 시작됩니다.':'패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 시다의 안내가 끝나면 대답하고, 정답이면 다음 연습으로 자동 진행합니다.';
  const x=lesson();$('todayTitle').textContent=showVideo?videoTitle():x.topic; $('todayIndex').textContent=`${state.level}단계 · ${archiveDay()?'보충 수업':x.day+'일차 / 20일'}`; $('previewList').innerHTML=(showVideo?[VIDEO_PRACTICE[videoKey()][0].pattern,VIDEO_PRACTICE[videoKey()][5].pattern]:isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=archiveDay()?'보충 수업':`${x.n}/100차시`;
- $('previewList').previousElementSibling.textContent=showVideo?'오늘 배울 핵심 패턴':isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개'; let completed=false;try{completed=localStorage.getItem(completedKey())==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':showVideo?'영상 수업 후 긍정 5문장과 부정 5문장을 음성으로 연습하세요.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
+ $('previewList').previousElementSibling.textContent=showVideo?'오늘 배울 핵심 패턴':isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개'; let completed=false;try{completed=localStorage.getItem(completedKey())==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':showVideo?'영상 수업이 끝나면 시다의 말하기 연습으로 자동 연결됩니다.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
 }
 function videoSource(){const key=videoKey();return '/intermediate/video-day'+key+'.mp4'+(key===1?'?v=airport-20261221':key===2?'?v=immigration-20261221':key===22?'?v=archive-day2':'')}
-function resetVideoStage(){$('videoNext').hidden=true;$('videoStatus').textContent='영상 수업을 마치면 시다와 말하기 연습을 시작할 수 있어요.'}
+function resetVideoStage(){$('videoStatus').textContent='영상이 끝나면 시다와 말하기 연습이 자동으로 시작돼요.'}
 function startCourse(replay=false){
  if(!videoCourse()){goLesson();return}
  leave();
@@ -88,9 +90,9 @@ function startCourse(replay=false){
  $('videoHeading').textContent=dayLabel()+' · '+videoTitle();
  $('videoSub').textContent='중급 '+(state.level-12)+' · '+state.level+'단계 · 오늘의 수업';
  if(video.getAttribute('src')!==src){resetVideoStage();video.src=src;}
- else if(replay){resetVideoStage();video.currentTime=0;}
- shown('videoPage');
- if(!video.ended||replay)void video.play().catch(()=>{});
+ else if(replay||video.ended){video.currentTime=0;}
+ resetVideoStage();activeVideoSource=src;shown('videoPage');
+ void video.play().catch(()=>{});
 }
 function goLesson(){leave();state.autoMic=true;state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;state.reviewed=0;state.dialogueRetries=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
 function updateClock(){const x=state.seconds;$('timeSpent').textContent=`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
@@ -306,8 +308,13 @@ async function startListening(automatic=false){
 function nextDay(){if(archiveDay()||stepGlobal()>=100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
 $('courseBack').onclick=goHome;$('videoBack').onclick=openCourse;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;
 $('daySelect').onchange=e=>{state.day=Number(e.target.value);renderDay()};
-$('lessonVideo').addEventListener('ended',()=>{if(!videoCourse()||$('videoPage').hidden)return;$('videoStatus').textContent='영상 수업 완료! 이제 시다와 10문장을 연습하세요.';$('videoNext').hidden=false;});
-$('videoNext').onclick=()=>{if(videoCourse()&&!$('videoNext').hidden&&!$('videoPage').hidden)goLesson()};
+// All registered video lessons share the same automatic, one-time transition.
+$('lessonVideo').addEventListener('ended',()=>{
+ const video=$('lessonVideo');
+ if($('videoPage').hidden||!videoCourse()||!video.ended||activeVideoSource!==videoSource()||video.getAttribute('src')!==activeVideoSource)return;
+ activeVideoSource=null;
+ goLesson();
+});
 $('lessonStart').onclick=()=>startCourse();$('relisten').onclick=()=>{if(state.speakBusy)return;if(state.lastCoach)replayCoach();else speakCurrent()};
 $('mic').onclick=()=>startListening(false);$('submitText').onclick=()=>acceptAnswer($('typed').value);
 $('advance').onclick=()=>{if(state.sida?.listening)finishListen(state.sida);advance()};$('stopLesson').onclick=openCourse;

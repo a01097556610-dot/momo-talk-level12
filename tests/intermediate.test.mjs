@@ -23,7 +23,7 @@ test('Intermediate opens the archived course without replacing the other rooms',
   for (let level = 13; level <= 17; level++) {
     const html = await (await get('/move/?source=momo-26course&level='+level+'&course=intermediate')).text();
     assert.match(html, /패턴영어 500/);
-    assert.match(html, /src="\/intermediate\/course.js"/);
+    assert.match(html, /src="\/intermediate\/course\.js(?:\?[^"]*)?"/);
     assert.doesNotMatch(html, /free-talk|프리토킹|starter-one/);
   }
   assert.equal((await get('/intermediate/style.css')).status,200);
