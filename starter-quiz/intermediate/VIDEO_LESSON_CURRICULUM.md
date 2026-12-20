@@ -28,6 +28,26 @@
 | 부정 4/5 | 추가 수하물 요금을 내고 싶지 않아요. | I'd rather not pay an extra baggage fee. |
 | 부정 5/5 | 탑승을 서두르고 싶지 않아요. | I'd rather not rush to board. |
 
+## 중급 1 · 2일차: 입국 심사
+- 영상: MomoTalk_L13_Day02_4.83s_Sida.mp4 (15,151,765 bytes, 666.042초). 독립 시다 음원 44개, 학생 발화 77회.
+- 본문: I'm here on vacation with friends and we're staying downtown for sightseeing and shopping before flying back home next week.
+- 핵심 패턴: I'm here ... / I'm not here ...
+- 기존 2일차 ‘하루를 돌아보는 습관’과 10문항은 중급 4(LEVEL 16) 정규 20일차 뒤 보충 수업으로 보존한다.
+- 영상 뒤 기존 레슨방 음성·자동 녹음/채점 엔진으로 바꿔 말하기.
+
+| 구분 | 시다의 우리말 문제 | 기준 영어 답 |
+|---|---|---|
+| 긍정 1/5 | 휴가를 보내러 왔어요. | I'm here on vacation. |
+| 긍정 2/5 | 친구들과 함께 왔어요. | I'm here with friends. |
+| 긍정 3/5 | 관광하러 왔어요. | I'm here for sightseeing. |
+| 긍정 4/5 | 쇼핑하러 왔어요. | I'm here to shop. |
+| 긍정 5/5 | 가족을 만나러 왔어요. | I'm here to visit my family. |
+| 부정 1/5 | 일하러 온 것은 아니에요. | I'm not here for work. |
+| 부정 2/5 | 공부하러 온 것은 아니에요. | I'm not here to study. |
+| 부정 3/5 | 혼자 온 것은 아니에요. | I'm not here alone. |
+| 부정 4/5 | 사업차 온 것은 아니에요. | I'm not here on business. |
+| 부정 5/5 | 장기간 머물려고 온 것은 아니에요. | I'm not here for a long stay. |
+
 ## 중급 1 · 4일차: 감정 표현 — 비 오는 날의 평온함
 - 영상: MomoTalk_Middle1_Day04_Final.mp4 (원본 28,926,834 bytes, 878.997초)
 - 패턴: I feel ... when ... / I don't feel ... when ...
