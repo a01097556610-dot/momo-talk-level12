@@ -68,7 +68,7 @@ function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;'
 function renderDay(){
  syncSelection();
  const showVideo=videoCourse(),video=$('lessonVideo');$('videoLessonPanel').hidden=!showVideo;
- if(showVideo){const src='/intermediate/video-day'+state.day+'.mp4'+(state.day===2?'?v=2':'');if(video.getAttribute('src')!==src){video.pause();video.src=src;$('videoStatus').textContent='영상을 보고 시다와 바꿔 말하기를 연습하세요.';}}
+ if(showVideo){const src='/intermediate/video-day'+state.day+'.mp4'+(state.day===2?'?v=3':'');if(video.getAttribute('src')!==src){video.pause();video.src=src;$('videoStatus').textContent='영상을 보고 시다와 바꿔 말하기를 연습하세요.';}}
  else if(video.getAttribute('src')){video.pause();video.removeAttribute('src');video.load();}
  $('lessonStart').textContent=showVideo?'시다와 바꿔 말하기 10문장 시작':'▶ 오늘의 20분 수업 시작';
  const x=lesson();$('todayTitle').textContent=showVideo?videoTitle():x.topic; $('todayIndex').textContent=`${state.level}단계 · ${x.day}일차 / 20일`; $('previewList').innerHTML=(showVideo?[VIDEO_PRACTICE[state.day][0].pattern,VIDEO_PRACTICE[state.day][5].pattern]:isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=`${x.n}/100차시`;
