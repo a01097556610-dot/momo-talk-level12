@@ -1,0 +1,26 @@
+# MOMO TALK 중급 레슨방 공통 등록 커리큘럼
+
+2026-12-20 · 운영·제작 필수 기준 (1~3일차 승인 방식을 따름)
+
+- 모든 중급 일차 영상은 검수 및 승인된 최종 MP4와 해당 일차의 시다 교재를 **같은 일차 레슨방에 함께 등록하고 배포**한다. 둘 중 하나라도 빠지면 등록 완료로 처리하지 않는다.
+- 영상 수강 후 시다와 단어·표현 바꿔 말하기를 진행한다. 해당 일차 핵심 패턴으로 긍정문 5문항, 부정문 5문항(총 10문항). 자유 프리토킹을 대신 요구하지 않는다.
+- 시다가 한국어 상황·뜻을 안내하고 학생은 영어로 말한다. 정답 의미와 핵심 패턴·긍정/부정 일치 여부를 판별한다. 자연스러운 동의 표현을 허용하되 긍정/부정 혼동은 허용하지 않는다. 오답은 구체적인 힌트와 재시도, 정답은 시다의 확인·정답 안내 이후 자동 다음 문항.
+- 이 10문항은 레슨방의 별도 교재이며 유튜브 독립형 본편에 임의 삽입하지 않는다. 기존 영상 순서, 시다 음색, 반주 및 3단계 통문장 반복은 유지한다.
+- 출시 전 같은 일차의 대표 표현, 영상 시작·끝 및 이어보기, 서버의 원본 영상 크기·부분 재생, 10문항 수와 정답·부정 판정, 실제 레슨방 음성 진행을 확인한다. 다른 일차와 레벨은 유지한다.
+
+## 중급 1 · 4일차: 감정 표현 — 비 오는 날의 평온함
+- 영상: MomoTalk_Middle1_Day04_Final.mp4 (원본 28,926,834 bytes, 878.997초)
+- 패턴: I feel ... when ... / I don't feel ... when ...
+
+| 구분 | 시다의 우리말 문제 | 기준 영어 답 |
+|---|---|---|
+| 긍정 1/5 | 가족과 시간을 보내면 행복해요. | I feel happy when I spend time with my family. |
+| 긍정 2/5 | 음악을 들으면 마음이 편안해요. | I feel relaxed when I listen to music. |
+| 긍정 3/5 | 어려운 일을 끝내면 뿌듯해요. | I feel proud when I finish a difficult task. |
+| 긍정 4/5 | 누군가 도와주면 감사한 마음이 들어요. | I feel grateful when someone helps me. |
+| 긍정 5/5 | 숲속을 걸으면 마음이 평온해요. | I feel at peace when I walk in the woods. |
+| 부정 1/5 | 사람들 앞에서 말할 때 긴장하지 않아요. | I don't feel nervous when I speak in front of people. |
+| 부정 2/5 | 친구들과 함께 있을 때 외롭지 않아요. | I don't feel lonely when I'm with my friends. |
+| 부정 3/5 | 좋아하는 일을 할 때 피곤하지 않아요. | I don't feel tired when I do something I enjoy. |
+| 부정 4/5 | 사람들이 나에게 소리를 지르면 마음이 편하지 않아요. | I don't feel comfortable when people shout at me. |
+| 부정 5/5 | 새로운 것을 시도할 때 두렵지 않아요. | I don't feel afraid when I try something new. |

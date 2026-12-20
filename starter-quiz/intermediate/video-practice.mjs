@@ -334,9 +334,121 @@ export const VIDEO_PRACTICE={
       "example": "I don't want to be afraid of making mistakes.",
       "examples": []
     }
+  ],
+  "4": [
+    {
+      "mode": "substitute",
+      "pattern": "I feel ... when ...",
+      "korean": "먼저 긍정문 다섯 가지를 연습해 봐요. 가족과 시간을 보내면 행복해요. 영어로 말해 보세요.",
+      "english": "I feel happy when I spend time with my family.",
+      "targetKo": "가족과 시간을 보내면 행복해요.",
+      "mission": "긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I feel happy when I spend time with my family.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I feel ... when ...",
+      "korean": "음악을 들으면 마음이 편안해요. 영어로 말해 보세요.",
+      "english": "I feel relaxed when I listen to music.",
+      "targetKo": "음악을 들으면 마음이 편안해요.",
+      "mission": "긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I feel relaxed when I listen to music.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I feel ... when ...",
+      "korean": "어려운 일을 끝내면 뿌듯해요. 영어로 말해 보세요.",
+      "english": "I feel proud when I finish a difficult task.",
+      "targetKo": "어려운 일을 끝내면 뿌듯해요.",
+      "mission": "긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I feel proud when I finish a difficult task.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I feel ... when ...",
+      "korean": "누군가 도와주면 감사한 마음이 들어요. 영어로 말해 보세요.",
+      "english": "I feel grateful when someone helps me.",
+      "targetKo": "누군가 도와주면 감사한 마음이 들어요.",
+      "mission": "긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I feel grateful when someone helps me.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I feel ... when ...",
+      "korean": "숲속을 걸으면 마음이 평온해요. 영어로 말해 보세요.",
+      "english": "I feel at peace when I walk in the woods.",
+      "targetKo": "숲속을 걸으면 마음이 평온해요.",
+      "mission": "긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I feel at peace when I walk in the woods.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't feel ... when ...",
+      "korean": "이제 부정문 다섯 가지를 연습해 봐요. 사람들 앞에서 말할 때 긴장하지 않아요. 영어로 말해 보세요.",
+      "english": "I don't feel nervous when I speak in front of people.",
+      "targetKo": "사람들 앞에서 말할 때 긴장하지 않아요.",
+      "mission": "부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I don't feel nervous when I speak in front of people.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't feel ... when ...",
+      "korean": "친구들과 함께 있을 때 외롭지 않아요. 영어로 말해 보세요.",
+      "english": "I don't feel lonely when I'm with my friends.",
+      "targetKo": "친구들과 함께 있을 때 외롭지 않아요.",
+      "mission": "부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I don't feel lonely when I'm with my friends.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't feel ... when ...",
+      "korean": "좋아하는 일을 할 때 피곤하지 않아요. 영어로 말해 보세요.",
+      "english": "I don't feel tired when I do something I enjoy.",
+      "targetKo": "좋아하는 일을 할 때 피곤하지 않아요.",
+      "mission": "부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I don't feel tired when I do something I enjoy.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't feel ... when ...",
+      "korean": "사람들이 나에게 소리를 지르면 마음이 편하지 않아요. 영어로 말해 보세요.",
+      "english": "I don't feel comfortable when people shout at me.",
+      "targetKo": "사람들이 나에게 소리를 지르면 마음이 편하지 않아요.",
+      "mission": "부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I don't feel comfortable when people shout at me.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't feel ... when ...",
+      "korean": "새로운 것을 시도할 때 두렵지 않아요. 영어로 말해 보세요.",
+      "english": "I don't feel afraid when I try something new.",
+      "targetKo": "새로운 것을 시도할 때 두렵지 않아요.",
+      "mission": "부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "감정 표현",
+      "example": "I don't feel afraid when I try something new.",
+      "examples": []
+    }
   ]
 };
 export function videoPracticeTurn(level,day,phase,task){return level===13&&phase===0?VIDEO_PRACTICE[day]?.[task]||null:null;}
 export function normalizeVideoAnswer(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\bi(?:'m|m)\b/g,'i am').replace(/\bdon(?:'t|t)\b/g,'do not').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
-export function videoPracticePolarityOK(turn,answer){const a=normalizeVideoAnswer(answer),t=normalizeVideoAnswer(turn.english);const prefix=t.startsWith('i am not interested in ')?'i am not interested in ':t.startsWith('i am interested in ')?'i am interested in ':t.startsWith('i do not want to ')?'i do not want to ':t.startsWith('i want to ')?'i want to ':t.startsWith('i do not usually ')?'i do not usually ':'i usually ';return a.startsWith(prefix)&&a.length>prefix.length&&!((prefix==='i usually '||prefix==='i want to ')&&/^(?:do not|never|not)\b/.test(a.slice(prefix.length)))}
+export function videoPracticePolarityOK(turn,answer){const a=normalizeVideoAnswer(answer),t=normalizeVideoAnswer(turn.english);if(t.startsWith('i feel ')||t.startsWith('i do not feel ')){const prefix=t.startsWith('i do not feel ')?'i do not feel ':'i feel ';if(!a.startsWith(prefix))return false;const remaining=a.slice(prefix.length);return /^(?!not\b|never\b|no\b).+\bwhen\b\s+\S/.test(remaining);}const prefix=t.startsWith('i am not interested in ')?'i am not interested in ':t.startsWith('i am interested in ')?'i am interested in ':t.startsWith('i do not want to ')?'i do not want to ':t.startsWith('i want to ')?'i want to ':t.startsWith('i do not usually ')?'i do not usually ':'i usually ';return a.startsWith(prefix)&&a.length>prefix.length&&!((prefix==='i usually '||prefix==='i want to ')&&/^(?:do not|never|not)\b/.test(a.slice(prefix.length)))}
 export function fixedVideoAnswer(turn,answer){return normalizeVideoAnswer(answer)===normalizeVideoAnswer(turn.english)?{accepted:true,korean:'좋아요! 정확하게 말하셨어요.',correction:turn.english,correctionKo:turn.targetKo,followup:'',followupKo:'',examples:[]}:null;}
