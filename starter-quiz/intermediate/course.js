@@ -6,7 +6,10 @@ const PILOT_TURNS=[[{"mode":"repeat","pattern":"I'm interested in ...","korean":
 const PILOT_PHASES=[{"title":"핵심 패턴과 예문","minutes":2},{"title":"의미 덩어리 10단계","minutes":5},{"title":"바꿔 말하기 10가지","minutes":4},{"title":"영어 → 우리말 통역","minutes":2},{"title":"네 묶음 리듬 말하기","minutes":2},{"title":"우리말 → 영어 통역","minutes":2},{"title":"통문장 · 실제 대화","minutes":3}];
 const PILOT=new URLSearchParams(location.search).get('pilot')==='1';
 const isPilot=()=>PILOT&&state.level===13&&state.day===1;
-const phases=()=>isPilot()?PILOT_PHASES:PHASES;
+const VIDEO_PRACTICE={"1":[{"mode":"substitute","pattern":"I'm interested in ...","korean":"먼저 긍정문 다섯 가지를 연습해 봐요. 저는 영어 배우기에 관심이 있어요. 영어로 말해 보세요.","english":"I'm interested in learning English.","targetKo":"저는 영어 배우기에 관심이 있어요.","mission":"긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm interested in learning English.","examples":[]},{"mode":"substitute","pattern":"I'm interested in ...","korean":"저는 한국 민요를 부르는 데 관심이 있어요. 영어로 말해 보세요.","english":"I'm interested in singing Korean folk songs.","targetKo":"저는 한국 민요를 부르는 데 관심이 있어요.","mission":"긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm interested in singing Korean folk songs.","examples":[]},{"mode":"substitute","pattern":"I'm interested in ...","korean":"저는 사진 찍기에 관심이 있어요. 영어로 말해 보세요.","english":"I'm interested in taking pictures.","targetKo":"저는 사진 찍기에 관심이 있어요.","mission":"긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm interested in taking pictures.","examples":[]},{"mode":"substitute","pattern":"I'm interested in ...","korean":"저는 시 쓰기에 관심이 있어요. 영어로 말해 보세요.","english":"I'm interested in writing poetry.","targetKo":"저는 시 쓰기에 관심이 있어요.","mission":"긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm interested in writing poetry.","examples":[]},{"mode":"substitute","pattern":"I'm interested in ...","korean":"저는 다른 문화를 탐구하는 데 관심이 있어요. 영어로 말해 보세요.","english":"I'm interested in exploring other cultures.","targetKo":"저는 다른 문화를 탐구하는 데 관심이 있어요.","mission":"긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm interested in exploring other cultures.","examples":[]},{"mode":"substitute","pattern":"I'm not interested in ...","korean":"이제 부정문 다섯 가지를 연습해 봐요. 저는 골프 치기에 관심이 없어요. 영어로 말해 보세요.","english":"I'm not interested in playing golf.","targetKo":"저는 골프 치기에 관심이 없어요.","mission":"부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm not interested in playing golf.","examples":[]},{"mode":"substitute","pattern":"I'm not interested in ...","korean":"저는 공포 영화 보기에 관심이 없어요. 영어로 말해 보세요.","english":"I'm not interested in watching horror movies.","targetKo":"저는 공포 영화 보기에 관심이 없어요.","mission":"부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm not interested in watching horror movies.","examples":[]},{"mode":"substitute","pattern":"I'm not interested in ...","korean":"저는 우표 수집에 관심이 없어요. 영어로 말해 보세요.","english":"I'm not interested in collecting stamps.","targetKo":"저는 우표 수집에 관심이 없어요.","mission":"부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm not interested in collecting stamps.","examples":[]},{"mode":"substitute","pattern":"I'm not interested in ...","korean":"저는 프랑스어 배우기에 관심이 없어요. 영어로 말해 보세요.","english":"I'm not interested in learning French.","targetKo":"저는 프랑스어 배우기에 관심이 없어요.","mission":"부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm not interested in learning French.","examples":[]},{"mode":"substitute","pattern":"I'm not interested in ...","korean":"저는 등산에 관심이 없어요. 영어로 말해 보세요.","english":"I'm not interested in climbing mountains.","targetKo":"저는 등산에 관심이 없어요.","mission":"부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"영어를 배우는 이유","example":"I'm not interested in climbing mountains.","examples":[]}],"2":[{"mode":"substitute","pattern":"I usually ...","korean":"먼저 긍정문 다섯 가지를 연습해 봐요. 저는 보통 자기 전에 세 가지 일을 적어요. 영어로 말해 보세요.","english":"I usually write down three things before bed.","targetKo":"저는 보통 자기 전에 세 가지 일을 적어요.","mission":"긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I usually write down three things before bed.","examples":[]},{"mode":"substitute","pattern":"I usually ...","korean":"저는 보통 아침에 물 한 잔을 마셔요. 영어로 말해 보세요.","english":"I usually drink a glass of water in the morning.","targetKo":"저는 보통 아침에 물 한 잔을 마셔요.","mission":"긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I usually drink a glass of water in the morning.","examples":[]},{"mode":"substitute","pattern":"I usually ...","korean":"저는 보통 저녁 식사 후 산책해요. 영어로 말해 보세요.","english":"I usually take a walk after dinner.","targetKo":"저는 보통 저녁 식사 후 산책해요.","mission":"긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I usually take a walk after dinner.","examples":[]},{"mode":"substitute","pattern":"I usually ...","korean":"저는 보통 그날 배운 것을 복습해요. 영어로 말해 보세요.","english":"I usually review what I learned during the day.","targetKo":"저는 보통 그날 배운 것을 복습해요.","mission":"긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I usually review what I learned during the day.","examples":[]},{"mode":"substitute","pattern":"I usually ...","korean":"저는 보통 집에 가는 길에 음악을 들어요. 영어로 말해 보세요.","english":"I usually listen to music on my way home.","targetKo":"저는 보통 집에 가는 길에 음악을 들어요.","mission":"긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I usually listen to music on my way home.","examples":[]},{"mode":"substitute","pattern":"I don't usually ...","korean":"이제 부정문 다섯 가지를 연습해 봐요. 저는 보통 자기 전에 TV를 보지 않아요. 영어로 말해 보세요.","english":"I don't usually watch TV before bed.","targetKo":"저는 보통 자기 전에 TV를 보지 않아요.","mission":"부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I don't usually watch TV before bed.","examples":[]},{"mode":"substitute","pattern":"I don't usually ...","korean":"저는 보통 아침 식사를 거르지 않아요. 영어로 말해 보세요.","english":"I don't usually skip breakfast.","targetKo":"저는 보통 아침 식사를 거르지 않아요.","mission":"부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I don't usually skip breakfast.","examples":[]},{"mode":"substitute","pattern":"I don't usually ...","korean":"저는 보통 식사 중에 휴대전화를 확인하지 않아요. 영어로 말해 보세요.","english":"I don't usually check my phone during meals.","targetKo":"저는 보통 식사 중에 휴대전화를 확인하지 않아요.","mission":"부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I don't usually check my phone during meals.","examples":[]},{"mode":"substitute","pattern":"I don't usually ...","korean":"저는 보통 늦은 밤에 커피를 마시지 않아요. 영어로 말해 보세요.","english":"I don't usually drink coffee late at night.","targetKo":"저는 보통 늦은 밤에 커피를 마시지 않아요.","mission":"부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I don't usually drink coffee late at night.","examples":[]},{"mode":"substitute","pattern":"I don't usually ...","korean":"저는 보통 평일에는 밤늦게까지 깨어 있지 않아요. 영어로 말해 보세요.","english":"I don't usually stay up late on weekdays.","targetKo":"저는 보통 평일에는 밤늦게까지 깨어 있지 않아요.","mission":"부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.","topic":"하루를 돌아보는 습관","example":"I don't usually stay up late on weekdays.","examples":[]}]};
+const videoCourse=()=>!PILOT&&state.level===13&&!!VIDEO_PRACTICE[state.day];
+const videoTitle=()=>state.day===1?'영어를 배우는 이유':'하루를 돌아보는 습관';
+const phases=()=>videoCourse()?[{title:'바꿔 말하기 · 긍정 5문장 / 부정 5문장',minutes:6}]:isPilot()?PILOT_PHASES:PHASES;
 const activeTurn=()=>tasks()[state.task];
 const language=()=>isPilot()&&activeTurn()?.mode==='enko'?'ko':'en';
 let bgm=null,bgmRole=null;
@@ -32,6 +35,7 @@ function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top
 function stopAudio(keepMusic=false){if(!keepMusic)stopBgm();state.speechToken++;state.speakBusy=false;closeSida();}
 function clearClock(){if(state.interval)clearInterval(state.interval);state.interval=null}
 function leave(){
+  $('lessonVideo')?.pause();
   clearClock();
   stopAudio();
   state.run=false;state.conversationId=null;state.lastCoach=null;
@@ -63,13 +67,17 @@ function buildCourse(){
 function safe(v){return String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderDay(){
  syncSelection();
- const x=lesson();$('todayTitle').textContent=x.topic; $('todayIndex').textContent=`${state.level}단계 · ${x.day}일차 / 20일`; $('previewList').innerHTML=(isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=`${x.n}/100차시`;
- if(PILOT){$('previewList').previousElementSibling.textContent=isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개';} let completed=false;try{completed=localStorage.getItem((isPilot()?'momo-pilot-completed-':'momo500-completed-')+x.n)==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
+ const showVideo=videoCourse(),video=$('lessonVideo');$('videoLessonPanel').hidden=!showVideo;
+ if(showVideo){const src='/intermediate/video-day'+state.day+'.mp4';if(video.getAttribute('src')!==src){video.pause();video.src=src;$('videoStatus').textContent='영상을 보고 시다와 바꿔 말하기를 연습하세요.';}}
+ else if(video.getAttribute('src')){video.pause();video.removeAttribute('src');video.load();}
+ $('lessonStart').textContent=showVideo?'시다와 바꿔 말하기 10문장 시작':'▶ 오늘의 20분 수업 시작';
+ const x=lesson();$('todayTitle').textContent=showVideo?videoTitle():x.topic; $('todayIndex').textContent=`${state.level}단계 · ${x.day}일차 / 20일`; $('previewList').innerHTML=(showVideo?[VIDEO_PRACTICE[state.day][0].pattern,VIDEO_PRACTICE[state.day][5].pattern]:isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=`${x.n}/100차시`;
+ $('previewList').previousElementSibling.textContent=showVideo?'오늘 배울 핵심 패턴':isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개'; let completed=false;try{completed=localStorage.getItem((isPilot()?'momo-pilot-completed-':'momo500-completed-')+x.n)==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':showVideo?'영상 수업 후 긍정 5문장과 부정 5문장을 음성으로 연습하세요.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
 }
 function goLesson(){leave();state.autoMic=true;state.phase=0;state.task=0;state.answerReady=false;state.run=true;state.seconds=0;state.reviewed=0;state.dialogueRetries=0;$('speed').value=String(state.rate);updateClock();state.interval=setInterval(()=>{if(state.run){state.seconds++;updateClock()}},1000);renderLesson();shown('lesson');speakCurrent()}
 function updateClock(){const x=state.seconds;$('timeSpent').textContent=`${String(Math.floor(x/60)).padStart(2,'0')}:${String(x%60).padStart(2,'0')}`}
 const FIRST_LESSON=[[["Hello!", "안녕하세요! 모모토크의 영어 선생님 시다예요. 오늘은 자기소개와 관심사를 표현하는 다섯 가지 문장을 배울 거예요. 먼저 저와 영어로 인사해 볼까요?", "Hello!", "영어로 인사해 보세요."], ["I am ready!", "반가워요! 준비되셨나요? 준비됐다는 영어 표현을 먼저 듣고 따라 말해 보세요.", "I'm ready!", "영어로 준비됐다고 말해 보세요."]], [["I'm interested in ...", "첫 번째 표현은 무엇에 관심이 있다고 말하는 방법이에요. 뒤에 관심 분야나 활동을 넣으면 돼요. 저는 음악에 관심이 있어요. 영어 예문을 듣고 소리 내어 따라 말해 보세요.", "I'm interested in music.", "예문 따라 말하기"], ["I'm good at ...", "두 번째 표현은 무엇을 잘한다고 말하는 방법이에요. 뒤에 잘하는 일이나 활동을 넣어요. 저는 요리를 잘해요. 영어 예문을 듣고 따라 말해 보세요.", "I'm good at cooking.", "예문 따라 말하기"], ["I'm not good at ...", "세 번째 표현은 무엇을 잘하지 못한다고 말하는 방법이에요. 앞에서 배운 표현을 부정하면 돼요. 저는 춤을 잘 추지 못해요. 영어 예문을 듣고 따라 말해 보세요.", "I'm not good at dancing.", "예문 따라 말하기"], ["My favorite ... is ...", "네 번째 표현은 가장 좋아하는 것이 무엇인지 말하는 방법이에요. 좋아하는 대상과 그 이름을 넣어 문장을 완성해요. 제가 가장 좋아하는 음식은 피자예요. 영어 예문을 듣고 따라 말해 보세요.", "My favorite food is pizza.", "예문 따라 말하기"], ["I enjoy ...-ing", "다섯 번째 표현은 어떤 활동을 즐긴다고 말하는 방법이에요. 즐기는 활동을 뒤에 붙여요. 저는 책 읽기를 즐겨요. 영어 예문을 듣고 따라 말해 보세요.", "I enjoy reading books.", "예문 따라 말하기"]], [["I'm interested in ...", "이제 단어를 바꾸어 말해 볼까요? 여행에 관심이 있다고 영어로 말해 보세요.", "I'm interested in traveling.", "여행에 관심이 있어요."], ["I'm good at ...", "이번에는 사진 찍기를 잘한다고 말해 보세요.", "I'm good at taking pictures.", "사진 찍기를 잘해요."], ["I'm not good at ...", "수영을 잘하지 못한다고 말해 보세요.", "I'm not good at swimming.", "수영을 잘하지 못해요."], ["My favorite ... is ...", "가장 좋아하는 계절은 봄이라고 말해 보세요.", "My favorite season is spring.", "가장 좋아하는 계절은 봄이에요."], ["I enjoy ...-ing", "산책을 즐긴다고 말해 보세요.", "I enjoy taking walks.", "산책을 즐겨요."]], [["I'm interested in ...", "이제 저와 대화해요. 질문의 뜻은 무엇에 관심이 있나요, 입니다. 실제 관심사를 영어 문장으로 말해 보세요.", "What are you interested in?", "관심사를 말해 보세요."], ["I'm good at ...", "이번 질문은 무엇을 잘하시나요, 입니다. 자신이 잘하는 활동을 영어 문장으로 말해 보세요.", "What are you good at?", "잘하는 일을 말해 보세요."], ["I'm not good at ...", "이번에는 무엇을 잘하지 못하시나요, 라고 묻겠습니다. 자신이 어려워하는 활동을 영어로 말해 보세요.", "What aren't you good at?", "잘하지 못하는 일을 말해 보세요."], ["My favorite ... is ...", "이번 질문은 가장 좋아하는 음식이 무엇인가요, 입니다. 좋아하는 음식을 영어 문장으로 말해 주세요. 김치찌개처럼 한국 음식 이름을 말해도 괜찮아요.", "What's your favorite food?", "가장 좋아하는 음식을 말해 보세요."], ["I enjoy ...-ing", "여가 시간에 무엇을 즐기시나요? 평소 즐기는 활동을 영어 문장으로 이야기해 주세요.", "What do you enjoy doing in your free time?", "즐기는 활동을 말해 보세요."], ["I'm interested in ...", "앞으로 무엇을 배우는 데 관심이 있나요? 관심 있는 분야를 영어 문장으로 답해 주세요.", "What are you interested in learning?", "배우고 싶은 분야를 말해 보세요."]], [["I'm not good at ...", "이제 복습할 시간이에요. 무엇을 잘하지 못하는지 영어로 말해 보세요.", "What aren't you good at?", "복습: 잘하지 못하는 활동"], ["I enjoy ...-ing", "마지막 질문이에요. 평소 무엇을 즐기시는지 영어로 소개해 주세요.", "What do you enjoy doing?", "복습: 즐기는 활동"]]];
-function tasks(){if(isPilot())return PILOT_TURNS[state.phase];if(state.level===13&&state.day===1)return FIRST_LESSON[state.phase].map(([pattern,korean,english,mission])=>({pattern,korean,english,mission}));let x=lesson(),p=x.patterns;const mk=(i,ko,mission)=>({pattern:p[i],korean:ko,mission});
+function tasks(){if(videoCourse())return VIDEO_PRACTICE[state.day];if(isPilot())return PILOT_TURNS[state.phase];if(state.level===13&&state.day===1)return FIRST_LESSON[state.phase].map(([pattern,korean,english,mission])=>({pattern,korean,english,mission}));let x=lesson(),p=x.patterns;const mk=(i,ko,mission)=>({pattern:p[i],korean:ko,mission});
  if(state.phase===0){if(x.n===1)return [{pattern:'Hello!',korean:'안녕하세요! 모모 AI 영어선생입니다. 오늘부터 중급 패턴영어 500을 하루 20분씩 연습합니다.',mission:'영어로 인사해 보세요.'},{pattern:'I am ready!',korean:'오늘은 '+x.topic+'을 배워요. 제 소개를 듣고, 영어로 준비됐다고 말해 주세요.',mission:'영어로 준비됐다고 말해 보세요.'}];
  const prev=LESSONS[x.n-2];return [{pattern:prev.patterns[1],korean:'안녕하세요! 오늘은 '+x.topic+'을 배워요. 먼저 어제 표현을 기억해 볼까요?',mission:'전날 배운 문장 만들기'},{pattern:prev.patterns[4],korean:'좋아요! 이번에는 어제 배운 다른 표현으로 말해 보세요.',mission:'다른 단어를 넣어 말하기'}]}
  if(state.phase===1)return p.map((_,i)=>mk(i,`${i+1}번째 핵심 패턴입니다. 설명을 듣고 자신의 이야기를 담아 말해 보세요.`,'새 패턴으로 내 문장 만들기'));
@@ -93,7 +101,7 @@ function sample(p){
 }
 function renderLesson(){
  const t=tasks()[state.task],x=lesson();
- $('lessonHeading').textContent=`중급 ${state.level-12} · ${state.level}단계`; $('lessonSub').textContent=`${state.day}일차 · ${x.topic}`;
+ $('lessonHeading').textContent=`중급 ${state.level-12} · ${state.level}단계`; $('lessonSub').textContent=`${state.day}일차 · ${videoCourse()?videoTitle():x.topic}`;
  $('phaseTitle').textContent=phases()[state.phase].title;
  $('progressCounter').textContent=`${state.task+1} / ${tasks().length}`;
  $('pattern').textContent=t.pattern;
@@ -102,7 +110,7 @@ function renderLesson(){
  const options=state.phase===1&&t.english?[t.english,...list]:list;
  const unique=[...new Set(options)];
  $('example').textContent=unique.length?'예문 · 참고해서 말해 보세요\n'+unique.join('\n'):'빈칸에는 나만의 표현을 넣으세요.';
- if(isPilot()){
+ if(videoCourse()||isPilot()){
  $('pattern').style.whiteSpace='pre-line';$('pattern').style.fontSize=t.pattern.length>160?'clamp(1.1rem,4vw,1.8rem)':'';
  $('example').textContent=t.examples.length?showBilingualExamples(t.examples):'';
  $('example').style.fontSize='1.12rem';
@@ -113,7 +121,7 @@ function renderLesson(){
  $('mission').textContent=t.mission;
  $('answerResult').textContent='';$('feedback').hidden=true;$('typed').value='';$('advance').disabled=!state.answerReady;
  $('advance').textContent=state.phase===phases().length-1&&state.task===tasks().length-1?'오늘 수업 마치기':state.task===tasks().length-1?'다음 수업 구간':'다음 연습으로';
- const n=isPilot()?PILOT_TURNS.map(t=>t.length):[2,5,5,6,2];const prev=n.slice(0,state.phase).reduce((a,b)=>a+b,0);const total=n.reduce((a,b)=>a+b,0);
+ const n=videoCourse()?[10]:isPilot()?PILOT_TURNS.map(t=>t.length):[2,5,5,6,2];const prev=n.slice(0,state.phase).reduce((a,b)=>a+b,0);const total=n.reduce((a,b)=>a+b,0);
  $('progressFill').style.width=((prev+state.task/Math.max(tasks().length,1)*n[state.phase])/total*100)+'%';
  $('phaseSteps').innerHTML=phases().map((p,i)=>`<span class="${i<state.phase?'passed':i===state.phase?'active':''}" title="${p.title}"></span>`).join('');
 }
@@ -139,10 +147,10 @@ async function playSida(){
  $('relisten').disabled=true;$('mic').disabled=true;$('submitText').disabled=true;
  try{
   const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
-  const r=await fetch('/api/intermediate/guide',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot()})});
+  const r=await fetch('/api/intermediate/guide',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot(),videoPractice:videoCourse()})});
   if(!r.ok)throw Error('guide '+r.status);
   const g=await r.json();if(state.sida!==p||token!==state.speechToken)return false;
-  if(!isPilot()) $('example').textContent='핵심 표현 뜻: '+g.patternKo+'\n'+(g.spoken!==tasks()[state.task].pattern?'\n시다가 읽는 문장\n'+g.spoken+'\n'+g.spokenKo+'\n\n':'\n')+showBilingualExamples(g.examples);
+  if(!isPilot()&&!videoCourse()) $('example').textContent='핵심 표현 뜻: '+g.patternKo+'\n'+(g.spoken!==tasks()[state.task].pattern?'\n시다가 읽는 문장\n'+g.spoken+'\n'+g.spokenKo+'\n\n':'\n')+showBilingualExamples(g.examples);
   return await audioCoach(p,g.audio)&&token===state.speechToken;
  }catch(e){if(state.sida===p&&state.run)showFeedback('해석이나 시다 음성을 연결하지 못했어요. 안내 다시 듣기를 눌러 주세요.',true);console.warn('MOMO_GUIDE_HTTP',e.message);return false}
  finally{if(state.sida===p){p.pending=false;state.speakBusy=false;$('relisten').disabled=false;$('mic').disabled=false;$('submitText').disabled=false}}
@@ -202,7 +210,7 @@ async function acceptAnswer(answer,source='typed'){
  let result,played=false;
  try{
   const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
-  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot(),answer:value,source,conversationId:state.conversationId})});
+  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({level:state.level,day:state.day,phase:state.phase,task:state.task,speed,pilot:isPilot(),videoPractice:videoCourse(),answer:value,source,conversationId:state.conversationId})});
   if(r.status===409){state.conversationId=null;renderLesson();throw Error('expired')}
   if(!r.ok)throw Error('coach '+r.status);
   result=await r.json();if(state.sida!==p||!state.run)return;
@@ -241,7 +249,7 @@ function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio(true)
 }
 function finishLesson(){leave();try{localStorage.setItem((isPilot()?'momo-pilot-completed-':'momo500-completed-')+stepGlobal(),'yes')}catch(e){}
  $('finishTitle').textContent=`${state.level}단계 · ${state.day}일차 완료`;
- $('finishText').textContent=`${isPilot()?'한 패턴의 의미 덩어리, 바꿔 말하기, 양방향 통역과 대화를 마쳤어요.':'신규 패턴 5개와 여러 상황별 연습을 마쳤어요.'} ${isPilot()&&state.reviewed?'교정 후 다음으로 넘어간 연습: '+state.reviewed+'개. ':''}실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
+ $('finishText').textContent=`${videoCourse()?'긍정문 5개와 부정문 5개를 연습했어요.':isPilot()?'한 패턴의 의미 덩어리, 바꿔 말하기, 양방향 통역과 대화를 마쳤어요.':'신규 패턴 5개와 여러 상황별 연습을 마쳤어요.'} ${isPilot()&&state.reviewed?'교정 후 다음으로 넘어간 연습: '+state.reviewed+'개. ':''}실제 연습 시간은 ${Math.floor(state.seconds/60)}분 ${state.seconds%60}초입니다. 하루 20분을 목표로 반복해서 연습해 보세요.`;
  $('nextDayBtn').disabled=stepGlobal()===100;$('nextDayBtn').textContent=isPilot()?'기존 2일차 선택':'다음 수업 선택';shown('finish');
 }
 async function startListening(automatic=false){
@@ -279,6 +287,7 @@ async function startListening(automatic=false){
 function nextDay(){if(stepGlobal()===100)return;state.day++;if(state.day>20){state.day=1;state.level++}openCourse()}
 $('courseBack').onclick=goHome;$('lessonBack').onclick=openCourse;$('finishBack').onclick=openCourse;
 $('daySelect').onchange=e=>{state.day=Number(e.target.value);renderDay()};
+$('lessonVideo').addEventListener('ended',()=>{$('videoStatus').textContent='영상 수업을 마쳤어요. 시다와 바꿔 말하기를 시작하세요.';});
 $('lessonStart').onclick=goLesson;$('relisten').onclick=()=>{if(state.speakBusy)return;if(state.lastCoach)replayCoach();else speakCurrent()};
 $('mic').onclick=()=>startListening(false);$('submitText').onclick=()=>acceptAnswer($('typed').value);
 $('advance').onclick=()=>{if(state.sida?.listening)finishListen(state.sida);advance()};$('stopLesson').onclick=openCourse;

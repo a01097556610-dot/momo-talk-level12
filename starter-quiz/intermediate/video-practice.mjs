@@ -1,0 +1,230 @@
+export const VIDEO_PRACTICE={
+  "1": [
+    {
+      "mode": "substitute",
+      "pattern": "I'm interested in ...",
+      "korean": "먼저 긍정문 다섯 가지를 연습해 봐요. 저는 영어 배우기에 관심이 있어요. 영어로 말해 보세요.",
+      "english": "I'm interested in learning English.",
+      "targetKo": "저는 영어 배우기에 관심이 있어요.",
+      "mission": "긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm interested in learning English.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm interested in ...",
+      "korean": "저는 한국 민요를 부르는 데 관심이 있어요. 영어로 말해 보세요.",
+      "english": "I'm interested in singing Korean folk songs.",
+      "targetKo": "저는 한국 민요를 부르는 데 관심이 있어요.",
+      "mission": "긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm interested in singing Korean folk songs.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm interested in ...",
+      "korean": "저는 사진 찍기에 관심이 있어요. 영어로 말해 보세요.",
+      "english": "I'm interested in taking pictures.",
+      "targetKo": "저는 사진 찍기에 관심이 있어요.",
+      "mission": "긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm interested in taking pictures.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm interested in ...",
+      "korean": "저는 시 쓰기에 관심이 있어요. 영어로 말해 보세요.",
+      "english": "I'm interested in writing poetry.",
+      "targetKo": "저는 시 쓰기에 관심이 있어요.",
+      "mission": "긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm interested in writing poetry.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm interested in ...",
+      "korean": "저는 다른 문화를 탐구하는 데 관심이 있어요. 영어로 말해 보세요.",
+      "english": "I'm interested in exploring other cultures.",
+      "targetKo": "저는 다른 문화를 탐구하는 데 관심이 있어요.",
+      "mission": "긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm interested in exploring other cultures.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm not interested in ...",
+      "korean": "이제 부정문 다섯 가지를 연습해 봐요. 저는 골프 치기에 관심이 없어요. 영어로 말해 보세요.",
+      "english": "I'm not interested in playing golf.",
+      "targetKo": "저는 골프 치기에 관심이 없어요.",
+      "mission": "부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm not interested in playing golf.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm not interested in ...",
+      "korean": "저는 공포 영화 보기에 관심이 없어요. 영어로 말해 보세요.",
+      "english": "I'm not interested in watching horror movies.",
+      "targetKo": "저는 공포 영화 보기에 관심이 없어요.",
+      "mission": "부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm not interested in watching horror movies.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm not interested in ...",
+      "korean": "저는 우표 수집에 관심이 없어요. 영어로 말해 보세요.",
+      "english": "I'm not interested in collecting stamps.",
+      "targetKo": "저는 우표 수집에 관심이 없어요.",
+      "mission": "부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm not interested in collecting stamps.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm not interested in ...",
+      "korean": "저는 프랑스어 배우기에 관심이 없어요. 영어로 말해 보세요.",
+      "english": "I'm not interested in learning French.",
+      "targetKo": "저는 프랑스어 배우기에 관심이 없어요.",
+      "mission": "부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm not interested in learning French.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I'm not interested in ...",
+      "korean": "저는 등산에 관심이 없어요. 영어로 말해 보세요.",
+      "english": "I'm not interested in climbing mountains.",
+      "targetKo": "저는 등산에 관심이 없어요.",
+      "mission": "부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "영어를 배우는 이유",
+      "example": "I'm not interested in climbing mountains.",
+      "examples": []
+    }
+  ],
+  "2": [
+    {
+      "mode": "substitute",
+      "pattern": "I usually ...",
+      "korean": "먼저 긍정문 다섯 가지를 연습해 봐요. 저는 보통 자기 전에 세 가지 일을 적어요. 영어로 말해 보세요.",
+      "english": "I usually write down three things before bed.",
+      "targetKo": "저는 보통 자기 전에 세 가지 일을 적어요.",
+      "mission": "긍정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I usually write down three things before bed.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I usually ...",
+      "korean": "저는 보통 아침에 물 한 잔을 마셔요. 영어로 말해 보세요.",
+      "english": "I usually drink a glass of water in the morning.",
+      "targetKo": "저는 보통 아침에 물 한 잔을 마셔요.",
+      "mission": "긍정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I usually drink a glass of water in the morning.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I usually ...",
+      "korean": "저는 보통 저녁 식사 후 산책해요. 영어로 말해 보세요.",
+      "english": "I usually take a walk after dinner.",
+      "targetKo": "저는 보통 저녁 식사 후 산책해요.",
+      "mission": "긍정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I usually take a walk after dinner.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I usually ...",
+      "korean": "저는 보통 그날 배운 것을 복습해요. 영어로 말해 보세요.",
+      "english": "I usually review what I learned during the day.",
+      "targetKo": "저는 보통 그날 배운 것을 복습해요.",
+      "mission": "긍정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I usually review what I learned during the day.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I usually ...",
+      "korean": "저는 보통 집에 가는 길에 음악을 들어요. 영어로 말해 보세요.",
+      "english": "I usually listen to music on my way home.",
+      "targetKo": "저는 보통 집에 가는 길에 음악을 들어요.",
+      "mission": "긍정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I usually listen to music on my way home.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't usually ...",
+      "korean": "이제 부정문 다섯 가지를 연습해 봐요. 저는 보통 자기 전에 TV를 보지 않아요. 영어로 말해 보세요.",
+      "english": "I don't usually watch TV before bed.",
+      "targetKo": "저는 보통 자기 전에 TV를 보지 않아요.",
+      "mission": "부정문 1/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I don't usually watch TV before bed.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't usually ...",
+      "korean": "저는 보통 아침 식사를 거르지 않아요. 영어로 말해 보세요.",
+      "english": "I don't usually skip breakfast.",
+      "targetKo": "저는 보통 아침 식사를 거르지 않아요.",
+      "mission": "부정문 2/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I don't usually skip breakfast.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't usually ...",
+      "korean": "저는 보통 식사 중에 휴대전화를 확인하지 않아요. 영어로 말해 보세요.",
+      "english": "I don't usually check my phone during meals.",
+      "targetKo": "저는 보통 식사 중에 휴대전화를 확인하지 않아요.",
+      "mission": "부정문 3/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I don't usually check my phone during meals.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't usually ...",
+      "korean": "저는 보통 늦은 밤에 커피를 마시지 않아요. 영어로 말해 보세요.",
+      "english": "I don't usually drink coffee late at night.",
+      "targetKo": "저는 보통 늦은 밤에 커피를 마시지 않아요.",
+      "mission": "부정문 4/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I don't usually drink coffee late at night.",
+      "examples": []
+    },
+    {
+      "mode": "substitute",
+      "pattern": "I don't usually ...",
+      "korean": "저는 보통 평일에는 밤늦게까지 깨어 있지 않아요. 영어로 말해 보세요.",
+      "english": "I don't usually stay up late on weekdays.",
+      "targetKo": "저는 보통 평일에는 밤늦게까지 깨어 있지 않아요.",
+      "mission": "부정문 5/5 · 우리말 뜻을 영어로 말해 보세요.",
+      "topic": "하루를 돌아보는 습관",
+      "example": "I don't usually stay up late on weekdays.",
+      "examples": []
+    }
+  ]
+};
+export function videoPracticeTurn(level,day,phase,task){return level===13&&phase===0?VIDEO_PRACTICE[day]?.[task]||null:null;}
+export function normalizeVideoAnswer(s){return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘]/g,"'").replace(/\bi(?:'m|m)\b/g,'i am').replace(/\bdon(?:'t|t)\b/g,'do not').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim()}
+export function videoPracticePolarityOK(turn,answer){const a=normalizeVideoAnswer(answer),t=normalizeVideoAnswer(turn.english);const prefix=t.startsWith('i am not interested in ')?'i am not interested in ':t.startsWith('i am interested in ')?'i am interested in ':t.startsWith('i do not usually ')?'i do not usually ':'i usually ';return a.startsWith(prefix)&&a.length>prefix.length&&!(prefix==='i usually '&&/^(?:do not|never|not)\b/.test(a.slice(prefix.length)))}
+export function fixedVideoAnswer(turn,answer){return normalizeVideoAnswer(answer)===normalizeVideoAnswer(turn.english)?{accepted:true,korean:'좋아요! 정확하게 말하셨어요.',correction:turn.english,correctionKo:turn.targetKo,followup:'',followupKo:'',examples:[]}:null;}

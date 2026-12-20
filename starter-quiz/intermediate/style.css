@@ -83,3 +83,5 @@ summary{font-size:13px;color:#7042ad;font-weight:750;cursor:pointer}
 select, textarea, .panel {min-width:0;max-width:100%}
 .phrase,.patterns span,.student-answer {overflow-wrap:anywhere}
 
+
+.video-lesson{margin:1rem 0 1.2rem;padding:1rem 0 .4rem;border-top:1px solid #eee7fa}.video-lesson[hidden]{display:none}.video-lesson h2{margin:0 0 .4rem;font-size:1.2rem}.video-intro{margin:.3rem 0 .8rem;font-weight:600;color:#674298;font-size:.94rem;line-height:1.5}.video-lesson video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#13101b;border-radius:12px;object-fit:contain}.video-lesson .hint{margin:.7rem 0 0}
