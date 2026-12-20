@@ -210,7 +210,7 @@ async function middleGuide(req,res){
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
   const videoPractice=b.videoPractice===true,guided=b.pilot===true||videoPractice;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&level===17&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
   const t=(videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
   if(guided){
     const script=[t.korean,t.mode==='koen'?'':t.english,t.mode==='repeat'||t.mode==='roleplay'?'우리말로는, '+t.targetKo:''];
@@ -273,7 +273,7 @@ async function middleCoach(req,res){
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
   const videoPractice=b.videoPractice===true,guided=b.pilot===true||videoPractice;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&level===17&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
   const turn=(videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
   const now=Date.now(), key=[videoPractice?'video':guided,level,day,phase,task].join(':');
   for(const [id,v] of coachSessions)if(now-v.time>30*60000)coachSessions.delete(id);
@@ -348,7 +348,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  if(isAdvanced(Number(level)))return serve(res,'./advanced.html','text/html; charset=utf-8');
  return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
 }
-if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day[1234]\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day([1234])/)[1]));
+if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day([1234]|21)/)[1]));
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && ['/intermediate/pilot-bgm-mid.mp3','/intermediate/pilot-bgm-final.mp3'].includes(path)){const audio=Buffer.from(pilotMusic[path],'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'});return res.end(audio)}
 if(req.method==='GET' && path==='/intermediate/style.css') return serve(res,'./intermediate/style.css','text/css; charset=utf-8');

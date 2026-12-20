@@ -9,6 +9,25 @@
 - 이 10문항은 레슨방의 별도 교재이며 유튜브 독립형 본편에 임의 삽입하지 않는다. 기존 영상 순서, 시다 음색, 반주 및 3단계 통문장 반복은 유지한다.
 - 출시 전 같은 일차의 대표 표현, 영상 시작·끝 및 이어보기, 서버의 원본 영상 크기·부분 재생, 10문항 수와 정답·부정 판정, 실제 레슨방 음성 진행을 확인한다. 다른 일차와 레벨은 유지한다.
 
+## 중급 1 · 1일차: 공항 체크인
+- 영상: MomoTalk_L13_Day01_AirportCheckIn_Review.mp4 (16,318,006 bytes, 634.221초)
+- 핵심 본문: I'd like to check two bags before boarding and ask if there are any window seats still available this morning.
+- 핵심 패턴: I'd like to ... / I'd rather not ... (정중한 긍정·부정 의사 표현)
+- 기존 1일차 ‘영어를 배우는 이유’의 영상과 10문항은 삭제하지 않고 중급 5(LEVEL 17)의 정규 20일차 뒤 보충 수업으로 배정한다. 정규 100차시는 유지한다.
+
+| 구분 | 시다의 우리말 문제 | 기준 영어 답 |
+|---|---|---|
+| 긍정 1/5 | 수하물 두 개를 부치고 싶어요. | I'd like to check two bags. |
+| 긍정 2/5 | 창가 좌석을 요청하고 싶어요. | I'd like to request a window seat. |
+| 긍정 3/5 | 탑승 전에 가방 하나를 부치고 싶어요. | I'd like to check one bag before boarding. |
+| 긍정 4/5 | 탑승구 번호를 확인하고 싶어요. | I'd like to check the gate number. |
+| 긍정 5/5 | 통로 좌석을 요청하고 싶어요. | I'd like to request an aisle seat. |
+| 부정 1/5 | 가방을 부치고 싶지 않아요. | I'd rather not check a bag. |
+| 부정 2/5 | 가운데 좌석에 앉고 싶지 않아요. | I'd rather not sit in a middle seat. |
+| 부정 3/5 | 창가 좌석을 바꾸고 싶지 않아요. | I'd rather not change my window seat. |
+| 부정 4/5 | 추가 수하물 요금을 내고 싶지 않아요. | I'd rather not pay an extra baggage fee. |
+| 부정 5/5 | 탑승을 서두르고 싶지 않아요. | I'd rather not rush to board. |
+
 ## 중급 1 · 4일차: 감정 표현 — 비 오는 날의 평온함
 - 영상: MomoTalk_Middle1_Day04_Final.mp4 (원본 28,926,834 bytes, 878.997초)
 - 패턴: I feel ... when ... / I don't feel ... when ...
