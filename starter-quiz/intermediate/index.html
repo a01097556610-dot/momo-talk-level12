@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#7938cc">
 <title>모모 TALK | 중급 LEVEL 13–17 · 패턴영어 500</title>
-<link rel="stylesheet" href="/intermediate/style.css">
-<script defer src="/intermediate/course.js"></script>
+<link rel="stylesheet" href="/intermediate/style.css?v=lesson-flow-2">
+<script defer src="/intermediate/course.js?v=lesson-flow-2"></script>
 </head>
 <body>
 <div id="course" class="app-page" hidden>
@@ -27,20 +27,30 @@
 <span class="status-pill" id="todayIndex"></span><span class="label" id="dayBadge"></span>
 </div>
 <div class="selected-title" id="todayTitle"></div>
-<div id="videoLessonPanel" class="video-lesson" hidden><h2>영상 수업</h2><p class="video-intro">구와 절을 넘나드는 고급으로 가는 영어회화</p><video id="lessonVideo" controls playsinline preload="metadata"></video><p id="videoStatus" class="hint">영상을 보고 시다와 바꿔 말하기를 연습하세요.</p></div>
+
 <button type="button" id="lessonStart" class="main-btn">▶ 오늘의 20분 수업 시작</button><p id="doneHint" class="hint"></p></section>
 <section class="panel"><h2>오늘 배울 핵심 패턴 5개</h2>
 <ol id="previewList" class="patterns"></ol>
-<p class="hint">패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 시다의 안내가 끝나면 대답하고, 정답이면 다음 연습으로 자동 진행합니다.</p></section>
+<p id="previewHint" class="hint">패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 시다의 안내가 끝나면 대답하고, 정답이면 다음 연습으로 자동 진행합니다.</p></section>
 </div>
 </div>
+<div id="videoPage" class="app-page" hidden>
+<header class="gradient-header"><button type="button" class="nav-back" id="videoBack">← 수업 선택</button><div class="eyebrow">MOMO TALK · INTERMEDIATE</div>
+<h1 id="videoHeading"></h1><p id="videoSub"></p></header>
+<div class="page-body"><section class="panel overlap">
+<div class="lesson-stage"><strong>영상 수업</strong><span>1 / 2</span></div>
+<div class="progress-track"><div class="progress-fill video-stage-fill"></div></div>
+<div id="videoLessonPanel" class="video-lesson"><p class="video-intro">구와 절을 넘나드는 고급으로 가는 영어회화</p><video id="lessonVideo" controls playsinline preload="metadata"></video>
+<p id="videoStatus" class="hint" aria-live="polite">영상 수업을 마치면 시다와 말하기 연습을 시작할 수 있어요.</p></div>
+<button id="videoNext" type="button" class="main-btn" hidden>다음 · 시다와 바꿔 말하기</button>
+</section></div></div>
 <div id="lesson" class="app-page" hidden>
 <header class="gradient-header"><button type="button" class="nav-back" id="lessonBack">← 수업 선택</button><div class="eyebrow">MOMO TALK · LIVE PRACTICE</div>
 <h1 id="lessonHeading"></h1>
 <p id="lessonSub"></p></header>
 <div class="page-body">
 <section class="panel overlap"><div class="class-head">
-<strong>20분 수업 · 말하기 연습</strong><span id="timeSpent" class="clock">00:00</span>
+<strong id="practiceStage">20분 수업 · 말하기 연습</strong><span id="timeSpent" class="clock">00:00</span>
 </div>
 <div class="progress-track"><div id="progressFill" class="progress-fill"></div></div>
 <div id="phaseSteps" class="breakdown"></div>
