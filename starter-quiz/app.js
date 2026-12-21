@@ -10,7 +10,7 @@ let lessons=null;
 let chosenCourse=1,chosenDay=1;
 let completionDone=false;
 let missionIndex=0;
-let missionQueue=[];
+let missionQueue=[],openingCount=0;
 let seenMissionScenes=new Set();
 let refillCursor=0;
 let correctCount=0;
@@ -31,7 +31,9 @@ function refillMissions(){
  missionQueue.push(...extras);
 }
 function buildMissionQueue(){
- missionQueue=(currentLesson()?.missions||[]).map(m=>({...m}));
+ const greet={opening:'greeting',visual:'👋',scene:'시다 선생님',question:'Hello!',expected:'Hello!',type:'인사'};
+ const review=chosenDay>1?(lessons[String(chosenCourse)][chosenDay-2].missions||[]).slice(0,2).map(m=>({...m,opening:'review',type:'전날 복습'})):[];
+ openingCount=1+review.length;missionQueue=[greet,...review,...(currentLesson()?.missions||[]).map(m=>({...m}))];
  seenMissionScenes=new Set(missionQueue.map(m=>m.scene));
  refillCursor=0;refillMissions();
 }
@@ -53,7 +55,7 @@ function updateLessonView(){
 function renderMission(){
  const mission=missionNow();if(!mission)return;
  $('missionKind').textContent=mission.type;
- $('missionCounter').textContent=`미션 ${missionIndex+1} · 10분 도전`; 
+ $('missionCounter').textContent=`${mission.opening==='greeting'?'인사':mission.opening==='review'?'전날 복습 '+missionIndex:'미션 '+(missionIndex-openingCount+1)+' · 10분 도전'}`; 
  $('missionScene').textContent=mission.scene;
  $('missionQuestion').textContent=mission.question;
  const p=$('missionPhoto'), visual=$('missionVisual'),fallback=$('missionFallback'),credit=$('photoCredit');
@@ -82,6 +84,7 @@ function renderMission(){
 function messageResult(s,ok){const el=$('missionResult');el.textContent=s;el.className='missionResult'+(ok===true?' correct':ok===false?' wrong':'')}
 function checkAnswer(s){
  const m=missionNow();if(!m)return null;
+ if(m.opening==='greeting')return /^(?:hello|hi|hey|good morning|good afternoon|good evening)(?: sida| there)?$/i.test(String(s||'').trim().replace(/[.!?,]/g,''));
  const norm=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/[’']/g,'').replace(/[^a-z가-힣 ]/g,' ').replace(/\s+/g,' ').trim().replace(/\bit is not\b/g,'it isnt').replace(/\bthere is not\b/g,'there isnt').replace(/\bthey are not\b/g,'they arent').replace(/\bits\b/g,'it is');
  const ans=norm(s), expected=norm(m.expected);if(!ans)return null;
  if(m.answerType==='name'){
@@ -140,6 +143,8 @@ function send(payload){
 }
 
 function questionResponse(question){
+ const m=missionNow();
+ if(m?.opening)return {conversation:'none',input:[],output_modalities:['audio'],instructions:'다음 안내와 영어 표현만 자연스럽고 밝게 한 번 읽으세요. '+(m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':'어제 배운 표현을 복습해 볼까요? '+question)};
  const pronunciation=/\ba [a-z]/i.test(question)
   ? ' 관사 a는 강세 없이 짧은 /ə/로 발음하세요.'
   : '';
@@ -365,7 +370,7 @@ function onEvent(e){
     handleUnsuccessfulAnswer(ok);
     break;
    }
-   if(ok===true){if(!state.answeredMission){state.answeredMission=true;if(missionIndex<(lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5))correctCount++;chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
+   if(ok===true){if(!state.answeredMission){state.answeredMission=true;if(missionIndex>=openingCount&&missionIndex-openingCount<(lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5))correctCount++;chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
    renderMission();break;
   }
   case 'conversation.item.input_audio_transcription.failed':{
@@ -530,7 +535,7 @@ function advanceToNextMission(manual=false){
   state.responding=false;
   finishNextQuestion();
  },12000)};
- status(`🎯 미션 ${missionIndex+1}: 영어로 짧게 말해 보세요.`);
+ status(`🎯 ${m.opening==='review'?'전날 복습':'미션 '+(missionIndex-openingCount+1)}: 영어로 짧게 말해 보세요.`);
 }
 $('nextMission').addEventListener('click',()=>advanceToNextMission(true));$('start').addEventListener('click',start);
 $('end').addEventListener('click',()=>{cleanup('manual');status('수업을 직접 종료했습니다. 10분 미만 수업은 완료로 기록되지 않습니다.')});
@@ -539,3 +544,4 @@ $('sound').addEventListener('click',()=>audio.play().then(()=>{$('sound').hidden
 $('repeat').addEventListener('click',()=>{if(state.opening!=='ready'||state.dc?.readyState!=='open'||reviewSpeech||state.responding||state.awaitingNextQuestion)return;if(reviewRemaining){speakReview();return;}send({type:'conversation.item.create',item:{type:'message',role:'user',content:[{type:'input_text',text:'방금 가르친 내용을 한국어로 짧게 다시 설명하고, 영어 표현은 천천히 발음해 주세요.'}]}});send({type:'response.create'});status('모모에게 천천히 다시 말해 달라고 요청했습니다.')});
 window.addEventListener('pagehide',cleanup);
 boot();
+

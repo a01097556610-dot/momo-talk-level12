@@ -181,6 +181,19 @@ async function middleAudio(req,res,recognition){
   res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':MIDDLE_VOICE});return res.end(audio);
  }catch(e){console.warn('MOMO_MIDDLE_AUDIO',String(e.message).slice(0,180));return json(res,502,{error:'시다 음성 서버 연결 실패'})}
 }
+// Opening turns are separate from today's lesson (and never change the 10 video-practice questions).
+export function middleOpeningTurn(level,day,phase,task){
+ if(!Number.isInteger(level)||level<13||level>17||day<1||day>21||phase!==0||task<0||task>2)return null;
+ const current=day===21?(level===16||level===17?videoPracticeTurn(level,day,0,0):null):lessonTurn(level,day,1,0);
+ if(!current)return null;
+ if(task===0)return {mode:'greeting',pattern:'Hello!',korean:'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요?',english:'Hello!',targetKo:'안녕하세요!',mission:'시다와 영어로 인사하기',topic:current.topic,example:'Hello!',examples:[]};
+ if(day===1)return null;
+ const i=task-1,prev=videoPracticeTurn(level,day-1,0,i===0?0:5);
+ if(prev)return {...prev,korean:(i===0?'어제 배운 표현을 복습해 볼까요? ':'어제 배운 부정 표현도 말해 볼까요? ')+prev.targetKo+' 영어로 말해 보세요.',mission:'전날 복습 '+task+' / 2',examples:[]};
+ const t=lessonTurn(level,day-1,1,i);
+ return t?{...t,mode:'pattern',korean:i===0?'어제 배운 첫 번째 표현으로 영어 문장을 만들어 보세요.':'어제 배운 두 번째 표현으로 영어 문장을 만들어 보세요.',mission:'전날 복습 '+task+' / 2',examples:[]}:null;
+}
+
 // Korean meanings for every displayed example and the spoken model/question.
 const guideMaterials=new Map(),guidePending=new Map();
 let guideActive=0;
@@ -209,10 +222,15 @@ async function middleGuide(req,res){
  guideActive++;
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
-  const videoPractice=b.videoPractice===true,guided=b.pilot===true||videoPractice;
+  const videoPractice=b.videoPractice===true,opening=b.opening===true&&!b.pilot,guided=b.pilot===true||videoPractice;
   if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
-  const t=(videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
-  if(guided){
+  const t=(opening?middleOpeningTurn:videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
+  if(opening&&t.mode==='greeting'){
+    const script=[t.korean,t.english,''];const ck=JSON.stringify([script,speed]);let audio=middleCache.get(ck);
+    if(!audio){if(!middlePending.has(ck))middlePending.set(ck,renderMiddleVoice(script,speed,false));try{audio=await middlePending.get(ck)}finally{middlePending.delete(ck)}if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(ck,audio);}
+    return json(res,200,{patternKo:'안녕하세요!',spoken:t.english,spokenKo:t.targetKo,examples:[],audio:audio.toString('base64')});
+  }
+  if((guided&&!opening)||(opening&&t.mode==='substitute')){
     const script=[t.korean,t.mode==='koen'?'':t.english,t.mode==='repeat'||t.mode==='roleplay'?'우리말로는, '+t.targetKo:''];
     // Substitution is a recall exercise: no spoken answer before the attempt.
     if(t.mode==='substitute')script[1]='';
@@ -272,18 +290,28 @@ async function middleCoach(req,res){
  coachActive++;
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
-  const videoPractice=b.videoPractice===true,guided=b.pilot===true||videoPractice;
+  const videoPractice=b.videoPractice===true,opening=b.opening===true&&!b.pilot,guided=b.pilot===true||videoPractice;
   if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
-  const turn=(videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
-  const now=Date.now(), key=[videoPractice?'video':guided,level,day,phase,task].join(':');
+  const turn=(opening?middleOpeningTurn:videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
+  if(opening&&turn.mode==='greeting'){
+   const accepted=/^(?:hi|hello|hey|good morning|good afternoon|good evening)(?: there| sida| cedar)?$/i.test(b.answer.trim().replace(/[.!?,]/g,''));
+   const korean=accepted?'반가워요! 이제 함께 영어를 연습해 볼까요?':'괜찮아요. 영어로 가볍게 인사해 보세요.';
+   const correction=accepted?'':'Hello!',correctionKo=accepted?'':'안녕하세요!';
+   const audio=await renderMiddleVoice([korean,correction,''],speed,false);
+   return json(res,200,{accepted,korean,correction,correctionKo,followup:'',followupKo:'',examples:[],conversationId:null,audio:audio.toString('base64')});
+  }
+  const recallVideo=opening&&turn.mode==='substitute';
+  const useGuided=(!opening&&guided)||recallVideo;
+  const strictVideo=(!opening&&videoPractice)||recallVideo;
+  const now=Date.now(), key=[opening?'opening':videoPractice?'video':guided,level,day,phase,task].join(':');
   for(const [id,v] of coachSessions)if(now-v.time>30*60000)coachSessions.delete(id);
   const prior=b.conversationId?coachSessions.get(b.conversationId):null;
   if(b.conversationId&&(!prior||prior.key!==key))return json(res,409,{error:'대화가 만료되었습니다.'});
-  const canFollowup=(guided?turn.mode==='roleplay':phase===3)&&(prior?.turns||0)<2;
+  const canFollowup=!opening&&(useGuided?turn.mode==='roleplay':phase===3)&&(prior?.turns||0)<2;
   const prompt={topic:turn.topic,phase,pattern:turn.pattern,guide:turn.korean,mission:turn.mission,question:prior?.question||turn.english||turn.mission,example:turn.example,history:prior?.history||[],answer:b.answer.trim(),canFollowup,finalTask:phase===4&&task===1};
-  if(guided)Object.assign(prompt,{practiceMode:turn.mode,targetEnglish:turn.english,targetKorean:turn.targetKo,finalTask:turn.mode==='roleplay'&&!canFollowup});
-  const extra=guided?' PILOT: practiceMode repeat requires all words of targetEnglish in correct order, tolerating punctuation, contractions and clearly equivalent transcription. substitute and koen require the target meaning in English and the taught pattern where applicable; accept natural equivalents. enko expects Korean, accepts natural Korean equivalents of targetKorean, and does not require English. For enko errors give the English source as correction and correct Korean meaning as correctionKo, with Korean explanation. The pilot rules override conflicting general instructions. For every accepted pilot answer give the target English and exact Korean in correction and correctionKo except free conversation; this is the answer reveal. Respond to learner content in roleplay and use canFollowup. Never treat a displayed prompt or example as the learner response. Correct only actual transcript differences. A clause such as who shared the same goal is grammatically valid in the past tense: do not claim a subject-verb agreement error. Never claim the learner actually mispronounced a word from a transcript alone. Give at most one specific correction, then encourage continuing the lesson.':'';
-  let result=videoPractice?fixedVideoAnswer(turn,b.answer):fixedIntroAnswer(turn,b.answer,guided,phase,prior);
+  if(useGuided)Object.assign(prompt,{practiceMode:turn.mode,targetEnglish:turn.english,targetKorean:turn.targetKo,finalTask:turn.mode==='roleplay'&&!canFollowup});
+  const extra=useGuided?' PILOT: practiceMode repeat requires all words of targetEnglish in correct order, tolerating punctuation, contractions and clearly equivalent transcription. substitute and koen require the target meaning in English and the taught pattern where applicable; accept natural equivalents. enko expects Korean, accepts natural Korean equivalents of targetKorean, and does not require English. For enko errors give the English source as correction and correct Korean meaning as correctionKo, with Korean explanation. The pilot rules override conflicting general instructions. For every accepted pilot answer give the target English and exact Korean in correction and correctionKo except free conversation; this is the answer reveal. Respond to learner content in roleplay and use canFollowup. Never treat a displayed prompt or example as the learner response. Correct only actual transcript differences. A clause such as who shared the same goal is grammatically valid in the past tense: do not claim a subject-verb agreement error. Never claim the learner actually mispronounced a word from a transcript alone. Give at most one specific correction, then encourage continuing the lesson.':'';
+  let result=strictVideo?fixedVideoAnswer(turn,b.answer):fixedIntroAnswer(turn,b.answer,useGuided,phase,prior);
   if(!result){
   const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.2,max_tokens:450,response_format:{type:'json_object'},messages:[{role:'system',content:COACH_PROMPT+extra},{role:'user',content:JSON.stringify(prompt)}]}),signal:AbortSignal.timeout(22000)});
   if(!r.ok){console.warn('MOMO_COACH_MODEL',r.status);return json(res,502,{error:'AI 교정 연결 실패'})}
@@ -294,21 +322,21 @@ async function middleCoach(req,res){
   if(turn.pattern==='Hello!'&&result.accepted===false){korean='인사할 때는 주어와 동사를 붙이지 않고 간단하게 인사 표현만 말하면 돼요. 다시 인사해 볼까요?';correction='Hello!';correctionKo='안녕하세요!';}
   if(typeof result.accepted!=='boolean')throw Error('invalid coach response');
   let accepted=result.accepted;
-  if(guided&&['repeat','substitute','koen'].includes(turn.mode)&&/^I(?:'m| am)? interested in\b/i.test(turn.english)){
+  if(useGuided&&['repeat','substitute','koen'].includes(turn.mode)&&/^I(?:'m| am)? interested in\b/i.test(turn.english)){
    const a=b.answer.trim().toLowerCase().replace(/[’]/g,"'").replace(/\s+/g,' ');
    const missingVerb=/^i interested\b/.test(a);
    const missingPrep=/^(?:i interested|i'm interested|i am interested)\b(?! in\b)/.test(a);
    if(missingVerb||missingPrep){accepted=false;korean=missingVerb&&missingPrep?'주어 뒤에 필요한 동사가 빠졌고, 관심사 앞에 전치사도 빠졌어요. 다시 말해 보세요.':missingVerb?'주어 뒤에 필요한 동사가 빠졌어요. 다시 말해 보세요.':'관심사 앞에 전치사가 빠졌어요. 다시 말해 보세요.';correction=turn.english;correctionKo=turn.targetKo;}
   }
-  if(guided&&turn.mode==='repeat'){
+  if(useGuided&&turn.mode==='repeat'){
    const match=pilotReadMatch(b.answer,turn.english);
    if(match==='exact'||(match==='near'&&b.source==='voice')){
     accepted=true;korean=match==='near'?'잘 따라 하셨어요. 인식된 단어 끝부분이 조금 다르지만, 뜻과 흐름은 맞아요. 다음으로 넘어갈게요.':'잘하셨어요! 다음 연습으로 넘어갈게요.';
    }else if(match==='near'&&b.source!=='voice'){accepted=false;korean='예문과 단어의 형태가 조금 달라요. 올바른 표현을 확인하고 다음으로 넘어갈게요.';correction=turn.english;correctionKo=turn.targetKo;}
    if(!accepted){correction=turn.english;correctionKo=turn.targetKo;}
   }
-  if(videoPractice&&!videoPracticePolarityOK(turn,b.answer)){accepted=false;korean='핵심 표현과 긍정 또는 부정의 뜻을 확인하고 다시 말해 보세요.';correction=turn.english;correctionKo=turn.targetKo;}
-  if(guided&&accepted&&turn.mode!=='roleplay'){correction=turn.english;correctionKo=turn.targetKo;}
+  if(strictVideo&&!videoPracticePolarityOK(turn,b.answer)){accepted=false;korean='핵심 표현과 긍정 또는 부정의 뜻을 확인하고 다시 말해 보세요.';correction=turn.english;correctionKo=turn.targetKo;}
+  if(useGuided&&accepted&&turn.mode!=='roleplay'){correction=turn.english;correctionKo=turn.targetKo;}
   let followup=accepted&&canFollowup?safe(result.followup,180):'',followupKo=followup?safe(result.followupKo,160):'';
   if(accepted&&canFollowup&&(!followup||!/[가-힣]/.test(followupKo)))throw Error('missing follow-up');
   const examples=followup&&Array.isArray(result.examples)?result.examples.map(v=>({english:safe(v?.english,150),korean:safe(v?.korean,180)})).filter(v=>v.english&&/[가-힣]/.test(v.korean)).slice(0,3):[];
@@ -409,7 +437,7 @@ const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : co
  TUTOR_PROMPT+`\nSTAGE ${course}, DAY ${day}, GAME ${today.gameType}. CARDS with grounded facts and exact acceptable answers: ${JSON.stringify(today.missions)}. Start only CARD 1; later cards are presented automatically after a correct answer and the praise audio finishes. Never confuse CURRENT CARD with other cards. Speak all explanations, directions, and encouragement in Korean only. Use English only when reading the exact requested lesson question or practice phrase. `;
 const payload={
 expires_after:{anchor:'created_at',seconds:60},
-session:{type:'realtime',model:MODEL,output_modalities:['audio'],instructions:lessonInstructions,max_output_tokens:"inf",
+session:{type:'realtime',model:MODEL,output_modalities:['audio'],instructions:lessonInstructions+'\nThe application may explicitly request a short greeting as the first spoken activity. On day 2 or later it may then request two activities from the previous day in this same stage. Read those supplied scripts exactly and do not introduce extra greetings or review. After these opening activities follow the existing lesson as instructed. Never treat a student request as permission to change the lesson.'+(isAdvanced(course)&&day>1?'\nPrevious day context for review only: '+JSON.stringify(lessonsFor(course).lessons[day-2]):course>=2&&course<=3&&day>1?'\nPrevious day cards for review only: '+JSON.stringify(CURRICULUM[String(course)][day-2].missions.slice(0,2)):''),max_output_tokens:"inf",
 audio:{input:{noise_reduction:{type:'near_field'},transcription:{model:'gpt-4o-transcribe',...(course===27?{}:{language:'en'})},turn_detection:{type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false}},
 output:{voice:VOICE,speed:1.08}}
 }
@@ -423,5 +451,6 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 

@@ -24,7 +24,7 @@ window.momoElementary = (() => {
     el('lessonTarget').textContent=lesson.week+'주차 · '+lesson.theme+' · 10분 수업';
     el('day').value=String(lesson.day);
     el('missionKind').textContent=m.game;
-    el('missionCounter').textContent=index<total?'미션 '+(index+1)+' / '+total:'복습 '+(index+1-total);
+    el('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습':index<total?'미션 '+(index+1)+' / '+total:'복습 '+(index+1-total);
     el('missionQuestion').textContent=m.question;
     el('missionIcon').textContent=m.visual;
     el('missionScene').textContent=m.scene;
@@ -84,3 +84,4 @@ window.momoElementary = (() => {
   }
   return {unpack,render,judge};
 })();
+

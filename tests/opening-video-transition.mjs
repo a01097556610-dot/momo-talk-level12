@@ -1,0 +1,14 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const elements=new Map(),requests=[],actions=[];
+const make=id=>({id,style:{},hidden:true,value:'',textContent:'',setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]??null},removeAttribute(k){delete this[k]},addEventListener(n,fn){this[n+'Handler']=fn},pause(){},load(){},play(){actions.push(id+' play');if(id==='lessonVideo')return Promise.resolve();queueMicrotask(()=>this.onended?.());return Promise.resolve()},remove(){},classList:{toggle(){}},previousElementSibling:{},dataset:{},ended:false});
+const get=id=>{if(!elements.has(id))elements.set(id,make(id));return elements.get(id)};
+const document={getElementById:get,querySelectorAll:()=>[],referrer:'',body:{append(){}},createElement:tag=>make(tag)};
+const sandbox=vm.createContext({document,console,window:{addEventListener(){},scrollTo(){}},URLSearchParams,URL,location:{search:'',href:'https://test.example/move/'},history:{state:null,replaceState(){}},localStorage:{getItem(){return null}},setTimeout,clearTimeout,setInterval:()=>1,clearInterval(){},AbortController,Blob,atob,URLSearchParams,navigator:{mediaDevices:{getUserMedia:()=>Promise.reject(Error('mock microphone'))}},fetch:(url,opt)=>{requests.push({url,body:JSON.parse(opt.body)});return Promise.resolve({ok:true,json:()=>Promise.resolve({audio:'AA=='})})}});
+const source=fs.readFileSync(new URL('../starter-quiz/intermediate/course.js',import.meta.url),'utf8').replace(/openCourse\(\);\s*\}\)\(\);\s*$/,'globalThis.startVideo=(level,day)=>{state.level=level;state.day=day;startCourse()};globalThis.getState=()=>({...state});})();');
+vm.runInContext(source,sandbox);
+sandbox.startVideo(13,2);assert.equal(requests.length,1);assert.equal(requests[0].body.opening,true);assert.equal(requests[0].body.task,0);assert.equal(get('videoPage').hidden,false);assert.equal(get('lesson').hidden,true);assert.deepEqual(actions,['lessonVideo play']);
+await new Promise(r=>setImmediate(r));
+get('lessonVideo').ended=true;get('lessonVideo').endedHandler();get('lessonVideo').endedHandler();
+await new Promise(r=>setImmediate(r));
+assert.equal(get('lesson').hidden,false);assert.equal(get('videoPage').hidden,true);assert.equal(sandbox.getState().phase,0);assert.equal(sandbox.getState().task,0);assert.equal(requests.length,1);assert.ok(actions.includes('audio play'));assert.equal(actions.filter(a=>a==='audio play').length,1);
+console.log('PASS: no greeting playback during video; prefetch once; ended event plays greeting once immediately and ignores duplicate ended events.');

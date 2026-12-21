@@ -11,10 +11,12 @@ const lines = [
   '잘했어요! 정답이에요!', '맞아요! 멋져요!', '좋아요! 바로 그거예요!', '정확해요! 잘했어요!',
   '와, 맞혔어요!', '정답이에요! 멋져요!', '그렇죠! 잘했어요!', '맞아요! 아주 좋아요!'
 ];
-let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed;
+let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
 const current = () => queue[index];
+const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
+function prepareCards(n){return [greetingCard(),...(n>1?days[n-2].missions.slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
 const track = () => session?.stream?.getAudioTracks()[0];
 const valid = s => !!s && s === session;
 function saved() {
@@ -92,28 +94,29 @@ function photoURL(m) {
 }
 function render() {
   const m=current(), count=saved().filter(n=>n<=20).length;
-  if(elementary)return elementary.render(days[day-1],m,index,count,level);
+  if(elementary)return elementary.render(days[day-1],m,index-openingCount,count,level);
   $('lessonLabel').textContent='왕초보 1단계 · '+day+'회 · '+days[day-1].title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=days[day-1].title;
   $('lessonTarget').textContent='Yes / No · '+(saved().includes(day)?'복습':'10분 수업');
   $('day').value=String(day);
-  $('missionKind').textContent=index<days[day-1].missions.length ? m.type : days[day-1].week+'주차 복습';
-  $('missionCounter').textContent=index<days[day-1].missions.length ? '기본 '+(index+1)+' / '+days[day-1].missions.length : '보너스 '+(index-days[day-1].missions.length+1);
+  $('missionKind').textContent=m.opening?m.type:index-openingCount<days[day-1].missions.length ? m.type : days[day-1].week+'주차 복습';
+  $('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습 '+index+' / '+(openingCount-1):index-openingCount<days[day-1].missions.length ? '기본 '+(index-openingCount+1)+' / '+days[day-1].missions.length : '보너스 '+(index-openingCount-days[day-1].missions.length+1);
   $('missionQuestion').textContent=m.question;
   $('missionScene').textContent=m.scene;
   const img=$('missionPhoto');
+  if(m.opening==='greeting'){img.hidden=true;img.removeAttribute('src');$('missionFallback').hidden=false;$('missionFallback').textContent='👋';$('missionVisual').setAttribute('aria-label','시다와 인사');return;}
   img.alt=m.scene;
   $('missionVisual').setAttribute('aria-label',m.scene);
   $('missionFallback').hidden=true;
   img.hidden=false;
   img.onerror=()=>{if(current()===m){img.hidden=true;$('missionFallback').hidden=false;$('missionFallback').textContent=m.visual+' '+m.scene;}};
   img.src=photoURL(m);
-  if(queue[index+1]) new Image().src=photoURL(queue[index+1]);
+  if(queue[index+1]?.photo) new Image().src=photoURL(queue[index+1]);
 }
 function selectDay(n) {
   if(session)return;
-  day=n;queue=days[day-1].missions.slice();index=0;solved=0;wrong=reviews=misses=0;
+  day=n;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...days[day-1].missions];index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
   $('start').textContent='🎤 10분 수업 시작';
   $('lessonPicker').open=false;
@@ -174,6 +177,7 @@ function interrupt(s,reason) {
   disconnect(true);status(reason+' 이어하기를 눌러 주세요.','error');
 }
 function judge(text,m) {
+  if(m.opening==='greeting')return /^(?:hello|hi|hey|good morning|good afternoon|good evening)(?: sida| there)?$/i.test(String(text||'').trim().replace(/[.!?,]/g,''));
   if(elementary)return elementary.judge(text,m);
   // Require a complete answer, never a prefix such as “no” in “no idea”.
   const clean=x=>String(x||'').normalize('NFKC').toLowerCase()
@@ -270,7 +274,7 @@ function speechFinished(turn) {
   listen();
 }
 function ask() {
-  feedback();requestVoice('question',current().question);
+  feedback();const m=current();requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':'')+m.question);
 }
 function review() {
   feedback('복습 '+(4-reviews)+' / 3  ·  '+current().expected);
@@ -278,6 +282,7 @@ function review() {
 }
 function explain(repeat=false) {
   const m=current();
+  if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
   if(elementary){
     requestVoice('hint','예시를 듣고 질문에 맞게 말해 보세요. '+m.answers.join(' ')+' '+m.question);
     return;
@@ -314,13 +319,13 @@ function answer(text) {
     else explain();
     return;
   }
-  earned=true;if(index<days[day-1].missions.length)solved++;phase='praise';controls();
+  earned=true;if(index>=openingCount&&index-openingCount<days[day-1].missions.length)solved++;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
   requestVoice('praise',lines[praiseIndex++%lines.length]);
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
-  const deadline=performance.now()+5000;
+  const deadline=performance.now()+(current().opening?1000:5000);
   status('잠시 후 다음 문제가 시작됩니다.');
   const update=()=>{
     if(!session||phase!=='countdown')return;
@@ -515,3 +520,4 @@ async function boot(){
   }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
 }
 boot();
+

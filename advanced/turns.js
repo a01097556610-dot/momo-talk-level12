@@ -1,3 +1,20 @@
+function buildOpeningTurns(level,lesson,previous){
+ const turns=[{opening:'greeting',name:'시다와 인사',task:'Hello!',script:'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!',rule:'Accept a natural English greeting.',language:'en'}];
+ if(!previous)return turns;
+ const add=(task,script,rule,language='en')=>turns.push({opening:'review',name:'전날 복습',task,script,rule,language,context:previous});
+ if(level===27){
+   add('어제 배운 영어 표현을 한국어로 통역하기','어제 배운 통역 문장입니다. 우리말로 통역해 보세요. '+previous.passage,'Compare to previous koModel. Preserve all meaning, tense, negation, modality and detail.','ko');
+   add('어제 배운 한국어 표현을 영어로 통역하기','어제 배운 우리말 문장입니다. 영어로 통역해 보세요. '+previous.koSource,'Compare to previous enModel. Accept natural equivalent English.');
+ }else if(level>=23){
+   add(previous.question,'어제 다룬 주제를 기억해 볼까요? '+previous.question,'Grade the requested answer against the previous lesson context and task.');
+   add('어제 학습한 핵심 내용 다시 말하기','어제 배운 내용을 영어 한두 문장으로 정리해 보세요.','Accept a concise, accurate summary or practical example of the previous lesson.');
+ }else{
+   add('Make a sentence using “'+previous.phrase+'”.','어제 배운 핵심 표현으로 영어 문장을 만들어 보세요. '+previous.phrase,'Require a grammatically appropriate use of the previous expression or equivalent inflection.');
+   add(previous.question,'어제 배운 질문에 다시 답해 보세요. '+previous.question,'Accept a relevant, accurate response to the previous lesson question.');
+ }
+ return turns;
+}
+
 // Each voice turn is tied to one of these tasks. The learner cannot enter a chat.
 function buildTurns(level, lesson) {
   const {headline, passage, question, phrase, meaning, day}=lesson;
@@ -74,3 +91,4 @@ function buildTurns(level, lesson) {
   add('마무리','오늘 익힌 표현을 다른 상황에 써 보세요.', 'Use “'+phrase+'” in a new sentence.','','Allow a different topic. Look for an appropriate use of the target phrase.');
   return tasks;
 }
+
