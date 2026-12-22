@@ -7,6 +7,43 @@ const offset = (level-1)*20;
 const target = ['','Yes 또는 No','Yes, it is. 또는 No, it isn’t.','이름 또는 존재 표현'][level];
 const LIMIT = 600000;
 const audio = $('remoteAudio');
+// First-day live-action fairy tale. Other days retain their original curriculum.
+const STORY_TITLE='사라진 아기 토끼를 찾아라';
+const storyCard=(clip,visual,scene,question,correct,narration,hint,type='숲속 미션')=>({
+ storyClip:clip,visual,scene,question,correct,narration,hint,type,expected:correct?'Yes.':'No.',answerType:'polarity'
+});
+const DOG=['dog','🐶','숲속의 강아지'], FOREST=['forest','🌲','숲길'], RABBIT=['rabbit','🐰','풀숲의 토끼'], HAPPY=['happy','🐶','강아지'];
+const STORY_BASE=[
+ storyCard(...DOG,'Is it a dog?',true,'토끼를 찾아 나선 첫 번째 친구예요.','강아지의 얼굴을 자세히 보세요.'),
+ storyCard(...DOG,'Is that a rabbit?',false,'강아지가 주위를 살펴봐요. 토끼일까요?','길게 솟은 토끼 귀는 보이지 않아요.'),
+ storyCard(...FOREST,'Is this a forest?',true,'나무가 가득한 숲길로 들어가요.','나무가 많이 모여 있는 곳이에요.'),
+ storyCard(...RABBIT,'Is it a rabbit?',true,'풀숲에서 하얀 친구가 나타났어요!','하얀 몸과 긴 귀를 보세요.'),
+ storyCard(...HAPPY,'Is it a cat?',false,'강아지가 토끼를 찾고 기뻐하는 장면이에요.','고양이가 아니라 강아지예요.')
+];
+const STORY_BONUS=[
+ storyCard(...RABBIT,'Is the rabbit white?',true,'토끼의 색깔을 알아볼까요?','토끼의 털은 하얗게 보여요.'),
+ storyCard(...DOG,'Is it a horse?',false,'다른 동물 이름과 구별해 볼까요?','화면에는 몸집 작은 개가 보여요.'),
+ storyCard(...FOREST,'Is this a room?',false,'우리가 있는 장소를 다시 살펴봐요.','나무가 많은 야외예요.'),
+ storyCard(...RABBIT,'Is the rabbit black?',false,'색깔 탐정이 되어 볼까요?','토끼의 털은 하얗게 보여요.'),
+ storyCard(...HAPPY,'Is the dog outside?',true,'강아지가 어디에 있는지 보세요.','강아지는 야외에 있어요.'),
+ storyCard(...FOREST,'Are there trees?',true,'숲의 단서를 하나 더 찾아요.','숲에는 나무가 많이 보여요.'),
+ storyCard(...RABBIT,'Is it a bird?',false,'숨은 친구가 새인지 확인해요.','커다란 귀와 하얀 털을 보세요.'),
+ storyCard(...HAPPY,'Is it a bear?',false,'친구와 다른 동물을 구별해요.','화면에는 강아지가 있어요.'),
+ storyCard(...FOREST,'Is this a beach?',false,'숲인지 바닷가인지 알아봐요.','바다 대신 나무가 보여요.'),
+ storyCard(...RABBIT,'Is the rabbit outside?',true,'토끼는 어디에 있을까요?','토끼는 풀숲에 있어요.'),
+ storyCard(...DOG,'Is it a fish?',false,'물고기인지 확인해 보는 미션이에요.','털이 있는 강아지를 보세요.'),
+ storyCard(...RABBIT,'Is that a dog?',false,'두 친구를 구별하는 마지막 단서예요.','이 친구는 긴 귀가 있어요.'),
+ storyCard(...FOREST,'Is this a kitchen?',false,'우리의 탐험 장소를 기억해요.','집 안이 아니라 숲속이에요.'),
+ storyCard(...HAPPY,'Is the dog in the forest?',true,'강아지의 장소를 알아맞혀요.','강아지 뒤에는 나무가 보여요.'),
+ storyCard(...RABBIT,'Is the rabbit in the forest?',true,'아기 토끼가 발견된 장소예요.','토끼 주변에 풀과 숲이 보여요.'),
+ storyCard(...DOG,'Is it a lion?',false,'동물 이름을 한 번 더 구별해 봐요.','작은 강아지예요.'),
+ storyCard(...FOREST,'Can you see trees?',true,'주변의 나무를 찾아 볼까요?','하늘 아래 숲길이에요.'),
+ storyCard(...RABBIT,'Is the rabbit a cat?',false,'토끼와 고양이를 구별해요.','하얀 토끼를 보고 있어요.'),
+ storyCard(...HAPPY,'Is it a cow?',false,'강아지의 이름을 마지막으로 확인해요.','소가 아니라 강아지예요.'),
+ storyCard(...RABBIT,'Does the rabbit have long ears?',true,'구조한 친구의 긴 귀를 볼까요?','토끼의 긴 귀가 보여요.')
+];
+const storyDay=()=>level===1&&day===1;
+const lessonAt=n=>level===1&&n===1?{...days[0],title:STORY_TITLE,missions:STORY_BASE}:days[n-1];
 // Starter adventure: four basic answers unlock the treasure, five earn mastery.
 // Normal lesson progress is the only source of treasure credit; bonus practice is separate.
 const StarterQuest=(()=>{
@@ -15,7 +52,9 @@ const StarterQuest=(()=>{
    2:{name:'숨은 그림 탐험대',icon:'🔍',reward:'숨은 그림의 보물',rewardIcon:'🏆',stops:[['🔍','돋보기'],['🧩','그림 조각'],['🗺️','비밀 지도'],['🏆','숨은 보물']],voice:['돋보기를 얻었어요!','그림 조각 발견!','비밀 지도 완성!','축하해요! 숨은 보물을 찾았어요!']},
    3:{name:'사라진 동물 친구들',icon:'🦁',reward:'친구 구조 성공',rewardIcon:'🐾',stops:[['🐾','흔적 찾기'],['🔎','이름 단서'],['🗝️','구조 열쇠'],['🐾','친구 발견']],voice:['친구의 흔적을 찾았어요!','이름 단서 발견!','구조 열쇠를 얻었어요!','축하해요! 친구를 찾았어요!']}
  };
- const get=(level,lesson)=>({...worlds[level],destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
+ const get=(level,lesson)=>({...worlds[level],...(level===1&&lesson.day===1?{
+   name:'숲속 구조대',icon:'🌳',reward:'토끼 구조의 보물',rewardIcon:'🐰',stops:[['🐕','강아지 친구'],['🐾','탐색 단서'],['🌲','숲길'],['🐰','구조 성공']],voice:['첫 번째 단서를 찾았어요!','탐색 단서를 모았어요!','숲길 단서를 얻었어요!','축하해요! 구조 보물을 얻었어요!']
+ }:{}),destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
  function create(level,lesson){return {world:get(level,lesson),level,day:lesson.day,found:[],ids:new Set(),bonus:0,last:null}}
  function award(q,m){
    if(m.opening)return null;
@@ -132,6 +171,15 @@ function shuffled(cards) {
   return a;
 }
 function replenish() {
+  if(storyDay()){
+    // Finish the varied story-specific recap before any spaced repeat.
+    const used=new Set(queue.map(m=>m.question));
+    const recent=new Set(queue.slice(-8).map(m=>m.question));
+    const fresh=STORY_BONUS.filter(m=>!used.has(m.question));
+    const cards=fresh.length?fresh:shuffled([...STORY_BASE,...STORY_BONUS].filter(m=>!recent.has(m.question)));
+    queue.push(...cards.map(m=>({...m,bonus:true,type:'보너스 복습'})));
+    return;
+  }
   // Only material from today's lesson or earlier; repeat missed base cards before bonus.
   const pool=days.slice(0,day).flatMap(d=>d.missions);
   const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
@@ -141,12 +189,39 @@ function replenish() {
 function photoURL(m) {
   return (m.photo==='momo-tiger-card.webp'?'/':'/starter-original-photos/')+m.photo;
 }
+function renderStoryMedia(m){
+  const video=$('storyVideo'),img=$('missionPhoto'),fallback=$('missionFallback');
+  const clip=m.storyClip||(m.opening==='greeting'?'dog':null);
+  video.pause();video.hidden=true;video.onloadeddata=null;video.onerror=null;
+  if(!storyDay()||!clip){video.removeAttribute('src');video.load();return false;}
+  const active=()=>current()===m&&storyDay();
+  const base='/story-media/'+clip;
+  video.muted=true;video.defaultMuted=true;video.playsInline=true;
+  let posterFailed=false,videoFailed=false;
+  const failIfBoth=()=>{if(active()&&posterFailed&&videoFailed){
+    fallback.hidden=false;fallback.textContent='영상을 불러오지 못했어요.';
+    if(session)interrupt(session,'동화 영상을 불러오지 못했어요.');
+  }};
+  fallback.hidden=true;img.hidden=false;img.alt='동화 장면';
+  img.onerror=()=>{if(active()){posterFailed=true;failIfBoth();}};
+  img.src=base+'.jpg';
+  $('missionVisual').setAttribute('aria-label','숲속 동화 실사 장면');
+  video.onerror=()=>{if(active()){videoFailed=true;video.hidden=true;img.hidden=false;failIfBoth();}};
+  video.onloadeddata=()=>{
+    if(!active())return;
+    video.hidden=false;img.hidden=true;fallback.hidden=true;
+    video.play().catch(()=>{if(active()){videoFailed=true;video.hidden=true;img.hidden=false;failIfBoth();}});
+  };
+  video.src=base+'.mp4';video.load();
+  $('missionScene').textContent='동화 장면을 보고 영어로 대답하세요.';
+  return true;
+}
 function render() {
   const m=current(), count=saved().filter(n=>n>offset&&n<=offset+20).length;
   $('levelBadge').textContent='LEVEL '+level;
-  $('lessonLabel').textContent='왕초보 '+level+'단계 · '+day+'회 · '+days[day-1].title;
+  $('lessonLabel').textContent='왕초보 '+level+'단계 · '+day+'회 · '+lessonAt(day).title;
   $('progressLabel').textContent=count+' / 20회 완료';
-  $('lessonTitle').textContent=days[day-1].title;
+  $('lessonTitle').textContent=lessonAt(day).title;
   $('lessonTarget').textContent=target+' · '+(saved().includes(offset+day)?'복습':'10분 수업');
   $('day').value=String(day);
   $('missionKind').textContent=m.opening?m.type:days[day-1].assessment&&!m.bonus?'주차 보물찾기':m.retry?'다시 도전':m.type;
@@ -155,6 +230,7 @@ function render() {
   $('missionScene').textContent=m.opening==='greeting'?'시다 선생님':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
   $('missionScore').textContent=score+'점 · '+solvedBase.size+'/5';
   StarterQuest.render(quest);
+  if(renderStoryMedia(m))return;
   const img=$('missionPhoto');
   if(m.opening==='greeting'){img.hidden=true;img.removeAttribute('src');$('missionFallback').hidden=false;$('missionFallback').textContent='👋';$('missionVisual').setAttribute('aria-label','시다와 인사');return;}
   img.alt='퀴즈 사진';
@@ -168,13 +244,14 @@ function selectDay(n) {
   if(session)return;
   clearTimeout(completionTimer);
   day=n;const opening=prepareCards(n);openingCount=opening.length;
-  queue=[...opening,...shuffled(days[day-1].missions).map((m,i)=>({...m,baseIndex:i}))];
-  solvedBase=new Set();score=0;lastGame='';skipped=false;quest=StarterQuest.create(level,days[n-1]);
+  const lesson=lessonAt(n);
+  queue=[...opening,...(storyDay()?lesson.missions:shuffled(lesson.missions)).map((m,i)=>({...m,baseIndex:i}))];
+  solvedBase=new Set();score=0;lastGame='';skipped=false;quest=StarterQuest.create(level,lesson);
   index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
   $('start').textContent='🎤 10분 탐험 시작';$('lessonPicker').open=false;
   feedback();render();displayTime();controls();
-  status('영어로 답해 단서 4개를 모아 보물을 찾아요!');
+  status(storyDay()?'시다와 함께 잃어버린 토끼를 찾아요!':'영어로 답해 단서 4개를 모아 보물을 찾아요!');
 }
 function nextLesson(done,completed) {
   const local=done.filter(n=>n>offset&&n<=offset+20).map(n=>n-offset);
@@ -205,7 +282,7 @@ function finish() {
     },1800);
   }
   session.finishMove=move;
-  requestVoice('closing','와, 오늘의 탐험 성공! 정말 멋져요. 다음 탐험에서 만나요!');
+  requestVoice('closing',storyDay()?'아기 토끼가 친구를 찾았어요! 영어로 도와줘서 고마워요. 정말 멋진 구조대예요!':'와, 오늘의 탐험 성공! 정말 멋져요. 다음 탐험에서 만나요!');
 }
 function tick() {
   displayTime();
@@ -219,7 +296,7 @@ function disconnect(canResume) {
   if(s?.dc) {s.dc.onclose=s.dc.onmessage=s.dc.onopen=s.dc.onerror=null;s.dc.close();}
   if(s?.pc){s.pc.onconnectionstatechange=s.pc.ontrack=null;s.pc.close();}
   s?.stream?.getTracks().forEach(t=>{t.onended=null;t.stop();});
-  audio.pause(); audio.srcObject=null;
+  audio.pause(); audio.srcObject=null; $('storyVideo').pause();
   $('sound').hidden=true;
   paused=canResume;phase='idle';
   $('start').textContent=paused?'🔁 남은 탐험 이어하기':'🎤 10분 탐험 다시 시작';
@@ -274,7 +351,7 @@ function celebrate() {
     }
   }
   const c=audioContext;
-  if(!c)return;
+  if(!c||storyDay())return;
   try{
     [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
       const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.085;
@@ -343,7 +420,11 @@ function speechFinished(turn) {
 function ask() {
   feedback();const m=current();
   let script=m.question;
-  if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
+  if(storyDay()&&m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 숲에서 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 영어로 인사해 볼까요? Hello!';
+  else if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
+  else if(storyDay()&&m.storyClip){
+    script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+(m.baseIndex===0?'Yes 또는 No로 대답해요. ':'')+m.question;
+  }
   else if(m.opening==='review')script='어제 배운 표현을 다시 말해 볼까요? '+m.question;
   else if(m.retry)script='다시 단서를 찾아볼까요? '+m.question;
   else if(m.baseIndex===0){lastGame=m.type;script='영어로 답하고 단서를 찾아요! '+m.question;}
@@ -360,7 +441,7 @@ function review() {
 function explain(repeat=false) {
   const m=current();
   if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
-  const hint=repeat?'사진을 다시 볼까요? ':'괜찮아요. 한 번 더 해 볼까요? ';
+  const hint=repeat?(storyDay()?'동화 장면을 다시 볼까요? ':'사진을 다시 볼까요? '):'괜찮아요. 한 번 더 해 볼까요? ';
   requestVoice('hint',hint+m.hint+' '+(level===2?'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. ':level===3&&m.answerType!=='name'?(/there/.test(m.expected)?'Yes, there is. 또는 No, there isn’t.로 대답해 보세요. ':'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. '):'')+m.question);
 }
 function deferCard(){
@@ -499,7 +580,7 @@ function waitForSound(s,turn) {
 async function start() {
   if(session||!loaded)return;
   clearTimeout(completionTimer);
-  if(!paused)selectDay(day);
+  if(!paused)selectDay(day);else if(storyDay())render();
   const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
   phase='connecting';controls();
   $('lessonTutorVideo')?.pause();$('lessonPicker').open=false;
@@ -597,7 +678,7 @@ async function boot(){
     days=raw[String(level)]; if(!Array.isArray(days)||days.length!==20)throw Error('missing lesson data');
     $('course').value=String(level);
     const done=saved(),n=Number(new URLSearchParams(location.search).get('day'));
-    $('day').replaceChildren(...days.map(d=>new Option(d.week+'주 '+d.weekday+'요일 · '+d.title,d.day)));
+    $('day').replaceChildren(...days.map(d=>new Option(d.week+'주 '+d.weekday+'요일 · '+lessonAt(d.day).title,d.day)));
     loaded=(await info.json()).ready;
     selectDay(Number.isInteger(n)&&n>0&&n<=20?n:days.find(d=>!done.includes(offset+d.day))?.day||1);
     if(!loaded)status('수업 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.','error');
@@ -605,5 +686,6 @@ async function boot(){
   }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
 }
 boot();
+
 
 

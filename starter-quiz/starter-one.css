@@ -135,3 +135,8 @@
 @media(max-height:700px){.starter-v2 .questToken{height:20px;font-size:13px}.starter-v2 .questToken[data-found="true"]{font-size:13px}}
 
 
+
+
+/* First-day fairy tale: the existing visual slot shows a silent live-action clip. */
+.starter-v2 #storyVideo{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;background:#10281c}
+.starter-v2 #storyVideo[hidden]{display:none!important}

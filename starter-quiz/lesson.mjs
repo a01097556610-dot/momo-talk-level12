@@ -393,7 +393,23 @@ if(req.method==='GET' && path==='/advanced/course') {
  if(!isAdvanced(level))return json(res,400,{error:'고급 단계만 선택하세요.'});
  return json(res,200,lessonsFor(level));
 }
-if(req.method==='GET' && path==='/starter-v2.js') return serve(res,'./starter-v2.js','text/javascript; charset=utf-8');
+// Small local live-action footage: byte ranges are supported for mobile Safari.
+ if((req.method==='GET'||req.method==='HEAD')&&/^\/story-media\/(?:dog|forest|rabbit|happy)\.(?:mp4|jpg)$/.test(path)){
+   const content=readFile('.'+path),mime=path.endsWith('.mp4')?'video/mp4':'image/jpeg';
+   const headers={'Content-Type':mime,'Accept-Ranges':'bytes','Cache-Control':'public, max-age=3600','X-Content-Type-Options':'nosniff'};
+   const range=req.headers.range;
+   if(range){
+     const match=/^bytes=(\d*)-(\d*)$/.exec(range);
+     if(!match||(!match[1]&&!match[2])){res.writeHead(416,{'Content-Range':'bytes */'+content.length});return res.end();}
+     const start=match[1]?Number(match[1]):Math.max(0,content.length-Number(match[2]));
+     const end=match[1]&&match[2]?Math.min(Number(match[2]),content.length-1):content.length-1;
+     if(!Number.isSafeInteger(start)||!Number.isSafeInteger(end)||start>end||start>=content.length){res.writeHead(416,{'Content-Range':'bytes */'+content.length});return res.end();}
+     res.writeHead(206,{...headers,'Content-Range':'bytes '+start+'-'+end+'/'+content.length,'Content-Length':end-start+1});
+     return res.end(req.method==='HEAD'?undefined:content.subarray(start,end+1));
+   }
+   res.writeHead(200,{...headers,'Content-Length':content.length});return res.end(req.method==='HEAD'?undefined:content);
+ }
+ if(req.method==='GET' && path==='/starter-v2.js') return serve(res,'./starter-v2.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-one.js') return serve(res,'./starter-one.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-one.css') return serve(res,'./starter-one.css','text/css; charset=utf-8');
 if(req.method==='GET' && /^\/starter-original-photos\/\d{3}\.webp$/.test(path) && Object.hasOwn(ASSETS,'.'+path)) return await serve(res,'.'+path,'image/webp');
@@ -452,6 +468,7 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 
 
