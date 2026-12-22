@@ -30,6 +30,7 @@ const pages = new Map([
   ['./index.html', readFile('./index.html')],
   ['./lesson-tutor.webp', readFile('./welcome-media/intro.webp')],
   ['./style.css', readFile('./style.css')],
+  ['./voice-output.js', readFile('./voice-output.js')],
   ['./app.js', readFile('./app.js')],
   ['./stage-home.html', addFreeTalkLink(readFile('./stage-home.html').toString('utf8'))],
 ]);
@@ -84,7 +85,11 @@ buf += b.toString('utf8');
 return JSON.parse(buf);
 }
 async function serve(res,path,mime){
-const content = pages.get(path) ?? gunzipSync(Buffer.from(ASSETS[path], 'base64'));
+let content = pages.get(path) ?? gunzipSync(Buffer.from(ASSETS[path], 'base64'));
+// Apply the same teacher output route across all normal lesson room templates.
+if(mime.startsWith('text/html') && (['./one.html','./index.html','./starter-v2.html','./intermediate/index.html','./advanced.html'].includes(path)||/^\.\/level-\d+\.html$/.test(path))) {
+ content=content.toString('utf8').replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script src="/voice-output.js?v=20261223" defer></script>');
+}
 res.writeHead(200,{
 'Content-Type':mime,
 'Cache-Control':'no-store',
@@ -373,6 +378,7 @@ if(req.method==='POST'&&path==='/api/intermediate/transcribe')return middleAudio
 if(await handleFreeTalk(req,res,path,{sameOrigin,apiKey:OPENAI_API_KEY,model:MODEL})) return;
 if(req.method==='GET' && (path==='/' || path==='/index.html')) return await serve(res,'./stage-home.html','text/html; charset=utf-8');
 if(req.method==='GET' && path==='/volume-trial')return serve(res,'./starter-volume-trial.html','text/html; charset=utf-8');
+if(req.method==='GET' && path==='/voice-output.js')return serve(res,'./voice-output.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-volume-trial.js')return serve(res,'./starter-volume-trial.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  const level=new URL(req.url,'http://local').searchParams.get('level');
