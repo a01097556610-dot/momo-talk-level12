@@ -152,7 +152,7 @@ function questionResponse(question){
   conversation:'none',
   input:[],
   output_modalities:['audio'],
-  instructions:`발화할 내용은 다음 영어 질문 한 문장뿐입니다. 한 번만 자연스럽게 읽고 물음표에서 즉시 멈추세요. 인사, 설명, 번역, 힌트, 정답, 답변 요청을 덧붙이지 마세요.${pronunciation} 질문: ${question}`,
+  instructions:`교재의 그림과 문장 뜻을 먼저 한국어로 짧게 가르치고, 예시 정답을 한 번 들려준 뒤 질문을 한 번 읽고 학생의 말을 기다리세요. 영어는 지정된 질문과 예시에만 사용하세요.${pronunciation} 그림: ${m?.scene||''} 예시: ${m?.expected||''} 질문: ${question}`,
  };
 }
 
@@ -206,8 +206,8 @@ function requestSpokenPraise(){
  clearPraiseWatchdog();clearPraiseAudioGrace();
  praisePending=false;praiseRequested=true;praiseResponseId=null;praiseAudioSeen=false;praiseResponseFinished=false;praisePlaybackFinished=false;
  for(const t of state.stream?.getAudioTracks()||[])t.enabled=false;
- const line=PRAISE_LINES[praiseIndex++%PRAISE_LINES.length];
- send({type:'response.create',response:{output_modalities:['audio'],instructions:`학생이 방금 정답을 맞혔습니다. 지금은 새 문제를 묻지 마세요. 한국어로 다음 칭찬만 아래 칭찬 문구만 그대로 한 번 말하고 멈추세요. 말을 덧붙이지 말고, 밝고 따뜻한 한국어 억양으로 끝까지 또렷하게 말하세요: ${line}`}});
+ const line=missionNow()?.opening==='greeting'?'반가워요! 오늘도 함께 영어를 배워요.':PRAISE_LINES[praiseIndex++%PRAISE_LINES.length];
+ send({type:'response.create',response:{output_modalities:['audio'],instructions:`지금은 새 문제를 묻지 마세요. 한국어로 다음 문구만 그대로 한 번 말하고 멈추세요. 말을 덧붙이지 말고, 밝고 따뜻한 한국어 억양으로 끝까지 또렷하게 말하세요: ${line}`}});
  status('🔊 모모 선생님이 말하고 있어요.');
  praiseWatchdogTimer=setTimeout(()=>{praiseWatchdogTimer=null;if(state.running&&state.answeredMission&&praiseRequested&&(!praiseResponseFinished||!praisePlaybackFinished))retrySpokenPraise('praise timeout');},14000);
 }
@@ -242,7 +242,7 @@ function queueAutoNext(delay=1600){
   advanceToNextMission();
  },delay);
 }
-const REVIEW_REPETITIONS=3;
+const REVIEW_REPETITIONS=5;
 let unsuccessfulAttempts=0;
 let reviewRemaining=0;
 let reviewSpeech=null;
@@ -268,7 +268,7 @@ function speakReview(retry=false){
  const instructions=retry
   ? `다음 한국어 안내만 부드럽게 한 번 말하고 멈추세요: ${RETRY_LINE}`
   : reviewRemaining
-  ? `한국어로 “따라 말해 보세요”라고 한 번 안내하고, 영어 정답 문장을 천천히 또렷하게 한 번 읽으세요. 칭찬하지 말고 학생이 따라 말할 때까지 멈추세요. 정답 문장: ${mission.expected}`
+  ? `한국어로 다음 안내를 한 번 그대로 읽으세요: ${globalThis.MomoHelp?.cue(round)||'따라 말해 보세요.'} 영어 정답 문장은 ${globalThis.MomoHelp?.style(round)||'천천히 또렷하게'} 방식으로 한 번 읽으세요. 칭찬하지 말고 학생이 따라 말할 때까지 멈추세요. 정답 문장: ${mission.expected}`
   : `복습이 끝났습니다. 칭찬이나 정답을 덧붙이지 말고 이 영어 질문만 한 번 읽으세요: ${mission.question}`;
  if(retry)messageResult('',null);
  else messageResult(reviewRemaining?`복습 ${round} / ${REVIEW_REPETITIONS} · 따라 말해 보세요: ${mission.expected}`:'복습을 마쳤어요. 같은 질문에 다시 답해 보세요.',null);
@@ -351,7 +351,8 @@ function onEvent(e){
    if(state.opening!=='ready'||state.answeredMission||state.awaitingNextQuestion||reviewSpeech)break;
 
    if(e.transcript?.trim())state.turns++;
-   const ok=checkAnswer(e.transcript);
+   if(globalThis.MomoHelp?.requested(e.transcript,missionNow()?.expected)){reviewRemaining=REVIEW_REPETITIONS;speakReview();break;}
+   const ok=missionNow()?.opening==='greeting'&&globalThis.MomoHelp?.intent(e.transcript)==='greet'?true:checkAnswer(e.transcript);
    if(reviewRemaining){
     const normalizeSentence=text=>String(text).toLowerCase().replace(/[^a-z ]/g,'').replace(/ +/g,' ').trim().replace(/\bisnt\b/g,'is not');
     const expected=normalizeSentence(missionNow().expected);
@@ -370,7 +371,7 @@ function onEvent(e){
     handleUnsuccessfulAnswer(ok);
     break;
    }
-   if(ok===true){if(!state.answeredMission){state.answeredMission=true;if(missionIndex>=openingCount&&missionIndex-openingCount<(lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5))correctCount++;chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
+   if(ok===true){if(!state.answeredMission){state.answeredMission=true;if(missionIndex>=openingCount&&missionIndex-openingCount<(lessons[String(chosenCourse)]?.[chosenDay-1]?.missions.length||5))correctCount++;if(missionNow()?.opening!=='greeting')chime();praisePending=true;praiseRequested=false;praisePlaybackFinished=false;praiseResponseFinished=false;praiseRetries=0;clearPraiseRetry();requestSpokenPraise()}messageResult('',null)}
    renderMission();break;
   }
   case 'conversation.item.input_audio_transcription.failed':{
