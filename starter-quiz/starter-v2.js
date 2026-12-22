@@ -577,6 +577,17 @@ function waitForSound(s,turn) {
   $('sound').hidden=false;
   status('선생님 목소리를 들으려면 소리 켜기를 눌러 주세요.');
 }
+// A permission prompt can remain unresolved in an embedded mobile browser.
+// Start the watchdog BEFORE requesting the microphone; never leave the lesson
+// stuck in its connecting state. Advance the watchdog at each real milestone.
+function connectStep(s,notice,timeout,reason){
+  if(!valid(s)||phase!=='connecting')return;
+  clearTimeout(s.connectTimeout);
+  status(notice);
+  s.connectTimeout=setTimeout(()=>{
+    if(valid(s)&&phase==='connecting')interrupt(s,reason);
+  },timeout);
+}
 async function start() {
   if(session||!loaded)return;
   clearTimeout(completionTimer);
@@ -585,7 +596,8 @@ async function start() {
   phase='connecting';controls();
   $('lessonTutorVideo')?.pause();$('lessonPicker').open=false;
   window.scrollTo(0,0);
-  status('마이크와 시다 선생님을 연결하고 있어요.');
+  connectStep(s,'마이크 권한을 확인하고 있어요. 마이크 사용을 허용해 주세요.',20000,
+    '마이크 응답이 없어요. Chrome 또는 Safari에서 열고 마이크 권한을 허용해 주세요.');
   try{
     if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw failure('최신 Chrome 또는 Safari에서 다시 열어 주세요.');
     try{
@@ -598,16 +610,24 @@ async function start() {
     s.stream=stream;
     const mic=track();mic.enabled=false;
     mic.onended=()=>interrupt(s,'마이크 연결이 끊겼어요.');
-    s.connectTimeout=setTimeout(()=>interrupt(s,'연결 시간이 초과됐어요.'),30000);
+    connectStep(s,'마이크 연결 완료. 시다 음성 서버에 연결하고 있어요.',35000,
+      '시다 음성 서버 응답 시간이 초과됐어요. 잠시 후 다시 시도해 주세요.');
     const signal=s.abort.signal;
     const r=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:level,day})});
     if(!valid(s))return;
-    if(!r.ok)throw failure('선생님과 연결하지 못했어요. 잠시 뒤 다시 시작해 주세요.');
+    if(!r.ok)throw failure('시다 음성 서버 연결에 실패했어요. (HTTP '+r.status+') 잠시 뒤 다시 시작해 주세요.');
     const data=await r.json();if(!valid(s))return;
     if(!data.value)throw failure('수업 연결 정보를 다시 확인해 주세요.');
+    connectStep(s,'시다 음성 서버 연결 완료. 실시간 통화를 시작하고 있어요.',30000,
+      '실시간 음성 연결이 지연됐어요. Chrome 또는 Safari에서 다시 열어 보세요.');
     const pc=s.pc=new RTCPeerConnection();
     pc.addTrack(mic,stream);
-    pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))interrupt(s,'연결이 끊겨 시간을 멈췄어요.');};
+    pc.onconnectionstatechange=()=>{
+      if(!valid(s))return;
+      if(['failed','closed'].includes(pc.connectionState)||(pc.connectionState==='disconnected'&&phase!=='connecting')){
+        interrupt(s,phase==='connecting'?'실시간 음성 연결에 실패했어요.':'연결이 끊겨 시간을 멈췄어요.');
+      }
+    };
     pc.ontrack=e=>{
       if(!valid(s))return;
       audio.srcObject=e.streams[0]||new MediaStream([e.track]);
@@ -626,7 +646,7 @@ async function start() {
     const offer=await pc.createOffer();if(!valid(s))return;
     await pc.setLocalDescription(offer);if(!valid(s))return;
     const response=await fetch('https://api.openai.com/v1/realtime/calls',{method:'POST',signal,headers:{Authorization:'Bearer '+data.value,'Content-Type':'application/sdp'},body:pc.localDescription.sdp});
-    if(!response.ok)throw failure('음성 수업에 연결하지 못했어요. 잠시 뒤 다시 시작해 주세요.');
+    if(!response.ok)throw failure('실시간 음성 연결에 실패했어요. (HTTP '+response.status+') 잠시 뒤 다시 시작해 주세요.');
     const sdp=await response.text();
     if(valid(s))await pc.setRemoteDescription({type:'answer',sdp});
   }catch(e){
