@@ -86,6 +86,7 @@ async function init(){
     if(i===level)a.setAttribute('aria-current','page');
     document.querySelector('nav').append(a);
   }
+  for(let i=6;i<=9;i++){const b=document.createElement('button');b.type='button';b.className='pending-stage';b.disabled=true;b.innerHTML=`<span>${i}단계</span><small>준비 중</small>`;b.setAttribute('aria-label',group+' '+i+'단계 준비 중');document.querySelector('nav').append(b);}
   try {
     const item=JSON.parse(localStorage.getItem(key));
     if(Array.isArray(item?.done)&&item.positions&&typeof item.positions==='object')progress=item;
@@ -152,10 +153,11 @@ function stop(message,warn=false) {
 function fail(s,msg='음성 연결이 끊겼어요. 이어하기를 눌러 주세요.') {
   if(session===s)stop(msg,true);
 }
+function nextStageReady(){return level<22||(level>=23&&level<27);}
 function nextCompletedLesson(){
   cancelAdvance();
   if(lesson.day<20){choose(lesson.day+1);window.scrollTo(0,0);return;}
-  if(level<27){const url=new URL(location.href);url.searchParams.set('level',String(level+1));url.searchParams.set('day','1');url.searchParams.set('source','momo-26course');url.searchParams.delete('courseStage');url.searchParams.delete('curriculum39Level');location.assign(url.href);}
+  if(nextStageReady()){const url=new URL(location.href);url.searchParams.set('level',String(level+1));url.searchParams.set('day','1');url.searchParams.set('source','momo-26course');url.searchParams.delete('courseStage');url.searchParams.delete('curriculum39Level');location.assign(url.href);}
 }
 function finish(s) {
   if(!s.solo&&!progress.done.includes(lesson.day))progress.done.push(lesson.day);
@@ -164,10 +166,10 @@ function finish(s) {
   $('progress').value=turns.length;
   $('activity').hidden=$('ready').hidden=true;
   $('finish').hidden=false;
-  const canAdvance=lesson.day<20||(!s.solo&&level<27);
+  const canAdvance=lesson.day<20||(!s.solo&&nextStageReady());
   $('following').hidden=!canAdvance;
   $('following').textContent=lesson.day===20?'다음 단계 보기':'다음 수업 보기';
-  status(s.solo?'혼자 연습을 마쳤어요. 음성 수업은 별도로 진행할 수 있어요.':lesson.day+'회차를 마쳤어요. 수고하셨습니다!'+(canAdvance?' 3초 후 '+(lesson.day===20?'다음 단계':'다음 회차')+'로 이동합니다.':''));
+  status(s.solo?'혼자 연습을 마쳤어요. 음성 수업은 별도로 진행할 수 있어요.':lesson.day+'회차를 마쳤어요. 수고하셨습니다!'+(canAdvance?' 3초 후 '+(lesson.day===20?'다음 단계':'다음 회차')+'로 이동합니다.':(!s.solo&&lesson.day===20?' 6단계는 준비 중입니다.':'')));
   $('following').onclick=nextCompletedLesson;
   $('review').onclick=()=>choose(lesson.day);
   if(!s.solo&&canAdvance)advanceTimer=setTimeout(nextCompletedLesson,3000);

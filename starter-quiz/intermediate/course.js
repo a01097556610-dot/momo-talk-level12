@@ -84,7 +84,7 @@ function goHome(){
   location.assign(returnToPreview ? previewMenu : '/');
 }
 function buildCourse(){
- const info=LEVELS[state.level];$('stageTabs').innerHTML=Object.keys(LEVELS).map(v=>`<button type="button" class="stage-tab ${state.level===+v?'active':''}" data-stage="${v}" aria-pressed="${state.level===+v}"><span>${+v-12}단계</span></button>`).join('');
+ const info=LEVELS[state.level];$('stageTabs').innerHTML=Object.keys(LEVELS).map(v=>`<button type="button" class="stage-tab ${state.level===+v?'active':''}" data-stage="${v}" aria-pressed="${state.level===+v}"><span>${+v-12}단계</span></button>`).join('')+[6,7,8,9].map(i=>`<button type="button" class="stage-tab pending-stage" disabled><span>${i}단계</span>준비 중</button>`).join('');
  document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{state.level=Number(b.dataset.stage);state.day=1;buildCourse()});
  $('stageName').textContent=info.name;
  $('stageDescription').textContent=info.desc;
@@ -100,7 +100,7 @@ function renderDay(){
  if(video.getAttribute('src')&&video.getAttribute('src')!==expected){video.pause();video.removeAttribute('src');video.load();resetVideoStage();}
  $('lessonStart').textContent='▶ 오늘의 20분 수업 시작';
  $('previewHint').textContent=showVideo?(state.day===1?'영상이 끝나면 시다가 바로 인사한 후 말하기 연습을 시작해요.':'영상이 끝나면 시다가 바로 인사하고 어제 배운 표현을 복습해요.'):'패턴을 하나씩 배우고, 다른 단어로 바꾸어 말한 뒤 역할극에 활용합니다. 시다의 안내가 끝나면 대답하고, 정답이면 다음 연습으로 자동 진행합니다.';
- const x=lesson();$('todayTitle').textContent=showVideo?videoTitle():x.topic; $('todayIndex').textContent=`중급 ${state.level-12}단계 · ${archiveDay()?'보충 수업':x.day+'일차 / 20일'}`; $('previewList').innerHTML=(showVideo?[VIDEO_PRACTICE[videoKey()][0].pattern,VIDEO_PRACTICE[videoKey()][5].pattern]:isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=archiveDay()?'보충 수업':`${x.n}/100차시`;
+ const x=lesson();$('todayTitle').textContent=showVideo?videoTitle():x.topic; $('todayIndex').textContent=`중급 ${state.level-12}단계 · ${archiveDay()?'보충 수업':x.day+'일차 / 20일'}`; $('previewList').innerHTML=(showVideo?[VIDEO_PRACTICE[videoKey()][0].pattern,VIDEO_PRACTICE[videoKey()][5].pattern]:isPilot()?[x.patterns[0]]:x.patterns).map((p,i)=>`<li><b>${i+1}</b><span>${safe(p)}</span></li>`).join('');$('dayBadge').textContent=archiveDay()?'보충 수업':`${x.n}/180차시`;
  $('previewList').previousElementSibling.textContent=showVideo?'오늘 배울 핵심 패턴':isPilot()?'오늘 배울 핵심 패턴 1개 · 1일차 실험':'오늘 배울 핵심 패턴 5개'; let completed=false;try{completed=localStorage.getItem(completedKey())==='yes'}catch(e){}$('doneHint').textContent=completed?'✅ 완료한 수업 · 다시 연습할 수 있습니다.':showVideo?'영상 수업이 끝나면 시다의 말하기 연습으로 자동 연결됩니다.':isPilot()?'한 패턴 · 의미 덩어리 10단계 · 바꿔 말하기 10가지 · 양방향 통역 · 실제 대화':'패턴 5개 · 다양한 문장 만들기 · 역할극 · 마무리 평가';
 }
 function videoSource(){const key=videoKey();return '/intermediate/video-day'+key+'.mp4'+(key===1?'?v=airport-20261221':key===2?'?v=immigration-20261221':key===22?'?v=archive-day2':'')}

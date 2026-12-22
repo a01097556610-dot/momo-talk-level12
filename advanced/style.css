@@ -52,3 +52,5 @@ body.play #live{position:sticky;bottom:0;background:white;padding-block:8px calc
 .course-welcome{display:block;width:100%;height:auto;aspect-ratio:736/400;object-fit:contain;border-radius:16px;background:#10234c;margin:12px 0;}
 
 header .stage-select-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0;text-align:right}header .stage-select-actions small{line-height:1.15}header .stage-select-link{font-size:12px;font-weight:750;line-height:1.15;padding:4px 8px;border:1px solid #ffffff55;border-radius:8px;white-space:nowrap;color:white}header{height:auto;min-height:69px;padding-block:8px}header #home{flex-shrink:0}.round-select{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}.round-select button{font-size:23px;line-height:1;padding:0}.round-select select{min-width:0}
+
+nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .pending-stage{font-size:15px;display:grid;place-items:center;gap:1px;line-height:1.2;padding:4px;border-style:dashed;background:#f7f7fb;color:#625d72;opacity:.7}nav .pending-stage small{display:block;font-size:10px;font-weight:650}

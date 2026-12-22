@@ -92,3 +92,5 @@ select, textarea, .panel {min-width:0;max-width:100%}
 .course-welcome{display:block;width:100%;height:auto;aspect-ratio:736/400;object-fit:contain;border-radius:16px;background:#10234c;margin:12px 0 16px}
 
 .header-nav{display:flex;justify-content:space-between;align-items:center;gap:8px}.header-nav .stage-select-link{display:inline-block;padding:8px 12px;border-radius:100px;border:1px solid #ffffff65;background:#ffffff21;color:white;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
+
+.stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage-tab.pending-stage{border-style:dashed;opacity:.65;cursor:not-allowed;padding-block:7px}.stage-tab.pending-stage span{font-size:15px}
