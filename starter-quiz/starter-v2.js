@@ -7,6 +7,62 @@ const offset = (level-1)*20;
 const target = ['','Yes 또는 No','Yes, it is. 또는 No, it isn’t.','이름 또는 존재 표현'][level];
 const LIMIT = 600000;
 const audio = $('remoteAudio');
+// Starter adventure: four basic answers unlock the treasure, five earn mastery.
+// Normal lesson progress is the only source of treasure credit; bonus practice is separate.
+const StarterQuest=(()=>{
+ const worlds={
+   1:{name:'비밀의 동물섬',icon:'🏝️',reward:'동물섬의 보물',rewardIcon:'💎',stops:[['🐾','발자국'],['🗺️','보물 지도'],['🗝️','황금 열쇠'],['💎','보물 상자']],voice:['발자국을 찾았어요!','보물 지도 발견!','황금 열쇠를 찾았어요!','축하해요! 보물을 발견했어요!']},
+   2:{name:'숨은 그림 탐험대',icon:'🔍',reward:'숨은 그림의 보물',rewardIcon:'🏆',stops:[['🔍','돋보기'],['🧩','그림 조각'],['🗺️','비밀 지도'],['🏆','숨은 보물']],voice:['돋보기를 얻었어요!','그림 조각 발견!','비밀 지도 완성!','축하해요! 숨은 보물을 찾았어요!']},
+   3:{name:'사라진 동물 친구들',icon:'🦁',reward:'친구 구조 성공',rewardIcon:'🐾',stops:[['🐾','흔적 찾기'],['🔎','이름 단서'],['🗝️','구조 열쇠'],['🐾','친구 발견']],voice:['친구의 흔적을 찾았어요!','이름 단서 발견!','구조 열쇠를 얻었어요!','축하해요! 친구를 찾았어요!']}
+ };
+ const get=(level,lesson)=>({...worlds[level],destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
+ function create(level,lesson){return {world:get(level,lesson),level,day:lesson.day,found:[],ids:new Set(),bonus:0,last:null}}
+ function award(q,m){
+   if(m.opening)return null;
+   if(m.bonus){
+     if(q.ids.size<4)return null;
+     q.bonus++;
+     return {note:q.bonus===5?'별 5개! 보너스 탐험 성공!':'보너스 별 '+q.bonus+'개',voice:q.bonus===5?'보너스 별도 다섯 개를 모았어요!':null};
+   }
+   if(!Number.isInteger(m.baseIndex)||q.ids.has(m.baseIndex))return null;
+   q.ids.add(m.baseIndex);q.found.push({visual:m.visual,scene:m.scene});q.last=m.scene;
+   const n=q.ids.size,w=q.world;
+   if(n===5)return {note:'완벽한 탐험! 단서 5개 모두 발견!',voice:'모든 단서를 찾았어요! 완벽해요!'};
+   if(n===4)return {note:w.reward+'!',voice:q.day===20?'축하해요! 마지막 탐험 성공!':w.voice[n-1]};
+   return {note:w.stops[n-1][1]+' 획득!',voice:w.voice[n-1]};
+ }
+ const node=id=>document.getElementById(id);
+ function render(q,reward=null){
+   const w=q.world,n=q.ids.size;
+   node('starterQuest').setAttribute('data-world',String(q.level));
+   node('starterQuest').setAttribute('data-win',n>=4?'true':'false');
+   node('questWorld').textContent=w.icon+' '+w.name;
+   node('questDestination').textContent=w.destination;
+   node('questCount').textContent=n===5?'완벽 5/5':n>=4?'보물 획득!':'단서 '+n+'/4';
+   node('questTrack').setAttribute('aria-valuenow',String(Math.min(n,4)));
+   node('questTrack').style.width=Math.min(100,n/4*100)+'%';
+   for(let i=0;i<4;i++){
+     const open=n>i,active=n===i;
+     node('questStop'+i).setAttribute('data-state',open?'open':active?'active':'locked');
+     node('questIcon'+i).textContent=open||i<3?w.stops[i][0]:'🔒';
+     node('questLabel'+i).textContent=w.stops[i][1];
+     node('questPip'+i).textContent=open?'●':'○';
+   }
+   for(let i=0;i<5;i++){
+     const token=node('questToken'+i),item=q.found[i];
+     token.textContent=item?item.visual:'·';
+     token.setAttribute('data-found',item?'true':'false');
+     token.setAttribute('aria-label',item?'발견한 단서 '+item.scene:'아직 닫힌 단서');
+   }
+   node('questGoal').textContent=n===5?'🌟 완벽한 탐험!':n>=4?w.rewardIcon+' '+w.reward+'!':w.stops[n][0]+' '+w.stops[n][1]+'까지 1개';
+   node('questLast').textContent=reward?reward.note:q.last?'최근 발견: '+q.last:'영어로 답하면 단서가 열려요.';
+   node('questBonus').textContent=n>=4?'별 '+q.bonus+'개':'';
+   node('questBonus').hidden=n<4;
+ }
+ return {get,create,award,render};
+})();
+
+let quest=null;
 const lines = [
   '맞았어요! 잘했어요!', '정답이에요! 좋아요!', '바로 그거예요!', '네, 딱 맞았어요!',
   '잘했어요! 정답이에요!', '맞아요! 멋져요!', '좋아요! 바로 그거예요!', '정확해요! 잘했어요!',
@@ -87,6 +143,7 @@ function photoURL(m) {
 }
 function render() {
   const m=current(), count=saved().filter(n=>n>offset&&n<=offset+20).length;
+  $('levelBadge').textContent='LEVEL '+level;
   $('lessonLabel').textContent='왕초보 '+level+'단계 · '+day+'회 · '+days[day-1].title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=days[day-1].title;
@@ -97,6 +154,7 @@ function render() {
   $('missionQuestion').textContent=m.question;
   $('missionScene').textContent=m.opening==='greeting'?'시다 선생님':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
   $('missionScore').textContent=score+'점 · '+solvedBase.size+'/5';
+  StarterQuest.render(quest);
   const img=$('missionPhoto');
   if(m.opening==='greeting'){img.hidden=true;img.removeAttribute('src');$('missionFallback').hidden=false;$('missionFallback').textContent='👋';$('missionVisual').setAttribute('aria-label','시다와 인사');return;}
   img.alt='퀴즈 사진';
@@ -111,12 +169,12 @@ function selectDay(n) {
   clearTimeout(completionTimer);
   day=n;const opening=prepareCards(n);openingCount=opening.length;
   queue=[...opening,...shuffled(days[day-1].missions).map((m,i)=>({...m,baseIndex:i}))];
-  solvedBase=new Set();score=0;lastGame='';skipped=false;
+  solvedBase=new Set();score=0;lastGame='';skipped=false;quest=StarterQuest.create(level,days[n-1]);
   index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
-  $('start').textContent='🎤 10분 수업 시작';$('lessonPicker').open=false;
+  $('start').textContent='🎤 10분 탐험 시작';$('lessonPicker').open=false;
   feedback();render();displayTime();controls();
-  status('먼저 시다에게 Hello!라고 인사해요. 오늘의 목표: '+target);
+  status('영어로 답해 단서 4개를 모아 보물을 찾아요!');
 }
 function nextLesson(done,completed) {
   const local=done.filter(n=>n>offset&&n<=offset+20).map(n=>n-offset);
@@ -127,7 +185,7 @@ function finish() {
   const required=4, completed=day, finalScore=score, finalSolved=solvedBase.size;
   if(!session)return;
   const passed=finalSolved>=required;
-  if(!passed){disconnect(false);selectDay(completed);status('오늘 '+finalScore+'점. 기본 5문제 중 4개 이상 성공하면 완료돼요. 다시 도전해요.','error');return;}
+  if(!passed){disconnect(false);selectDay(completed);status('오늘 '+finalScore+'점. 단서 4개를 모으면 보물을 발견해요. 다시 도전해요.','error');return;}
   const done=saved(),key=offset+completed;
   if(!done.includes(key))done.push(key);
   try {
@@ -137,17 +195,17 @@ function finish() {
   const next=nextLesson(done,completed);
   // Close the voice connection only after the final praise has drained.
   phase='closing';controls();pauseTime();
-  status('수업 완료! '+finalScore+'점 · '+finalSolved+'/5 정답','active');
+  status(quest.world.reward+'! '+finalScore+'점 · '+finalSolved+'/5 정답','active');
   function move(){
     disconnect(false);
     status('수업 완료! '+finalScore+'점. 다음 수업으로 이동합니다.','active');
     completionTimer=setTimeout(()=>{
       if(next.level!==level)location.assign('/move/?level='+next.level+'&day=1');
-      else {selectDay(next.day);history.replaceState(null,'','/move/?level='+level+'&day='+day);status(completed+'회 완료! 다음은 '+day+'회입니다.','active');}
+      else {selectDay(next.day);history.replaceState(null,'','/move/?level='+level+'&day='+day);status(completed+'회 탐험 완료! 다음은 '+days[day-1].title+'입니다.','active');}
     },1800);
   }
   session.finishMove=move;
-  requestVoice('closing','와, 오늘 수업을 마쳤어요! 정말 멋져요. 다음 수업에서 만나요!');
+  requestVoice('closing','와, 오늘의 탐험 성공! 정말 멋져요. 다음 탐험에서 만나요!');
 }
 function tick() {
   displayTime();
@@ -164,7 +222,7 @@ function disconnect(canResume) {
   audio.pause(); audio.srcObject=null;
   $('sound').hidden=true;
   paused=canResume;phase='idle';
-  $('start').textContent=paused?'🔁 남은 수업 이어하기':'🎤 10분 수업 다시 시작';
+  $('start').textContent=paused?'🔁 남은 탐험 이어하기':'🎤 10분 탐험 다시 시작';
   document.body.classList.remove('celebrating');
   feedback();controls();displayTime();
 }
@@ -285,12 +343,13 @@ function speechFinished(turn) {
 function ask() {
   feedback();const m=current();
   let script=m.question;
-  if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!';
+  if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
   else if(m.opening==='review')script='어제 배운 표현을 다시 말해 볼까요? '+m.question;
-  else if(m.retry)script='이번에는 다시 도전해 볼까요? '+m.question;
+  else if(m.retry)script='다시 단서를 찾아볼까요? '+m.question;
+  else if(m.baseIndex===0){lastGame=m.type;script='영어로 답하고 단서를 찾아요! '+m.question;}
   else if(lastGame!==m.type){
     lastGame=m.type;
-    script=({ '사진 탐정':'사진을 자세히 볼까요? ', '시다 말 확인':'시다의 말이 맞는지 확인해 볼까요? ', '보물 미션':'보물 미션에 도전해요! ', '이름 찾기':'사진 속 이름을 영어로 말해 볼까요? ', '보너스 복습':'보너스 복습이에요! ' }[m.type]||'')+m.question;
+    script=({ '사진 탐정':'사진을 자세히 볼까요? ', '시다 말 확인':'시다의 말이 맞는지 확인해 볼까요? ', '보물 미션':'보물 미션에 도전해요! ', '이름 찾기':'사진 속 이름을 영어로 말해 볼까요? ', '보너스 복습':'보너스 별을 찾아봐요! ' }[m.type]||'')+m.question;
   }
   requestVoice('question',script);
 }
@@ -338,9 +397,10 @@ function answer(text) {
   }
   const m=current();
   if(Number.isInteger(m.baseIndex)&&!solvedBase.has(m.baseIndex)){solvedBase.add(m.baseIndex);solved=solvedBase.size;score=solved*20;$('missionScore').textContent=score+'점 · '+solved+'/5';}
+  const reward=StarterQuest.award(quest,m);StarterQuest.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
-  requestVoice('praise',lines[praiseIndex++%lines.length]);
+  requestVoice('praise',lines[praiseIndex++%lines.length]+(reward?.voice?' '+reward.voice:''));
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
