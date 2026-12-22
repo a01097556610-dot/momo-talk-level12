@@ -134,9 +134,9 @@ function bubble(who,text,key){
 }
 function send(payload){
  if(state.dc?.readyState!=='open')return;
- if(payload.type==='response.create' && payload.response?.conversation!=='none'){
+ if(payload.type==='response.create'){
   const instructions=payload.response?.instructions||'';
-  const languageRule='설명, 안내, 격려는 한국어로만 말하고, 지정된 영어 연습 문장만 영어로 읽으세요. 밝고 또렷하게 말하세요.';
+  const languageRule='인사, 설명, 안내, 격려, 교정, 힌트 및 마무리는 반드시 한국어로만 말하고 한국어를 영어로 번역하지 마세요. 교재에서 지정한 영어 연습 질문·예문·정답만 영어로 그대로 읽으세요. 임의의 영어 대화나 영어 안내는 금지합니다. 밝고 또렷하게 말하세요.';
   payload.response={...payload.response,instructions:instructions?instructions+' '+languageRule:languageRule};
  }
  state.dc.send(JSON.stringify(payload));
