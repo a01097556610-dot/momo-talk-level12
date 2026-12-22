@@ -5,17 +5,17 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#10234c">
 <title>모모 TALK · 고급 정규 수업</title>
-<link rel="stylesheet" href="/advanced/style.css">
+<link rel="stylesheet" href="/advanced/style.css?v=stage-round-20261223">
 <script src="/advanced/turns.js" defer></script>
-<script src="/advanced/app.js" defer></script>
+<script src="/advanced/app.js?v=stage-round-20261223" defer></script>
 </head>
 <body><main>
-<header><a href="/" id="home" aria-label="과정 선택으로 돌아가기"><span>‹</span> <b>MOMO</b> TALK</a><small id="level">고급 과정</small></header>
+<header><a href="/" id="home" aria-label="과정 선택으로 돌아가기"><span>‹</span> <b>MOMO</b> TALK</a><div class="stage-select-actions"><small id="level">고급 과정</small><a id="stageSelectLink" class="stage-select-link" href="https://momo-level21-layout-preview.onrender.com/" aria-label="단계 선택하기">‹ 단계 선택하기</a></div></header>
 <section class="wrap">
 <div id="select">
 <nav aria-label="고급 단계 선택"></nav>
 <label for="day">수업 회차 <small id="done"></small></label>
-<select id="day" disabled></select>
+<div class="round-select"><button type="button" id="prevDay" aria-label="이전 회차" disabled>‹</button><select id="day" disabled></select><button type="button" id="nextDay" aria-label="다음 회차" disabled>›</button></div>
 </div>
 <div class="meta"><b id="label"></b><time id="clock">20:00</time></div>
 <video id="advancedWelcome" class="course-welcome" aria-label="시다 선생님 고급 환영 영상" width="736" height="400" controls playsinline preload="metadata" hidden></video>

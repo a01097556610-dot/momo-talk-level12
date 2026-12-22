@@ -6,7 +6,7 @@ const key='momo_advanced_v1_'+level;
 const limit=20*60;
 const group=level>=23?'최고급':'고급', groupIndex=level>=23?level-22:level-17;
 const welcomeCourse=level>=18&&level<=22?'advanced':level>=23&&level<=27?'expert':'';
-let course,lesson,turns,step,session,elapsed,openingCount=0,progress={done:[],positions:{}};
+let course,lesson,turns,step,session,elapsed,openingCount=0,advanceTimer=null,progress={done:[],positions:{}};
 const current=()=>turns[step];
 function status(label,warn=false) {
   $('status').textContent=label;
@@ -48,11 +48,17 @@ function draw() {
   $('start').textContent=step||elapsed?'남은 수업 이어하기':'음성 수업 시작 · 최대 20분';
   $('done').textContent=progress.done.length+' / 20회 완료';
   $('day').value=String(lesson.day);
+  $('prevDay').disabled=!!session||lesson.day<=1;
+  $('nextDay').disabled=!!session||lesson.day>=20;
   clock();
 }
+function cancelAdvance(){if(advanceTimer!==null){clearTimeout(advanceTimer);advanceTimer=null;}}
 function choose(day) {
-  if(session)return;
-  lesson=course.lessons[day-1]||course.lessons[0];
+  if(session||!course)return;
+  cancelAdvance();
+  const selected=course.lessons.find(d=>d.day===day);if(!selected)return;
+  lesson=selected;
+  progress.selectedDay=lesson.day;save();
   const opening=buildOpeningTurns(level,lesson,course.lessons[lesson.day-2]);openingCount=opening.length;
   turns=[...opening,...buildTurns(level,lesson)];
   const position=progress.positions[lesson.day];
@@ -90,11 +96,13 @@ async function init(){
   $('level').textContent='LEVEL '+level+' · '+course.name;
   for(const d of course.lessons)$('day').add(new Option(d.day+'회 · '+d.title,d.day));
   $('day').onchange=()=>choose(Number($('day').value));
+  $('prevDay').onclick=()=>choose(lesson.day-1);
+  $('nextDay').onclick=()=>choose(lesson.day+1);
   $('day').disabled=false;
   $('select').hidden=$('ready').hidden=document.querySelector('article').hidden=false;
   const requested=Number(params.get('day'));
   if(welcomeCourse){const v=$('advancedWelcome');v.setAttribute('aria-label','시다 선생님 '+group+' 환영 영상');v.poster='/'+welcomeCourse+'-welcome.webp?v=20261223';v.src='/'+welcomeCourse+'-welcome.mp4?v=20261223';}
-  choose(course.lessons[requested-1]?.day||course.lessons.find(d=>!progress.done.includes(d.day))?.day||1);
+  choose(course.lessons[requested-1]?.day||course.lessons.find(d=>d.day===progress.selectedDay)?.day||course.lessons.find(d=>!progress.done.includes(d.day))?.day||1);
   if(welcomeCourse){const v=$('advancedWelcome');if(v.paused&&v.currentTime===0)v.play().catch(()=>{});}
 }
 function clock(){
@@ -143,6 +151,11 @@ function stop(message,warn=false) {
 function fail(s,msg='음성 연결이 끊겼어요. 이어하기를 눌러 주세요.') {
   if(session===s)stop(msg,true);
 }
+function nextCompletedLesson(){
+  cancelAdvance();
+  if(lesson.day<20){choose(lesson.day+1);window.scrollTo(0,0);return;}
+  if(level<27){const url=new URL(location.href);url.searchParams.set('level',String(level+1));url.searchParams.set('day','1');url.searchParams.set('source','momo-26course');url.searchParams.delete('courseStage');url.searchParams.delete('curriculum39Level');location.assign(url.href);}
+}
 function finish(s) {
   if(!s.solo&&!progress.done.includes(lesson.day))progress.done.push(lesson.day);
   if(!s.solo){delete progress.positions[lesson.day];save();}
@@ -150,10 +163,13 @@ function finish(s) {
   $('progress').value=turns.length;
   $('activity').hidden=$('ready').hidden=true;
   $('finish').hidden=false;
-  $('following').hidden=lesson.day===20;
-  status(s.solo?'혼자 연습을 마쳤어요. 음성 수업은 별도로 진행할 수 있어요.':lesson.day+'회차를 마쳤어요. 수고하셨습니다!');
-  $('following').onclick=()=>choose(lesson.day+1);
+  const canAdvance=lesson.day<20||(!s.solo&&level<27);
+  $('following').hidden=!canAdvance;
+  $('following').textContent=lesson.day===20?'다음 단계 보기':'다음 수업 보기';
+  status(s.solo?'혼자 연습을 마쳤어요. 음성 수업은 별도로 진행할 수 있어요.':lesson.day+'회차를 마쳤어요. 수고하셨습니다!'+(canAdvance?' 3초 후 '+(lesson.day===20?'다음 단계':'다음 회차')+'로 이동합니다.':''));
+  $('following').onclick=nextCompletedLesson;
   $('review').onclick=()=>choose(lesson.day);
+  if(!s.solo&&canAdvance)advanceTimer=setTimeout(nextCompletedLesson,3000);
 }
 function advance(s) {
   if(session!==s)return;
@@ -274,6 +290,7 @@ function handle(s,e) {
 }
 async function start(solo) {
   if(session||!lesson)return;
+  cancelAdvance();
   if(solo){step=0;elapsed=0;}
   const s=session={solo,abort:new AbortController(),seq:0,phase:'connecting',last:performance.now()};
   draw();controls(s,'connecting');window.scrollTo(0,0);
@@ -338,6 +355,6 @@ $('mute').onclick=()=>{
 };
 $('repeat').onclick=()=>{if(session?.phase==='listen'){session.item=null;session.speaking=false;present(session);}};
 $('next').onclick=()=>{if(session?.solo&&!session.paused)advance(session);};
-window.addEventListener('pagehide',()=>{if(session)stop('수업을 일시 정지했어요.');});
+window.addEventListener('pagehide',()=>{cancelAdvance();if(session)stop('수업을 일시 정지했어요.');});
 init().catch(()=>{status('수업을 불러오지 못했어요. 화면을 새로고침해 주세요.',true);$('title').textContent=group+' '+groupIndex+'단계';});
 
