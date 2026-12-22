@@ -412,7 +412,7 @@ function teachModel(m){
   const answer=practiceTarget(m);
   if(!answer)return '';
   if(m.opening==='greeting')return '영어로 가볍게 인사할 때는 이렇게 말해요. Hello!';
-  if(elementary)return '먼저 함께 배워 볼까요? '+m.scene+'. '+hint(m,{kind:'teach'})+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?'이 상황에서는 이렇게 말해요. ':m.question+' 대답의 예시는 이렇게 말해요. ')+answer;
+  if(elementary){const note=globalThis.MomoLessonPoint?.point({level,question:m.question,example:answer})?.ko||hint(m,{kind:'teach'});return '먼저 함께 배워 볼까요? '+m.scene+'. '+note+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?'이 상황에서는 이렇게 말해요. ':m.question+' 대답의 예시는 이렇게 말해요. ')+answer;}
   return '먼저 함께 배워 볼까요? '+(m.hint||m.scene||'')+' '+m.question+' 이 그림에서는 이렇게 대답해요. '+answer;
 }
 function showHelpRound(retry=false){
