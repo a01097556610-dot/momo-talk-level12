@@ -72,15 +72,16 @@ function choose(day) {
   status(step?'저장한 연습부터 이어집니다.':level===22?'제목을 보고 기사를 예상한 뒤 본문을 들어 보세요.':'시다 선생님의 설명과 질문을 듣고 영어로 답하세요.');
 }
 async function init(){
-  $('level').textContent=group+' · LEVEL '+level;
+  $('level').textContent=group+' '+groupIndex+'단계';
   document.title='모모 TALK · '+group+' '+groupIndex+'단계';
   if(params.get('source')==='momo-26course'){
     $('home').href='https://momo-level21-layout-preview.onrender.com/';
   }
+  document.querySelector('nav').setAttribute('aria-label',group+' 단계 선택');
   for(let i=level>=23?23:18;i<=(level>=23?27:22);i++){
     const a=document.createElement('a');
     a.href='?level='+i+'&course=advanced&source=momo-26course';
-    a.textContent=i;
+    a.textContent=(i-(level>=23?22:17))+'단계';
     a.setAttribute('aria-label',group+' '+(i-(level>=23?22:17))+'단계');
     if(i===level)a.setAttribute('aria-current','page');
     document.querySelector('nav').append(a);
@@ -93,7 +94,7 @@ async function init(){
   if(!r.ok)throw Error();
   course=await r.json();
   if(course.level!==level||course.lessons.length!==20)throw Error();
-  $('level').textContent='LEVEL '+level+' · '+course.name;
+  $('level').textContent=group+' '+groupIndex+'단계 · '+course.name;
   for(const d of course.lessons)$('day').add(new Option(d.day+'회 · '+d.title,d.day));
   $('day').onchange=()=>choose(Number($('day').value));
   $('prevDay').onclick=()=>choose(lesson.day-1);

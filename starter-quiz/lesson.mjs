@@ -110,7 +110,7 @@ res.writeHead(200,{
 'X-Frame-Options':'DENY',
 'Referrer-Policy':'no-referrer',
 'Permissions-Policy':'microphone=(self)',
-'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-mrffXniDiHyadTECY+SCjw8WWfcRBbAcTNzYqGLaIpo=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-RbgUP5+oX8p6lDm5PGcz6U3AxyFXWxFCuAPgjJgu0Jk='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
+'Content-Security-Policy':path==='./stage-home.html'?"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self' 'sha256-jCf4AFK2vjJY+jYIpdDcp+LTiQBAiU5I492MG33y98g=' 'sha256-lWxW6uJsBx5Hcailb44lNBfvO5jKrnCFx2mouG+g9ks='; style-src 'self' 'sha256-RbgUP5+oX8p6lDm5PGcz6U3AxyFXWxFCuAPgjJgu0Jk='; img-src 'self' data:; media-src 'self' data: blob:; form-action 'self'":"default-src 'self'; base-uri 'none'; object-src 'none'; frame-ancestors 'none'; script-src 'self'; style-src 'self'; img-src 'self' https://images.unsplash.com; connect-src 'self' https://api.openai.com; media-src 'self' blob:; form-action 'self'"
 });
 res.end(content);
 }

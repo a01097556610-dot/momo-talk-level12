@@ -246,7 +246,7 @@ function renderStoryMedia(m){
 }
 function render() {
   const m=current(), count=saved().filter(n=>n>offset&&n<=offset+20).length;
-  $('levelBadge').textContent='LEVEL '+level;
+  $('levelBadge').textContent='왕초보 '+level+'단계';
   $('lessonLabel').textContent='왕초보 '+level+'단계 · '+day+'회 · '+lessonAt(day).title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=lessonAt(day).title;
