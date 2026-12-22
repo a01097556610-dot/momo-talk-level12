@@ -5,6 +5,7 @@ const level=Number(params.get('level'));
 const key='momo_advanced_v1_'+level;
 const limit=20*60;
 const group=level>=23?'최고급':'고급', groupIndex=level>=23?level-22:level-17;
+const showAdvancedWelcome=level>=18&&level<=22;
 let course,lesson,turns,step,session,elapsed,openingCount=0,progress={done:[],positions:{}};
 const current=()=>turns[step];
 function status(label,warn=false) {
@@ -39,6 +40,7 @@ function draw() {
   $('task').hidden=turn.task===lesson.passage;
   $('activity').hidden=!session&&step===0;
   $('select').hidden=!!session;
+  const welcome=$('advancedWelcome');if(welcome){welcome.hidden=!showAdvancedWelcome||!!session;if(session)welcome.pause();}
   $('ready').hidden=!!session;
   $('finish').hidden=true;
   $('live').hidden=!session;
@@ -91,7 +93,9 @@ async function init(){
   $('day').disabled=false;
   $('select').hidden=$('ready').hidden=document.querySelector('article').hidden=false;
   const requested=Number(params.get('day'));
+  if(showAdvancedWelcome){const v=$('advancedWelcome');v.poster='/advanced-welcome.webp?v=20261223';v.src='/advanced-welcome.mp4?v=20261223';}
   choose(course.lessons[requested-1]?.day||course.lessons.find(d=>!progress.done.includes(d.day))?.day||1);
+  if(showAdvancedWelcome){const v=$('advancedWelcome');if(v.paused&&v.currentTime===0)v.play().catch(()=>{});}
 }
 function clock(){
   const n=Math.max(0,limit-Math.floor(elapsed));

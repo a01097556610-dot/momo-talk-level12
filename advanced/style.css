@@ -48,3 +48,5 @@ body.play .meta{margin-top:0}
 body.play #live{position:sticky;bottom:0;background:white;padding-block:8px calc(8px + env(safe-area-inset-bottom))}
 @media(max-width:370px){.wrap{padding-inline:13px}article{padding:13px}p{font-size:16px}h1{font-size:21px}header small{font-size:12px}}
 .controls:has(#repeat[hidden]){grid-template-columns:repeat(2,1fr)}
+
+.course-welcome{display:block;width:100%;height:auto;aspect-ratio:736/400;object-fit:contain;border-radius:16px;background:#10234c;margin:12px 0;}
