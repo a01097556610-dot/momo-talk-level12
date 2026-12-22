@@ -409,7 +409,7 @@ function requestVoice(kind,script,retry=0) {
   const key='starter-'+(++turnSeq);
   const speech=pending={key,id:null,kind,script,done:false,played:false,retry};
   status(kind==='teach'||kind==='teach-next'?'시다 선생님이 먼저 가르쳐 주고 있어요.':kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':kind==='closing'?'수업 완료!':'시다 선생님이 말하고 있어요.','speaking');
-  const instructions='다음 따옴표 안의 내용만 그대로 한 번 밝고 또렷하게 읽으세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사까지 자연스럽게 읽고 멈추세요. “'+script+'”';
+  const instructions='한국인 영어 선생님 시다로서 따옴표 속 원문만 한 번 밝고 또렷하게 읽으세요. 한국어 부분은 반드시 표준 한국어 그대로, 명시된 영어 학습 문장만 영어로 읽으세요. 한국어를 영어로 번역하거나 다른 영어 설명·칭찬·인사·질문을 추가하지 마세요. 원문에 영어가 없다면 한 단어도 영어로 말하지 마세요. “'+script+'”';
   speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},18000);
   try{
     s.dc.send(JSON.stringify({type:'response.create',response:{
