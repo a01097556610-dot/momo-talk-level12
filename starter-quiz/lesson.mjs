@@ -43,7 +43,7 @@ const levelOneHTML = pages.get('./index.html').toString('utf8')
  .replace('class="app layout-v7"', 'class="app layout-v7 starter-one"')
  .replace('왕초보 1단계</span>', '왕초보 1단계 · 수업 준비 중</span>');
 pages.set('./one.html',levelOneHTML);
-for(const file of ['starter-one.css','starter-one.js']) pages.set('./'+file,readFile('./'+file));
+for(const file of ['starter-one.css','starter-one.js','starter-v2.js','starter-v2.html']) pages.set('./'+file,readFile('./'+file));
 // Saved 10-minute elementary lessons. Level 4 has its own numbers service.
 const ELEMENTARY = JSON.parse(readFile('./elementary.json'));
 const elementaryHTML = readFile('./elementary.html').toString('utf8');
@@ -374,7 +374,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  if(Object.hasOwn(ELEMENTARY,level)) return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
  if (/^1[3-7]$/.test(level)) return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
  if(isAdvanced(Number(level)))return serve(res,'./advanced.html','text/html; charset=utf-8');
- return serve(res,level==='1'?'./one.html':'./index.html','text/html; charset=utf-8');
+ return serve(res, /^[1-3]$/.test(level||'')?'./starter-v2.html':'./index.html','text/html; charset=utf-8');
 }
 if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21|22)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day(21|22|[1234])/)[1]));
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
@@ -393,6 +393,7 @@ if(req.method==='GET' && path==='/advanced/course') {
  if(!isAdvanced(level))return json(res,400,{error:'고급 단계만 선택하세요.'});
  return json(res,200,lessonsFor(level));
 }
+if(req.method==='GET' && path==='/starter-v2.js') return serve(res,'./starter-v2.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-one.js') return serve(res,'./starter-one.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-one.css') return serve(res,'./starter-one.css','text/css; charset=utf-8');
 if(req.method==='GET' && /^\/starter-original-photos\/\d{3}\.webp$/.test(path) && Object.hasOwn(ASSETS,'.'+path)) return await serve(res,'.'+path,'image/webp');
@@ -432,7 +433,7 @@ const elementary=Object.hasOwn(ELEMENTARY,course);
 const intermediate=Number.isInteger(course)&&course>=13&&course<=17;
 if(!Number.isInteger(course)||course<1||(course>3&&!elementary&&!intermediate&&!isAdvanced(course))||!Number.isInteger(day)||day<1||day>20) return json(res,400,{error:'수업 단계와 회차를 확인해 주세요.'});
 const today=elementary||intermediate||isAdvanced(course)?null:CURRICULUM[String(course)][day-1];
-const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : course===1||elementary||intermediate ?
+const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : (course>=1&&course<=3)||elementary||intermediate ?
  "You are Cedar, 모모's friendly Korean-speaking English tutor. Use a bright, lively, clear voice. Follow each turn's exact script once, then stop. Use Korean for feedback and guidance. Read only the supplied English question or answer in English. Do not start a free conversation, greet, grade, or add any words. The lesson controls all turns." :
  TUTOR_PROMPT+`\nSTAGE ${course}, DAY ${day}, GAME ${today.gameType}. CARDS with grounded facts and exact acceptable answers: ${JSON.stringify(today.missions)}. Start only CARD 1; later cards are presented automatically after a correct answer and the praise audio finishes. Never confuse CURRENT CARD with other cards. Speak all explanations, directions, and encouragement in Korean only. Use English only when reading the exact requested lesson question or practice phrase. `;
 const payload={
@@ -451,6 +452,7 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 
 
