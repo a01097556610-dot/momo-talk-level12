@@ -20,6 +20,7 @@ const ASSETS = JSON.parse(readFile('./media.json'));
 const welcomeVideo = Buffer.concat([readFile('./welcome-media/intro-00.bin'),readFile('./welcome-media/intro-01.bin')]);
 const elementaryWelcomeVideo=Buffer.concat(Array.from({length:6},(_,i)=>readFile('./welcome-media/elementary-'+String(i).padStart(2,'0')+'.bin')));
 const advancedWelcomeVideo=Buffer.concat(Array.from({length:6},(_,i)=>readFile('./welcome-media/advanced-'+String(i).padStart(2,'0')+'.bin')));
+const intermediateWelcomeVideo=Buffer.concat(Array.from({length:6},(_,i)=>readFile('./welcome-media/intermediate-'+String(i).padStart(2,'0')+'.bin')));
 const expertWelcomeVideo=Buffer.concat(Array.from({length:6},(_,i)=>readFile('./welcome-media/expert-'+String(i).padStart(2,'0')+'.bin')));
 const advancedFiles = new Map([
   ['/advanced/style.css','text/css; charset=utf-8'],
@@ -37,6 +38,7 @@ const pages = new Map([
   ['./elementary-welcome.webp', readFile('./welcome-media/elementary.webp')],
   ['./advanced-welcome.webp', readFile('./welcome-media/advanced.webp')],
   ['./expert-welcome.webp', readFile('./welcome-media/expert.webp')],
+  ['./intermediate-welcome.webp', readFile('./welcome-media/intermediate.webp')],
   ['./style.css', readFile('./style.css')],
   ['./voice-output.js', readFile('./voice-output.js')],
   ['./help-practice.js', readFile('./help-practice.js')],
@@ -506,8 +508,8 @@ if(req.method==='GET' && /^\/starter-original-photos\/\d{3}\.webp$/.test(path) &
 if(req.method==='GET' && path==='/momo-tiger-card.webp') return await serve(res,'./momo-tiger-card.webp','image/webp');
 if(req.method==='GET' && path==='/app.js') return await serve(res,'./app.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/style.css') return await serve(res,'./style.css','text/css; charset=utf-8');
-if((req.method==='GET'||req.method==='HEAD') && (path==='/lesson-tutor.mp4'||path==='/elementary-welcome.mp4'||path==='/advanced-welcome.mp4'||path==='/expert-welcome.mp4')){
- const video=path==='/expert-welcome.mp4'?expertWelcomeVideo:path==='/advanced-welcome.mp4'?advancedWelcomeVideo:path==='/elementary-welcome.mp4'?elementaryWelcomeVideo:welcomeVideo;
+if((req.method==='GET'||req.method==='HEAD') && (path==='/lesson-tutor.mp4'||path==='/elementary-welcome.mp4'||path==='/advanced-welcome.mp4'||path==='/expert-welcome.mp4'||path==='/intermediate-welcome.mp4')){
+ const video=path==='/intermediate-welcome.mp4'?intermediateWelcomeVideo:path==='/expert-welcome.mp4'?expertWelcomeVideo:path==='/advanced-welcome.mp4'?advancedWelcomeVideo:path==='/elementary-welcome.mp4'?elementaryWelcomeVideo:welcomeVideo;
  const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'};
  const range=req.headers.range;
  if(range && req.method==='GET'){
@@ -527,6 +529,7 @@ if((req.method==='GET'||req.method==='HEAD') && (path==='/lesson-tutor.mp4'||pat
 if(req.method==='GET' && path==='/lesson-tutor.webp') return await serve(res,'./lesson-tutor.webp','image/webp');
 if(req.method==='GET' && path==='/elementary-welcome.webp') return await serve(res,'./elementary-welcome.webp','image/webp');
 if(req.method==='GET' && path==='/advanced-welcome.webp') return await serve(res,'./advanced-welcome.webp','image/webp');
+if(req.method==='GET' && path==='/intermediate-welcome.webp') return await serve(res,'./intermediate-welcome.webp','image/webp');
 if(req.method==='GET' && path==='/expert-welcome.webp') return await serve(res,'./expert-welcome.webp','image/webp');
 if(req.method==='GET' && path==='/tutor.webp') return await serve(res,'./tutor-clean.webp','image/webp');
 if(req.method==='GET' && path==='/api/status') return json(res,200,{ready:configured,requires_pin:false,lesson_minutes:10,course_count:27,days_per_course:20});

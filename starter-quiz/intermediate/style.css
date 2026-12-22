@@ -88,3 +88,5 @@ select, textarea, .panel {min-width:0;max-width:100%}
 
 /* Video and speaking practice are successive stages of one lesson. */
 .lesson-stage{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;font-size:17px}.lesson-stage span{color:var(--secondary);font-size:13px;font-weight:750}.video-stage-fill{width:50%}#videoPage .video-lesson{border:0;margin:0;padding:.8rem 0 .5rem}
+
+.course-welcome{display:block;width:100%;height:auto;aspect-ratio:736/400;object-fit:contain;border-radius:16px;background:#10234c;margin:12px 0 16px}

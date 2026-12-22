@@ -56,13 +56,14 @@ const lesson=()=>archiveDay()?{...LESSONS[state.level===16?1:0],stage:state.leve
 const stepGlobal=()=> (state.level-13)*20+state.day;
 const completedKey=()=>isPilot()?'momo-pilot-completed-'+stepGlobal():archiveDay()?(state.level===16?'momo500-completed-2':'momo500-completed-1'):state.level===13&&state.day===1?'momo500-completed-airport-day1':state.level===13&&state.day===2?'momo500-completed-immigration-day2':'momo500-completed-'+stepGlobal();
 const dayLabel=()=>archiveDay()?'보충 수업':state.day+'일차';
-function shown(page){PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
+function shown(page){if(page!=='course')$('courseWelcome')?.pause();PAGES.forEach(k=>$(k).hidden=k!==page);window.scrollTo({top:0,behavior:'instant'})}
 function stopAudio(keepMusic=false){if(!keepMusic)stopBgm();state.speechToken++;state.speakBusy=false;closeSida();}
 function clearClock(){if(state.interval)clearInterval(state.interval);state.interval=null}
 let activeVideoSource=null;
 function leave(){
   activeVideoSource=null;
   $('lessonVideo')?.pause();
+  $('courseWelcome')?.pause();
   clearClock();
   stopAudio();
   state.run=false;state.conversationId=null;state.helpId=null;state.lastCoach=null;
@@ -354,6 +355,7 @@ const day = Number(params.get('day'));
 if (Object.hasOwn(LEVELS, level)) state.level = level;
 if (Number.isInteger(day) && day >= 1 && (day <= 20 || (!PILOT && (state.level === 16 || state.level === 17) && day === 21))) state.day = day;
 openCourse();
+void $('courseWelcome').play().catch(()=>{});
 })();
 
 
