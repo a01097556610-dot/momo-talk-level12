@@ -21,8 +21,14 @@ function buildTurns(level, lesson) {
   const article=level===22;
   const sample=level<=19;
   const tasks=[];
+  const point=globalThis.MomoLessonPoint?.point({level,phrase,passage,meaning});
+  let taughtPoint=false;
   function add(name, guide, task, read='', rule='') {
-    tasks.push({name, task, script:[guide,read,task].filter(Boolean).join(' '), rule});
+    // Headline prediction remains a genuine prediction; teach just before the next real exercise.
+    const teach=point&&!taughtPoint&&name!=='헤드라인';
+    if(teach)taughtPoint=true;
+    const note=teach?(level<=22?'오늘 익힐 표현은 '+phrase+'. 우리말로 '+meaning+'라는 뜻이에요. '+point.ko:'먼저 예문의 핵심 표현을 익혀 볼게요. '+point.ko):'';
+    tasks.push({name, task, script:[note,guide,read,task].filter(Boolean).join(' '), rule});
   }
   if(level>=23){
     if(level===27){
