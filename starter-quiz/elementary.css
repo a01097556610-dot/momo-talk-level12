@@ -104,3 +104,6 @@
  .is-playing .elementary #missionIcon{font-size:clamp(43px,14svh,74px)}
 }
 @media(prefers-reduced-motion:reduce){.elementary .questSymbol,.elementary .questToken{animation:none}.elementary .questTrack{transition:none}}
+
+/* Intro video is shown before voice practice, just as in the Starter room. */
+@media(max-height:450px) and (min-width:510px){.elementary .lesson-tutor-photo{grid-column:1/-1;}}
