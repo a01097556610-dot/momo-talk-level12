@@ -111,6 +111,62 @@ let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, el
 let solvedBase=new Set(),skipped=false,score=0,lastGame="",completionTimer;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
+let voiceRoute=null;
+// Clean only the live teacher's incoming stream. The original greeting video,
+// microphone track, voice identity and speech recognition remain unchanged.
+function releaseVoiceRoute(){
+  const r=voiceRoute;voiceRoute=null;
+  if(!r)return;
+  if(r.onState)r.context.removeEventListener('statechange',r.onState);
+  for(const node of r.nodes)try{node.disconnect();}catch{}
+  r.destination?.stream?.getTracks().forEach(t=>t.stop());
+}
+function connectTeacherVoice(s,stream){
+  releaseVoiceRoute();
+  audio.volume=1;audio.muted=false;
+  s.remoteStream=stream;
+  // Play the original stream if Web Audio is unavailable or suspended.
+  if(!audioContext||audioContext.state!=='running'){
+    audio.srcObject=stream;return false;
+  }
+  const c=audioContext,nodes=[];
+  let destination;
+  try{
+    const source=c.createMediaStreamSource(stream);nodes.push(source);
+    const high=c.createBiquadFilter();nodes.push(high);
+    high.type='highpass';high.frequency.value=90;high.Q.value=.707;
+    const low=c.createBiquadFilter();nodes.push(low);
+    low.type='lowpass';low.frequency.value=9500;low.Q.value=.707;
+    const presence=c.createBiquadFilter();nodes.push(presence);
+    presence.type='peaking';presence.frequency.value=2400;presence.Q.value=.9;presence.gain.value=1.5;
+    // Soft compression lifts quieter syllables without a hard noise gate.
+    // Keep attacks/releases gentle so the first and final consonants survive.
+    const comp=c.createDynamicsCompressor();nodes.push(comp);
+    comp.threshold.value=-24;comp.knee.value=18;comp.ratio.value=2.2;
+    comp.attack.value=.008;comp.release.value=.20;
+    const gain=c.createGain();nodes.push(gain);gain.gain.value=1.65;
+    const limiter=c.createDynamicsCompressor();nodes.push(limiter);
+    limiter.threshold.value=-3;limiter.knee.value=0;limiter.ratio.value=20;
+    limiter.attack.value=.003;limiter.release.value=.12;
+    destination=c.createMediaStreamDestination();nodes.push(destination);
+    for(let i=0;i<nodes.length-1;i++)nodes[i].connect(nodes[i+1]);
+    const route={s,context:c,nodes,destination,onState:null};
+    route.onState=()=>{
+      if(voiceRoute!==route||!valid(s)||c.state==='running')return;
+      // A phone may suspend Web Audio when focus changes. Keep speech audible.
+      releaseVoiceRoute();audio.srcObject=stream;
+      audio.play().catch(()=>{if(valid(s))waitForSound(s,pending);});
+    };
+    c.addEventListener('statechange',route.onState);
+    voiceRoute=route;audio.srcObject=destination.stream;
+    return true;
+  }catch{
+    releaseVoiceRoute();
+    for(const node of nodes)try{node.disconnect();}catch{}
+    destination?.stream?.getTracks().forEach(t=>t.stop());
+    audio.srcObject=stream;return false;
+  }
+}
 const current = () => queue[index];
 const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
 function prepareCards(n){return [greetingCard(),...(n>1?shuffled(days[n-2].missions).slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
@@ -147,7 +203,7 @@ function resumeTime() {
   if (session && !session.muted && clockStart===null) clockStart=performance.now();
 }
 function clearPending() {
-  if (pending) clearTimeout(pending.timer);
+  if(pending){clearTimeout(pending.timer);clearTimeout(pending.drainTimer);}
   pending=null;
 }
 function controls() {
@@ -296,7 +352,7 @@ function disconnect(canResume) {
   if(s?.dc) {s.dc.onclose=s.dc.onmessage=s.dc.onopen=s.dc.onerror=null;s.dc.close();}
   if(s?.pc){s.pc.onconnectionstatechange=s.pc.ontrack=null;s.pc.close();}
   s?.stream?.getTracks().forEach(t=>{t.onended=null;t.stop();});
-  audio.pause(); audio.srcObject=null; $('storyVideo').pause();
+  audio.pause();audio.srcObject=null;releaseVoiceRoute();$('storyVideo').pause();
   $('sound').hidden=true;
   paused=canResume;phase='idle';
   $('start').textContent=paused?'🔁 남은 탐험 이어하기':'🎤 10분 탐험 다시 시작';
@@ -350,16 +406,7 @@ function celebrate() {
       animation.onfinish=()=>flake.remove();
     }
   }
-  const c=audioContext;
-  if(!c||storyDay())return;
-  try{
-    [523.25,659.25,783.99,1046.5].forEach((f,i)=>{
-      const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+i*.085;
-      o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.0001,t);
-      g.gain.exponentialRampToValueAtTime(.075,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.25);
-      o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.26);
-    });
-  } catch {}
+  // Visual celebration only; no synthesized chime overlaps Sida’s speech.
 }
 function armSilence(){
   if(!session)return;
@@ -381,7 +428,7 @@ function requestVoice(kind,script,retry=0) {
   const key='starter-'+(++turnSeq);
   const speech=pending={key,id:null,kind,script,done:false,played:false,retry};
   status(kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':kind==='closing'?'수업 완료!':'시다 선생님이 말하고 있어요.','speaking');
-  const instructions='다음 따옴표 안의 내용만 그대로 한 번 밝고 또렷하게 읽으세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사까지 자연스럽게 읽고 멈추세요. “'+script+'”';
+  const instructions='다음 따옴표 안의 내용만 그대로 한 번 읽으세요. 밝고 맑은 목소리로 활기차고 또렷하게, 일정한 크기와 자연스러운 호흡으로 말하세요. 속삭이거나 끝을 흐리지 말고, 불필요한 감탄사, 허밍, 숨소리 또는 효과음을 덧붙이지 마세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사와 끝소리까지 자연스럽게 읽고 멈추세요. “'+script+'”';
   speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},18000);
   try{
     s.dc.send(JSON.stringify({type:'response.create',response:{
@@ -411,11 +458,19 @@ function voiceFailed(turn) {
   }
 }
 function speechFinished(turn) {
-  if(!turn.done || !turn.played || pending!==turn)return;
-  session.finished.add(turn.id); clearPending();
-  if(turn.kind==='closing'){session.finishMove?.();return;}
-  if(['praise','skip'].includes(turn.kind)){countdown();return;}
-  listen();
+  if(!turn.done||!turn.played||pending!==turn||turn.draining)return;
+  turn.draining=true;
+  const complete=()=>{
+    if(!session||pending!==turn)return;
+    session.finished.add(turn.id);clearPending();
+    if(turn.kind==='closing'){session.finishMove?.();return;}
+    if(['praise','skip'].includes(turn.kind)){countdown();return;}
+    listen();
+  };
+  // The audio filter chain has a small processing delay. Keep the microphone
+  // muted until the final syllable has drained, without cutting the voice off.
+  if(voiceRoute?.s===session)turn.drainTimer=setTimeout(complete,150);
+  else complete();
 }
 function ask() {
   feedback();const m=current();
@@ -610,7 +665,8 @@ async function start() {
     pc.onconnectionstatechange=()=>{if(['failed','closed','disconnected'].includes(pc.connectionState))interrupt(s,'연결이 끊겨 시간을 멈췄어요.');};
     pc.ontrack=e=>{
       if(!valid(s))return;
-      audio.srcObject=e.streams[0]||new MediaStream([e.track]);
+      const stream=e.streams[0]||new MediaStream([e.track]);
+      connectTeacherVoice(s,stream);
       audio.play().catch(()=>{if(valid(s))waitForSound(s,pending);});
     };
     const dc=s.dc=pc.createDataChannel('oai-events');
@@ -654,6 +710,9 @@ $('sound').onclick=async()=>{
   const s=session;
   if(!s?.blocked)return;
   try {
+    if(audioContext?.state==='suspended')await audioContext.resume().catch(()=>{});
+    if(!valid(s))return;
+    if(s.remoteStream&&!voiceRoute&&audioContext?.state==='running')connectTeacherVoice(s,s.remoteStream);
     await audio.play();
     if(!valid(s))return;
     $('sound').hidden=true;
