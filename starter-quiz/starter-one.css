@@ -51,3 +51,87 @@
 @media(max-height:365px){
   .is-playing .starter-one header{display:none}
 }
+
+/* Starter-only quest styles: served as a stylesheet for CSP compatibility. */
+.starter-v2 .missionQuestion{text-align:left}.starter-v2 .missionMeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.starter-v2 #missionScore{color:#087956;margin-left:auto;font-variant-numeric:tabular-nums}.starter-v2 .chathead{flex-direction:row-reverse;justify-content:space-between}.starter-v2 .missionScene{text-align:left}.starter-v2 #messages{display:none!important}.is-playing .starter-v2 #missionQuestion{display:none}
+
+.starter-v2 .questBoard{
+  --quest:#184f72;--questDeep:#153747;--questPale:#edf7f1;--questLight:#cce8c7;--questGold:#ffce65;
+  position:relative;overflow:hidden;isolation:isolate;
+  margin:8px 0 9px;padding:11px 10px 8px;border-radius:15px;
+  color:#fff;background:radial-gradient(ellipse at 78% 12%,var(--quest) 0,transparent 63%),linear-gradient(125deg,var(--questDeep),var(--quest));
+  box-shadow:inset 0 1px 0 #ffffff26,0 3px 10px #163a5d13;
+}
+.starter-v2 .questBoard:before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.16;
+  background-image:radial-gradient(circle,#fff 1px,transparent 1.5px),repeating-linear-gradient(120deg,transparent 0 45px,#ffffff30 46px 47px,transparent 48px 90px);
+  background-size:25px 25px,100% 100%;
+}
+.starter-v2 .questHeading{display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;margin-bottom:7px}
+.starter-v2 .questHeading>div{min-width:0}
+.starter-v2 .questWorld{display:block;color:var(--questLight);font-weight:700;font-size:11px;line-height:1.3}
+.starter-v2 .questDestination{display:block;font-size:18px;font-weight:900;line-height:1.25;word-break:keep-all}
+.starter-v2 .questCount{flex:none;font-size:12px;color:var(--questGold);font-variant-numeric:tabular-nums;white-space:nowrap;background:#0003;border:1px solid #ffffff25;padding:5px 7px;border-radius:8px}
+.starter-v2 .questPath{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;position:relative}
+.starter-v2 .questPath:before{content:"";position:absolute;left:9%;right:9%;top:18px;height:0;border-top:2px dashed #ffdf8280;z-index:-1}
+.starter-v2 .questStop{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;padding:3px 0 0;position:relative;border-radius:9px}
+.starter-v2 .questSymbol{width:37px;height:37px;border:1px solid #ffffff35;background:#173244;border-radius:10px;display:grid;place-items:center;font-size:20px;line-height:1;box-shadow:0 2px 6px #0004}
+.starter-v2 .questStop[data-state="locked"] .questSymbol{filter:saturate(.25);opacity:.7}
+.starter-v2 .questStop[data-state="active"] .questSymbol{border:2px solid var(--questGold);box-shadow:0 0 0 3px #ffd36a28;background:#fff4d8;transform:translateY(-1px)}
+.starter-v2 .questStop[data-state="open"] .questSymbol{background:var(--questPale);border-color:var(--questGold);box-shadow:0 0 8px #ffcf6545;animation:questOpen .35s ease-out}
+.starter-v2 .questLabel{font-size:12px;font-weight:750;color:#f4f7fc;line-height:1.25;margin-top:4px;word-break:keep-all}
+.starter-v2 .questPips{color:var(--questGold);font-size:10px;letter-spacing:1px;line-height:1.2;white-space:nowrap}
+.starter-v2 .questTrackBg{height:4px;margin:7px 0 6px;background:#0004;border-radius:9px;overflow:hidden}
+.starter-v2 .questTrack{height:100%;width:0;background:linear-gradient(90deg,#e9b74d,#ffe59b);border-radius:9px;transition:width .4s ease-out}
+.starter-v2 .questTokens{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:3px}
+.starter-v2 .questToken{height:21px;min-width:0;display:flex;align-items:center;justify-content:center;border:1px dashed #ffffff45;background:#0002;border-radius:4px;font-size:12px;color:#ffffff70;line-height:1;overflow:hidden;white-space:nowrap}
+.starter-v2 .questToken[data-found="true"]{background:#fff7df;color:#27384d;border:1px solid #f2d693;font-size:12px;animation:questOpen .3s ease-out}
+.starter-v2 .questFooter{display:flex;justify-content:space-between;align-items:center;gap:5px;margin:7px 0 0}
+.starter-v2 #questGoal{font-size:12px;color:#ffe3a2;text-align:left;line-height:1.25;word-break:keep-all}
+.starter-v2 #questBonus{font-size:10px;color:var(--questLight);font-weight:750;white-space:nowrap}
+.starter-v2 .questLast{font-size:10px;color:#edf5ff;text-align:left;line-height:1.35;margin-top:3px;min-height:14px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.starter-v2 .questBoard[data-win="true"]{box-shadow:inset 0 0 0 2px #ffd36a,0 0 16px #ffcf653d}
+.starter-v2 .questBoard[data-win="true"] .questCount{background:#ffe1a4;color:#493610;border-color:#ffe1a4}
+.starter-v2 .questBoard[data-win="true"] #questGoal{color:#ffe7aa}
+
+.starter-v2 .missionMeta{display:flex;align-items:center;justify-content:space-between}
+.is-playing .starter-v2 .missionVisual{height:clamp(100px,calc(100svh - 474px),225px)}
+
+@keyframes questOpen{from{transform:scale(.82);opacity:.6}to{transform:scale(1);opacity:1}}
+@media(max-height:700px){
+ .starter-v2 .questBoard{margin:6px 0;padding:8px 8px 6px}
+ .starter-v2 .questHeading{margin-bottom:5px}
+ .starter-v2 .questDestination{font-size:16px}
+ .starter-v2 .questSymbol{width:31px;height:31px;font-size:18px}
+ .starter-v2 .questLabel{font-size:11px;margin-top:3px}
+ .starter-v2 .questTrackBg{margin:5px 0}
+ .starter-v2 .questToken{height:18px}
+ .starter-v2 .questFooter{margin-top:5px}
+ .starter-v2 .questLast{margin-top:2px}
+ .is-playing .starter-v2 .missionVisual{min-height:98px;height:clamp(98px,calc(100svh - 474px),160px)}
+}
+@media(max-height:450px) and (min-width:510px){
+ .starter-v2 .questBoard{padding:6px 8px 4px;margin:4px 0}
+ .starter-v2 .questHeading{margin-bottom:3px}
+ .starter-v2 .questDestination{font-size:14px}
+ .starter-v2 .questSymbol{height:27px;width:27px;font-size:16px}
+ .starter-v2 .questTokens,.starter-v2 .questLast{display:none}
+ .starter-v2 .questFooter{margin-top:4px}
+ .starter-v2 .questTrackBg{margin:4px 0}
+ .is-playing .starter-v2 .missionVisual{min-height:64px;height:clamp(64px,calc(100svh - 265px),116px)}
+
+}
+@media(prefers-reduced-motion:reduce){.starter-v2 .questSymbol,.starter-v2 .questToken{animation:none}.starter-v2 .questTrack{transition:none}}
+
+.starter-v2 .questBoard[data-world="1"]{--quest:#287768;--questDeep:#174b52;--questPale:#e7f4e1;--questLight:#c2ead5}
+.starter-v2 .questBoard[data-world="2"]{--quest:#5f689e;--questDeep:#353c70;--questPale:#ecedff;--questLight:#d8d9ff}
+.starter-v2 .questBoard[data-world="3"]{--quest:#8c6838;--questDeep:#4a4030;--questPale:#fff2ce;--questLight:#ffe4a3}
+.starter-v2 .questToken{height:24px;font-size:15px}
+.starter-v2 .questToken[data-found="true"]{font-size:15px}
+.starter-v2 .questToken:last-child{border-color:#ffdf81;background:#0003}
+.starter-v2 .questToken:last-child[data-found="true"]{background:#ffdf81;border-color:#ffdf81}
+.starter-v2 .questTokens{grid-template-columns:repeat(5,minmax(0,1fr));max-width:100%;gap:5px}
+.starter-v2 #questBonus{color:#ffe3a2;font-weight:800;white-space:nowrap}
+@media(max-height:700px){.starter-v2 .questToken{height:20px;font-size:13px}.starter-v2 .questToken[data-found="true"]{font-size:13px}}
+
+
