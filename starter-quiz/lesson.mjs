@@ -43,7 +43,7 @@ const levelOneHTML = pages.get('./index.html').toString('utf8')
  .replace('class="app layout-v7"', 'class="app layout-v7 starter-one"')
  .replace('왕초보 1단계</span>', '왕초보 1단계 · 수업 준비 중</span>');
 pages.set('./one.html',levelOneHTML);
-for(const file of ['starter-one.css','starter-one.js','starter-v2.js','starter-v2.html']) pages.set('./'+file,readFile('./'+file));
+for(const file of ['starter-one.css','starter-one.js','starter-v2.js','starter-v2.html','starter-volume-trial.html','starter-volume-trial.js']) pages.set('./'+file,readFile('./'+file));
 // Saved 10-minute elementary lessons. Level 4 has its own numbers service.
 const ELEMENTARY = JSON.parse(readFile('./elementary.json'));
 const elementaryHTML = readFile('./elementary.html').toString('utf8');
@@ -369,6 +369,8 @@ if(req.method==='POST'&&path==='/api/intermediate/voice')return middleAudio(req,
 if(req.method==='POST'&&path==='/api/intermediate/transcribe')return middleAudio(req,res,true);
 if(await handleFreeTalk(req,res,path,{sameOrigin,apiKey:OPENAI_API_KEY,model:MODEL})) return;
 if(req.method==='GET' && (path==='/' || path==='/index.html')) return await serve(res,'./stage-home.html','text/html; charset=utf-8');
+if(req.method==='GET' && path==='/volume-trial')return serve(res,'./starter-volume-trial.html','text/html; charset=utf-8');
+if(req.method==='GET' && path==='/starter-volume-trial.js')return serve(res,'./starter-volume-trial.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  const level=new URL(req.url,'http://local').searchParams.get('level');
  if(Object.hasOwn(ELEMENTARY,level)) return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');

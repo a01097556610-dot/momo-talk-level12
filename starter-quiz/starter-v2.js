@@ -107,10 +107,28 @@ const lines = [
   '잘했어요! 정답이에요!', '맞아요! 멋져요!', '좋아요! 바로 그거예요!', '정확해요! 잘했어요!',
   '와, 맞혔어요!', '정답이에요! 멋져요!', '그렇죠! 잘했어요!', '맞아요! 아주 좋아요!', '와, 근사해요!', '좋은 대답이에요!', '정말 잘했어요!', '멋진 영어예요!', '바로 정답이에요!', '한 걸음 더 성장했어요!', '좋아요, 자신 있게!', '훌륭해요!'
 ];
+// Draw from all twenty approved phrases without replacement. Save the remaining
+// deck so starting a new lesson or returning to the site does not restart it.
+const PRAISE_KEY='momo_starter_praise_v2';
+let praiseDeck=[],lastPraise=-1;
+try{
+  const savedPraise=JSON.parse(localStorage.getItem(PRAISE_KEY)||'{}');
+  if(Array.isArray(savedPraise.deck)&&savedPraise.deck.every(i=>Number.isInteger(i)&&i>=0&&i<lines.length)&&new Set(savedPraise.deck).size===savedPraise.deck.length)praiseDeck=savedPraise.deck;
+  if(Number.isInteger(savedPraise.last)&&savedPraise.last>=0&&savedPraise.last<lines.length)lastPraise=savedPraise.last;
+}catch{}
+function nextPraise(){
+  if(!praiseDeck.length){
+    praiseDeck=shuffled(lines.map((_,i)=>i));
+    if(praiseDeck[0]===lastPraise)[praiseDeck[0],praiseDeck[1]]=[praiseDeck[1],praiseDeck[0]];
+  }
+  lastPraise=praiseDeck.shift();
+  try{localStorage.setItem(PRAISE_KEY,JSON.stringify({deck:praiseDeck,last:lastPraise}));}catch{}
+  return lines[lastPraise];
+}
 let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
 let solvedBase=new Set(),skipped=false,score=0,lastGame="",completionTimer;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
-let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
+let clockStart = null, clockTimer, nextTimer, turnSeq = 0, audioContext;
 const current = () => queue[index];
 const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
 function prepareCards(n){return [greetingCard(),...(n>1?shuffled(days[n-2].missions).slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
@@ -481,7 +499,7 @@ function answer(text) {
   const reward=StarterQuest.award(quest,m);StarterQuest.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
-  requestVoice('praise',lines[praiseIndex++%lines.length]+(reward?.voice?' '+reward.voice:''));
+  requestVoice('praise',nextPraise()+(reward?.voice?' '+reward.voice:''));
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
