@@ -12,6 +12,8 @@ const lines = [
   '와, 맞혔어요!', '정답이에요! 멋져요!', '그렇죠! 잘했어요!', '맞아요! 아주 좋아요!'
 ];
 let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
+const G=window.MomoGrade;
+let solvedBase=new Set(),seenBase=new Set(),branchDone=false,skipped=false;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
 const current = () => queue[index];
@@ -85,16 +87,16 @@ function replenish() {
     let j=batch.findIndex(m=>m.scene!==previous);
     if(j<0) break;
     const [card]=batch.splice(j,1);
-    queue.push(card); previous=card.scene;
+    queue.push(elementary?{...card,bonus:true}:card); previous=card.scene;
   }
-  if(index>=queue.length) queue.push(...pool);
+  if(index>=queue.length) queue.push(...(elementary?pool.map(m=>({...m,bonus:true})):pool));
 }
 function photoURL(m) {
   return (m.photo==='momo-tiger-card.webp'?'/':'/starter-original-photos/')+m.photo;
 }
 function render() {
   const m=current(), count=saved().filter(n=>n<=20).length;
-  if(elementary)return elementary.render(days[day-1],m,index-openingCount,count,level);
+  if(elementary)return elementary.render(days[day-1],m,index-openingCount,count,level,solved);
   $('lessonLabel').textContent='왕초보 1단계 · '+day+'회 · '+days[day-1].title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=days[day-1].title;
@@ -116,7 +118,8 @@ function render() {
 }
 function selectDay(n) {
   if(session)return;
-  day=n;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...days[day-1].missions];index=0;solved=0;wrong=reviews=misses=0;
+  day=n;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...(elementary?days[day-1].missions.map((m,i)=>({...m,baseIndex:i})):days[day-1].missions)];
+  if(elementary){queue.splice(openingCount+8,0,{...G.roleFor(level),game:'시다에게 질문하기'});solvedBase=new Set();seenBase=new Set();branchDone=false;skipped=false;}index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
   $('start').textContent='🎤 10분 수업 시작';
   $('lessonPicker').open=false;
@@ -143,10 +146,7 @@ function finish() {
   }
   const following=days.find(d=>d.day>completed&&!done.includes(d.day)) || days.find(d=>!done.includes(d.day));
   if(!following) {
-    if(elementary && level===12){
-      selectDay(1);history.replaceState(null,'','/move/?level=12&day=1');
-      status('초급 12단계 20회를 모두 마쳤어요! 원하는 회차를 복습할 수 있어요.','active');
-    }else location.assign('/move/?level='+(level+1));
+    location.assign('/move/?level='+(level+1)+(elementary?'&day=1':''));
     return;
   }
   selectDay(following.day);
@@ -160,7 +160,7 @@ function tick() {
 function disconnect(canResume) {
   const s=session;session=null;
   pauseTime();clearInterval(clockTimer);clearInterval(nextTimer);clearPending();
-  clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);
+  clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);clearTimeout(s?.silenceTimer);
   s?.abort.abort();
   if(s?.dc) {s.dc.onclose=s.dc.onmessage=s.dc.onopen=null;s.dc.close();}
   if(s?.pc){s.pc.onconnectionstatechange=s.pc.ontrack=null;s.pc.close();}
@@ -225,8 +225,13 @@ function celebrate() {
     });
   } catch {}
 }
+function armSilence(){
+  if(!elementary||!session)return;
+  const s=session;clearTimeout(s.silenceTimer);
+  if(!s.muted)s.silenceTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted)elementaryUnclear();},15000);
+}
 function listen() {
-  phase='listen';controls();
+  phase='listen';controls();armSilence();
   if(!session.muted)resumeTime();
   status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
 }
@@ -234,6 +239,7 @@ function requestVoice(kind,script,retry=0) {
   const s=session;
   if(!valid(s)||s.dc?.readyState!=='open')return interrupt(s,'음성 연결이 끊겼어요.');
   if(pending)return;
+  clearTimeout(s.silenceTimer);clearTimeout(s.answerTimeout);
   if(s.blocked){waitForSound(s,{kind,script,retry});return;}
   phase=kind;controls();
   const key='starter-'+(++turnSeq);
@@ -260,6 +266,8 @@ function voiceFailed(turn) {
     status('재생이 끊겼어요. 한 번 더 들려드릴게요.','error');
     clearTimeout(s.retryTimer);
     s.retryTimer=setTimeout(()=>{if(valid(s))requestVoice(turn.kind,turn.script,turn.retry+1);},600);
+  } else if(elementary&&['praise','skip'].includes(turn.kind)){
+    countdown();
   } else if(turn.kind==='praise'){
     phase='manual';controls();
     status('칭찬을 재생하지 못했어요. 다음 미션을 눌러 주세요.','error');
@@ -270,11 +278,11 @@ function voiceFailed(turn) {
 function speechFinished(turn) {
   if(!turn.done || !turn.played || pending!==turn)return;
   session.finished.add(turn.id); clearPending();
-  if(turn.kind==='praise'){countdown();return;}
+  if(turn.kind==='praise'||(elementary&&turn.kind==='skip')){countdown();return;}
   listen();
 }
 function ask() {
-  feedback();const m=current();requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':'')+m.question);
+  feedback();const m=current();requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':elementary&&m.retry?'다시 도전해 볼까요? ':elementary&&m.role?'이번에는 직접 말해 볼까요? ':'')+m.question);
 }
 function review() {
   feedback('복습 '+(4-reviews)+' / 3  ·  '+current().expected);
@@ -284,7 +292,7 @@ function explain(repeat=false) {
   const m=current();
   if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
   if(elementary){
-    requestVoice('hint','예시를 듣고 질문에 맞게 말해 보세요. '+m.answers.join(' ')+' '+m.question);
+    requestVoice('hint','짧은 예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+m.question);
     return;
   }
   const line=repeat?'사진을 다시 볼까요? ':wrong===1?'괜찮아요. ':'한 번 더 해 볼까요? ';
@@ -292,6 +300,7 @@ function explain(repeat=false) {
 }
 function repeatUnclear(text='') {
   // A recognition failure never advances the wrong-answer or review counters.
+  if(elementary){elementaryUnclear();return;}
   ++misses;
   if(misses%3===0 || /no idea|don[’']?t know|모르겠/i.test(text)) {
     if(reviews)review();else explain(true);
@@ -299,12 +308,95 @@ function repeatUnclear(text='') {
     requestVoice('unclear','한 가지 답만 짧게 말해 주세요. '+current().question);
   } else requestVoice('unclear','잘 못 들었어요. 다시 한 번 말해 주세요.');
 }
+ function chooseBranch(m,a){
+   if(branchDone||m.opening||m.role||m.retry)return null;
+   const q=G.clean(m.question),negative=/^(?:no|i (?:cannot|do not|did not|will not|am not))\b/.test(G.clean(a));let b=null;
+   if(level===5&&q.startsWith('do you like '))b={roleKind:'personal',question:negative?'What food do you enjoy instead?':'What other food do you enjoy?',scene:negative?'다른 좋아하는 음식을 말해 보세요.':'또 좋아하는 음식을 말해 보세요.',answers:['I like pizza.','I enjoy fruit.'],visual:'🍽️'};
+   else if(level===6&&q.startsWith('do you have '))b={roleKind:'possessReply',question:negative?'What do you have?':'What else do you have?',scene:'가지고 있는 물건을 하나 말해 보세요.',answers:['I have a book.','I have a pen.'],visual:'🎒'};
+   else if(level===7&&q.startsWith('do you '))b={roleKind:'habitReply',question:negative?'What do you do every day?':'What else do you do every day?',scene:'평소 하는 일을 하나 말해 보세요.',answers:['I walk every day.','I read books.'],visual:'🌅'};
+   else if(level===8&&q.startsWith('can you '))b={roleKind:'abilityReply',question:negative?'What can you do instead?':'What else can you do?',scene:'할 수 있는 다른 것을 말해 보세요.',answers:['I can swim.','I can cook.'],visual:'🏊'};
+   else if(level===9&&q.startsWith('are you '))b={roleKind:'presentReply',question:negative?'What are you doing now?':'What else are you doing?',scene:'지금 하고 있는 일을 말해 보세요.',answers:['I am reading.','I am studying English.'],visual:'📚'};
+   else if(level===10&&q.startsWith('did you '))b={roleKind:'pastReply',question:negative?'What did you do instead?':'What else did you do?',scene:'어제 또는 지난번에 한 일을 직접 말해 보세요.',answers:['I watched a movie.','I read a book.'],visual:'🎬'};
+   else if(level===11&&q.startsWith('will you '))b={roleKind:'futureReply',question:negative?'What will you do instead?':'What else will you do?',scene:'앞으로 할 일을 하나 더 말해 보세요.',answers:['I will visit a friend.','I will study English.'],visual:'📅'};
+   else if(level===12&&q.startsWith('would you like '))b={roleKind:'wantReply',question:negative?'What would you like instead?':'What else would you like?',scene:'원하는 것을 직접 말해 보세요.',answers:['I would like tea.','I would like a book.'],visual:'💬'};
+   if(b){branchDone=true;return {...b,role:true,level,response:null};}
+   return null;
+ }
+ function replyFor(m,a){
+   if(!m.role)return null;
+   const s=G.clean(a);
+   if(m.roleKind==='order')return 'Of course. Here you are.';
+   if(m.roleKind==='weather'&&/^is it/.test(s)){if(s.includes('sunny'))return 'Yes, it is.';return 'No, it is sunny today.';}
+   if(m.roleKind==='have'){if(s.endsWith('pen'))return 'Yes, I do.';return 'No, I do not.';}
+   if(m.roleKind==='ability'){if(s.endsWith('swim'))return 'Yes, I can.';return 'I am still learning.';}
+   if(m.roleKind==='doing'&&s.startsWith('are you'))return s.includes('reading')?'Yes, I am.':'No, I am reading a book.';
+   return m.response||null;
+ }
+ function hint(m,r){
+   if(r.kind==='time')return '질문에 맞게 어제와 내일 표현을 다시 확인해 보세요.';
+   if(r.kind==='expand')return 'Yes나 No 뒤에 짧은 영어 문장까지 말해 볼까요?';
+   if(r.kind==='silent')return '천천히 괜찮아요. 영어로 한 번 더 대답해 보세요.';
+   if(m.opening==='greeting')return '시다에게 영어로 인사해 보세요.';
+   let q=G.clean(m.question);
+   if(q.startsWith('why')||q.includes(' and why'))return 'Because로 시작해 이유를 한 가지 말해 보세요.';
+   if(q.startsWith('did you'))return '과거형으로 대답하거나 Yes, I did. / No, I didn’t.로 답해 보세요.';
+   if(q.startsWith('will you'))return 'I will 또는 I will not으로 말해 볼까요?';
+   if(q.startsWith('can you'))return 'I can 또는 I cannot으로 말해 볼까요?';
+   if(q.startsWith('are you'))return 'I am으로 시작해 말해 볼까요?';
+   if(q.startsWith('do you'))return 'I 또는 Yes, I do.로 시작하는 짧은 답을 생각해 보세요.';
+   if(q.startsWith('what time'))return '시계 그림을 보고 숫자와 시간을 말해 보세요.';
+   if(q.startsWith('what number'))return '보이는 숫자를 영어로 읽어 보세요.';
+   return '그림을 보고 질문의 핵심 표현으로 짧게 대답해 보세요.';
+ }
+
+function elementaryDefer(m){
+  if(Number.isInteger(m.baseIndex)){
+    seenBase.add(m.baseIndex);
+    if(!m.retry&&!m.bonus)queue.push({...m,retry:true});
+  }
+  earned=true;skipped=true;
+  feedback('괜찮아요. 다음 문제에서 다시 도전해요.');
+  requestVoice('skip','괜찮아요. 다음 문제에서 다시 도전해요!');
+}
+function elementaryUnclear(){
+  if(!session||phase!=='listen'||session.muted||earned)return;
+  clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
+  if(++misses>=3){elementaryDefer(current());return;}
+  feedback('잘 들리지 않았어요. 다시 말해 주세요.');
+  requestVoice('unclear','잘 들리지 않았어요. 천천히 영어로 다시 말해 주세요.');
+}
+function elementaryAnswer(text){
+  const m=current(),a=String(text||'').trim(),res=G.grade(a,m);
+  clearTimeout(session.silenceTimer);
+  if(res.kind==='silent'){elementaryUnclear();return;}
+  misses=0;
+  if(!res.ok){
+    if(++wrong>=3){elementaryDefer(m);return;}
+    if(wrong===1){
+      const h=hint(m,res);feedback(h);requestVoice('hint',h+' '+m.question);
+    }else{
+      feedback('예시를 듣고 다시 말해 보세요.');
+      requestVoice('hint','예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+m.question);
+    }
+    return;
+  }
+  if(Number.isInteger(m.baseIndex)&&!m.bonus){
+    seenBase.add(m.baseIndex);solvedBase.add(m.baseIndex);solved=solvedBase.size;
+    $('missionScore').textContent=Math.round(solved/days[day-1].missions.length*100)+'점';
+  }
+  const b=m.bonus?null:chooseBranch(m,a);
+  if(b)queue.splice(index+1,0,{...b,game:'나의 이야기'});
+  const resp=replyFor(m,a);
+  earned=true;skipped=false;phase='praise';controls();celebrate();
+  feedback(res.kind==='short'?'정답이에요! 문장으로도 말해 보세요.':'정답이에요!','correct');
+  requestVoice('praise',lines[praiseIndex++%lines.length]+(resp?' '+resp:''));
+}
 function answer(text) {
   if(!session||phase!=='listen'||session.muted||earned)return;
   clearTimeout(session.answerTimeout);
+  if(elementary){elementaryAnswer(text);return;}
   const ok=judge(text,current());
   if(ok===null){repeatUnclear(text);return;}
-  if(elementary&&!ok){explain();return;}
   misses=0;
   if(reviews){
     if(ok && --reviews===0){wrong=0;ask();return;}
@@ -325,20 +417,20 @@ function answer(text) {
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
-  const deadline=performance.now()+(current().opening?1000:5000);
+  const deadline=performance.now()+(elementary?3000:current().opening?1000:5000);
   status('잠시 후 다음 문제가 시작됩니다.');
   const update=()=>{
     if(!session||phase!=='countdown')return;
     const left=Math.ceil((deadline-performance.now())/1000);
     if(left<=0){advance();return;}
-    feedback('다음 문제까지 '+left+'초','correct');
+    feedback('다음 문제까지 '+left+'초',elementary&&skipped?'':'correct');
   };
   clearInterval(nextTimer);update();nextTimer=setInterval(update,100);
 }
 function advance() {
   if(!session || !earned || !['manual','countdown'].includes(phase))return;
   clearInterval(nextTimer);
-  earned=false;wrong=reviews=misses=0;
+  earned=false;skipped=false;wrong=reviews=misses=0;
   index++;
   if(index>=queue.length)replenish();
   render();ask();
@@ -351,10 +443,13 @@ function receive(s,e) {
     else s.items.set(e.item_id,turnSeq);
   }
   if(e.type==='input_audio_buffer.speech_started'&&phase==='listen'&&!s.muted) {
+    clearTimeout(s.silenceTimer);
+    if(elementary){clearTimeout(s.answerTimeout);s.answerTimeout=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted){if(e.item_id)handled.add(e.item_id);elementaryUnclear();}},18000);}
     status('듣고 있어요.','active');return;
   }
   if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted){
     if(e.item_id&&handled.has(e.item_id))return;
+    if(elementary&&e.item_id&&s.items.get(e.item_id)!==turnSeq)return;
     status('답변을 확인하고 있어요.');
     clearTimeout(s.answerTimeout);
     s.answerTimeout=setTimeout(()=>{
@@ -368,6 +463,7 @@ function receive(s,e) {
     if(id && handled.has(id))return;
     if(id)handled.add(id);
     if(s.items.has(id)&&s.items.get(id)!==turnSeq)return;
+    if(elementary&&(!id||!s.items.has(id)))return;
     answer(e.type.endsWith('.completed')?e.transcript:'');return;
   }
   if(e.type==='error'){

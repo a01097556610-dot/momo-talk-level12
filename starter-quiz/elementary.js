@@ -16,7 +16,7 @@ window.momoElementary = (() => {
       };
     });
   }
-  function render(lesson,m,index,count,level) {
+  function render(lesson,m,index,count,level,solved=0) {
     const total=lesson.missions.length;
     el('lessonLabel').textContent='초급 '+level+'단계 · '+lesson.day+'회 · '+lesson.theme;
     el('progressLabel').textContent=count+' / 20회 완료';
@@ -24,7 +24,8 @@ window.momoElementary = (() => {
     el('lessonTarget').textContent=lesson.week+'주차 · '+lesson.theme+' · 10분 수업';
     el('day').value=String(lesson.day);
     el('missionKind').textContent=m.game;
-    el('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습':index<total?'미션 '+(index+1)+' / '+total:'복습 '+(index+1-total);
+    el('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습':m.role?'대화 미션':m.retry?'다시 도전':m.bonus?'보너스 복습':'미션 '+(m.baseIndex+1)+' / '+total;
+    el('missionScore').textContent=Math.round(solved/total*100)+'점';
     el('missionQuestion').textContent=m.question;
     el('missionIcon').textContent=m.visual;
     el('missionScene').textContent=m.scene;
@@ -85,3 +86,135 @@ window.momoElementary = (() => {
   return {unpack,render,judge};
 })();
 
+
+(function(g){
+ 'use strict';
+ const old=g.momoElementary;
+ const clean=s=>String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘']/g,'').replace(/[^a-z0-9가-힣]+/g,' ').trim().replace(/\b(im|i am)\b/g,'i am').replace(/\b(its|it is)\b/g,'it is').replace(/\b(youre|you are)\b/g,'you are').replace(/\b(shes|she is)\b/g,'she is').replace(/\b(hes|he is)\b/g,'he is').replace(/\b(theyre|they are)\b/g,'they are').replace(/\b(dont|do not)\b/g,'do not').replace(/\b(didnt|did not)\b/g,'did not').replace(/\b(cant|can not|cannot)\b/g,'cannot').replace(/\b(wont|will not)\b/g,'will not').replace(/\b(isnt|is not)\b/g,'is not').replace(/\b(id|i would)\b/g,'i would').replace(/\b(ill|i will)\b/g,'i will').replace(/\b(lets|let us)\b/g,'let us').replace(/\b(doesnt|does not)\b/g,'does not');
+ const tRe=/\b(?:last (?:night|weekend|week|monday|tuesday|wednesday|thursday|friday|saturday|sunday|month|year)|next (?:weekend|week|monday|tuesday|wednesday|thursday|friday|saturday|sunday|month|year)|yesterday|tomorrow|today|right now|now|this (?:morning|evening|weekend|week)|tonight)\b/g;
+ const times=s=>[...clean(s).matchAll(tRe)].map(m=>m[0]==='right now'?'now':m[0]);
+ const past=t=>t==='yesterday'||t.startsWith('last ');
+ const future=t=>t==='tomorrow'||t.startsWith('next ');
+ function timeConflict(q,a){
+   const qt=times(q),at=times(a);
+   if(!at.length)return false;
+   if(qt.length&&!at.every(t=>qt.includes(t)))return true;
+   if(/^(did you|what did you)/.test(q)&&at.some(future))return true;
+   if(/^(will you|what will you|what are you going to)/.test(q)&&at.some(past))return true;
+   return false;
+ }
+ const bare=/^(yes|no|yeah|yep|nope|예스|노|i do not know|no idea)$/;
+ const contradiction=s=>/^yes\b.*\b(?:not|cannot|never)\b/.test(s)||/^no\b.*\bi (?:can|will|am|do|did)\b(?! (?:not|never))/.test(s);
+ const stripLead=s=>s.replace(/^(yes|no) /,'').trim();
+ const reasonOk=r=>/^(?:it|that|this|they|i|we|my \w+|the \w+)\s+(?:is|are|am|was|were|can|cannot|want|need|like|love|enjoy|prefer|have|has|feel|make|makes|help|helps|save|saves|give|gives|learn|study|work|see|get|go|take|taste|tastes|sound|sounds|look|looks|relax|exercise|miss|am|do|did|will|live|find|found|think|believe|remember|play|meet|eat|drink|read|run|walk|watch|listen|spend|visit|travel|talk|sing|cook)\b\s*\S+/.test(r)&&r.split(' ').length>=3;
+ const posAction=/\b(?:run|walk|swim|cook|clean|read|write|study|work|travel|visit|watch|listen|play|go|eat|drink|meet|call|buy|shop|sleep|rest|drive|sing|dance|learn|help|exercise|take|have|do|make|start|finish|see|water|bake|ride|speak|practice|practise|relax|stay|spend|get|relax)\b/;
+ const pastAction=/\b(?:ran|walked|swam|cooked|cleaned|read|wrote|studied|worked|traveled|travelled|visited|watched|listened|played|went|ate|drank|met|called|bought|shopped|slept|rested|drove|sang|danced|learned|learnt|helped|exercised|took|had|did|made|started|finished|saw|watered|baked|rode|spoke|practiced|practised|relaxed|stayed|spent|got)\b/;
+ function sameTopic(body,target){
+   return body===target||['really ','very much ','usually ','often ','also '].some(x=>body===x+target)||[' fast',' well',' very well',' a little',' sometimes',' every day',' a lot',' very much',' too'].some(x=>body===target+x);
+ }
+ function matchAnswer(a,answers){return answers.some(s=>clean(s)===a);}
+ function roleGrade(a,m){
+   if(matchAnswer(a,m.answers))return true;
+   switch(m.roleKind){
+    case 'order': return /^(?:could i (?:have|get)|can i (?:have|get)|i would like|may i have)\s+(?:some |a |an |the )?(?:coffee|tea|water|juice|milk|lemonade|orange juice|green tea|iced tea)(?: please)?$/.test(a);
+    case 'asktime':return /^(?:what time is it(?: now)?|what is the time(?: now)?|could you tell me the time)$/.test(a);
+    case 'weather':return /^(?:what is the weather like(?: today)?|how is the weather(?: today)?|is it (?:sunny|rainy|cloudy|windy|snowy)(?: today)?)$/.test(a);
+    case 'have':return /^do you have (?:a |an |any )?(?:pen|pencil|book|bag|brother|sister|phone|umbrella)$/.test(a);
+    case 'color':return /^what color is (?:this|it|the (?:book|bag|car|pen))$/.test(a);
+    case 'ability':return /^can you (?:swim|run|cook|dance|sing|drive|ride a bike|speak english|play soccer)$/.test(a);
+    case 'doing':return /^(?:what are you doing(?: now| right now)?|are you (?:reading|studying|working|eating|cooking|walking)(?: now)?)$/.test(a);
+    case 'invite':return /^(?:would you like to|do you want to|shall we|let us) (?:go for a walk|walk|take a walk|have coffee|watch a movie|meet)(?: tomorrow)?$/.test(a)||/^how about (?:walking|taking a walk|having coffee|watching a movie) tomorrow$/.test(a);
+    case 'prefer':return /^(?:which do you prefer|what do you prefer|do you prefer) (?:tea or coffee|coffee or tea)$/.test(a);
+    case 'possessReply':return /^i (?:also )?have (?:\w+)(?: \w+){0,5}$/.test(a);
+    case 'abilityReply':return /^i can /.test(a)&&posAction.test(a);
+    case 'presentReply':return /^i am (?:also )?\w+ing(?: \w+){0,6}$/.test(a);
+    case 'pastReply':return /^i /.test(a)&&pastAction.test(a);
+    case 'futureReply':return /^i (?:will|am going to) /.test(a)&&posAction.test(a);
+    case 'wantReply':return /^i (?:would like|want|prefer) (?:\w+)(?: \w+){0,5}$/.test(a);
+    case 'habitReply':return /^i (?:usually |often |also )?/.test(a)&&posAction.test(a);
+    case 'personal':return /^i (?:really )?(?:like|love|enjoy|prefer) (?:\w+)(?: \w+){0,4}$/.test(a);
+    default:return false;
+   }
+ }
+ function grade(text,m){
+   const a=clean(text),q=clean(m.question),answers=m.answers||[];
+   if(!a)return {ok:false,kind:'silent'};
+   if(m.opening==='greeting')return {ok:/^(?:hello|hi|hey|good morning|good afternoon|good evening)(?: sida| there)?$/.test(a),kind:'greeting'};
+   if(bare.test(a)||/\b(?:yes or no|no or yes|do not know)\b/.test(a))return {ok:false,kind:'expand'};
+   if(timeConflict(q,a))return {ok:false,kind:'time'};
+   if(contradiction(a)&&!matchAnswer(a,answers))return {ok:false,kind:'polarity'};
+   if(m.roleKind)return {ok:roleGrade(a,m),kind:'role'};
+   if(matchAnswer(a,answers)||old.judge(text,m))return {ok:true,kind:'exact'};
+   const p=stripLead(a);
+   let mm;
+   if((mm=q.match(/^do you like (.+)$/))){
+      const t=mm[1].replace(/\b(your)\b/g,'my');
+      let f=p.match(/^i (?:really |very much |usually |often )?(?:like|love|enjoy|prefer|do not like|do not really like|do not enjoy) (.+)$/);
+      if(f&&sameTopic(f[1],t))return {ok:true,kind:'variant'};
+   }
+   if((mm=q.match(/^can you (.+)$/))){
+     const t=mm[1].replace(/\b(your)\b/g,'my');
+     const f=p.match(/^i (?:can|cannot) (.+)$/);
+     if(f&&sameTopic(f[1],t))return {ok:true,kind:'variant'};
+   }
+   if((mm=q.match(/^who is this in (.+?) family$/))){
+      const kin=answers.map(clean).map(x=>x.match(/\b(mother|mom|father|dad|sister|brother|grandmother|grandma|grandfather|grandpa|aunt|uncle|cousin|daughter|son)$/)?.[1]).filter(Boolean);
+      if(kin.some(k=>new RegExp('^(?:this is |it is |he is |she is )?(?:his|her|their) '+k+'$').test(p)))return {ok:true,kind:'variant'};
+   }
+   if(q.startsWith('what color')){
+      let cols=['red','blue','green','yellow','white','black','pink','purple','orange','brown','gray','grey'];
+      if(cols.includes(a)&&answers.some(s=>clean(s).endsWith(' '+a)))return {ok:true,kind:'short'};
+   }
+   if(/^what is .+ doing\b/.test(q)&&/^(?:he|she|they) (?:is|are) /.test(p)){
+      const action=p.replace(/^(?:he|she|they) (?:is|are) /,'');
+      if(answers.some(s=>clean(s).replace(/^\w+ (?:is|are) /,'')===action))return {ok:true,kind:'variant'};
+      if(action.split(' ').length>=1&&answers.some(s=>clean(s).replace(/^\w+ (?:is|are) /,'').startsWith(action+' ')))return {ok:true,kind:'short'};
+   }
+   if(/^what (?:did you do|will you do|are you going to do)\b/.test(q)&&!q.includes('why')){
+      if(/^what did/.test(q)&&/^i /.test(p)&&pastAction.test(p))return {ok:true,kind:'variant'};
+      if(!/^what did/.test(q)&&/^i (?:will|am going to|am planning to) /.test(p)&&posAction.test(p))return {ok:true,kind:'variant'};
+   }
+   if(/^why do you like to /.test(q)||q.includes(' and why')||q.endsWith(' why')){
+      const b=a.indexOf('because ');
+      if(b>=0){
+         const r=a.slice(b+8),prefix=a.slice(0,b).trim();
+         if(reasonOk(r)){
+            if(/^why /.test(q)&&(prefix===''||answers.some(s=>clean(s).split(' because ')[0]===prefix)||(/^i (?:like|love|enjoy|prefer) /.test(prefix)&&answers.some(s=>clean(s).split(' because ')[0].split(' ').slice(-1)[0]===prefix.split(' ').at(-1)))))return {ok:true,kind:'reason'};
+            if(/^which do you prefer/.test(q)&&answers.some(s=>clean(s).split(' because ')[0]===prefix))return {ok:true,kind:'reason'};
+            if(/^what (?:will you do|are you going to do)/.test(q)&&/^i (?:will|am going to|am planning to) /.test(prefix)&&posAction.test(prefix))return {ok:true,kind:'reason'};
+         }
+      }
+   }
+   if(q.startsWith('order ')&&/^(?:could i (?:have|get)|can i (?:have|get)|i would like|may i have) /.test(a)){
+      const target=q.replace(/^order /,'').replace(/ politely$/,'');
+      if(a.endsWith(target+' please')||a.endsWith(target))return {ok:true,kind:'variant'};
+   }
+   return {ok:false,kind:'retry'};
+ }
+ function lessonBank(raw,level,day){
+   const data=raw[String(level)],entry=data.days[day-1];
+   const missions=entry[2].map(([i,kind],index)=>{
+      let [visual,scene,question,answers]=data.bank[i];
+      return {visual,scene,question,answers,game:kind,level,day,index};
+   });
+   return {title:entry[0],theme:entry[1],missions};
+ }
+ function opening(raw,level,day){return [{visual:'👋',scene:'시다 선생님과 인사하기',question:'Hello!',answers:['Hello!','Hi!'],opening:'greeting',level},...(day>1?lessonBank(raw,level,day-1).missions.slice(0,2).map(m=>({...m,opening:'review'})):[])];}
+ const roles={
+  4:{roleKind:'asktime',visual:'🕒',scene:'시다에게 지금 몇 시인지 물어보세요.',question:'Ask me what time it is.',answers:['What time is it?','What time is it now?'],response:'It is three o’clock.'},
+  5:{roleKind:'weather',visual:'🌤️',scene:'시다에게 오늘 날씨를 물어보세요.',question:'Ask me about the weather today.',answers:['What is the weather like today?','How is the weather today?'],response:'It is sunny today.'},
+  6:{roleKind:'have',visual:'🖊️',scene:'시다가 펜을 가지고 있는지 물어보세요.',question:'Ask me if I have a pen.',answers:['Do you have a pen?'],response:'Yes, I do.'},
+  7:{roleKind:'color',visual:'🟦',scene:'시다에게 이 물건의 색깔을 물어보세요.',question:'Ask me what color this is.',answers:['What color is this?','What color is it?'],response:'It is blue.'},
+  8:{roleKind:'ability',visual:'🏊',scene:'시다에게 수영할 수 있는지 물어보세요.',question:'Ask me if I can swim.',answers:['Can you swim?'],response:'Yes, I can.'},
+  9:{roleKind:'doing',visual:'📖',scene:'시다에게 지금 무엇을 하고 있는지 물어보세요.',question:'Ask me what I am doing.',answers:['What are you doing?','What are you doing now?'],response:'I am reading a book.'},
+  10:{roleKind:'order',visual:'☕',scene:'카페에서 마시고 싶은 음료를 정중하게 주문하세요.',question:'Order a drink, please.',answers:['Could I have coffee, please?','I would like tea, please.'],response:'Of course. Here you are.'},
+  11:{roleKind:'invite',visual:'🚶',scene:'시다에게 내일 산책하자고 제안하세요.',question:'Invite me to take a walk tomorrow.',answers:['Would you like to take a walk tomorrow?','Let us go for a walk tomorrow.'],response:'That sounds great!'},
+  12:{roleKind:'prefer',visual:'🍵',scene:'시다가 차와 커피 중 무엇을 좋아하는지 물어보세요.',question:'Ask me which I prefer, tea or coffee.',answers:['Which do you prefer, tea or coffee?','Do you prefer tea or coffee?'],response:'I prefer tea because it helps me relax.'}
+ };
+ function roleFor(level){return {...roles[level],level,role:true};}
+ function routeNext(level,day,completed){
+   if(completed.length===20)return level===12?{level:13,day:1,external:true}:{level:level+1,day:1};
+   const remaining=Array.from({length:20},(_,i)=>i+1).filter(d=>!completed.includes(d));return {level,day:remaining.find(d=>d>day)||remaining[0]||1};
+ }
+ g.MomoGrade={clean,grade,lessonBank,opening,roleFor,routeNext,timeConflict};
+})(window);

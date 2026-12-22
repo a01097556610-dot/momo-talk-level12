@@ -7,7 +7,7 @@
   <div class="lessonTop"><span id="lessonLabel">초급 {{LEVEL}}단계</span><strong id="progressLabel">0 / 20회 완료</strong></div>
   <button id="start" class="start" disabled><span class="micIcon">🎤</span> 10분 수업 시작</button>
   <section class="missionBoard" id="missionBoard" aria-label="오늘의 미션 화면">
-    <div class="missionMeta"><b id="missionKind">오늘의 미션</b><span id="missionCounter">미션 1 / 17</span></div>
+    <div class="missionMeta"><b id="missionKind">오늘의 미션</b><span id="missionCounter">미션 1 / 17</span><strong id="missionScore" aria-live="polite">0점</strong></div>
     <div class="missionQuestion" id="missionQuestion">질문을 준비 중입니다</div>
     <div class="missionVisual" id="missionVisual" role="img" aria-label="오늘의 그림"><span id="missionIcon" aria-hidden="true"></span></div>
     <div class="missionScene" id="missionScene"></div>
@@ -15,7 +15,7 @@
     <div class="missionActions"><button id="nextMission" type="button" disabled>다음 미션 ▶</button></div>
   </section>
   <div class="chatbox" id="chatSection" hidden>
-    <div class="chathead"><b>🎤 실시간 1:1 수업</b><span id="clock">00:00 / 10:00</span></div>
+    <div class="chathead"><span id="clock">00:00 / 10:00</span><b>🎤 실시간 1:1 수업</b></div>
     <div class="actions" aria-label="수업 마이크 및 조작 버튼"><button id="mute" class="control" disabled>🔇 마이크 끄기</button><button id="repeat" class="control">↻ 다시 설명해 줘</button><button id="sound" class="control" hidden>🔊 소리 켜기</button><button id="end" class="end">■ 수업 종료</button></div>
     <div id="messages" hidden aria-hidden="true"></div>
     <p class="sessionNote" id="sessionNote">연결이 끊기면 남은 시간부터 이어 할 수 있습니다.</p>

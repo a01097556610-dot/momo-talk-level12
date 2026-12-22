@@ -19,3 +19,10 @@
   .elementary #missionIcon{font-size:clamp(58px,18svh,95px)}
   .elementary .missionQuestion{font-size:19px}
 }
+
+/* Spoken lessons show scene cues, not question captions or transcripts. */
+.is-playing .elementary #missionQuestion{display:none}
+.elementary #missionScore{color:#16734e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.elementary .missionMeta{flex-wrap:wrap;gap:6px}
+.elementary .missionScene,.elementary .missionResult{text-align:left}
+.elementary .chathead #clock{order:-1;text-align:left}
