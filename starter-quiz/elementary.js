@@ -218,3 +218,60 @@ window.momoElementary = (() => {
  }
  g.MomoGrade={clean,grade,lessonBank,opening,roleFor,routeNext,timeConflict};
 })(window);
+
+// Each answer unlocks a clue in an original, curriculum-aligned expedition.
+// No additional taps, speech turns, API calls, or graded content are required.
+window.MomoQuest=(()=>{
+  const worlds={
+    4:{name:'숫자의 보물섬',icon:'🧭',verb:'숫자와 시간 단서',reward:'시간의 보물',rewardIcon:'🏆',stops:[['🔢','숫자 암호'],['🕰️','시간 열쇠'],['🗝️','비밀 열쇠'],['💎','보물 상자']],dest:['숫자 동굴','시계탑','숫자 다리','달빛 정원','황금 금고','시간 항구','별빛 계단','모래시계 숲','비밀 전화국','숫자 기차역','아침 마을','정오 광장','저녁 등대','약속의 길','하루의 미로','시계 요새','시간 여행로','별자리 성문','황금 시계방','보물섬의 심장']},
+    5:{name:'맛있는 탐험대',icon:'🧺',verb:'음식·날씨 단서',reward:'탐험대의 만찬',rewardIcon:'🍱',stops:[['🍎','과일 바구니'],['🌤️','날씨 지도'],['📅','요일 표지'],['🍱','비밀 만찬']],dest:['과일 시장','딸기 농장','빵 굽는 마을','햇살 피크닉','무지개 카페','비 오는 시장','월요일 아침','바람 부는 언덕','달콤한 정원','주말 축제','채소 골목','따뜻한 식탁','구름 전망대','초록 농장','일요일 소풍','일곱 요일의 길','날씨 전망소','숨은 레시피','마법의 주방','탐험대 축제']},
+    6:{name:'잃어버린 물건 수색대',icon:'🔍',verb:'가족·소지품 단서',reward:'잃어버린 보물 가방',rewardIcon:'🎒',stops:[['🕵️','단서 찾기'],['📷','가족 앨범'],['🧩','물건 조각'],['🎒','보물 가방']],dest:['잃어버린 가방','가족 사진관','책상 서랍','공원의 물건','비밀 보관함','할머니의 집','학교 사물함','분실물 센터','가족 정원','책장 속 단서','여행 가방','도서관 책상','동네 우체통','사진 앨범','친구의 방','지도 조각 창고','수상한 소포','열쇠 찾는 길','가방의 비밀','모든 물건 찾기']},
+    7:{name:'색깔 지도의 비밀',icon:'🎨',verb:'색깔·일상 단서',reward:'무지개 지도',rewardIcon:'🌈',stops:[['🟥','첫 색 조각'],['🟦','두 번째 색'],['🟨','세 번째 색'],['🌈','지도 완성']],dest:['빨간 책방','파란 호수','노란 골목','초록 숲길','무지개 광장','색깔 화방','아침 산책로','그림 창고','일상의 거리','색깔 기차','하얀 정원','보라색 다리','주황 놀이터','분홍 카페','색의 미로','그림 박물관','비밀 색상표','무지개 터널','지도 제작소','일곱 빛깔 축제']},
+    8:{name:'능력 모험단',icon:'⚡',verb:'할 수 있는 일 단서',reward:'만능 모험가 훈장',rewardIcon:'🏅',stops:[['🏃','도전 배지'],['🏊','능력 배지'],['🎵','재능 배지'],['🏅','모험가 훈장']],dest:['달리기 트랙','댄스 마루','공놀이 광장','수영장 탐험','재능 축제','높은 다리','요리 교실','음악 무대','자전거 도로','스포츠 센터','노래하는 숲','그림 그리는 방','게임 체육관','용기의 언덕','팀워크 광장','영어 도전장','특기 모험로','능력의 관문','결승 미션','모험가 시상식']},
+    9:{name:'행동 탐정 사무소',icon:'🕵️',verb:'현재 행동·신체 단서',reward:'명탐정 배지',rewardIcon:'🔎',stops:[['👀','현장 관찰'],['📸','행동 증거'],['📁','사건 파일'],['🔎','사건 해결']],dest:['달리는 사람','책 읽는 사람','의자에 앉은 사람','조용한 공원','탐정 사무소','체육관 현장','도서관 사건','음악실의 단서','카페 관찰','동네 광장','산책하는 사람','주방 현장','병원 안내소','친구의 행동','동작 사진관','현장 기록실','비밀 증거함','마지막 목격자','사건의 조각','오늘의 명탐정']},
+    10:{name:'시간 탐정의 사건 파일',icon:'⏳',verb:'과거 경험·주문 단서',reward:'과거의 기록',rewardIcon:'📜',stops:[['📆','지난 일'],['🎞️','기억 조각'],['🧩','사건 순서'],['📜','기록 복원']],dest:['지난 주말의 아침','어제의 카페','잃어버린 일기','영화의 기억','추억의 식탁','어제의 공원','시장 기록','옛 친구의 편지','여행 사진','지난밤의 이야기','코러스 무대','주문서의 비밀','기차표의 흔적','어제의 도서관','시간 기록실','추억 박물관','지난 일의 퍼즐','오래된 앨범','시간의 문','과거 탐정의 결말']},
+    11:{name:'미래 여행 탐험대',icon:'🗺️',verb:'미래 계획·상황 단서',reward:'미래 여행 티켓',rewardIcon:'🎫',stops:[['📅','여행 계획'],['🧳','준비물'],['🗺️','여행 경로'],['🎫','출발 티켓']],dest:['내일의 아침','주말 계획','여행 계획실','공항으로 가는 길','첫 번째 목적지','기차역 예약','바다 여행','도시 산책','친구와 약속','새로운 카페','공연 예매','일정표 만들기','주말 피크닉','다음 주의 계획','여행 가방','호텔 안내소','미래 열차','여행 지도 완성','마지막 준비','탐험대 출발']},
+    12:{name:'비밀의 방 탈출',icon:'🚪',verb:'의견·이유 회화 단서',reward:'최종 탈출 성공',rewardIcon:'🏆',stops:[['🗝️','선택의 열쇠'],['💡','이유의 암호'],['🧩','대화 퍼즐'],['🚪','탈출문 열기']],dest:['선택의 방','취향의 방','커피의 방','이유의 방','첫 번째 탈출문','초대의 방','의견의 방','여행의 방','음식의 방','취미의 방','비밀 카페','선물의 방','친구의 방','도서관의 방','대화의 관문','논리의 방','빛의 미로','마지막 암호','최종 관문','중급으로 가는 문']}
+  };
+  const get=(level,day)=>({...worlds[level],destination:worlds[level].dest[day-1]});
+  const create=(level,day)=>({level,day,found:[],ids:new Set(),conversations:0,last:null});
+  function award(state,m){
+    if(m.role){state.conversations++;return {note:'시다와 대화 성공!',voice:null};}
+    if(!Number.isInteger(m.baseIndex)||m.bonus||m.opening||state.ids.has(m.baseIndex))return null;
+    state.ids.add(m.baseIndex);state.found.push({visual:m.visual,scene:m.scene});let n=state.found.length,w=get(state.level,state.day);
+    state.last=m.scene;
+    if(n===12)return {note:w.reward+' 획득!',voice:state.level===12?'축하해요! 탈출에 성공했어요!':'축하해요! 오늘의 보물 획득!'};
+    if(n===17)return {note:'모든 단서 발견! 완벽한 탐험',voice:'모든 단서를 찾았어요! 완벽해요!'};
+    if([3,6,9].includes(n)){let name=w.stops[n/3-1][1];return {note:name+' 획득!',voice:name+' 획득!'};}
+    return {note:n>12?'보너스 단서 획득 · '+(n-12)+'/5':w.verb+' 획득 · '+n+'/12',voice:null};
+  }
+  const el=id=>document.getElementById(id);
+  function render(state,latest=null){
+    const w=get(state.level,state.day),n=state.found.length,secured=Math.min(12,n),bonus=Math.max(0,n-12);
+    el('questBoard').setAttribute('data-world',String(state.level));
+    el('questBoard').setAttribute('data-win',n>=12?'true':'false');
+    el('questWorld').textContent=w.icon+' '+w.name;
+    el('questDestination').textContent=w.destination;
+    el('questCount').textContent=n>=12?'보너스 '+bonus+'/5':'단서 '+secured+'/12';
+    el('questGoal').textContent=n===17?'🎉 모든 단서 발견!':n>=12?w.rewardIcon+' '+w.reward+' 획득!':w.stops[Math.floor(secured/3)][0]+' '+w.stops[Math.floor(secured/3)][1]+'까지 '+(3-secured%3)+'개';
+    el('questLast').textContent=latest?latest.note:state.last?'최근 발견: '+state.last:'영어로 답하고 단서를 모아요.';
+    if(state.conversations)el('questTalk').textContent='💬 대화 '+state.conversations;
+    else el('questTalk').textContent='';
+    for(let i=0;i<4;i++){
+      const count=Math.min(3,Math.max(0,secured-i*3)),[icon,label]=w.stops[i];
+      el('questStop'+i).setAttribute('data-state',count===3?'open':i===Math.floor(secured/3)?'active':'locked');
+      el('questIcon'+i).textContent=count===3?icon:i===3?'🔒':icon;
+      el('questLabel'+i).textContent=label;
+      el('questPips'+i).textContent='●'.repeat(count)+'○'.repeat(3-count);
+    }
+    for(let i=0;i<12;i++){
+      const tile=el('questToken'+i),f=state.found[i];
+      tile.textContent=f?f.visual:'·';
+      tile.setAttribute('data-found',f?'true':'false');
+      tile.setAttribute('aria-label',f?'발견한 단서 '+f.scene:'아직 닫힌 단서');
+    }
+    el('questTrack').setAttribute('aria-valuenow',String(secured));
+    el('questTrack').style.width=(secured/12*100)+'%';
+  }
+  return {get,create,award,render};
+})();

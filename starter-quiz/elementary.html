@@ -5,9 +5,34 @@
 <div class="tutorStatus" aria-label="모모 AI 연결 상태"><span class="pulse" id="ring"></span><span id="status" role="status" aria-live="polite">모모 AI 수업 준비 중…</span><span id="faceStatus" class="visuallyHidden">모모 AI 튜터 · 연결 전</span></div>
 <section class="content">
   <div class="lessonTop"><span id="lessonLabel">초급 {{LEVEL}}단계</span><strong id="progressLabel">0 / 20회 완료</strong></div>
-  <button id="start" class="start" disabled><span class="micIcon">🎤</span> 10분 수업 시작</button>
+  <button id="start" class="start" disabled><span class="micIcon">🎤</span> 10분 탐험 시작</button>
   <section class="missionBoard" id="missionBoard" aria-label="오늘의 미션 화면">
     <div class="missionMeta"><b id="missionKind">오늘의 미션</b><span id="missionCounter">미션 1 / 17</span><strong id="missionScore" aria-live="polite">0점</strong></div>
+    <section id="questBoard" class="questBoard" aria-label="오늘의 탐험 지도" data-world="{{LEVEL}}" data-win="false">
+      <div class="questHeading"><div><span id="questWorld" class="questWorld">탐험 지도</span><strong id="questDestination" class="questDestination">오늘의 장소</strong></div><strong id="questCount" class="questCount">단서 0/12</strong></div>
+      <div class="questPath" aria-label="보물까지 네 개 관문">
+        <div class="questStop" id="questStop0" data-state="locked"><span id="questIcon0" class="questSymbol">🔒</span><span id="questLabel0" class="questLabel">단서</span><span id="questPips0" class="questPips">○○○</span></div>
+        <div class="questStop" id="questStop1" data-state="locked"><span id="questIcon1" class="questSymbol">🔒</span><span id="questLabel1" class="questLabel">단서</span><span id="questPips1" class="questPips">○○○</span></div>
+        <div class="questStop" id="questStop2" data-state="locked"><span id="questIcon2" class="questSymbol">🔒</span><span id="questLabel2" class="questLabel">단서</span><span id="questPips2" class="questPips">○○○</span></div>
+        <div class="questStop" id="questStop3" data-state="locked"><span id="questIcon3" class="questSymbol">🔒</span><span id="questLabel3" class="questLabel">단서</span><span id="questPips3" class="questPips">○○○</span></div>
+      </div><div class="questTrackBg"><div id="questTrack" role="progressbar" aria-label="보물까지 발견한 단서" aria-valuemin="0" aria-valuemax="12" aria-valuenow="0" class="questTrack"></div></div>
+      <div class="questTokens" aria-label="발견한 단서 모음">
+        <span class="questToken" id="questToken0" data-found="false">·</span>
+        <span class="questToken" id="questToken1" data-found="false">·</span>
+        <span class="questToken" id="questToken2" data-found="false">·</span>
+        <span class="questToken" id="questToken3" data-found="false">·</span>
+        <span class="questToken" id="questToken4" data-found="false">·</span>
+        <span class="questToken" id="questToken5" data-found="false">·</span>
+        <span class="questToken" id="questToken6" data-found="false">·</span>
+        <span class="questToken" id="questToken7" data-found="false">·</span>
+        <span class="questToken" id="questToken8" data-found="false">·</span>
+        <span class="questToken" id="questToken9" data-found="false">·</span>
+        <span class="questToken" id="questToken10" data-found="false">·</span>
+        <span class="questToken" id="questToken11" data-found="false">·</span>
+      </div>
+      <div class="questFooter"><strong id="questGoal">단서를 모아 보물을 찾아요</strong><span id="questTalk"></span></div>
+      <div id="questLast" class="questLast" aria-live="polite">영어로 답하고 단서를 모아요.</div>
+    </section>
     <div class="missionQuestion" id="missionQuestion">질문을 준비 중입니다</div>
     <div class="missionVisual" id="missionVisual" role="img" aria-label="오늘의 그림"><span id="missionIcon" aria-hidden="true"></span></div>
     <div class="missionScene" id="missionScene"></div>

@@ -13,6 +13,8 @@ const lines = [
 ];
 let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
 const G=window.MomoGrade;
+const Q=window.MomoQuest;
+let quest=null;
 let solvedBase=new Set(),seenBase=new Set(),branchDone=false,skipped=false;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
@@ -96,7 +98,7 @@ function photoURL(m) {
 }
 function render() {
   const m=current(), count=saved().filter(n=>n<=20).length;
-  if(elementary)return elementary.render(days[day-1],m,index-openingCount,count,level,solved);
+  if(elementary){elementary.render(days[day-1],m,index-openingCount,count,level,solved);Q.render(quest);return;}
   $('lessonLabel').textContent='왕초보 1단계 · '+day+'회 · '+days[day-1].title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=days[day-1].title;
@@ -119,12 +121,12 @@ function render() {
 function selectDay(n) {
   if(session)return;
   day=n;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...(elementary?days[day-1].missions.map((m,i)=>({...m,baseIndex:i})):days[day-1].missions)];
-  if(elementary){queue.splice(openingCount+8,0,{...G.roleFor(level),game:'시다에게 질문하기'});solvedBase=new Set();seenBase=new Set();branchDone=false;skipped=false;}index=0;solved=0;wrong=reviews=misses=0;
+  if(elementary){queue.splice(openingCount+8,0,{...G.roleFor(level),game:'시다에게 질문하기'});solvedBase=new Set();seenBase=new Set();branchDone=false;skipped=false;quest=Q.create(level,n);}index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
-  $('start').textContent='🎤 10분 수업 시작';
+  $('start').textContent=elementary?'🎤 10분 탐험 시작':'🎤 10분 수업 시작';
   $('lessonPicker').open=false;
   feedback();render();displayTime();controls();
-  status(elementary?'질문을 듣고 단어 또는 단계에 맞는 영어 문장으로 말하세요.':'질문을 듣고 Yes 또는 No로 대답하세요.');
+  status(elementary?'영어로 답하고 단서를 모아 보세요. 12개면 보물을 발견해요!':'질문을 듣고 Yes 또는 No로 대답하세요.');
 }
 function finish() {
   const required=Math.ceil(days[day-1].missions.length*0.7);
@@ -133,7 +135,7 @@ function finish() {
   disconnect(false);
   if(!passed) {
     selectDay(completed);
-    status('완료 기준은 기본 미션 '+required+'개 정답입니다. 다시 도전해 주세요.','error');
+    status(elementary?'보물을 찾으려면 단서 '+required+'개가 필요해요. 다시 도전해 봐요!':'완료 기준은 기본 미션 '+required+'개 정답입니다. 다시 도전해 주세요.','error');
     return;
   }
   const done=saved();
@@ -151,7 +153,7 @@ function finish() {
   }
   selectDay(following.day);
   history.replaceState(null,'','/move/?level='+level+'&day='+day);
-  status(completed+'회 완료! 다음은 '+day+'회 '+days[day-1].title+'입니다.','active');
+  status(elementary?'보물 획득! 다음 탐험: '+Q.get(level,day).destination:completed+'회 완료! 다음은 '+day+'회 '+days[day-1].title+'입니다.','active');
 }
 function tick() {
   displayTime();
@@ -282,7 +284,15 @@ function speechFinished(turn) {
   listen();
 }
 function ask() {
-  feedback();const m=current();requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':elementary&&m.retry?'다시 도전해 볼까요? ':elementary&&m.role?'이번에는 직접 말해 볼까요? ':'')+m.question);
+  feedback();const m=current();
+  if(elementary){
+    if(m.opening==='greeting'){
+      requestVoice('question','안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+Q.get(level,day).destination+' 탐험이에요! Hello!');return;
+    }
+    let prefix=m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':m.retry?'다시 단서를 찾아볼까요? ':m.role?'직접 영어로 말해 단서를 확인해 봐요! ':m.baseIndex===0?'영어로 답해 단서를 찾아봐요! ':'';
+    requestVoice('question',prefix+m.question);return;
+  }
+  requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':'')+m.question);
 }
 function review() {
   feedback('복습 '+(4-reviews)+' / 3  ·  '+current().expected);
@@ -387,9 +397,10 @@ function elementaryAnswer(text){
   const b=m.bonus?null:chooseBranch(m,a);
   if(b)queue.splice(index+1,0,{...b,game:'나의 이야기'});
   const resp=replyFor(m,a);
+  const reward=Q.award(quest,m);Q.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();celebrate();
   feedback(res.kind==='short'?'정답이에요! 문장으로도 말해 보세요.':'정답이에요!','correct');
-  requestVoice('praise',lines[praiseIndex++%lines.length]+(resp?' '+resp:''));
+  requestVoice('praise',lines[praiseIndex++%lines.length]+(reward?.voice?' '+reward.voice:'')+(resp?' '+resp:''));
 }
 function answer(text) {
   if(!session||phase!=='listen'||session.muted||earned)return;
