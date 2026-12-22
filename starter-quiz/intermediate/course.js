@@ -51,7 +51,7 @@ const LESSONS = [{"n":1,"stage":13,"day":1,"topic":"자기소개와 관심사","
 const $=id=>document.getElementById(id), PAGES=['course','videoPage','lesson','finish'];
 const LEVELS={13:{name:'중급 1',desc:'기초 회화 확장 · 관심사와 학교생활을 자신의 문장으로 말하기'},14:{name:'중급 2',desc:'과거와 미래 · 비교, 선택, 쇼핑과 여행 회화'},15:{name:'중급 3',desc:'경험과 의견 · 이유 설명, 생활 속 조언'},16:{name:'중급 4',desc:'조건문·관계절·수동태를 이용한 문장 확장'},17:{name:'중급 5',desc:'자신의 의견과 근거를 이야기하며 1분 발표하기'}};
 const PHASES=[{title:'환영 · 복습',minutes:2},{title:'오늘의 새 패턴',minutes:5},{title:'다르게 말하기',minutes:5},{title:'상황별 대화',minutes:6},{title:'마무리 점검',minutes:2}];
-const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true,conversationId:null,lastCoach:null,reviewed:0,dialogueRetries:0};
+const state={level:13,day:1,phase:0,task:0,answerReady:false,run:false,seconds:0,interval:null,speechToken:0,rate:1,speakBusy:false,sida:null,autoMic:true,conversationId:null,helpId:null,lastCoach:null,reviewed:0,dialogueRetries:0};
 const lesson=()=>archiveDay()?{...LESSONS[state.level===16?1:0],stage:state.level,day:21,topic:state.level===16?'하루를 돌아보는 습관':'영어를 배우는 이유'}:LESSONS.find(x=>x.stage===state.level&&x.day===state.day);
 const stepGlobal=()=> (state.level-13)*20+state.day;
 const completedKey=()=>isPilot()?'momo-pilot-completed-'+stepGlobal():archiveDay()?(state.level===16?'momo500-completed-2':'momo500-completed-1'):state.level===13&&state.day===1?'momo500-completed-airport-day1':state.level===13&&state.day===2?'momo500-completed-immigration-day2':'momo500-completed-'+stepGlobal();
@@ -65,7 +65,7 @@ function leave(){
   $('lessonVideo')?.pause();
   clearClock();
   stopAudio();
-  state.run=false;state.conversationId=null;state.lastCoach=null;
+  state.run=false;state.conversationId=null;state.helpId=null;state.lastCoach=null;
   closeSida();
   stopBgm();$('mic').disabled=false;$('mic').textContent=language()==='ko'?'🎙 우리말로 통역하기':'🎙 영어로 대답하기';$('relisten').disabled=false;$('submitText').disabled=false;
 }
@@ -254,12 +254,13 @@ async function acceptAnswer(answer,source='typed'){
  let result,played=false;
  try{
   const speed=state.rate===.82?.9:state.rate===1.18?1.25:1.08;
-  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...apiSelection(),speed,answer:value,source,conversationId:state.conversationId})});
-  if(r.status===409){state.conversationId=null;renderLesson();throw Error('expired')}
+  const r=await fetch('/api/intermediate/coach',{method:'POST',signal:p.abort.signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({...apiSelection(),speed,answer:value,source,conversationId:state.conversationId,helpId:state.helpId})});
+  if(r.status===409){state.conversationId=null;state.helpId=null;renderLesson();throw Error('expired')}
   if(!r.ok)throw Error('coach '+r.status);
   result=await r.json();if(state.sida!==p||!state.run)return;
   state.lastCoach=result;
   state.conversationId=result.conversationId||null;
+   state.helpId=result.helpId||null;
   showFeedback(result.korean+(result.correction?' · 올바른 표현: '+result.correction+(result.correctionKo?' — '+result.correctionKo:''):''),!result.accepted);
   if(result.followup){
    $('koreanPrompt').textContent=result.followupKo;
@@ -277,6 +278,8 @@ async function acceptAnswer(answer,source='typed'){
  afterFeedback(result);
 }
 function afterFeedback(result){
+ if(result.help){if(result.helpDone){if(result.helpCompleted)state.reviewed++;state.answerReady=true;$('advance').disabled=false;advance();return}if(state.autoMic)void startListening(true);return}
+ if(result.dialogue){if(state.autoMic)void startListening(true);return}
  if(result.accepted&&!result.followup){state.answerReady=true;$('advance').disabled=false;advance();return}
  if(isPilot()&&!result.accepted&&(!result.followup)){
   // Practice is formative, not a test: reveal correction once, then continue.
@@ -286,7 +289,7 @@ function afterFeedback(result){
  if(state.autoMic)void startListening(true);
 }
 function showFeedback(text,warn){$('feedback').textContent=text;$('feedback').className='feedback'+(warn?' warn':'');$('feedback').hidden=false}
-function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio(true);state.answerReady=false;state.conversationId=null;state.lastCoach=null;state.dialogueRetries=0;
+function advance(){if(!state.answerReady||state.speakBusy)return;stopAudio(true);state.answerReady=false;state.conversationId=null;state.helpId=null;state.lastCoach=null;state.dialogueRetries=0;
  if(state.task<tasks().length-1){state.task++;renderLesson();speakCurrent();return}
  if(state.phase<phases().length-1){state.phase++;state.task=0;renderLesson();speakCurrent();return}
  finishLesson();
