@@ -504,7 +504,7 @@ function teachModel(m){
   if(!answer)return '';
   if(m.opening==='greeting')return '영어로 가볍게 인사할 때는 이렇게 말해요. Hello!';
   if(level===1&&!storyDay()&&m.noun&&askedNoun(m.question)&&nounMeaning(askedNoun(m.question)))return teachBefore(m).teachScript+' 예를 들어, 이 사진에서는 '+answer;
-  if(m.hint)return '먼저 배워 볼까요? '+m.hint+' 질문은 '+m.question+' 대답하는 예시는 '+answer;
+  if(m.hint){const note=level>1?globalThis.MomoLessonPoint?.point({level,question:m.question,example:answer})?.ko||'':'';return '먼저 배워 볼까요? '+m.hint+' '+note+' 질문은 '+m.question+' 대답하는 예시는 '+answer;}
   return '먼저 배워 볼까요? '+m.scene+'. '+m.question+' 예를 들어 이렇게 대답해요. '+answer;
 }
 function showHelpRound(retry=false){
