@@ -2,6 +2,7 @@
 import { isAdvanced, lessonsFor, tutorInstructions } from '../advanced/course.mjs';
 import { readFileSync } from 'node:fs';
 import './help-practice.js';
+import './lesson-teaching.js';
 import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
 import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
@@ -33,6 +34,7 @@ const pages = new Map([
   ['./style.css', readFile('./style.css')],
   ['./voice-output.js', readFile('./voice-output.js')],
   ['./help-practice.js', readFile('./help-practice.js')],
+  ['./lesson-teaching.js', readFile('./lesson-teaching.js')],
   ['./app.js', readFile('./app.js')],
   ['./stage-home.html', addFreeTalkLink(readFile('./stage-home.html').toString('utf8'))],
 ]);
@@ -91,7 +93,7 @@ async function serve(res,path,mime){
 let content = pages.get(path) ?? gunzipSync(Buffer.from(ASSETS[path], 'base64'));
 // Apply the same teacher output route across all normal lesson room templates.
 if(mime.startsWith('text/html') && (['./one.html','./index.html','./starter-v2.html','./intermediate/index.html','./advanced.html'].includes(path)||/^\.\/level-\d+\.html$/.test(path))) {
- content=content.toString('utf8').replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script src="/voice-output.js?v=20261223" defer></script><script src="/help-practice.js?v=20261223" defer></script>');
+ content=content.toString('utf8').replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script src="/voice-output.js?v=20261223" defer></script><script src="/help-practice.js?v=20261223" defer></script><script src="/lesson-teaching.js?v=20261223" defer></script>');
 }
 res.writeHead(200,{
 'Content-Type':mime,
@@ -211,11 +213,11 @@ export function middleOpeningTurn(level,day,phase,task){
 const guideMaterials=new Map(),guidePending=new Map();
 let guideActive=0;
 async function buildGuide(turn,phase){
- const known=staticGuide(turn);if(known)return known;
+ const known=staticGuide(turn);if(known)return {...known,teachingPoint:MomoLessonPoint.point({level:13,pattern:turn.pattern,example:known.spoken})?.ko||'예문의 핵심 표현과 뒤에 이어지는 부분을 한 덩어리로 기억하고, 대상을 바꾸어 말해 보세요.'};
  const examples=PRACTICE_EXAMPLES[turn.pattern]||(!turn.example.includes('...')?[turn.example]:[]);
  const spoken=turn.english||(!turn.example.includes('...')?turn.example:'');
- const schema={type:'object',properties:{patternKo:{type:'string'},spokenKo:{type:'string'},examples:{type:'array',items:{type:'object',properties:{english:{type:'string'},korean:{type:'string'}},required:['english','korean'],additionalProperties:false}}},required:['patternKo','spokenKo','examples'],additionalProperties:false};
- const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.1,max_tokens:1100,response_format:{type:'json_schema',json_schema:{name:'bilingual_lesson',strict:true,schema}},messages:[{role:'system',content:'You are a Korean English teacher. Provide the natural polite Korean meaning of the pattern in patternKo. For spokenKo, translate the given spoken sentence exactly; if spoken is empty, use an empty string. Produce five complete examples of the pattern, preserving all supplied example sentences verbatim and in their original order. For each example give its natural Korean meaning. Do not include blanks or ellipses in complete English examples. Use everyday conversational Korean, not word-for-word awkward translations.'},{role:'user',content:JSON.stringify({pattern:turn.pattern,topic:turn.topic,phase,spoken,examples})}]}),signal:AbortSignal.timeout(23000)});
+ const schema={type:'object',properties:{patternKo:{type:'string'},spokenKo:{type:'string'},teachingPoint:{type:'string'},examples:{type:'array',items:{type:'object',properties:{english:{type:'string'},korean:{type:'string'}},required:['english','korean'],additionalProperties:false}}},required:['patternKo','spokenKo','teachingPoint','examples'],additionalProperties:false};
+ const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.1,max_tokens:1100,response_format:{type:'json_schema',json_schema:{name:'bilingual_lesson',strict:true,schema}},messages:[{role:'system',content:'You are a Korean English teacher. Provide the natural polite Korean meaning of the pattern in patternKo. For spokenKo, translate the given spoken sentence exactly; if spoken is empty, use an empty string. Produce five complete examples of the pattern, preserving all supplied example sentences verbatim and in their original order. For each example give its natural Korean meaning. Do not include blanks or ellipses in complete English examples. Use everyday conversational Korean, not word-for-word awkward translations. In teachingPoint, give one or two concise, accurate sentences in natural Korean (maximum 140 Korean characters) teaching a concrete grammar structure, idiomatic usage, collocation, or practical sentence structure that actually occurs in the pattern and examples. Identify what comes after the expression, its meaning or when to use it. Never claim that a specific expression frequently occurs on a named test; instead explain its usefulness for sentence completion or speaking when appropriate. Do not introduce unrelated English examples or repeat the gloss. Use Korean only in teachingPoint.'},{role:'user',content:JSON.stringify({pattern:turn.pattern,topic:turn.topic,phase,spoken,examples})}]}),signal:AbortSignal.timeout(23000)});
  if(!r.ok)throw Error('guide model '+r.status);
  const g=JSON.parse((await r.json()).choices[0].message.content);
  const validKo=x=>typeof x==='string'&&/[가-힣]/.test(x)&&x.length<=300;
@@ -226,7 +228,15 @@ async function buildGuide(turn,phase){
  const norm=x=>x.toLowerCase().replace(/[^a-z0-9 ]/g,'').trim();
  const kept=examples.map(english=>{const match=validExamples.find(x=>norm(x.english)===norm(english));return match?{english,korean:match.korean}:null}).filter(Boolean);
  const list=[...kept,...validExamples.filter(x=>!kept.some(y=>norm(y.english)===norm(x.english)))].slice(0,5);
- return {patternKo:g.patternKo,spoken:actual.english,spokenKo:actual.korean,examples:list};
+ const point=MomoLessonPoint.point({level:13,pattern:turn.pattern,example:actual.english});
+  const generated=typeof g.teachingPoint==='string'&&/[가-힣]/.test(g.teachingPoint)&&!/[a-z]/i.test(g.teachingPoint)&&g.teachingPoint.length<=200&&!/자주 출제|반드시 출제|기출문제/.test(g.teachingPoint)?g.teachingPoint.trim():'';
+  return {patternKo:g.patternKo,spoken:actual.english,spokenKo:actual.korean,examples:list,teachingPoint:point?.ko||generated||'핵심 표현의 뜻과 쓰임을 익히고, 예문의 상황이나 대상을 바꾸어 말해 보세요.'};
+}
+function teachingGuide(guide,note){
+ if(!note)return guide;
+ // Keep the original opening and the final student instruction intact.
+ if(/^안녕하세요[!.]/.test(guide)){const at=guide.indexOf('먼저 예문');if(at>=0)return guide.slice(0,at)+note+' '+guide.slice(at);const end=guide.indexOf('!');if(end>=0)return guide.slice(0,end+1)+' '+note+' '+guide.slice(end+1);}
+ return note+' '+guide;
 }
 async function middleGuide(req,res){
  if(!configured)return json(res,503,{error:'음성 서버 미설정'});
@@ -244,12 +254,13 @@ async function middleGuide(req,res){
     return json(res,200,{patternKo:'안녕하세요!',spoken:t.english,spokenKo:t.targetKo,examples:[],audio:audio.toString('base64')});
   }
   if((guided&&!opening)||(opening&&t.mode==='substitute')){
-    const script=[t.korean,t.mode==='koen'?'':t.english,t.mode==='repeat'||t.mode==='roleplay'?'우리말로는, '+t.targetKo:''];
+    const teachingPoint=!opening&&(videoPractice?(task===0||task===5):(task===0&&(phase===0||phase===1)))?MomoLessonPoint.point({level,pattern:t.pattern,example:t.english})?.ko||'핵심 표현과 그 뒤에 붙는 말을 한 덩어리로 익혀 다른 상황에서도 말해 보세요.':'';
+     const script=[teachingGuide(t.korean,teachingPoint&&videoPractice&&task===0?teachingPoint+' 이 문형은 문장 완성과 말하기 연습에도 활용할 수 있어요.':teachingPoint),t.mode==='koen'?'':t.english,t.mode==='repeat'||t.mode==='roleplay'?'우리말로는, '+t.targetKo:''];
     // Substitution is a recall exercise: no spoken answer before the attempt.
     if(t.mode==='substitute')script[1]='';
     const cacheKey=JSON.stringify([script,speed]);let audio=middleCache.get(cacheKey);
     if(!audio){audio=await renderMiddleVoice(script,speed,false);if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(cacheKey,audio)}
-    return json(res,200,{patternKo:videoPractice?'':'관심이 있어요',spoken:t.mode==='enko'?t.english:'',spokenKo:'',examples:t.examples,audio:audio.toString('base64')});
+    return json(res,200,{patternKo:videoPractice?'':'관심이 있어요',spoken:t.mode==='enko'?t.english:'',spokenKo:'',examples:t.examples,teachingPoint,audio:audio.toString('base64')});
   }
   const key=JSON.stringify([t.pattern,t.english||t.example,t.topic,phase]);
   let material=guideMaterials.get(key);
@@ -258,7 +269,8 @@ async function middleGuide(req,res){
    try{material=await guidePending.get(key)}finally{guidePending.delete(key)}
    if(guideMaterials.size>=600)guideMaterials.delete(guideMaterials.keys().next().value);guideMaterials.set(key,material);
   }
-  const script=[t.korean,material.spoken,'우리말로는, '+material.spokenKo];
+  const teachingPoint=!opening&&phase===1?material.teachingPoint||MomoLessonPoint.point({level,pattern:t.pattern,example:material.spoken})?.ko||'핵심 표현을 예문과 함께 익히고 자신의 상황에 맞게 바꾸어 말해 보세요.':'';
+   const script=[teachingGuide(t.korean,teachingPoint&&task===0?teachingPoint+' 이 문형은 문장 완성과 말하기 연습에도 활용할 수 있어요.':teachingPoint),material.spoken,'우리말로는, '+material.spokenKo];
   const ak=JSON.stringify([script,speed]);let audio=middleCache.get(ak);
   if(!audio){
    if(!middlePending.has(ak)){if(middlePending.size>=5)return json(res,429,{error:'잠시 후 다시 시도하세요.'});middlePending.set(ak,renderMiddleVoice(script,speed,false))}
@@ -266,7 +278,7 @@ async function middleGuide(req,res){
    if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(ak,audio);
   }
   console.info('MOMO_GUIDE_OK',level,day,phase,task,material.examples.length);
-  return json(res,200,{...material,audio:audio.toString('base64')});
+  return json(res,200,{...material,teachingPoint,audio:audio.toString('base64')});
  }catch(e){console.warn('MOMO_GUIDE_ERROR',String(e.message).slice(0,120));return json(res,502,{error:'해석 또는 음성 연결 실패'})}
  finally{guideActive--}
 }
@@ -437,6 +449,7 @@ if(req.method==='POST'&&path==='/api/intermediate/transcribe')return middleAudio
 if(await handleFreeTalk(req,res,path,{sameOrigin,apiKey:OPENAI_API_KEY,model:MODEL})) return;
 if(req.method==='GET' && (path==='/' || path==='/index.html')) return await serve(res,'./stage-home.html','text/html; charset=utf-8');
 if(req.method==='GET' && path==='/volume-trial')return serve(res,'./starter-volume-trial.html','text/html; charset=utf-8');
+if(req.method==='GET' && path==='/lesson-teaching.js')return serve(res,'./lesson-teaching.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/help-practice.js')return serve(res,'./help-practice.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/voice-output.js')return serve(res,'./voice-output.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-volume-trial.js')return serve(res,'./starter-volume-trial.js','text/javascript; charset=utf-8');
