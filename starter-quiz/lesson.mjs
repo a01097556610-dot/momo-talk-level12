@@ -14,6 +14,8 @@ import { PRACTICE_EXAMPLES, staticGuide } from './intermediate/guide-data.mjs';
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
 const readFile = name => readFileSync(new URL(name, import.meta.url));
 const ASSETS = JSON.parse(readFile('./media.json'));
+// New approved landscape greeting. Keep the archived assets intact.
+const welcomeVideo = Buffer.concat([readFile('./welcome-media/intro-00.bin'),readFile('./welcome-media/intro-01.bin')]);
 const advancedFiles = new Map([
   ['/advanced/style.css','text/css; charset=utf-8'],
   ['/advanced/turns.js','text/javascript; charset=utf-8'],
@@ -26,6 +28,7 @@ const pages = new Map([
   ['./intermediate/course.js', readFile('./intermediate/course.js')],
   ['./intermediate/style.css', readFile('./intermediate/style.css')],
   ['./index.html', readFile('./index.html')],
+  ['./lesson-tutor.webp', readFile('./welcome-media/intro.webp')],
   ['./style.css', readFile('./style.css')],
   ['./app.js', readFile('./app.js')],
   ['./stage-home.html', addFreeTalkLink(readFile('./stage-home.html').toString('utf8'))],
@@ -419,8 +422,8 @@ if(req.method==='GET' && path==='/momo-tiger-card.webp') return await serve(res,
 if(req.method==='GET' && path==='/app.js') return await serve(res,'./app.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/style.css') return await serve(res,'./style.css','text/css; charset=utf-8');
 if((req.method==='GET'||req.method==='HEAD') && path==='/lesson-tutor.mp4'){
- const video=gunzipSync(Buffer.from(ASSETS['.'+path],'base64'));
- const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff'};
+ const video=welcomeVideo;
+ const headers={'Content-Type':'video/mp4','Accept-Ranges':'bytes','X-Content-Type-Options':'nosniff','Cache-Control':'no-store'};
  const range=req.headers.range;
  if(range && req.method==='GET'){
   const match=/^bytes=(\d*)-(\d*)$/.exec(range);

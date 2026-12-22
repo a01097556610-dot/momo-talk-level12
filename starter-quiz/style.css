@@ -94,4 +94,4 @@
 
 .lesson-tutor-photo{display:block;width:100%;height:auto;border-radius:16px;margin:0 0 12px}.is-playing .lesson-tutor-photo{display:none}
 
-video.lesson-tutor-photo{width:min(100%,320px);margin-inline:auto}
+video.lesson-tutor-photo{width:min(100%,540px);height:auto;aspect-ratio:16/9;object-fit:contain;margin-inline:auto}

@@ -2,8 +2,8 @@
 .starter-one [hidden]{display:none!important}
 .starter-one .content{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .starter-one video.lesson-tutor-photo{
-  height:clamp(140px,32svh,302px);width:auto;max-width:100%;
-  aspect-ratio:480/624;object-fit:contain;background:#10234c;
+  width:min(100%,540px);height:auto;max-height:clamp(140px,32svh,302px);
+  aspect-ratio:16/9;object-fit:contain;background:#10234c;
 }
 .starter-one .missionBoard{position:relative;overflow:hidden}
 .starter-one .missionQuestion{text-align:center}
@@ -31,7 +31,7 @@
   .starter-one .missionQuestion{margin:5px 0 7px}
   .starter-one .missionBoard{padding:7px;margin-bottom:6px}
   .starter-one .missionResult{margin:3px 0}
-  .starter-one video.lesson-tutor-photo{height:26svh;margin-bottom:8px}
+  .starter-one video.lesson-tutor-photo{max-height:26svh;margin-bottom:8px}
   .starter-one .missionVisual{height:clamp(110px,23svh,165px)}
 }
 @media(max-height:450px) and (min-width:510px){
@@ -42,7 +42,7 @@
   .starter-one .missionBoard{grid-column:1;grid-row:2/4}
   .starter-one .missionQuestion{font-size:21px;margin:3px 0}
   .starter-one .missionVisual,.is-playing .starter-one .missionVisual{height:clamp(86px,calc(100svh - 239px),214px)}
-  .starter-one video.lesson-tutor-photo{height:clamp(110px,calc(100svh - 195px),208px)}
+  .starter-one video.lesson-tutor-photo{max-height:clamp(110px,calc(100svh - 195px),208px)}
   .starter-one #start,.starter-one .chatbox,.starter-one video.lesson-tutor-photo{grid-column:2}
   .starter-one .missionResult{font-size:14px}
   .starter-one .missionScene{font-size:12px}
