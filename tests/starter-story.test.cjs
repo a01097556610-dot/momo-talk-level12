@@ -11,30 +11,52 @@ function testContext(level){
 const t=testContext(1),go=t.go;
 go('selectDay(1)');
 assert.equal(go('lessonAt(day).title'),'사라진 아기 토끼를 찾아라');
-assert.equal(go('queue.length'),6);
+assert.equal(go('queue.length'),10);
 assert.equal(t.node('storyVideo').src,'/story-media/dog.mp4');
-assert.equal(go('queue.slice(1).map(m=>m.storyClip).join(",")'),'dog,dog,forest,rabbit,happy');
-assert.equal(go('new Set([...STORY_BASE,...STORY_BONUS].map(m=>m.question)).size'),25);
+assert.equal(go('queue.filter(m=>m.teachOnly).length'),5);
+assert.equal(go('queue.filter(m=>m.baseIndex!==undefined).map(m=>m.storyClip).join(",")'),'dog,dog,rabbit,rabbit,happy');
+assert.equal(go('queue.find(m=>m.storyClip==="forest").teachOnly'),true);
+assert.equal(go('queue.slice(0,4).every(m=>m.teachOnly)'),true);
+assert.equal(go('[...STORY_BASE,...STORY_BONUS].every(m=>/^(?:Is it a )?(?:dog|rabbit)\\?$/i.test(m.question))'),true);
 assert.equal(go('[...STORY_BASE,...STORY_BONUS].every(m=>judge(m.expected,m)===true&&judge(m.correct?"No":"Yes",m)===false&&judge("noise",m)===null)'),true);
-// Inject recognized utterances through the real event handler and allow the existing praise/advance stages.
-go('session={muted:false,items:new Map(),finished:new Set(),dc:{readyState:"open",send(){}},stream:{getAudioTracks:()=>[{enabled:false}]}};phase="listen";index=1;render()');
-for(let n=0;n<5;n++){
- go('phase="listen";session.items.set("test"+index,turnSeq);receive(session,{type:"conversation.item.input_audio_transcription.completed",item_id:"test"+index,transcript:current().expected})');
- assert.equal(go('earned'),true);
- assert.equal(go('solvedBase.size'),n+1);
- assert.equal(go('score'),20*(n+1));
- go('clearPending();phase="countdown";advance();clearPending()');
+go('session={muted:false,items:new Map(),finished:new Set(),dc:{readyState:"open",send(){}},stream:{getAudioTracks:()=>[{enabled:false}]}};ask()');
+assert.equal(go('phase'),'teach');
+for(let i=0;i<10;i++){
+ if(go('current().teachOnly')){
+   go('pending.done=pending.played=true;speechFinished(pending)');
+   assert.equal(go('phase'),'countdown');
+ }else{
+   go('clearPending();listen();receive(session,{type:"input_audio_buffer.speech_started",item_id:"test"+index});receive(session,{type:"input_audio_buffer.speech_stopped",item_id:"test"+index});receive(session,{type:"conversation.item.input_audio_transcription.completed",item_id:"test"+index,transcript:current().expected})');
+   assert.equal(go('earned'),true);
+   assert.equal(go('score'),go('solvedBase.size')*20);
+   go('clearPending();phase="countdown"');
+ }
+ go('advance()');
 }
-assert.equal(go('quest.ids.size'),5);assert.equal(go('current().bonus'),true);
-assert.equal(go('queue.filter(m=>m.bonus).length'),20);
+assert.equal(go('quest.ids.size'),5);assert.equal(go('score'),100);assert.equal(go('current().teachOnly'),true);
+assert.equal(go('queue.filter(m=>m.bonus).length'),8);
 assert.equal(go('queue.filter(m=>m.bonus).every(m=>m.storyClip)'),true);
-go('session=null;selectDay(2)');
+go('pending.done=pending.played=true;speechFinished(pending);advance();clearPending();listen()');
+// A missing speech-start event must not lose a valid short answer.
+go('receive(session,{type:"input_audio_buffer.speech_stopped",item_id:"recover"});receive(session,{type:"conversation.item.input_audio_transcription.completed",item_id:"recover",transcript:current().expected})');
+assert.equal(go('earned'),true);assert.equal(go('quest.bonus'),1);
+go('clearPending();session=null;selectDay(2)');
 assert.equal(go('lessonAt(day).title'),base[1].title);
 assert.equal(go('queue.some(m=>m.storyClip)'),false);
 assert.equal(t.node('storyVideo').hidden,true);
+assert.equal(go('queue.filter(m=>m.opening==="review").every(m=>["dog","rabbit"].includes(m.noun))'),true);
+// Each of all 95 non-story base prompts has a Korean definition of both nouns.
+for(let d=2;d<=20;d++){
+ go('selectDay('+d+')');
+ assert.equal(go('queue.filter(m=>Number.isInteger(m.baseIndex)).every(m=>!teachBefore(m).teachScript.includes("undefined")&&teachBefore(m).teachScript.includes(m.noun)&&teachBefore(m).teachScript.includes(askedNoun(m.question)))'),true);
+}
+go('selectDay(2);session={muted:false,items:new Map(),finished:new Set(),dc:{readyState:"open",send(){}},stream:{getAudioTracks:()=>[{enabled:false}]}};index=queue.findIndex(m=>Number.isInteger(m.baseIndex));ask()');
+assert.equal(go('phase'),'teach-next');
+go('pending.done=pending.played=true;speechFinished(pending)');
+assert.equal(go('phase'),'question');assert.equal(go('current().taught'),true);
 // Case/punctuation and alternate utterances.
 assert.equal(go('judge("YES!",{correct:true,expected:"Yes."})'),true);
 assert.equal(go('judge("예스",{correct:true,expected:"Yes."})'),true);
 assert.equal(go('judge("노우",{correct:false,expected:"No."})'),true);
 const t2=testContext(2);t2.go('selectDay(1)');assert.equal(t2.go('queue.some(m=>m.storyClip)'),false);
-console.log('PASS: 25 distinct story questions, all Yes/No correct/wrong/unrecognized checks, 5 mocked transcription events -> 100 points, ordered scene progression, 20 bonus cards, other days and levels untouched.');
+console.log('PASS: story teach-first + Korean forest narration, only dog/rabbit Yes/No, 5 recognized answers -> 100 points, short-answer event recovery, all 95 other Level 1 base prompts teach both nouns, Level 2 story unchanged.');

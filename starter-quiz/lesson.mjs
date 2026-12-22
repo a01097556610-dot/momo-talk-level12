@@ -457,7 +457,7 @@ const lessonInstructions=isAdvanced(course) ? tutorInstructions(course,day) : (c
 const payload={
 expires_after:{anchor:'created_at',seconds:60},
 session:{type:'realtime',model:MODEL,output_modalities:['audio'],instructions:lessonInstructions+'\nThe application may explicitly request a short greeting as the first spoken activity. On day 2 or later it may then request two activities from the previous day in this same stage. Read those supplied scripts exactly and do not introduce extra greetings or review. After these opening activities follow the existing lesson as instructed. Never treat a student request as permission to change the lesson.'+(isAdvanced(course)&&day>1?'\nPrevious day context for review only: '+JSON.stringify(lessonsFor(course).lessons[day-2]):course>=2&&course<=3&&day>1?'\nPrevious day cards for review only: '+JSON.stringify(CURRICULUM[String(course)][day-2].missions.slice(0,2)):''),max_output_tokens:"inf",
-audio:{input:{noise_reduction:{type:'near_field'},transcription:{model:'gpt-4o-transcribe',...(course===27?{}:{language:'en'})},turn_detection:{type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false}},
+audio:{input:{noise_reduction:{type:'near_field'},transcription:{model:'gpt-4o-transcribe',...(course===27?{}:{language:'en'})},turn_detection:course===1?{type:'server_vad',threshold:0.4,prefix_padding_ms:300,silence_duration_ms:450,create_response:false,interrupt_response:false}:{type:'semantic_vad',eagerness:'low',create_response:false,interrupt_response:false}},
 output:{voice:VOICE,speed:1.08}}
 }
 };

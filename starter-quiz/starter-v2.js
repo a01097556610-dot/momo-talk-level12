@@ -10,38 +10,37 @@ const audio = $('remoteAudio');
 // First-day live-action fairy tale. Other days retain their original curriculum.
 const STORY_TITLE='사라진 아기 토끼를 찾아라';
 const storyCard=(clip,visual,scene,question,correct,narration,hint,type='숲속 미션')=>({
- storyClip:clip,visual,scene,question,correct,narration,hint,type,expected:correct?'Yes.':'No.',answerType:'polarity'
+ storyClip:clip,visual,scene,photo:clip==='rabbit'?'003.webp':'001.webp',noun:clip==='rabbit'?'rabbit':'dog',
+ question,correct,narration,hint,type,expected:correct?'Yes.':'No.',answerType:'polarity'
 });
 const DOG=['dog','🐶','숲속의 강아지'], FOREST=['forest','🌲','숲길'], RABBIT=['rabbit','🐰','풀숲의 토끼'], HAPPY=['happy','🐶','강아지'];
+const teachCard=([clip,visual,scene],teachScript)=>({storyClip:clip,visual,scene,opening:'teach',type:'먼저 배우기',teachOnly:true,teachScript,question:''});
+const STORY_TEACH=[
+ teachCard(DOG,'안녕하세요! 모모톡의 영어 선생님 시다입니다. 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 먼저 영어부터 배울게요. 맞으면 Yes, 아니면 No.'),
+ teachCard(DOG,'이 친구는 강아지예요. 영어로 dog. Dog. 강아지니? Is it a dog? 맞으니까 Yes!'),
+ teachCard(RABBIT,'이 친구는 토끼예요. 영어로 rabbit. Rabbit. 토끼니? Is it a rabbit? 맞으니까 Yes!'),
+ teachCard(DOG,'이번에는 강아지를 보세요. Is it a rabbit? 토끼니? 아니죠? 그러면 No! 시다의 질문이 끝나고 말하라는 표시가 나오면 Yes 또는 No로 대답하세요.')
+];
+const STORY_WALK=teachCard(FOREST,'강아지가 냄새를 맡으며 숲길을 따라가요. 저쪽 풀숲에서 무언가 움직였어요! 우리 함께 다가가 봐요.');
 const STORY_BASE=[
- storyCard(...DOG,'Is it a dog?',true,'토끼를 찾아 나선 첫 번째 친구예요.','강아지의 얼굴을 자세히 보세요.'),
- storyCard(...DOG,'Is that a rabbit?',false,'강아지가 주위를 살펴봐요. 토끼일까요?','길게 솟은 토끼 귀는 보이지 않아요.'),
- storyCard(...FOREST,'Is this a forest?',true,'나무가 가득한 숲길로 들어가요.','나무가 많이 모여 있는 곳이에요.'),
- storyCard(...RABBIT,'Is it a rabbit?',true,'풀숲에서 하얀 친구가 나타났어요!','하얀 몸과 긴 귀를 보세요.'),
- storyCard(...HAPPY,'Is it a cat?',false,'강아지가 토끼를 찾고 기뻐하는 장면이에요.','고양이가 아니라 강아지예요.')
+ storyCard(...DOG,'Is it a dog?',true,'토끼를 찾아 나선 첫 번째 친구예요.','강아지는 dog예요.'),
+ storyCard(...DOG,'Is it a rabbit?',false,'강아지가 주위를 살펴봐요.','이 친구는 dog, 강아지예요.'),
+ storyCard(...RABBIT,'Is it a dog?',false,'풀숲에서 작은 친구가 나타났어요!','이 친구는 rabbit, 토끼예요.'),
+ storyCard(...RABBIT,'Is it a rabbit?',true,'우리가 찾던 친구가 맞는지 확인해요.','긴 귀를 가진 토끼는 rabbit이에요.'),
+ storyCard(...HAPPY,'Is it a dog?',true,'강아지가 토끼를 찾아 기뻐해요.','강아지는 dog예요.')
 ];
+const STORY_RECAP=teachCard(DOG,'토끼를 찾았어요! 이제 짧게 물어볼게요. Dog? 강아지니? Rabbit? 토끼니? 대답은 똑같이 Yes 또는 No예요.');
 const STORY_BONUS=[
- storyCard(...RABBIT,'Is the rabbit white?',true,'토끼의 색깔을 알아볼까요?','토끼의 털은 하얗게 보여요.'),
- storyCard(...DOG,'Is it a horse?',false,'다른 동물 이름과 구별해 볼까요?','화면에는 몸집 작은 개가 보여요.'),
- storyCard(...FOREST,'Is this a room?',false,'우리가 있는 장소를 다시 살펴봐요.','나무가 많은 야외예요.'),
- storyCard(...RABBIT,'Is the rabbit black?',false,'색깔 탐정이 되어 볼까요?','토끼의 털은 하얗게 보여요.'),
- storyCard(...HAPPY,'Is the dog outside?',true,'강아지가 어디에 있는지 보세요.','강아지는 야외에 있어요.'),
- storyCard(...FOREST,'Are there trees?',true,'숲의 단서를 하나 더 찾아요.','숲에는 나무가 많이 보여요.'),
- storyCard(...RABBIT,'Is it a bird?',false,'숨은 친구가 새인지 확인해요.','커다란 귀와 하얀 털을 보세요.'),
- storyCard(...HAPPY,'Is it a bear?',false,'친구와 다른 동물을 구별해요.','화면에는 강아지가 있어요.'),
- storyCard(...FOREST,'Is this a beach?',false,'숲인지 바닷가인지 알아봐요.','바다 대신 나무가 보여요.'),
- storyCard(...RABBIT,'Is the rabbit outside?',true,'토끼는 어디에 있을까요?','토끼는 풀숲에 있어요.'),
- storyCard(...DOG,'Is it a fish?',false,'물고기인지 확인해 보는 미션이에요.','털이 있는 강아지를 보세요.'),
- storyCard(...RABBIT,'Is that a dog?',false,'두 친구를 구별하는 마지막 단서예요.','이 친구는 긴 귀가 있어요.'),
- storyCard(...FOREST,'Is this a kitchen?',false,'우리의 탐험 장소를 기억해요.','집 안이 아니라 숲속이에요.'),
- storyCard(...HAPPY,'Is the dog in the forest?',true,'강아지의 장소를 알아맞혀요.','강아지 뒤에는 나무가 보여요.'),
- storyCard(...RABBIT,'Is the rabbit in the forest?',true,'아기 토끼가 발견된 장소예요.','토끼 주변에 풀과 숲이 보여요.'),
- storyCard(...DOG,'Is it a lion?',false,'동물 이름을 한 번 더 구별해 봐요.','작은 강아지예요.'),
- storyCard(...FOREST,'Can you see trees?',true,'주변의 나무를 찾아 볼까요?','하늘 아래 숲길이에요.'),
- storyCard(...RABBIT,'Is the rabbit a cat?',false,'토끼와 고양이를 구별해요.','하얀 토끼를 보고 있어요.'),
- storyCard(...HAPPY,'Is it a cow?',false,'강아지의 이름을 마지막으로 확인해요.','소가 아니라 강아지예요.'),
- storyCard(...RABBIT,'Does the rabbit have long ears?',true,'구조한 친구의 긴 귀를 볼까요?','토끼의 긴 귀가 보여요.')
+ storyCard(...RABBIT,'Dog?',false,'이 친구가 강아지인지 확인해요.','토끼는 rabbit이에요.'),
+ storyCard(...DOG,'Rabbit?',false,'두 친구의 이름을 구별해요.','강아지는 dog예요.'),
+ storyCard(...HAPPY,'Dog?',true,'구조대 친구를 다시 만나 볼까요?','강아지는 dog예요.'),
+ storyCard(...RABBIT,'Rabbit?',true,'우리가 찾은 친구예요.','토끼는 rabbit이에요.'),
+ storyCard(...DOG,'Is it a dog?',true,'단서를 다시 찾아봐요.','강아지는 dog예요.'),
+ storyCard(...RABBIT,'Is it a rabbit?',true,'토끼 이름을 기억하나요?','토끼는 rabbit이에요.'),
+ storyCard(...HAPPY,'Is it a rabbit?',false,'시다의 말이 맞는지 확인해요.','강아지는 dog예요.'),
+ storyCard(...RABBIT,'Is it a dog?',false,'마지막 단서를 확인해요.','토끼는 rabbit이에요.')
 ];
+const meaning=q=>({ 'Is it a dog?':'강아지니?', 'Is it a rabbit?':'토끼니?', 'Dog?':'강아지니?', 'Rabbit?':'토끼니?' }[q]||'');
 const storyDay=()=>level===1&&day===1;
 const lessonAt=n=>level===1&&n===1?{...days[0],title:STORY_TITLE,missions:STORY_BASE}:days[n-1];
 // Starter adventure: four basic answers unlock the treasure, five earn mastery.
@@ -53,7 +52,7 @@ const StarterQuest=(()=>{
    3:{name:'사라진 동물 친구들',icon:'🦁',reward:'친구 구조 성공',rewardIcon:'🐾',stops:[['🐾','흔적 찾기'],['🔎','이름 단서'],['🗝️','구조 열쇠'],['🐾','친구 발견']],voice:['친구의 흔적을 찾았어요!','이름 단서 발견!','구조 열쇠를 얻었어요!','축하해요! 친구를 찾았어요!']}
  };
  const get=(level,lesson)=>({...worlds[level],...(level===1&&lesson.day===1?{
-   name:'숲속 구조대',icon:'🌳',reward:'토끼 구조의 보물',rewardIcon:'🐰',stops:[['🐕','강아지 친구'],['🐾','탐색 단서'],['🌲','숲길'],['🐰','구조 성공']],voice:['첫 번째 단서를 찾았어요!','탐색 단서를 모았어요!','숲길 단서를 얻었어요!','축하해요! 구조 보물을 얻었어요!']
+   name:'숲속 구조대',icon:'🌳',reward:'토끼 구조의 보물',rewardIcon:'🐰',stops:[['🐕','강아지 친구'],['🐾','탐색 단서'],['🐰','토끼 발견'],['🐰','구조 성공']],voice:['첫 번째 단서를 찾았어요!','탐색 단서를 모았어요!','토끼 단서를 얻었어요!','축하해요! 구조 보물을 얻었어요!']
  }:{}),destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
  function create(level,lesson){return {world:get(level,lesson),level,day:lesson.day,found:[],ids:new Set(),bonus:0,last:null}}
  function award(q,m){
@@ -131,7 +130,19 @@ let session = null, paused = false, loaded = false, phase = 'idle', pending = nu
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, audioContext;
 const current = () => queue[index];
 const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
-function prepareCards(n){return [greetingCard(),...(n>1?shuffled(days[n-2].missions).slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
+const nounMeaning=n=>days.flatMap(d=>d.missions).find(m=>m.noun===n)?.scene||({dog:'강아지',rabbit:'토끼'}[n]);
+const askedNoun=q=>clean(q).replace(/^is it (?:a |an |the )?/,'');
+function teachBefore(m){
+  const asked=askedNoun(m.question),ko=nounMeaning(asked);
+  const script=m.scene+'는 영어로 '+m.noun+'. '+m.noun+'. '+(asked!==m.noun?ko+'는 '+asked+'. ':'')+m.question+' '+ko+'인지 묻는 말이에요. 맞으면 Yes, 아니면 No예요.';
+  return {...m,opening:'teach',type:'먼저 배우기',teachOnly:true,teachScript:script,question:'',baseIndex:undefined,bonus:false,retry:false};
+}
+function prepareCards(n){
+ const review=n>1?shuffled(lessonAt(n-1).missions).slice(0,2).map(m=>({...m,storyClip:undefined,opening:'review',game:'전날 복습',type:'전날 복습'})):[];
+ if(level!==1)return [greetingCard(),...review];
+ const greet={...greetingCard(),opening:'teach',type:'먼저 배우기',teachOnly:true,question:'',teachScript:'안녕하세요! 모모톡의 영어 선생님 시다입니다. 맞으면 Yes, 아니면 No라고 말해요. 설명을 듣고 질문이 끝나면 말해 주세요.'};
+ return [greet,...review];
+}
 const track = () => session?.stream?.getAudioTracks()[0];
 const valid = s => !!s && s === session;
 function saved() {
@@ -190,16 +201,14 @@ function shuffled(cards) {
 }
 function replenish() {
   if(storyDay()){
-    // Finish the varied story-specific recap before any spaced repeat.
-    const used=new Set(queue.map(m=>m.question));
-    const recent=new Set(queue.slice(-8).map(m=>m.question));
-    const fresh=STORY_BONUS.filter(m=>!used.has(m.question));
-    const cards=fresh.length?fresh:shuffled([...STORY_BASE,...STORY_BONUS].filter(m=>!recent.has(m.question)));
+    // All recap questions use only the two explicitly taught nouns.
+    if(!queue.some(m=>m===STORY_RECAP))queue.push(STORY_RECAP);
+    const cards=STORY_BONUS;
     queue.push(...cards.map(m=>({...m,bonus:true,type:'보너스 복습'})));
     return;
   }
   // Only material from today's lesson or earlier; repeat missed base cards before bonus.
-  const pool=days.slice(0,day).flatMap(d=>d.missions);
+  const pool=level===1?days.slice(0,day).flatMap(d=>lessonAt(d.day).missions.map(m=>({...m,storyClip:undefined}))):days.slice(0,day).flatMap(d=>d.missions);
   const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
   const batch=(fresh.length?fresh:shuffled(pool)).slice(0,8);
   queue.push(...batch.map(m=>({...m,bonus:true,type:'보너스 복습'})));
@@ -231,7 +240,7 @@ function renderStoryMedia(m){
     video.play().catch(()=>{if(active()){videoFailed=true;video.hidden=true;img.hidden=false;failIfBoth();}});
   };
   video.src=base+'.mp4';video.load();
-  $('missionScene').textContent='동화 장면을 보고 영어로 대답하세요.';
+  $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':'동화 장면을 보고 영어로 대답하세요.';
   return true;
 }
 function render() {
@@ -243,14 +252,14 @@ function render() {
   $('lessonTarget').textContent=target+' · '+(saved().includes(offset+day)?'복습':'10분 수업');
   $('day').value=String(day);
   $('missionKind').textContent=m.opening?m.type:days[day-1].assessment&&!m.bonus?'주차 보물찾기':m.retry?'다시 도전':m.type;
-  $('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습 '+index+' / '+(openingCount-1):m.bonus?'보너스':m.retry?'재도전':'기본 '+(m.baseIndex+1)+' / 5';
+  $('missionCounter').textContent=m.opening==='teach'?'배우기':m.opening==='greeting'?'인사':m.opening==='review'?(level===1?'전날 복습':'전날 복습 '+index+' / '+(openingCount-1)):m.bonus?'보너스':m.retry?'재도전':'기본 '+(m.baseIndex+1)+' / 5';
   $('missionQuestion').textContent=m.question;
-  $('missionScene').textContent=m.opening==='greeting'?'시다 선생님':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
+  $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':m.opening==='greeting'?'시다 선생님':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
   $('missionScore').textContent=score+'점 · '+solvedBase.size+'/5';
   StarterQuest.render(quest);
   if(renderStoryMedia(m))return;
   const img=$('missionPhoto');
-  if(m.opening==='greeting'){img.hidden=true;img.removeAttribute('src');$('missionFallback').hidden=false;$('missionFallback').textContent='👋';$('missionVisual').setAttribute('aria-label','시다와 인사');return;}
+  if(m.opening==='greeting'||m.teachOnly&&!m.photo){img.hidden=true;img.removeAttribute('src');$('missionFallback').hidden=false;$('missionFallback').textContent='👋';$('missionVisual').setAttribute('aria-label','시다와 인사');return;}
   img.alt='퀴즈 사진';
   $('missionVisual').setAttribute('aria-label','오늘의 퀴즈 사진');
   $('missionFallback').hidden=true;img.hidden=false;
@@ -261,9 +270,10 @@ function render() {
 function selectDay(n) {
   if(session)return;
   clearTimeout(completionTimer);
-  day=n;const opening=prepareCards(n);openingCount=opening.length;
+  day=n;const opening=storyDay()?STORY_TEACH:prepareCards(n);openingCount=opening.length;
   const lesson=lessonAt(n);
-  queue=[...opening,...(storyDay()?lesson.missions:shuffled(lesson.missions)).map((m,i)=>({...m,baseIndex:i}))];
+  const base=(storyDay()?lesson.missions:shuffled(lesson.missions)).map((m,i)=>({...m,baseIndex:i}));
+  queue=storyDay()?[...opening,...base.slice(0,2),STORY_WALK,...base.slice(2)]:[...opening,...base];
   solvedBase=new Set();score=0;lastGame='';skipped=false;quest=StarterQuest.create(level,lesson);
   index=0;solved=0;wrong=reviews=misses=0;
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
@@ -382,12 +392,12 @@ function celebrate() {
 function armSilence(){
   if(!session)return;
   const s=session;clearTimeout(s.silenceTimer);
-  if(!s.muted)s.silenceTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();},9000);
+  if(!s.muted)s.silenceTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();},level===1?7000:9000);
 }
 function listen() {
   phase='listen';controls();armSilence();
   if(!session.muted)resumeTime();
-  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
+  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':level===1?'지금 말하세요: Yes 또는 No':'이제 영어로 대답하세요.',session.muted?'':'active');
 }
 function requestVoice(kind,script,retry=0) {
   const s=session;
@@ -398,7 +408,7 @@ function requestVoice(kind,script,retry=0) {
   phase=kind;controls();
   const key='starter-'+(++turnSeq);
   const speech=pending={key,id:null,kind,script,done:false,played:false,retry};
-  status(kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':kind==='closing'?'수업 완료!':'시다 선생님이 말하고 있어요.','speaking');
+  status(kind==='teach'||kind==='teach-next'?'시다 선생님이 먼저 가르쳐 주고 있어요.':kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':kind==='closing'?'수업 완료!':'시다 선생님이 말하고 있어요.','speaking');
   const instructions='다음 따옴표 안의 내용만 그대로 한 번 밝고 또렷하게 읽으세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사까지 자연스럽게 읽고 멈추세요. “'+script+'”';
   speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},18000);
   try{
@@ -433,15 +443,21 @@ function speechFinished(turn) {
   session.finished.add(turn.id); clearPending();
   if(turn.kind==='closing'){session.finishMove?.();return;}
   if(['praise','skip'].includes(turn.kind)){countdown();return;}
+  if(turn.kind==='teach'){earned=true;skipped=false;countdown();return;}
+  if(turn.kind==='teach-next'){current().taught=true;ask();return;}
   listen();
 }
 function ask() {
   feedback();const m=current();
+  if(m.teachOnly){resumeTime();requestVoice('teach',m.teachScript);return;}
+  if(level===1&&!storyDay()&&!m.taught){
+    resumeTime();requestVoice('teach-next',teachBefore(m).teachScript);return;
+  }
   let script=m.question;
   if(storyDay()&&m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 숲에서 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 영어로 인사해 볼까요? Hello!';
   else if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
   else if(storyDay()&&m.storyClip){
-    script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+(m.baseIndex===0?'Yes 또는 No로 대답해요. ':'')+m.question;
+    script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+m.question+(m.bonus?'':' '+meaning(m.question));
   }
   else if(m.opening==='review')script='어제 배운 표현을 다시 말해 볼까요? '+m.question;
   else if(m.retry)script='다시 단서를 찾아볼까요? '+m.question;
@@ -458,6 +474,8 @@ function review() {
 }
 function explain(repeat=false) {
   const m=current();
+  if(storyDay()){requestVoice('hint','괜찮아요. '+m.hint+' '+meaning(m.question)+' '+(m.correct?'맞으니까 Yes.':'아니니까 No.')+' 다시 해 볼까요? '+m.question);return;}
+  if(level===1&&m.noun){requestVoice('hint','괜찮아요. '+teachBefore(m).teachScript+' '+(m.correct?'맞으니까 Yes.':'아니니까 No.')+' 다시 해 볼까요? '+m.question);return;}
   if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
   const hint=repeat?(storyDay()?'동화 장면을 다시 볼까요? ':'사진을 다시 볼까요? '):'괜찮아요. 한 번 더 해 볼까요? ';
   requestVoice('hint',hint+m.hint+' '+(level===2?'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. ':level===3&&m.answerType!=='name'?(/there/.test(m.expected)?'Yes, there is. 또는 No, there isn’t.로 대답해 보세요. ':'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. '):'')+m.question);
@@ -473,10 +491,10 @@ function repeatUnclear(text='') {
   if(!session||phase!=='listen'||session.muted||earned)return;
   clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
   // Recognition failure/silence is not an incorrect answer and does not deduct points.
-  if(++misses>=3){deferCard();return;}
+  if(++misses>=(level===1?2:3)){deferCard();return;}
   if(reviews)review();
   else if(misses===2||/no idea|don[’']?t know|모르겠/i.test(text))explain(true);
-  else requestVoice('unclear','잘 못 들었어요. 천천히 다시 말해 주세요. '+current().question);
+  else requestVoice('unclear',level===1?'잘 못 들었어요. 다시 말해 주세요. '+current().question:'잘 못 들었어요. 천천히 다시 말해 주세요. '+current().question);
 }
 function answer(text) {
   if(!session||phase!=='listen'||session.muted||earned)return;
@@ -490,7 +508,8 @@ function answer(text) {
     review();return;
   }
   if(!ok){
-    if(++wrong>=3){reviews=3;wrong=0;review();}
+    if(level===1&&++wrong>=2){deferCard();}
+    else if(level!==1&&++wrong>=3){reviews=3;wrong=0;review();}
     else explain();
     return;
   }
@@ -499,17 +518,17 @@ function answer(text) {
   const reward=StarterQuest.award(quest,m);StarterQuest.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
-  requestVoice('praise',nextPraise()+(reward?.voice?' '+reward.voice:''));
+  requestVoice('praise',nextPraise()+(reward?.voice&&(!storyDay()||quest.ids.size===4&&m.baseIndex!==undefined)?' '+reward.voice:''));
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
-  const deadline=performance.now()+(current().opening?1000:3000);
+  const deadline=performance.now()+(level===1?(current().teachOnly?300:700):current().opening?1000:3000);
   status('잠시 후 다음 문제가 시작됩니다.');
   const update=()=>{
     if(!session||phase!=='countdown')return;
     const left=Math.ceil((deadline-performance.now())/1000);
     if(left<=0){advance();return;}
-    feedback('다음 문제까지 '+left+'초',skipped?'':'correct');
+    if(level!==1)feedback('다음 문제까지 '+left+'초',skipped?'':'correct');
   };
   clearInterval(nextTimer);update();nextTimer=setInterval(update,100);
 }
@@ -530,18 +549,19 @@ function receive(s,e) {
   }
   if(e.type==='input_audio_buffer.speech_started'&&phase==='listen'&&!s.muted) {
     clearTimeout(s.silenceTimer);
-    clearTimeout(s.answerTimeout);s.answerTimeout=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted){if(e.item_id)handled.add(e.item_id);repeatUnclear();}},18000);
+    clearTimeout(s.answerTimeout);s.answerTimeout=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted){if(e.item_id)handled.add(e.item_id);repeatUnclear();}},level===1?10000:18000);
     status('듣고 있어요.','active');return;
   }
   if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted){
     if(e.item_id&&handled.has(e.item_id))return;
+    if(level===1&&e.item_id&&!s.items.has(e.item_id)){s.items.set(e.item_id,turnSeq);clearTimeout(s.silenceTimer);}
     if(e.item_id&&s.items.get(e.item_id)!==turnSeq)return;
     status('답변을 확인하고 있어요.');
     clearTimeout(s.answerTimeout);
     s.answerTimeout=setTimeout(()=>{
       if(e.item_id)handled.add(e.item_id);
       if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();
-    },8000);
+    },level===1?5000:8000);
     return;
   }
   if(e.type==='conversation.item.input_audio_transcription.completed'||e.type==='conversation.item.input_audio_transcription.failed'){

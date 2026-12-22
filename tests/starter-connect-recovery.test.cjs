@@ -46,6 +46,6 @@ const tick=()=>new Promise(r=>setImmediate(r));
  assert.match(h.node('status').textContent,/실시간 통화/);
  assert.equal([...h.timers.values()].filter(t=>t.ms===30000).length,1);
  const remote={getTracks:()=>[]};h.peer().ontrack({streams:[remote]});assert.equal(h.node('remoteAudio').srcObject,remote);
- h.peer().dc.onopen();assert.equal(h.go('phase'),'question');assert.equal([...h.timers.values()].filter(t=>t.ms===30000).length,0);
+ h.peer().dc.onopen();assert.equal(h.go('phase'),'teach');assert.equal([...h.timers.values()].filter(t=>t.ms===30000).length,0);
  console.log('PASS: microphone timeout and late permission cleanup; server timeout and aborted token request; successful direct WebRTC audio path and lesson start.');
 })().catch(e=>{console.error(e);process.exitCode=1});
