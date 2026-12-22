@@ -4,7 +4,7 @@ const instructions = `You are Momo, a friendly English conversation partner. Spe
 const html = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모모 TALK · 프리토킹</title><link rel="stylesheet" href="/free-talk/room.css">
-<script src="/free-talk/room.js" defer></script></head>
+<script src="/voice-output.js?v=20261223" defer></script><script src="/free-talk/room.js" defer></script></head>
 <body><main>
 <a href="/">‹ 수업 선택</a>
 <header><h1>프리토킹</h1><time id="remaining" aria-label="남은 시간">10:00</time></header>
