@@ -247,7 +247,7 @@ function requestVoice(kind,script,retry=0) {
   const key='starter-'+(++turnSeq);
   const speech=pending={key,id:null,kind,script,done:false,played:false,retry};
   status(kind==='question'?'질문을 들어 보세요.':kind==='praise'?'정답이에요!':'시다 선생님이 말하고 있어요.','speaking');
-  const instructions='다음 따옴표 안의 내용만 그대로 한 번 밝고 또렷하게 읽으세요. 말이나 인사를 더하지 마세요. 영어 질문은 관사까지 자연스럽게 읽고 멈추세요. “'+script+'”';
+  const instructions='한국인 영어 선생님 시다로서 따옴표 속 원문만 한 번 밝고 또렷하게 읽으세요. 한국어 부분은 반드시 표준 한국어 그대로, 명시된 영어 학습 문장만 영어로 읽으세요. 한국어를 영어로 번역하거나 다른 영어 설명·칭찬·인사·질문을 추가하지 마세요. 원문에 영어가 없다면 한 단어도 영어로 말하지 마세요. “'+script+'”';
   speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},12000);
   try{
     s.dc.send(JSON.stringify({type:'response.create',response:{
@@ -290,7 +290,7 @@ function ask() {
       requestVoice('question','안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+Q.get(level,day).destination+' 탐험이에요! Hello!');return;
     }
     let prefix=m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':m.retry?'다시 단서를 찾아볼까요? ':m.role?'직접 영어로 말해 단서를 확인해 봐요! ':m.baseIndex===0?'영어로 답해 단서를 찾아봐요! ':'';
-    requestVoice('question',prefix+m.question);return;
+    requestVoice('question',prefix+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));return;
   }
   requestVoice('question',m.opening==='greeting'?'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요? Hello!':(m.opening==='review'?'어제 배운 표현을 다시 말해 볼까요? ':'')+m.question);
 }
@@ -302,7 +302,7 @@ function explain(repeat=false) {
   const m=current();
   if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
   if(elementary){
-    requestVoice('hint','짧은 예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+m.question);
+    requestVoice('hint','짧은 예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
     return;
   }
   const line=repeat?'사진을 다시 볼까요? ':wrong===1?'괜찮아요. ':'한 번 더 해 볼까요? ';
@@ -383,10 +383,10 @@ function elementaryAnswer(text){
   if(!res.ok){
     if(++wrong>=3){elementaryDefer(m);return;}
     if(wrong===1){
-      const h=hint(m,res);feedback(h);requestVoice('hint',h+' '+m.question);
+      const h=hint(m,res);feedback(h);requestVoice('hint',h+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
     }else{
       feedback('예시를 듣고 다시 말해 보세요.');
-      requestVoice('hint','예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+m.question);
+      requestVoice('hint','예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
     }
     return;
   }
