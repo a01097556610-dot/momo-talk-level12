@@ -226,7 +226,7 @@ function matchTemplate(answer,pattern){
 async function audioCoach(p,b64){
  const bytes=Uint8Array.from(atob(b64),c=>c.charCodeAt(0));
  p.url=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}));
- const audio=p.audio=document.createElement('audio');audio.src=p.url;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
+ const audio=p.audio=document.createElement('audio');audio.dataset.sidaVoice='1';audio.src=p.url;audio.playsInline=true;audio.hidden=true;document.body.append(audio);
  await new Promise((resolve,reject)=>{p.resolve=resolve;audio.onended=resolve;audio.onerror=reject;audio.play().catch(reject)});
  return state.sida===p&&state.run;
 }
