@@ -679,7 +679,7 @@ async function boot(){
     loaded=(await info.json()).ready;
     selectDay(Number.isInteger(n)&&n>0&&n<=20?n:days.find(d=>!done.includes(d.day))?.day||1);
     if(!loaded)status('수업 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.','error');
-    else if(elementary){const v=$('lessonTutorVideo');if(!session&&v&&v.paused&&v.currentTime===0)v.play().catch(()=>{});}
+    else if(elementary&&!(level===11&&day===6)){const v=$('lessonTutorVideo');if(!session&&v&&v.paused&&v.currentTime===0)v.play().catch(()=>{});}
   }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
 }
 boot();
