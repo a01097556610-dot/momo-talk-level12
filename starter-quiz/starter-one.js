@@ -119,7 +119,47 @@ function render() {
   img.src=photoURL(m);
   if(queue[index+1]?.photo) new Image().src=photoURL(queue[index+1]);
 }
-function selectDay(n) {
+
+/* Approved stage 8/day 6: one player, welcome -> lesson -> existing live lesson. */
+const WELCOME_MEDIA='/elementary-welcome.mp4?v=20261223';
+const DAY06_MEDIA='/elementary/stage08-day06-v5.mp4';
+let mediaStep='none',mediaEpoch=0;
+function playDay06Media(v,stamp,notice) {
+  if(session||level!==11||day!==6||stamp!==mediaEpoch)return;
+  v.play().catch(()=>{if(!session&&day===6&&stamp===mediaEpoch)status(notice);});
+}
+function configureDay06Media(n,playMedia=true){
+  if(level!==11)return;
+  const v=$('lessonTutorVideo');if(!v)return;
+  if(n!==6){
+    if(mediaStep!=='none'){mediaEpoch++;mediaStep='none';v.pause();v.classList.remove('stage08-day06-lesson');v.src=WELCOME_MEDIA;v.poster='/elementary-welcome.webp?v=20261223';v.setAttribute('aria-label','시다 선생님 초급 환영 영상');v.load();}
+    return;
+  }
+  if(!playMedia)return;
+  const stamp=++mediaEpoch;mediaStep='welcome';v.pause();
+  v.classList.remove('stage08-day06-lesson');v.src=WELCOME_MEDIA;v.poster='/elementary-welcome.webp?v=20261223';
+  v.setAttribute('aria-label','시다 선생님 환영 인사');v.load();
+  status('환영 인사 후 6일차 영상이 자동 재생됩니다.');
+  playDay06Media(v,stamp,'환영 영상의 재생 버튼을 눌러 주세요. 이후 수업 영상은 자동으로 이어집니다.');
+}
+if(level===11){
+  const v=$('lessonTutorVideo');
+  v?.addEventListener('ended',()=>{
+    if(session||day!==6||!v.ended)return;
+    if(mediaStep==='welcome'&&v.currentSrc.includes('/elementary-welcome.mp4')){
+      mediaStep='lesson';const stamp=++mediaEpoch;
+      v.removeAttribute('poster');v.classList.add('stage08-day06-lesson');
+      v.setAttribute('aria-label','초급 8단계 6일차 식당에서 주문하기 수업 영상');
+      v.src=DAY06_MEDIA;v.load();status('6일차 · 식당에서 주문하기');
+      playDay06Media(v,stamp,'수업 영상의 재생 버튼을 눌러 주세요. 영상 종료 후 실시간 수업이 이어집니다.');
+    }else if(mediaStep==='lesson'&&v.currentSrc.includes('/elementary/stage08-day06-v5.mp4')){
+      mediaStep='finished';mediaEpoch++;
+      if(loaded&&!session){status('영상 수업 완료! 시다와 실시간 수업을 시작합니다.');void start();}
+    }
+  });
+}
+
+function selectDay(n,playMedia=true) {
   if(session)return;
   day=n;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...(elementary?days[day-1].missions.map((m,i)=>({...m,baseIndex:i})):days[day-1].missions)];
   if(elementary){queue.splice(openingCount+8,0,{...G.roleFor(level),game:'시다에게 질문하기'});solvedBase=new Set();seenBase=new Set();branchDone=false;skipped=false;quest=Q.create(level,n);}index=0;solved=0;wrong=reviews=misses=0;helpPractice=null;practicedBase=new Set();
@@ -128,6 +168,7 @@ function selectDay(n) {
   $('lessonPicker').open=false;
   feedback();render();displayTime();controls();
   status(elementary?'영어로 답하고 단서를 모아 보세요. 12개면 보물을 발견해요!':'질문을 듣고 Yes 또는 No로 대답하세요.');
+  configureDay06Media(n,playMedia);
 }
 function finish() {
   const required=Math.ceil(days[day-1].missions.length*0.7);
@@ -576,7 +617,8 @@ function waitForSound(s,turn) {
 }
 async function start() {
   if(session||!loaded)return;
-  if(!paused)selectDay(day);
+  if(!paused)selectDay(day,false);
+  if(level===11&&day===6){mediaStep='finished';mediaEpoch++;}
   const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
   phase='connecting';controls();
   $('lessonTutorVideo')?.pause();$('lessonPicker').open=false;
@@ -632,7 +674,7 @@ async function start() {
 }
 $('start').onclick=start;
 $('end').onclick=()=>{
-  disconnect(false);selectDay(day);status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
+  disconnect(false);selectDay(day,false);status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
 };
 $('repeat').onclick=()=>{
   if(phase!=='listen'||session.muted)return;
@@ -662,7 +704,7 @@ $('sound').onclick=async()=>{
 $('nextMission').onclick=()=>{if(phase==='manual')advance();};
 $('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
 $('day').onchange=()=>{
-  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);}
+  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);if(level===11&&day===6)window.scrollTo(0,0);}
 };
 window.addEventListener('pagehide',()=>{if(session)disconnect(true);});
 async function boot(){

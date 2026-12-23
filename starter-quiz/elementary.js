@@ -344,30 +344,3 @@ window.MomoQuest=(()=>{
   else mount();
 })();
 
-// Approved Stage 08 / Day 06 lesson video; keep welcome video and all other lessons unchanged.
-(() => {
-  const mount = () => {
-    const course=document.getElementById('course'), day=document.getElementById('day'), start=document.getElementById('start'), welcome=document.getElementById('lessonTutorVideo');
-    if(!course||!day||!start||!welcome||document.getElementById('stage08Day06Video')) return;
-    const box=document.createElement('section'); box.hidden=true; box.style.margin='12px 0'; box.id='stage08Day06Video';
-    const heading=document.createElement('h3'); heading.textContent='6일차 · 식당에서 주문하기'; heading.style.margin='0 0 8px';
-    const video=document.createElement('video'); video.controls=true; video.playsInline=true; video.preload='metadata'; video.setAttribute('aria-label','초급 8단계 6일차 식당에서 주문하기 수업 영상'); video.style.cssText='display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;';
-    box.append(heading,video); welcome.before(box);
-    const chat=document.getElementById('chatSection');
-    const sync=()=>{
-      const active=course.value==='11'&&day.value==='6'&&(!chat||chat.hidden);
-      box.hidden=!active;
-      if(active&&!welcome.paused) welcome.pause();
-      if(active && !video.hasAttribute('src')) video.src='/elementary/stage08-day06-v5.mp4';
-      if(!active&&!video.paused) video.pause();
-    };
-    course.addEventListener('change',()=>queueMicrotask(sync)); day.addEventListener('change',()=>queueMicrotask(()=>{sync();if(!box.hidden) requestAnimationFrame(()=>box.scrollIntoView({block:'start',behavior:'smooth'}));}));
-    const api=window.momoElementary; if(api&&typeof api.render==='function'){const render=api.render;api.render=function(...args){const result=render.apply(this,args);sync();return result;};}
-    if(chat)new MutationObserver(sync).observe(chat,{attributes:true,attributeFilter:['hidden']});
-    new MutationObserver(sync).observe(day,{childList:true,subtree:true});
-    video.addEventListener('play',()=>{if(!welcome.paused)welcome.pause();});
-    welcome.addEventListener('play',()=>{if(!video.paused)video.pause();});
-    sync();
-  };
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});else mount();
-})();
