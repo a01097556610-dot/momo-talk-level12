@@ -275,3 +275,71 @@ window.MomoQuest=(()=>{
   }
   return {get,create,award,render};
 })();
+
+
+// Read-only textbook preview: uses the very same unpacked lesson bank as the tutor.
+(() => {
+  const api=window.momoElementary;
+  if(!api || typeof api.unpack!=='function') return;
+  let lessons=[], refresh=()=>{};
+  const unpack=api.unpack;
+  api.unpack=function(raw){ const result=unpack.call(this,raw); lessons=result; return result; };
+  const render=api.render;
+  api.render=function(...args){const result=render.apply(this,args);try{refresh();}catch{}return result;};
+  function mount(){
+    const start=document.getElementById('start');
+    const picker=document.getElementById('day');
+    const course=document.getElementById('course');
+    const chat=document.getElementById('chatSection');
+    if(!start||!picker||!course||document.getElementById('textbookPreview'))return;
+    const root=document.createElement('details');
+    root.id='textbookPreview';
+    root.className='lessonPicker';
+    root.style.margin='12px 0';
+    const summary=document.createElement('summary');
+    summary.textContent='📖 교재 보기';
+    const body=document.createElement('div');
+    body.setAttribute('aria-live','polite');
+    const title=document.createElement('h3');
+    const items=document.createElement('ol');
+    items.style.padding='0 0 0 24px';
+    items.style.margin='12px 0';
+    const close=document.createElement('button');
+    close.type='button';
+    close.className='control';
+    close.textContent='교재 닫기';
+    close.addEventListener('click',()=>{root.open=false;summary.focus();});
+    body.append(title,items,close);
+    root.append(summary,body);
+    start.before(root);
+    function draw(){
+      if(!root.open)return;
+      const lesson=lessons.find(x=>x.day===Number(picker.value));
+      items.replaceChildren();
+      if(!lesson){title.textContent='교재를 불러오는 중입니다. 잠시 후 다시 열어 주세요.';return;}
+      title.textContent='초급 '+(Number(course.value)-3)+'단계 · '+lesson.day+'일차 · '+lesson.theme;
+      for(const m of lesson.missions){
+        const li=document.createElement('li');
+        li.style.margin='12px 0';
+        const scene=document.createElement('div');
+        scene.textContent=m.scene;
+        const question=document.createElement('strong');
+        question.textContent=m.question;
+        const answer=document.createElement('div');
+        answer.textContent='예시 답: '+m.answers[0];
+        li.append(scene,question,answer);
+        items.append(li);
+      }
+    }
+    refresh=draw;
+    root.addEventListener('toggle',draw);
+    picker.addEventListener('change',draw);
+    start.addEventListener('click',()=>{root.open=false;});
+    if(chat){
+      const sync=()=>{root.hidden=!chat.hidden;if(root.hidden)root.open=false;};
+      new MutationObserver(sync).observe(chat,{attributes:true,attributeFilter:['hidden']});sync();
+    }
+  }
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
+  else mount();
+})();
