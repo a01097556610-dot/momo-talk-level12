@@ -17,26 +17,26 @@ const DOG=['dog','🐶','숲속의 강아지'], FOREST=['forest','🌲','숲길'
 const teachCard=([clip,visual,scene],teachScript)=>({storyClip:clip,visual,scene,opening:'teach',type:'먼저 배우기',teachOnly:true,teachScript,question:''});
 const STORY_TEACH=[
  teachCard(DOG,'안녕하세요! 모모톡의 영어 선생님 시다입니다. 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 먼저 영어부터 배울게요. 맞으면 Yes, 아니면 No.'),
- teachCard(DOG,'이 친구는 강아지예요. 영어로 dog. Dog. 강아지니? Is it a dog? 맞으니까 Yes!'),
- teachCard(RABBIT,'이 친구는 토끼예요. 영어로 rabbit. Rabbit. 토끼니? Is it a rabbit? 맞으니까 Yes!'),
- teachCard(DOG,'이번에는 강아지를 보세요. Is it a rabbit? 토끼니? 아니죠? 그러면 No! 시다의 질문이 끝나고 말하라는 표시가 나오면 Yes 또는 No로 대답하세요.')
+ teachCard(DOG,'이 친구는 강아지예요. 영어로 dog. Dog.'),
+ teachCard(RABBIT,'이 친구는 토끼예요. 영어로 rabbit. Rabbit.'),
+ teachCard(DOG,'이제 단서 찾기를 시작해요! 시다의 질문이 끝나고 말하라는 표시가 나오면 직접 Yes 또는 No로 대답하세요.')
 ];
 const STORY_WALK=teachCard(FOREST,'강아지가 냄새를 맡으며 숲길을 따라가요. 저쪽 풀숲에서 무언가 움직였어요! 우리 함께 다가가 봐요.');
 const STORY_BASE=[
- storyCard(...DOG,'Is it a dog?',true,'토끼를 찾아 나선 첫 번째 친구예요.','강아지는 dog예요.'),
- storyCard(...DOG,'Is it a rabbit?',false,'강아지가 주위를 살펴봐요.','이 친구는 dog, 강아지예요.'),
+ storyCard(...DOG,'Is it a dog?',true,'첫 번째 단서를 찾아볼까요?','강아지는 dog예요.'),
+ storyCard(...DOG,'Is it a rabbit?',false,'주변을 자세히 살펴볼까요?','이 친구는 dog, 강아지예요.'),
  storyCard(...RABBIT,'Is it a dog?',false,'풀숲에서 작은 친구가 나타났어요!','이 친구는 rabbit, 토끼예요.'),
- storyCard(...RABBIT,'Is it a rabbit?',true,'우리가 찾던 친구가 맞는지 확인해요.','긴 귀를 가진 토끼는 rabbit이에요.'),
- storyCard(...HAPPY,'Is it a dog?',true,'강아지가 토끼를 찾아 기뻐해요.','강아지는 dog예요.')
+ storyCard(...RABBIT,'Is it a rabbit?',true,'이번 단서도 자세히 살펴봐요.','긴 귀를 가진 토끼는 rabbit이에요.'),
+ storyCard(...HAPPY,'Is it a dog?',true,'마지막 단서를 찾아볼까요?','강아지는 dog예요.')
 ];
-const STORY_RECAP=teachCard(DOG,'토끼를 찾았어요! 이제 짧게 물어볼게요. Dog? 강아지니? Rabbit? 토끼니? 대답은 똑같이 Yes 또는 No예요.');
+const STORY_RECAP=teachCard(DOG,'구조대의 보너스 탐험이에요! 짧은 질문을 듣고 직접 답해 보세요.');
 const STORY_BONUS=[
- storyCard(...RABBIT,'Dog?',false,'이 친구가 강아지인지 확인해요.','토끼는 rabbit이에요.'),
- storyCard(...DOG,'Rabbit?',false,'두 친구의 이름을 구별해요.','강아지는 dog예요.'),
- storyCard(...HAPPY,'Dog?',true,'구조대 친구를 다시 만나 볼까요?','강아지는 dog예요.'),
- storyCard(...RABBIT,'Rabbit?',true,'우리가 찾은 친구예요.','토끼는 rabbit이에요.'),
+ storyCard(...RABBIT,'Dog?',false,'새로운 단서예요!','토끼는 rabbit이에요.'),
+ storyCard(...DOG,'Rabbit?',false,'이번에도 잘 살펴보세요.','강아지는 dog예요.'),
+ storyCard(...HAPPY,'Dog?',true,'다음 단서에 도전해요!','강아지는 dog예요.'),
+ storyCard(...RABBIT,'Rabbit?',true,'여기 새로운 단서가 있어요.','토끼는 rabbit이에요.'),
  storyCard(...DOG,'Is it a dog?',true,'단서를 다시 찾아봐요.','강아지는 dog예요.'),
- storyCard(...RABBIT,'Is it a rabbit?',true,'토끼 이름을 기억하나요?','토끼는 rabbit이에요.'),
+ storyCard(...RABBIT,'Is it a rabbit?',true,'아까 배운 단어를 기억하나요?','토끼는 rabbit이에요.'),
  storyCard(...HAPPY,'Is it a rabbit?',false,'시다의 말이 맞는지 확인해요.','강아지는 dog예요.'),
  storyCard(...RABBIT,'Is it a dog?',false,'마지막 단서를 확인해요.','토끼는 rabbit이에요.')
 ];
@@ -414,7 +414,7 @@ function requestVoice(kind,script,retry=0) {
   speech.timer=setTimeout(()=>{if(valid(s)&&pending===speech)voiceFailed(speech);},['teach-next','help-practice','korean-dialogue','hint'].includes(kind)?30000:18000);
   try{
     s.dc.send(JSON.stringify({type:'response.create',response:{
-      conversation:'none',input:[],metadata:{turn:key},output_modalities:['audio'],instructions
+      conversation:'none',input:[],metadata:{turn:key},output_modalities:['audio'],instructions:instructions+(['question','hint','unclear'].includes(kind)?' 학생이 직접 답할 차례입니다. 정답, 모범 답변, 또는 정답을 알려 주는 해설을 절대 추가하지 마세요. 질문을 읽고 기다리세요.':'')
     }}));
   } catch { interrupt(s,'음성 요청이 끊겼어요.'); }
 }
@@ -451,14 +451,12 @@ function speechFinished(turn) {
 function ask() {
   feedback();const m=current();
   if(m.teachOnly){resumeTime();requestVoice('teach',m.teachScript);return;}
-  if(!m.taught&&!m.opening&&practiceTarget(m)){
-    resumeTime();requestVoice('teach-next',teachModel(m));return;
-  }
+  // Quiz cards always ask before exposing an answer. Explicit help and post-attempt review remain available.
   let script=m.question;
   if(storyDay()&&m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 숲에서 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 영어로 인사해 볼까요? Hello!';
   else if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
   else if(storyDay()&&m.storyClip){
-    script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+m.question+(m.bonus?'':' '+meaning(m.question));
+    script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+m.question;
   }
   else if(m.opening==='review')script='어제 배운 표현을 다시 말해 볼까요? '+m.question;
   else if(m.retry)script='다시 단서를 찾아볼까요? '+m.question;
@@ -475,11 +473,10 @@ function review() {
 }
 function explain(repeat=false) {
   const m=current();
-  if(storyDay()){requestVoice('hint','괜찮아요. '+m.hint+' '+meaning(m.question)+' '+(m.correct?'맞으니까 Yes.':'아니니까 No.')+' 다시 해 볼까요? '+m.question);return;}
-  if(level===1&&m.noun){requestVoice('hint','괜찮아요. '+teachBefore(m).teachScript+' '+(m.correct?'맞으니까 Yes.':'아니니까 No.')+' 다시 해 볼까요? '+m.question);return;}
+  if(storyDay()||(level===1&&m.noun)){requestVoice('hint','괜찮아요. 사진과 질문을 잘 살펴보고 직접 대답해 보세요. '+m.question);return;}
   if(m.opening==='greeting'){requestVoice('hint','저와 영어로 인사해 볼까요? Hello!');return;}
-  const hint=repeat?(storyDay()?'동화 장면을 다시 볼까요? ':'사진을 다시 볼까요? '):'괜찮아요. 한 번 더 해 볼까요? ';
-  requestVoice('hint',hint+m.hint+' '+(level===2?'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. ':level===3&&m.answerType!=='name'?(/there/.test(m.expected)?'Yes, there is. 또는 No, there isn’t.로 대답해 보세요. ':'Yes, it is. 또는 No, it isn’t.로 대답해 보세요. '):'')+m.question);
+  const hint=repeat?'사진을 다시 볼까요? ':'괜찮아요. 한 번 더 해 볼까요? ';
+  requestVoice('hint',hint+(m.answerType==='name'?'사진에 나온 이름을 생각해 보세요. ':'질문을 듣고 직접 답해 보세요. ')+m.question);
 }
 function deferCard(){
   const m=current();
@@ -541,8 +538,8 @@ function hearStudent(text){
    earned=true;skipped=false;feedback('반가워요!');
    requestVoice('greeted','반가워요! 오늘도 함께 재미있게 영어를 배워요.');return true;
  }
- if(intent==='greet'){requestVoice('hint','안녕하세요! 반가워요. 함께 다시 들어볼까요? '+teachModel(m));return true;}
- if(intent==='repeat'){requestVoice('hint','물론이죠! 천천히 다시 알려드릴게요. '+teachModel(m));return true;}
+ if(intent==='greet'){requestVoice('hint','안녕하세요! 반가워요. 함께 다시 들어볼까요? '+m.question);return true;}
+ if(intent==='repeat'){requestVoice('hint','물론이죠! 천천히 다시 질문할게요. '+m.question);return true;}
  if(/[가-힣]/.test(String(text||''))&&!/^(?:예스|예쓰|노|노우)[.!? ]*$/.test(String(text||'').trim())&&!H.match(text,target)){
    requestVoice('korean-dialogue',JSON.stringify({student:String(text).slice(0,400),scene:m.scene,question:m.question,example:target}));return true;
  }
@@ -605,16 +602,30 @@ function receive(s,e) {
     clearTimeout(s.answerTimeout);s.answerTimeout=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted){if(e.item_id)handled.add(e.item_id);repeatUnclear();}},level===1?10000:18000);
     status('듣고 있어요.','active');return;
   }
+  if(e.type==='input_audio_buffer.committed' && e.item_id) {
+    // A confirmed input commit may be the first usable VAD event on mobile.
+    if(handled.has(e.item_id))return;
+    if(phase!=='listen'||s.muted||earned){handled.add(e.item_id);return;}
+    if(s.items.has(e.item_id)&&s.items.get(e.item_id)!==turnSeq)return;
+    s.items.set(e.item_id,turnSeq);
+    clearTimeout(s.silenceTimer);clearTimeout(s.answerTimeout);
+    status('답변을 확인하고 있어요.');
+    s.answerTimeout=setTimeout(()=>{
+      handled.add(e.item_id);
+      if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();
+    },level===1?12000:15000);
+    return;
+  }
   if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted){
     if(e.item_id&&handled.has(e.item_id))return;
-    if(level===1&&e.item_id&&!s.items.has(e.item_id)){s.items.set(e.item_id,turnSeq);clearTimeout(s.silenceTimer);}
+    if(e.item_id&&!s.items.has(e.item_id)&&!earned){s.items.set(e.item_id,turnSeq);clearTimeout(s.silenceTimer);}
     if(e.item_id&&s.items.get(e.item_id)!==turnSeq)return;
     status('답변을 확인하고 있어요.');
     clearTimeout(s.answerTimeout);
     s.answerTimeout=setTimeout(()=>{
       if(e.item_id)handled.add(e.item_id);
       if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();
-    },level===1?5000:8000);
+    },level===1?12000:15000);
     return;
   }
   if(e.type==='conversation.item.input_audio_transcription.completed'||e.type==='conversation.item.input_audio_transcription.failed'){
