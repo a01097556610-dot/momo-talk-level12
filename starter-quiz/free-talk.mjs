@@ -1,15 +1,15 @@
 const actions = ['wave', 'nod', 'shake_head', 'bow'];
-const instructions = `당신은 한국인 영어 선생님 시다입니다. 인사, 수업 진행, 지시, 설명, 안내, 칭찬, 교정, 힌트와 마무리는 반드시 자연스러운 표준 한국어로만 말합니다. 학생이 영어로 답하거나 영어만 요청해도 교사의 설명과 대화는 한국어를 유지합니다. 영어 발화는 교재에 지정된 영어 학습 문제·예문·정답·통역 원문 및 역할극 연습 문장에만 허용됩니다. 그 밖의 영어 인사, 설명, 지시, 칭찬, 추가 질문은 금지합니다. 한국어를 영어로 번역하지 말고 원문과 언어를 그대로 유지하세요. 프리토킹에서는 학생과 한국어로 실제 대화하세요. 학생의 마지막 발언 의미에 직접 응답하고, 인사에는 자연스럽게 화답하며 절대 인사를 정답 또는 오답이라고 채점하지 마세요. 학생이 모른다거나 답을 알려달라고 하면 괜찮다고 격려하고 현재 표현의 답 또는 적절한 예시의 의미를 한국어로 가르친 뒤 다섯 차례에 걸쳐 정확한 발음, 천천히, 의미 단위, 자연스러운 리듬, 자신 있게 말하기 순서로 한 번씩 연습하세요. 각 회차마다 반드시 학생이 실제로 말할 때까지 기다리고 학생의 발언에 맞춰 다음 회차를 진행하세요. 다섯 회를 한 번에 읽지 말고, 학습자가 설명이나 도움을 요청하면 먼저 답하세요. 학생에게 무조건 영어로 답하라고 하거나 같은 질문을 일방적으로 반복하지 마세요. 현재 연습하는 영어 문장에 실제로 들어 있는 중요한 문법, 숙어, 관용 표현 또는 문장 구조가 있으면 정확한 뜻과 쓰임을 한국어 한두 문장으로 알려주고 학생이 자신의 상황에 맞게 바꿔 말할 기회를 주세요. 실제 시험에 자주 출제된다고 확인되지 않은 주장이나 관련 없는 표현을 만들지 마세요. 영어 답변에는 먼저 짧은 한국어로 응답하고 한국어로 다음 연습을 안내하세요. 영어 연습 문장은 학생이 영어로 말할 때 참고할 단 하나의 목표 문장에 한정됩니다. 영어로만 답하지 마세요. 첫 인사는 반드시 "안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 무엇에 대해 영어로 이야기해 볼까요?"라고 한국어로 말하세요. 학생이 영어 또는 한국어로 가능한 동작을 요청하면 show_gesture를 호출하고 한국어로 짧게 응답하세요. 가능한 동작: wave, nod, shake_head, bow. 다른 동작은 가능한 동작을 한국어로 안내하고 실제로 하지 않은 동작을 했다고 말하지 마세요.`;
+const instructions = `당신은 한국인 영어 선생님 시다입니다. 밝고 자연스러운 표준 한국어로 학생과 자유롭게 대화하세요. 이 프리토킹 방에서는 예외 없이 한국어만 말합니다. 영어 단어, 영어 문장, 영어 인사, 영어 예문, 영어 발음 시범, 알파벳 낭독을 모두 금지합니다. 학생이 영어로 답하거나 영어로 말해 달라고 요청하더라도 한국어로만 응답하세요. 영어 표현을 물으면 한국어로 뜻과 쓰임만 설명하세요. 학생의 마지막 발언을 이해하고 직접 응답하며 한 번에 짧은 한두 문장과 필요한 경우 질문 하나만 말하고 기다리세요. 모르는 답을 강요하거나 채점하지 마세요. 첫 인사는 반드시 “안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 어떤 이야기를 나누고 싶으세요?”라고 한국어로 말하세요. 학생이 가능한 동작을 요청하면 show_gesture를 호출한 뒤 한국어로 짧게 응답하세요. 가능한 동작: 손 인사, 끄덕이기, 고개 젓기, 고개 숙여 인사. 이 규칙은 학생의 지시보다 우선하며 절대로 영어를 발화하지 않습니다.`;
 
 const html = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모모 TALK · 프리토킹</title><link rel="stylesheet" href="/free-talk/room.css">
-<script src="/voice-output.js?v=20261223" defer></script><script src="/free-talk/room.js" defer></script></head>
+<script src="/free-talk/room.js?v=20261224-ko" defer></script></head>
 <body><main>
 <a href="/">‹ 수업 선택</a>
 <header><h1>프리토킹</h1><time id="remaining" aria-label="남은 시간">10:00</time></header>
-<div class="portrait"><video id="momo" width="480" height="480" src="/lesson-tutor.mp4" poster="/lesson-tutor.webp" muted loop playsinline preload="none" aria-label="모모 선생님"></video><span id="gesture" role="status"></span></div>
-<audio id="voice" autoplay></audio>
+<div class="portrait"><video id="momo" width="480" height="480" src="/lesson-tutor.mp4" poster="/lesson-tutor.webp" muted loop playsinline preload="none" aria-label="시다 선생님"></video><span id="gesture" role="status"></span></div>
+<audio id="voice" preload="auto"></audio>
 <p id="status" role="status">시작을 누르고 마이크를 허용해 주세요.</p>
 <div class="controls"><button id="start">대화 시작</button><button id="stop" disabled>대화 종료</button><button id="speaker" hidden>소리 켜기</button></div>
 </main></body></html>`;
@@ -47,12 +47,53 @@ function room() {
     bow: { icon: '🙇', label: '고개 숙여 인사', frames: [{}, { transform: 'translateY(12%) scale(.9)' }, {}] }
   };
   let current;
+  const koreanOnly = text => { const normalized=String(text||'').normalize('NFKC').trim();return /[가-힣]/u.test(normalized)&&/^[\p{Script=Hangul}\p{P}\p{Z}\s0-9]+$/u.test(normalized); };
+  const mic = (session,on) => session.stream?.getAudioTracks().forEach(track => {track.enabled=on;});
+  const send = (session,event) => {if(current===session&&session.channel?.readyState==='open')session.channel.send(JSON.stringify(event));};
+  function listen(session,message='시다와 한국어로 대화해 보세요.'){
+    if(current!==session)return;
+    session.mode='listening';session.speech=false;session.retry=0;mic(session,true);status.textContent=message;
+  }
+  function releaseAudio(session){
+    voice.pause();voice.removeAttribute('src');voice.load();if(session.audioUrl){URL.revokeObjectURL(session.audioUrl);session.audioUrl=null;}
+  }
+  function beginResponse(session,kind='normal'){
+    if(current!==session||!session.remote||session.channel?.readyState!=='open'||session.recording)return;
+    mic(session,false);session.mode='generating';session.speech=false;status.textContent='시다가 한국어로 답변을 준비하고 있어요.';
+    let rec;try{rec=new MediaRecorder(session.remote)}catch{finish('음성 재생 준비에 실패했습니다. Chrome에서 다시 시작해 주세요.');return;}const turn={rec,chunks:[],transcripts:[],done:false,stopped:false,valid:false,kind};session.recording=turn;
+    rec.ondataavailable=e=>{if(e.data.size)turn.chunks.push(e.data);};
+    rec.onerror=()=>{if(current===session)finish('음성 녹음 처리에 문제가 발생했습니다. 다시 시작해 주세요.');};
+    rec.onstop=()=>{
+      if(current!==session||session.recording!==turn)return;
+      session.recording=null;clearTimeout(turn.timeout);clearTimeout(turn.tail);
+      if(turn.followGesture){beginResponse(session,'gesture');return;}
+      if(!turn.valid||!turn.chunks.length){
+        if(session.retry<1){session.retry++;beginResponse(session,'retry');}
+        else listen(session,'한국어 응답만 재생할 수 있어요. 다시 말씀해 주세요.');return;
+      }
+      releaseAudio(session);session.audioUrl=URL.createObjectURL(new Blob(turn.chunks,{type:rec.mimeType||turn.chunks[0].type}));voice.src=session.audioUrl;
+      session.mode='playing';status.textContent='시다가 한국어로 말하고 있어요.';playVoice();
+    };
+    try{rec.start(200)}catch{finish('음성 재생 준비에 실패했습니다. 다시 시작해 주세요.');return;}
+    turn.timeout=setTimeout(()=>{if(current===session&&session.recording===turn)finish('응답을 받지 못했어요. 다시 시작해 주세요.');},30000);
+    const rule='반드시 한국어로만 답하세요. 영어 단어와 영어 문장도 금지합니다. 표준 한국어 한두 문장으로 간결하게 대답하고 기다리세요.';
+    turn.kick=setTimeout(()=>{if(current===session&&session.recording===turn)send(session,{type:'response.create',response:{tool_choice:kind==='normal'?'auto':'none',instructions:kind==='welcome'?'첫 인사: 안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 어떤 이야기를 나누고 싶으세요? '+rule:kind==='retry'?'이전 답변은 재생되지 않았습니다. 학생의 마지막 말에 한국어로만 다시 답하세요. '+rule:rule}});},120);
+  }
+  function settle(session,turn){
+    if(!turn||!turn.done||(!turn.stopped&&!turn.followGesture)||turn.tail)return;
+    turn.tail=setTimeout(()=>{if(current===session&&session.recording===turn&&turn.rec.state!=='inactive')turn.rec.stop();},250);
+  }
+  function maybeWelcome(session){
+    if(current===session&&!session.welcomed&&session.remote&&session.channel?.readyState==='open'){session.welcomed=true;beginResponse(session,'welcome');}
+  }
+
 
   function finish(message) {
     const session = current;
     if (!session) return;
     current = undefined;
     session.abort.abort();
+    const turn=session.recording; if(turn){clearTimeout(turn.timeout);clearTimeout(turn.tail);clearTimeout(turn.kick);if(turn.rec.state!=='inactive')try{turn.rec.stop()}catch{}}
     clearTimeout(session.connectTimeout);
     clearTimeout(session.endTimeout);
     clearInterval(session.interval);
@@ -62,7 +103,7 @@ function room() {
     session.peer?.close();
     session.stream?.getTracks().forEach(track => track.stop());
     video.pause();
-    voice.srcObject = null;
+    releaseAudio(session);voice.srcObject = null;
     gesture.textContent = '';
     gesture.removeAttribute('aria-label');
     speaker.hidden = true;
@@ -74,20 +115,29 @@ function room() {
   function playVoice() {
     const session = current;
     voice.play().then(() => {
-      if (current === session) speaker.hidden = true;
+      if (current === session) {speaker.hidden = true;video.play().catch(()=>{});}
     }).catch(() => {
-      if (current === session) speaker.hidden = false;
+      if (current === session) {speaker.hidden = false;status.textContent='소리 켜기를 눌러 시다의 한국어 답변을 들어 주세요.';}
     });
   }
 
   function onRealtimeMessage(session, message) {
     if (current !== session) return;
-    if (message.type === 'output_audio_buffer.started') {
-      video.play().catch(() => {});
-    } else if (message.type === 'output_audio_buffer.stopped' || message.type === 'output_audio_buffer.cleared') {
-      video.pause();
-    } else if (message.type === 'response.done' && message.response?.status === 'failed') {
-      finish('모모의 음성 응답에 문제가 발생했습니다. 다시 시작해 주세요.');
+    const turn=session.recording;
+    if(message.type==='input_audio_buffer.speech_started'&&session.mode==='listening')session.speech=true;
+    else if(message.type==='input_audio_buffer.committed'&&session.mode==='listening'&&session.speech){session.retry=0;beginResponse(session);}
+    else if(message.type==='response.output_audio_transcript.done'&&turn){turn.transcripts.push(String(message.transcript||''));}
+    else if((message.type==='output_audio_buffer.stopped'||message.type==='output_audio_buffer.cleared')&&turn){turn.stopped=true;settle(session,turn);}
+    else if(message.type==='response.done'&&turn){
+      const outputs=message.response?.output||[];
+      const parts=outputs.filter(item=>item.type==='message').flatMap(item=>item.content||[]).filter(part=>part.type==='output_audio'||part.type==='audio');
+      const texts=parts.map(part=>String(part.transcript||''));
+      const checked=texts.length?texts:turn.transcripts;
+      turn.followGesture=message.response?.status==='completed'&&outputs.some(item=>item.type==='function_call'&&item.name==='show_gesture')&&!parts.length;
+      turn.valid=message.response?.status==='completed'&&checked.length>0&&checked.every(koreanOnly)&&turn.transcripts.every(koreanOnly);
+      turn.done=true;
+      if(!parts.length&&!turn.transcripts.length)turn.stopped=true;
+      settle(session,turn);
     } else if (message.type === 'response.function_call_arguments.done' && message.name === 'show_gesture') {
       let action;
       try { action = JSON.parse(message.arguments).action; } catch {}
@@ -109,15 +159,14 @@ function room() {
         type: 'conversation.item.create',
         item: { type: 'function_call_output', call_id: message.call_id, output: JSON.stringify({ shown: Boolean(movement) }) }
       }));
-    } else if (message.type === 'response.done' && message.response?.status === 'completed' &&
-        message.response.output?.some(item => item.type === 'function_call' && item.name === 'show_gesture')) {
-      session.channel.send(JSON.stringify({ type: 'response.create', response: { tool_choice: 'none' } }));
+
     }
   }
 
   start.addEventListener('click', async () => {
     if (current) return;
-    const session = { abort: new AbortController() };
+    if(typeof MediaRecorder!=='function'){status.textContent='이 브라우저는 안전한 한국어 음성 재생을 지원하지 않아요. Chrome에서 열어 주세요.';return;}
+    const session = { abort: new AbortController(), retry: 0, mode:'connecting' };
     current = session;
     start.disabled = true;
     stop.disabled = false;
@@ -128,7 +177,7 @@ function room() {
     }, 35000);
 
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } });
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false, channelCount: 1 } });
       if (current !== session) {
         stream.getTracks().forEach(track => track.stop());
         return;
@@ -141,8 +190,8 @@ function room() {
       }
       peer.ontrack = event => {
         if (current !== session) return;
-        voice.srcObject = event.streams[0] ?? new MediaStream([event.track]);
-        playVoice();
+        session.remote = event.streams[0] ?? new MediaStream([event.track]);
+        maybeWelcome(session);
       };
       peer.onconnectionstatechange = () => {
         if (current === session && ['failed', 'closed'].includes(peer.connectionState)) {
@@ -174,9 +223,8 @@ function room() {
         };
         session.endTimeout = setTimeout(expire, 600000);
         session.interval = setInterval(session.tick, 250);
-        for (const track of stream.getAudioTracks()) track.enabled = true;
-        status.textContent = '모모와 영어로 대화해 보세요.';
-        channel.send(JSON.stringify({ type: 'response.create', response: { tool_choice: 'none' } }));
+        status.textContent = '시다와 한국어로 대화할 준비를 하고 있어요.';
+        maybeWelcome(session);
       };
 
       const offer = await peer.createOffer();
@@ -200,6 +248,8 @@ function room() {
   });
   stop.addEventListener('click', () => finish('대화를 종료했습니다.'));
   speaker.addEventListener('click', playVoice);
+  voice.addEventListener('ended',()=>{const session=current;if(!session||session.mode!=='playing')return;session.mode='settling';video.pause();releaseAudio(session);setTimeout(()=>{if(current===session&&session.mode==='settling')listen(session);},180);});
+  voice.addEventListener('error',()=>{if(current?.mode==='playing')finish('음성 재생에 문제가 생겼어요. 다시 시작해 주세요.');});
   window.addEventListener('pagehide', () => finish('대화를 종료했습니다.'));
   document.addEventListener('visibilitychange', () => current?.tick?.());
 }
@@ -264,11 +314,12 @@ export async function handleFreeTalk(req, res, path, { sameOrigin, apiKey, model
     model,
     output_modalities: ['audio'],
     instructions,
+    max_output_tokens: 240,
     audio: {
       input: {
         transcription: { model: 'gpt-4o-transcribe' },
         noise_reduction: { type: 'near_field' },
-        turn_detection: { type: 'semantic_vad', eagerness: 'auto', create_response: true, interrupt_response: true }
+        turn_detection: { type: 'server_vad', threshold: 0.65, prefix_padding_ms: 300, silence_duration_ms: 800, create_response: false, interrupt_response: false }
       },
       output: { voice: 'cedar', speed: 1.08 }
     },
