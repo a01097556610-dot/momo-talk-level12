@@ -468,6 +468,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  if(isAdvanced(Number(level)))return serve(res,'./advanced.html','text/html; charset=utf-8');
  return serve(res, /^[1-3]$/.test(level||'')?'./starter-v2.html':'./index.html','text/html; charset=utf-8');
 }
+if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
 if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21|22)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day(21|22|[1234])/)[1]));
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && ['/intermediate/pilot-bgm-mid.mp3','/intermediate/pilot-bgm-final.mp3'].includes(path)){const audio=Buffer.from(pilotMusic[path],'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'});return res.end(audio)}
