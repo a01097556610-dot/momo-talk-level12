@@ -634,6 +634,24 @@ function elementaryGreeting(text){
   earned=true;skipped=false;feedback('반가워요!');
   requestVoice('greeted',a.slice(0,140));
 }
+function askedAnswer(text){
+  const t=String(text||'').normalize('NFKC').toLowerCase().replace(/[^a-z0-9가-힣 ]/g,' ').replace(/\s+/g,' ').trim();
+  const k=t.replace(/ /g,'');
+  if(/(?:알려|가르쳐|말해|보여|들려|읽어)(?:주)?지마|(?:알려|가르쳐|말해|보여|들려|읽어)주지않아도|(?:힌트|설명)만/.test(k)||/\b(?:do not|don t|dont|never)\b.*\b(?:tell|show|give|say|read|teach)\b/.test(t))return false;
+  return /(?:정답|모범답안|예시답안|답안|답변|답)(?:을|를|이|은|는)?(?:좀|한번|다시|직접|제대로)?(?:알려|가르쳐|말해|보여|들려|읽어|뭐|뭔지|무엇)/.test(k)
+    || /(?:뭐|무엇|어떻게)(?:라고|라|게)?(?:대답|답|말)(?:해야|하면|할지)/.test(k)
+    || /(?:영어로|이걸|이거)(?:뭐라고|어떻게)(?:말|대답|해)/.test(k)
+    || /(?:^| )(?:tell|show|give|say|read|teach)(?: me| us)? (?:the |a |correct |right |model )*(?:answer|correct response|example answer)(?: |$)/.test(t)
+    || /(?:^| )what(?: s| is) (?:the |a )?(?:correct |right |model )?answer(?: |$)/.test(t);
+}
+function revealElementaryAnswer(m){
+  const target=practiceTarget(m);
+  if(!target){requestVoice('hint','상황을 다시 설명해 드릴게요.');return;}
+  helpPractice=null;wrong=reviews=misses=0;
+  m.skipOffer=true;
+  feedback('정답 예시: '+target);
+  requestVoice('answer-example','물론이죠! 정답 예시를 화면에 보여드릴게요. 보고 한 번 말해 보세요.');
+}
 function askedNext(text){
   const t=String(text||'').normalize('NFKC').toLowerCase().replace(/[.!?,]/g,'').trim();
   return /^(?:다음(?:\s*(?:문제|질문|수업))?(?:\s*(?:으로|로))?(?:\s*(?:넘어가|가|해|진행해)(?:\s*(?:요|주세요|볼까요))?)?|넘어가(?:요|주세요)?|건너뛰(?:어\s*주세요|어요|기)|패스(?:할게요)?|시작(?:해\s*주세요|하자|할까요)?|next(?: question| please)?|skip(?: this)?|move on)$/.test(t);
@@ -643,6 +661,7 @@ function answer(text) {
   clearTimeout(session.answerTimeout);clearTimeout(session.silenceTimer);
   if(elementary&&!String(text||'').trim()){elementaryUnclear();return;}
   if(elementary&&current().opening==='greeting'){elementaryGreeting(text);return;}
+  if(elementary&&askedAnswer(text)){revealElementaryAnswer(current());return;}
   if(elementary&&askedNext(text)){helpPractice=null;elementaryDefer(current());return;}
   if(hearStudent(text))return;
   if(elementary){elementaryAnswer(text);return;}
