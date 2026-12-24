@@ -244,6 +244,30 @@ async function renderMiddleVoice(script,speed,checkSample){
  
  return wavPCM(Buffer.concat([ko.pcm,Buffer.alloc(14400),en.pcm,...(script[2]?[Buffer.alloc(14400),meaning.pcm]:[])]));
 }
+// Separate student recognition capacity from the teacher's voice generation.
+const elementarySttQuota=new Map();
+async function elementaryTranscribe(req,res){
+ const reject=(code,error)=>{console.warn('MOMO_ELEMENTARY_STT rejected',code);return json(res,code,{error});};
+ if(!configured)return reject(503,'음성 서버 미설정');
+ if(!sameOrigin(req))return reject(403,'허용되지 않은 접근');
+ const ip=String(req.headers['x-forwarded-for']||req.socket?.remoteAddress||'local').split(',')[0].trim();
+ const now=Date.now();for(const [k,v] of elementarySttQuota)if(now-v.time>60000)elementarySttQuota.delete(k);
+ const q=elementarySttQuota.get(ip)||{time:now,count:0};if(q.count>=35||elementarySttQuota.size>=2000&&!elementarySttQuota.has(ip))return reject(429,'음성 인식 요청이 많아요. 잠시 후 다시 말해 주세요.');
+ q.count++;elementarySttQuota.set(ip,q);
+ try{
+  const type=String(req.headers['content-type']||'').split(';')[0].toLowerCase();
+  const ext={'audio/webm':'webm','video/webm':'webm','audio/mp4':'mp4','audio/m4a':'m4a','audio/x-m4a':'m4a','audio/ogg':'ogg','audio/wav':'wav','audio/x-wav':'wav','audio/mpeg':'mp3'}[type];
+  if(!ext)return reject(415,'지원되지 않는 녹음 형식');
+  let size=0;const chunks=[];for await(const b of req){size+=b.length;if(size>3000000)return reject(413,'녹음이 너무 큽니다.');chunks.push(b);}
+  if(size<500)return reject(400,'녹음이 너무 짧습니다.');
+  console.info('MOMO_ELEMENTARY_STT received',type,size);
+  const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
+  const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(20000)});
+  if(!r.ok){console.warn('MOMO_ELEMENTARY_STT provider',r.status);return reject(r.status===429?429:502,'음성 인식 서버 연결 실패');}
+  const text=String((await r.json()).text||'').trim();console.info('MOMO_ELEMENTARY_STT completed',!!text);
+  return json(res,200,{text});
+ }catch(e){return reject(e.name==='TimeoutError'||e.name==='AbortError'?504:502,'음성 인식 서버 응답 실패');}
+}
 async function middleAudio(req,res,recognition){
  if(!configured)return json(res,503,{error:'음성 서버 미설정'});
  if(!sameOrigin(req))return json(res,403,{error:'허용되지 않은 접근'});
@@ -518,6 +542,7 @@ let path;
 try { path = new URL(req.url||'/', 'http://local').pathname; }
 catch { return json(res,400,{error:'Bad request'}); }
 try {
+if(req.method==='POST'&&path==='/api/elementary/transcribe')return elementaryTranscribe(req,res);
 if(req.method==='POST'&&path==='/api/elementary/voice-ko')return elementaryKoVoice(req,res);
 if(req.method==='POST'&&path==='/api/intermediate/guide')return middleGuide(req,res);
 if(req.method==='POST'&&path==='/api/intermediate/coach')return middleCoach(req,res);
