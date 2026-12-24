@@ -67,8 +67,9 @@ function controls() {
   $('mute').disabled=!ready;
   $('repeat').disabled=!ready || session.muted;
   $('mute').textContent=session?.muted?'🎤 마이크 켜기':'🔇 마이크 끄기';
-  $('nextMission').hidden=phase!=='manual';
-  $('nextMission').disabled=phase!=='manual';
+  const canSkip=!!(elementary&&ready&&session&&current()?.skipOffer);
+  $('nextMission').hidden=phase!=='manual'&&!canSkip;
+  $('nextMission').disabled=phase!=='manual'&&!canSkip;
   $('start').disabled=!!session || !loaded;
   $('chatSection').hidden=!session;
   $('course').disabled=$('day').disabled=!!session;
@@ -290,6 +291,7 @@ function listen() {
 function elementaryVoiceData(kind,script){
   const m=current();
   const data={kind,opening:m.opening||'',scene:String(m.scene||'').slice(0,160),question:String(m.question||'').slice(0,280)};
+  if(kind==='help-practice')data.round=String(helpPractice?.round||1);
   if(kind==='korean-dialogue'||!['question','hint','review','help-practice'].includes(kind)){data.script=String(script||'').slice(0,420);delete data.scene;delete data.question;}
   return data;
 }
@@ -368,8 +370,9 @@ function speechFinished(turn) {
   if(elementary){
     const s=session;s.micHold=true;
     try{s.dc.send(JSON.stringify({type:'input_audio_buffer.clear'}));}catch{}
-    listen();clearTimeout(s.micTimer);
-    s.micTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'){s.micHold=false;controls();}},300);
+    clearTimeout(s.micTimer);
+    const priorPhase=phase;
+    s.micTimer=setTimeout(()=>{if(valid(s)&&phase===priorPhase&&!pending){s.micHold=false;listen();}},300);
     return;
   }
   listen();
@@ -401,9 +404,9 @@ function explain(repeat=false) {
   requestVoice('hint',line+m.hint+' '+m.question);
 }
 function repeatUnclear(text='') {
-  if(helpPractice){hearStudent(text);return;}
-  // A recognition failure never advances the wrong-answer or review counters.
+  // Failed transcription cannot count as a practice attempt.
   if(elementary){elementaryUnclear();return;}
+  if(helpPractice){hearStudent(text);return;}
   ++misses;
   if(misses%3===0 || /no idea|don[’']?t know|모르겠/i.test(text)) {
     if(reviews)review();else explain(true);
@@ -466,6 +469,7 @@ function elementaryUnclear(){
   // Silence, noise and failed transcription must never trigger another teacher utterance or advance.
   clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
   feedback('잘 들리지 않았어요. 다시 말해 주세요.');
+  if(++misses>=2)current().skipOffer=true;
   listen();
   status('학생의 대답을 기다리고 있어요.','active');
 }
@@ -475,13 +479,14 @@ function elementaryAnswer(text){
   if(res.kind==='silent'){elementaryUnclear();return;}
   misses=0;
   if(!res.ok){
-    if(++wrong>=3){wrong=0;feedback('괜찮아요. 도움이 필요하면 말씀해 주세요.');requestVoice('hint','괜찮아요. 도움이 필요하면 말씀해 주세요.');return;}
-    if(wrong===1){
-      const h=hint(m,res);feedback(h);requestVoice('hint',h+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
-    }else{
-      feedback('예시를 듣고 다시 말해 보세요.');
-      requestVoice('hint','예시를 듣고 다시 말해 보세요. '+m.answers[0]+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
-    }
+    ++wrong;
+    if(wrong===1){feedback(hint(m,res));requestVoice('hint','힌트를 주세요.');return;}
+    m.skipOffer=true;
+    const example=practiceTarget(m);
+    feedback(example?'예시: '+example+' · 직접 말하거나 다음 미션을 선택하세요.':'도움이 필요하거나 다음 문제로 가고 싶으면 말씀해 주세요.');
+    if(wrong===2){requestVoice('hint-example','화면에 있는 예시를 참고해서 말해 보세요. 다음 문제로 넘어가도 괜찮아요.');return;}
+    // No endless hint loop: wait for a response or explicit skip.
+    listen();
     return;
   }
   if(Number.isInteger(m.baseIndex)&&!m.bonus){
@@ -546,24 +551,25 @@ function hearStudent(text){
  return false;
 }
 function elementaryGreeting(text){
-  const a=String(text||'').trim();if(!a)return elementaryUnclear();
-  const normalized=a.normalize('NFKC').toLowerCase().replace(/[.!?,]/g,'').trim();
-  // Greetings and well-being exchanges are social, not a scored mission.
-  if(/^(?:hi|hello|hey|good morning|good afternoon|good evening)(?: sida| there)?$/.test(normalized)||/^(?:안녕(?:하세요|하십니까)?|반가워요|반갑습니다|안녕하세요 반갑습니다)$/.test(normalized)){
-    requestVoice('greeting-followup','반가워요! 오늘 기분은 어떠세요?');return;
+  const a=String(text||'').trim();if(!a||/^(?:[\s.!?,]|음|어|아|um|uh)+$/i.test(a)||/^(?:오늘 기분은 어떠세요|오늘 기분이 어떠세요)[.!? ]*$/.test(a))return elementaryUnclear();
+  const m=current(),H=globalThis.MomoHelp;
+  // A greeting is social, not an exam; any real response is enough.
+  if(H?.intent(a)==='repeat'&&!m.greetingClarified){
+    m.greetingClarified=true;requestVoice('greeting-followup','오늘 기분이 어떤지 편하게 말씀해 주세요.');return;
   }
-  if(/\b(?:fine|good|great|okay|ok|well|happy|tired|sad|bad|sick|busy|so[ -]?so|not bad|wonderful|excellent|excited|sleepy|nervous|hungry|stressed|worried|thank you|thanks)\b/i.test(normalized)||/(?:좋아|좋네|좋습니다|잘 지내|잘지내|잘 잤|괜찮|피곤|아파|아프|힘들|슬프|행복|기쁘|별로|그저 그렇|보통|감사|고마|바빠|바쁘|기분이|컨디션)/.test(normalized)){
-    earned=true;skipped=false;feedback('반가워요!');
-    requestVoice('greeted',a.slice(0,140));return;
-  }
-  // A question or an unrelated greeting remains a real exchange; don't close the opening.
-  requestVoice('korean-dialogue',JSON.stringify({student:a.slice(0,160),scene:'안부 인사 중입니다. 학생의 말에 자연스럽게 답하고 안부를 묻고 기다리세요.'}));
+  earned=true;skipped=false;feedback('반가워요!');
+  requestVoice('greeted',a.slice(0,140));
+}
+function askedNext(text){
+  const t=String(text||'').normalize('NFKC').toLowerCase().replace(/[.!?,]/g,'').trim();
+  return /^(?:다음(?:\s*(?:문제|질문|수업))?(?:\s*(?:으로|로))?(?:\s*(?:넘어가|가|해|진행해)(?:\s*(?:요|주세요|볼까요))?)?|넘어가(?:요|주세요)?|건너뛰(?:어\s*주세요|어요|기)|패스(?:할게요)?|시작(?:해\s*주세요|하자|할까요)?|next(?: question| please)?|skip(?: this)?|move on)$/.test(t);
 }
 function answer(text) {
   if(!session||phase!=='listen'||session.muted||session.micHold||earned)return;
   clearTimeout(session.answerTimeout);clearTimeout(session.silenceTimer);
   if(elementary&&!String(text||'').trim()){elementaryUnclear();return;}
   if(elementary&&current().opening==='greeting'){elementaryGreeting(text);return;}
+  if(elementary&&askedNext(text)){helpPractice=null;elementaryDefer(current());return;}
   if(hearStudent(text))return;
   if(elementary){elementaryAnswer(text);return;}
   const ok=judge(text,current());
@@ -609,6 +615,11 @@ function advance() {
 function receive(s,e) {
   if(!valid(s))return;
   const turn=pending;
+  if(elementary&&e.type==='input_audio_buffer.committed'&&e.item_id){
+    if(phase==='listen'&&!s.muted&&!s.micHold&&!handled.has(e.item_id))s.items.set(e.item_id,turnSeq);
+    else handled.add(e.item_id);
+    return;
+  }
   if(e.type==='input_audio_buffer.speech_started' && e.item_id) {
     if(phase!=='listen'||s.muted||s.micHold)handled.add(e.item_id);
     else s.items.set(e.item_id,turnSeq);
@@ -776,7 +787,7 @@ $('sound').onclick=async()=>{
     else if(phase==='listen'){if(helpPractice)showHelpRound(true);else if(reviews)review();else ask();}
   } catch {if(valid(s))status('브라우저의 소리 권한을 확인해 주세요.','error');}
 };
-$('nextMission').onclick=()=>{if(phase==='manual')advance();};
+$('nextMission').onclick=()=>{if(phase==='manual')advance();else if(elementary&&phase==='listen'&&current()?.skipOffer){helpPractice=null;elementaryDefer(current());}};
 $('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
 $('day').onchange=()=>{
   if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);if(level===11&&day===6)window.scrollTo(0,0);}
