@@ -117,3 +117,64 @@ function point(input={}){
 }
 globalThis.MomoLessonPoint={point,normalize};
 })();
+
+/* Actual device-local learning records, separate from the provisional speaking index. */
+(()=>{
+ if(typeof document==='undefined')return;
+ const COURSES=[['왕초보',60,0,100],['초급',180,101,400],['중급',180,401,600],['고급',180,601,800],['최고급',180,801,1000]];
+ const HISTORY='momo-learning-progress-history-v1';
+ const TEST='https://momo-talk-level-test-345.melodicpopcorn128.chatgpt.site/';
+ const counts=()=>{
+  const done=(key,max)=>{try{const d=JSON.parse(localStorage.getItem(key)||'{}').done;return new Set(Array.isArray(d)?d.filter(v=>Number.isInteger(v)&&v>=1&&v<=max):[]).size}catch{return 0}};
+  const yes=key=>localStorage.getItem(key)==='yes';
+  let elementary=0,middle=0,advanced=0,expert=0;
+  for(let i=4;i<=12;i++)elementary+=done('momo_elementary_progress_v1_'+i,20);
+  if(yes('momo500-completed-airport-day1')||yes('momo-pilot-completed-1'))middle++;
+  if(yes('momo500-completed-immigration-day2'))middle++;
+  for(let i=3;i<=100;i++)if(yes('momo500-completed-'+i))middle++;
+  for(let i=18;i<=22;i++)advanced+=done('momo_advanced_v1_'+i,20);
+  for(let i=23;i<=27;i++)expert+=done('momo_advanced_v1_'+i,20);
+  return [done('momo_beginner_4week_progress_v1',60),elementary,middle,advanced,expert];
+ };
+ const node=(tag,txt)=>{const e=document.createElement(tag);if(txt!==undefined)e.textContent=txt;return e};
+ function start(){
+  if(document.getElementById('momoProgressPanel'))return;
+  const panel=node('details');panel.id='momoProgressPanel';
+  Object.assign(panel.style,{boxSizing:'border-box',maxWidth:'760px',margin:'18px auto',padding:'14px 16px',border:'1px solid #d1dbe5',borderRadius:'14px',background:'#fff',color:'#182c46',textAlign:'left',fontSize:'14px',lineHeight:'1.6'});
+  const summary=node('summary','내 학습 기록 · 영어 말하기 평가 기준');summary.style.fontWeight='700';
+  const body=node('section');panel.append(summary,body);
+  function refresh(){
+   body.replaceChildren();
+   let v=[],records=[],disabled=false;
+   try{
+    v=counts();
+    const total=v.reduce((a,b)=>a+b,0);
+    try{const raw=JSON.parse(localStorage.getItem(HISTORY)||'[]');records=Array.isArray(raw)?raw.filter(r=>r&&Number.isInteger(r.total)&&r.total>=0&&r.total<=780&&typeof r.date==='string'):[]}catch{}
+    if(!records.length||records[records.length-1].total!==total){records.push({date:new Date().toISOString(),total});records=records.slice(-60);try{localStorage.setItem(HISTORY,JSON.stringify(records))}catch{}}
+   }catch{disabled=true}
+   body.append(node('h3','학습 완료 기록'));
+   if(disabled){body.append(node('p','이 기기에서 학습 기록을 읽을 수 없습니다.'))}
+   else{
+    const total=v.reduce((a,b)=>a+b,0);
+    body.append(node('strong',total+' / 780회 · 확인된 수업 완료 기록'));
+    COURSES.forEach(([name,max],i)=>{
+     const row=node('div'),label=node('p',name+' '+v[i]+' / '+max+'회');label.style.margin='8px 0 0';
+     const bar=node('progress');bar.max=max;bar.value=v[i];bar.setAttribute('aria-label',label.textContent);bar.style.width='100%';bar.style.accentColor='#476ec1';row.append(label,bar);body.append(row);
+    });
+    const note=node('p','이 기기에 저장된 기존 완료 기록만 집계합니다. 확인할 수 없는 예전 보관 수업과 새 단계는 포함하지 않습니다. 수업 완료율은 영어 말하기 점수가 아닙니다.');note.style.fontSize='12px';body.append(note);
+    const hist=node('details');hist.append(node('summary','학습 완료 기록 변화'));
+    for(const r of records.slice(-12)){const row=node('div'),label=node('p',new Date(r.date).toLocaleString('ko-KR')+' · '+r.total+'회');label.style.margin='8px 0 0';const bar=node('progress');bar.max=Math.max(1,...records.map(x=>x.total));bar.value=r.total;bar.style.width='100%';bar.setAttribute('aria-label',r.total+'회');row.append(label,bar);hist.append(row)}body.append(hist);
+   }
+   body.append(node('h3','모모톡 39단계 · 1,000점 평가'));
+   for(const [name,max,lo,hi] of COURSES)body.append(node('div',name+' · '+lo+'–'+hi+'점'));
+   const note=node('p','예비 배치 구간이며 독립 발음·유창성 검증은 아직 진행 전입니다. 레벨테스트 기록과 이 레슨방의 진도 기록은 자동 연동되지 않습니다.');note.style.fontSize='12px';body.append(note);
+   const a=node('a','레벨테스트 · 성적표 확인');a.href=TEST;a.target='_blank';a.rel='noopener noreferrer';a.style.color='#244cb0';body.append(a);
+  }
+  panel.addEventListener('toggle',()=>{if(panel.open)refresh()});
+  window.addEventListener('focus',()=>{if(panel.open)refresh()});
+  window.addEventListener('storage',()=>{if(panel.open)refresh()});
+  document.body.append(panel);
+  refresh();
+ }
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',start,{once:true});else start();
+})();
