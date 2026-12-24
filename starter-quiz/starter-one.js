@@ -20,7 +20,7 @@ let solvedBase=new Set(),seenBase=new Set(),branchDone=false,skipped=false;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
 const current = () => queue[index];
-const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
+const greetingCard=()=>({opening:'greeting',visual:'👋',scene:elementary?'시다 선생님과 안부 나누기':'시다 선생님',game:'인사',type:'인사',question:elementary?'How are you today?':'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
 function prepareCards(n){return [greetingCard(),...(n>1?days[n-2].missions.slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
 const track = () => session?.stream?.getAudioTracks()[0];
 const valid = s => !!s && s === session;
@@ -62,7 +62,7 @@ function clearPending() {
 }
 function controls() {
   const ready = phase==='listen';
-  const enabled = ready && session && !session.muted;
+  const enabled = ready && session && !session.muted && (!elementary||!session.micHold);
   if (track()) track().enabled=!!enabled;
   $('mute').disabled=!ready;
   $('repeat').disabled=!ready || session.muted;
@@ -206,7 +206,7 @@ function tick() {
 function disconnect(canResume) {
   const s=session;session=null;
   pauseTime();clearInterval(clockTimer);clearInterval(nextTimer);clearPending();
-  clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);clearTimeout(s?.silenceTimer);
+  clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);clearTimeout(s?.silenceTimer);clearTimeout(s?.micTimer);
   s?.abort.abort();
   if(s?.dc) {s.dc.onclose=s.dc.onmessage=s.dc.onopen=null;s.dc.close();}
   if(s?.pc){s.pc.onconnectionstatechange=s.pc.ontrack=null;s.pc.close();}
@@ -274,7 +274,11 @@ function celebrate() {
 function armSilence(){
   if(!session)return;
   const s=session;clearTimeout(s.silenceTimer);
-  if(!s.muted)s.silenceTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted)repeatUnclear();},15000);
+  if(!s.muted)s.silenceTimer=setTimeout(()=>{
+    if(!valid(s)||phase!=='listen'||s.muted)return;
+    if(elementary){status('서두르지 마세요. 학생의 대답을 기다리고 있어요.','active');return;}
+    repeatUnclear();
+  },15000);
 }
 function listen() {
   phase='listen';controls();armSilence();
@@ -346,8 +350,8 @@ function voiceFailed(turn) {
   } else if(elementary){
     // Fail closed for teacher audio, but do not trap the learner in a failed playback loop.
     if(turn.kind==='greeted'){countdown();return;}
-    listen();
-    if(current().opening==='greeting')feedback('영어로 인사해 보세요.');
+    session.micHold=false;listen();
+    if(current().opening==='greeting')feedback('오늘 기분은 어떠세요?');
     status('한국어 음성 재생에 실패했어요. 화면을 보고 답하거나 다시 설명해 줘를 눌러 주세요.','error');
   } else if(turn.kind==='praise'){
     phase='manual';controls();
@@ -361,6 +365,13 @@ function speechFinished(turn) {
   session.finished.add(turn.id); clearPending();
   if(['praise','skip','greeted'].includes(turn.kind)){countdown();return;}
   if(turn.kind==='teach-next'){current().taught=true;ask();return;}
+  if(elementary){
+    const s=session;s.micHold=true;
+    try{s.dc.send(JSON.stringify({type:'input_audio_buffer.clear'}));}catch{}
+    listen();clearTimeout(s.micTimer);
+    s.micTimer=setTimeout(()=>{if(valid(s)&&phase==='listen'){s.micHold=false;controls();}},300);
+    return;
+  }
   listen();
 }
 function ask() {
@@ -452,11 +463,11 @@ function elementaryDefer(m){
 }
 function elementaryUnclear(){
   if(!session||phase!=='listen'||session.muted||earned)return;
-  if(helpPractice){hearStudent('');return;}
+  // Silence, noise and failed transcription must never trigger another teacher utterance or advance.
   clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
-  if(++misses>=3){elementaryDefer(current());return;}
   feedback('잘 들리지 않았어요. 다시 말해 주세요.');
-  requestVoice('unclear','잘 들리지 않았어요. 천천히 영어로 다시 말해 주세요.');
+  listen();
+  status('학생의 대답을 기다리고 있어요.','active');
 }
 function elementaryAnswer(text){
   const m=current(),a=String(text||'').trim(),res=G.grade(a,m);
@@ -464,7 +475,7 @@ function elementaryAnswer(text){
   if(res.kind==='silent'){elementaryUnclear();return;}
   misses=0;
   if(!res.ok){
-    if(++wrong>=3){elementaryDefer(m);return;}
+    if(++wrong>=3){wrong=0;feedback('괜찮아요. 도움이 필요하면 말씀해 주세요.');requestVoice('hint','괜찮아요. 도움이 필요하면 말씀해 주세요.');return;}
     if(wrong===1){
       const h=hint(m,res);feedback(h);requestVoice('hint',h+' '+(m.role&&/^(?:Ask me\b|Order\b|Invite me\b)/i.test(m.question)?m.scene:m.question));
     }else{
@@ -515,7 +526,7 @@ function hearStudent(text){
      helpPractice.misses=0;showHelpRound();return true;
    }
    // Do not trap learners in a failed recognition loop.
-   if(++helpPractice.misses>=3){helpPractice=null;if(elementary)elementaryDefer(m);else {earned=true;skipped=true;requestVoice('skip','괜찮아요. 다음 표현을 함께 배워요.');}return true;}
+   if(++helpPractice.misses>=3){if(elementary){helpPractice.misses=0;feedback('천천히 다시 말해 보세요.');listen();return true;}helpPractice=null;earned=true;skipped=true;requestVoice('skip','괜찮아요. 다음 표현을 함께 배워요.');return true;}
    showHelpRound(true);return true;
  }
  if(H.requested(text,target)&&target){
@@ -534,9 +545,25 @@ function hearStudent(text){
  }
  return false;
 }
+function elementaryGreeting(text){
+  const a=String(text||'').trim();if(!a)return elementaryUnclear();
+  const normalized=a.normalize('NFKC').toLowerCase().replace(/[.!?,]/g,'').trim();
+  // Greetings and well-being exchanges are social, not a scored mission.
+  if(/^(?:hi|hello|hey|good morning|good afternoon|good evening)(?: sida| there)?$/.test(normalized)||/^(?:안녕(?:하세요|하십니까)?|반가워요|반갑습니다|안녕하세요 반갑습니다)$/.test(normalized)){
+    requestVoice('greeting-followup','반가워요! 오늘 기분은 어떠세요?');return;
+  }
+  if(/\b(?:fine|good|great|okay|ok|well|happy|tired|sad|bad|sick|busy|so[ -]?so|not bad|wonderful|excellent|excited|sleepy|nervous|hungry|stressed|worried|thank you|thanks)\b/i.test(normalized)||/(?:좋아|좋네|좋습니다|잘 지내|잘지내|잘 잤|괜찮|피곤|아파|아프|힘들|슬프|행복|기쁘|별로|그저 그렇|보통|감사|고마|바빠|바쁘|기분이|컨디션)/.test(normalized)){
+    earned=true;skipped=false;feedback('반가워요!');
+    requestVoice('greeted',a.slice(0,140));return;
+  }
+  // A question or an unrelated greeting remains a real exchange; don't close the opening.
+  requestVoice('korean-dialogue',JSON.stringify({student:a.slice(0,160),scene:'안부 인사 중입니다. 학생의 말에 자연스럽게 답하고 안부를 묻고 기다리세요.'}));
+}
 function answer(text) {
-  if(!session||phase!=='listen'||session.muted||earned)return;
+  if(!session||phase!=='listen'||session.muted||session.micHold||earned)return;
   clearTimeout(session.answerTimeout);clearTimeout(session.silenceTimer);
+  if(elementary&&!String(text||'').trim()){elementaryUnclear();return;}
+  if(elementary&&current().opening==='greeting'){elementaryGreeting(text);return;}
   if(hearStudent(text))return;
   if(elementary){elementaryAnswer(text);return;}
   const ok=judge(text,current());
@@ -583,15 +610,15 @@ function receive(s,e) {
   if(!valid(s))return;
   const turn=pending;
   if(e.type==='input_audio_buffer.speech_started' && e.item_id) {
-    if(phase!=='listen'||s.muted)handled.add(e.item_id);
+    if(phase!=='listen'||s.muted||s.micHold)handled.add(e.item_id);
     else s.items.set(e.item_id,turnSeq);
   }
-  if(e.type==='input_audio_buffer.speech_started'&&phase==='listen'&&!s.muted) {
+  if(e.type==='input_audio_buffer.speech_started'&&phase==='listen'&&!s.muted&&!s.micHold) {
     clearTimeout(s.silenceTimer);
     if(elementary){clearTimeout(s.answerTimeout);s.answerTimeout=setTimeout(()=>{if(valid(s)&&phase==='listen'&&!s.muted){if(e.item_id)handled.add(e.item_id);elementaryUnclear();}},18000);}
     status('듣고 있어요.','active');return;
   }
-  if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted){
+  if(e.type==='input_audio_buffer.speech_stopped'&&phase==='listen'&&!s.muted&&!s.micHold){
     if(e.item_id&&handled.has(e.item_id))return;
     if(elementary&&e.item_id&&s.items.get(e.item_id)!==turnSeq)return;
     status('답변을 확인하고 있어요.');
@@ -608,6 +635,7 @@ function receive(s,e) {
     if(id)handled.add(id);
     if(s.items.has(id)&&s.items.get(id)!==turnSeq)return;
     if(elementary&&(!id||!s.items.has(id)))return;
+    if(elementary&&(!e.type.endsWith('.completed')||!String(e.transcript||'').trim())){elementaryUnclear();return;}
     answer(e.type.endsWith('.completed')?e.transcript:'');return;
   }
   if(e.type==='error'){
