@@ -61,11 +61,12 @@ function clearPending() {
   if(t.url){audio.pause();audio.removeAttribute('src');audio.load();URL.revokeObjectURL(t.url);}
 }
 function controls() {
-  const ready = phase==='listen';
+  const ready = phase==='listen'&&(!elementary||!session?.transcribing);
   const enabled = ready && session && !session.muted && (!elementary||!session.micHold);
   if (track()) track().enabled=!!enabled;
   $('mute').disabled=!ready;
   $('repeat').disabled=!ready || session.muted;
+  if(elementary&&$('submitAnswer')){$('submitAnswer').hidden=!session||phase!=='listen';$('submitAnswer').disabled=!ready||session.muted||!session.capture;}
   $('mute').textContent=session?.muted?'🎤 마이크 켜기':'🔇 마이크 끄기';
   const canSkip=!!(elementary&&ready&&session&&current()?.skipOffer);
   $('nextMission').hidden=phase!=='manual'&&!canSkip;
@@ -206,6 +207,7 @@ function tick() {
 }
 function disconnect(canResume) {
   const s=session;session=null;
+  if(elementary&&s)cancelElementaryCapture(s);
   pauseTime();clearInterval(clockTimer);clearInterval(nextTimer);clearPending();
   clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);clearTimeout(s?.silenceTimer);clearTimeout(s?.micTimer);
   s?.abort.abort();
@@ -281,13 +283,85 @@ function armSilence(){
     repeatUnclear();
   },15000);
 }
+// Record only the student's microphone while listening. The teacher's verified WAV
+// is entirely separate, so its voice can never be sent into this recording path.
+function cancelElementaryCapture(s){
+  const p=s?.capture;if(!p)return;
+  s.capture=null;p.cancelled=true;clearInterval(p.detector);clearTimeout(p.limit);
+  try{p.source?.disconnect();p.analyser?.disconnect();}catch{}
+  if(p.rec?.state==='recording')try{p.rec.stop()}catch{}
+}
+function submitElementaryCapture(s,manual=false){
+  const p=s?.capture;if(!valid(s)||!p||p.rec.state!=='recording'||p.finishing)return;
+  p.finishing=true;p.manual=manual;clearInterval(p.detector);clearTimeout(p.limit);
+  // Don't disable the mic until MediaRecorder has flushed the actual last syllable.
+  try{p.rec.stop()}catch{cancelElementaryCapture(s);elementaryUnclear();}
+}
+function beginElementaryCapture(s){
+  if(!valid(s)||phase!=='listen'||s.muted||s.micHold||s.transcribing||s.capture)return;
+  if(!s.stream?.getAudioTracks().some(t=>t.readyState==='live'))return interrupt(s,'마이크 연결이 끊겼어요.');
+  let p;
+  try{
+    const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
+    const rec=type?new MediaRecorder(s.stream,{mimeType:type}):new MediaRecorder(s.stream);
+    p=s.capture={rec,chunks:[],heard:false,manual:false,cancelled:false,finishing:false,start:Date.now(),last:0,hot:0,noise:.002};
+    rec.ondataavailable=e=>{if(e.data.size)p.chunks.push(e.data);};
+    rec.onerror=()=>{if(valid(s)&&s.capture===p){cancelElementaryCapture(s);elementaryUnclear();}};
+    rec.onstop=async()=>{
+      clearInterval(p.detector);clearTimeout(p.limit);
+      try{p.source?.disconnect();p.analyser?.disconnect();}catch{}
+      if(!valid(s)||s.capture!==p||p.cancelled||phase!=='listen'||s.muted)return;
+      s.capture=null;
+      if(!p.heard&&!p.manual){beginElementaryCapture(s);return;} // silence never gets submitted
+      const mime=String(rec.mimeType||type||p.chunks[0]?.type||'').split(';')[0];
+      const blob=new Blob(p.chunks,{type:mime});
+      if(blob.size<500){elementaryUnclear();return;}
+      s.transcribing=true;controls();status('답변을 확인하고 있어요.');
+      try{
+        const resp=await fetch('/api/intermediate/transcribe',{method:'POST',signal:s.abort.signal,headers:{'Content-Type':mime},body:blob});
+        if(!resp.ok)throw Error('stt '+resp.status);
+        const result=await resp.json();
+        if(!valid(s)||phase!=='listen')return;
+        s.transcribing=false;
+        if(!String(result.text||'').trim()){elementaryUnclear();return;}
+        answer(result.text);
+      }catch{
+        if(valid(s)&&phase==='listen'){s.transcribing=false;elementaryUnclear();}
+      }finally{
+        if(valid(s)){s.transcribing=false;controls();}
+      }
+    };
+    rec.start(200);controls();
+    const ctx=audioContext;
+    if(ctx&&ctx.state==='running'){
+      p.source=ctx.createMediaStreamSource(s.stream);p.analyser=ctx.createAnalyser();p.analyser.fftSize=1024;p.source.connect(p.analyser);
+      const samples=new Float32Array(p.analyser.fftSize);
+      p.detector=setInterval(()=>{
+        if(!valid(s)||s.capture!==p||p.finishing||s.muted)return;
+        p.analyser.getFloatTimeDomainData(samples);
+        let sum=0;for(const v of samples)sum+=v*v;
+        const rms=Math.sqrt(sum/samples.length),now=Date.now();
+        const threshold=Math.max(.006,Math.min(.025,p.noise*2.8));
+        if(rms>threshold){
+          p.hot++;p.last=now;
+          if(p.hot>=2&&!p.heard){p.heard=true;p.voiceStart=now;status('듣고 있어요.','active');}
+        }else{p.hot=0;if(!p.heard)p.noise=p.noise*.95+Math.min(rms,.008)*.05;}
+        if(p.heard&&((now-p.last>=1000&&now-p.voiceStart>=250)||now-p.voiceStart>20000))submitElementaryCapture(s);
+      },80);
+    }else status('말씀하신 뒤 답변 보내기를 눌러 주세요.','active');
+    p.limit=setTimeout(()=>{if(valid(s)&&s.capture===p)submitElementaryCapture(s);},25000);
+  }catch(e){
+    cancelElementaryCapture(s);interrupt(s,'마이크 녹음을 시작하지 못했어요. '+explainError(e));
+  }
+}
 function listen() {
   phase='listen';controls();armSilence();
   if(!session.muted)resumeTime();
-  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
+  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':current().opening==='greeting'&&elementary?'편하게 말씀해 주세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
+  if(elementary&&!session.muted)beginElementaryCapture(session);
 }
 // Elementary speech is verified server-side and delivered as a normal WAV.
-// WebRTC is used only for the student's live speech recognition in this course.
+// Student speech is captured locally and transcribed by the existing STT endpoint.
 function elementaryVoiceData(kind,script){
   const m=current();
   const data={kind,opening:m.opening||'',scene:String(m.scene||'').slice(0,160),question:String(m.question||'').slice(0,280)};
@@ -317,8 +391,9 @@ async function fetchKorean(s,t){
 }
 function requestVoice(kind,script,retry=0) {
   const s=session;
-  if(!valid(s)||s.dc?.readyState!=='open')return interrupt(s,'음성 연결이 끊겼어요.');
+  if(!valid(s)||(!elementary&&s.dc?.readyState!=='open'))return interrupt(s,'음성 연결이 끊겼어요.');
   if(pending)return;
+  if(elementary)cancelElementaryCapture(s);
   clearTimeout(s.silenceTimer);clearTimeout(s.answerTimeout);
   if(s.blocked){waitForSound(s,{kind,script,retry});return;}
   phase=kind;controls();
@@ -369,7 +444,6 @@ function speechFinished(turn) {
   if(turn.kind==='teach-next'){current().taught=true;ask();return;}
   if(elementary){
     const s=session;s.micHold=true;
-    try{s.dc.send(JSON.stringify({type:'input_audio_buffer.clear'}));}catch{}
     clearTimeout(s.micTimer);
     const priorPhase=phase;
     s.micTimer=setTimeout(()=>{if(valid(s)&&phase===priorPhase&&!pending){s.micHold=false;listen();}},300);
@@ -693,7 +767,7 @@ function waitForSound(s,turn) {
   status('선생님 목소리를 들으려면 소리 켜기를 눌러 주세요.');
 }
 function maybeStartKorean(s){
-  if(!valid(s)||phase!=='connecting'||s.dc?.readyState!=='open'||s.begun)return;
+  if(!valid(s)||phase!=='connecting'||s.begun)return;
   s.begun=true;clearTimeout(s.connectTimeout);clockTimer=setInterval(tick,250);displayTime();
   if(earned)countdown();else if(helpPractice)showHelpRound(true);else if(reviews)review();else ask();
 }
@@ -707,17 +781,22 @@ async function start() {
   window.scrollTo(0,0);
   status('마이크와 시다 선생님을 연결하고 있어요.');
   try{
-    if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||!window.RTCPeerConnection)throw failure('최신 Chrome 또는 Safari에서 다시 열어 주세요.');
+    if(!isSecureContext||!navigator.mediaDevices?.getUserMedia||(elementary?!window.MediaRecorder:!window.RTCPeerConnection))throw failure('최신 Chrome 또는 Safari에서 다시 열어 주세요.');
     try{
       audioContext ||= new (window.AudioContext||window.webkitAudioContext)();
       audioContext.resume().catch(()=>{});
     }catch{}
     // Request the microphone before creating a billable voice connection.
-    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:!elementary,...(elementary?{channelCount:1}:{})}});
+    const stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,...(elementary?{channelCount:1}:{})}});
     if(!valid(s)){stream.getTracks().forEach(t=>t.stop());return;}
     s.stream=stream;
     const mic=track();mic.enabled=false;
     mic.onended=()=>interrupt(s,'마이크 연결이 끊겼어요.');
+    if(elementary){
+      try{audioContext?.resume().catch(()=>{});}catch{}
+      if(valid(s))maybeStartKorean(s);
+      return;
+    }
     s.connectTimeout=setTimeout(()=>interrupt(s,'연결 시간이 초과됐어요.'),30000);
     const signal=s.abort.signal;
     const r=await fetch('/api/realtime-token',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify({course:level,day})});
@@ -770,9 +849,10 @@ $('mute').onclick=()=>{
   if(phase!=='listen')return;
   session.muted=!session.muted;
   clearTimeout(session.answerTimeout);
-  if(session.muted)pauseTime();
+  if(session.muted){pauseTime();if(elementary)cancelElementaryCapture(session);}
   listen();
 };
+if(elementary&&$('submitAnswer'))$('submitAnswer').onclick=()=>{if(session&&phase==='listen'&&!session.muted)submitElementaryCapture(session,true);};
 $('sound').onclick=async()=>{
   const s=session;
   if(!s?.blocked)return;
