@@ -69,6 +69,7 @@ function controls() {
   if (track()) track().enabled=!!enabled;
   $('mute').disabled=!ready;
   $('repeat').disabled=!ready || session.muted;
+  if(elementary&&$('studyQuestion')){const show=!!session&&studyActive();$('studyQuestion').hidden=!show;$('studyQuestion').disabled=!show||!!session?.transcribing;$('studyQuestion').textContent=session?.studyManual&&phase==='listen'?'학습 계속':'시다에게 질문하기';}
   if(elementary&&$('submitAnswer')){$('submitAnswer').hidden=!session||phase!=='listen';$('submitAnswer').disabled=!ready||session.muted||!session.capture;}
   $('mute').textContent=session?.muted?'🎤 마이크 켜기':'🔇 마이크 끄기';
   const canSkip=!!(elementary&&ready&&session&&current()?.skipOffer);
@@ -78,6 +79,7 @@ function controls() {
   $('chatSection').hidden=!session;
   $('course').disabled=$('day').disabled=!!session;
   $('lessonPicker').hidden=!!session;
+  if($('micTest'))$('micTest').hidden=!!session;
   document.body.classList.toggle('is-playing',!!session);
 }
 function shuffled(cards) {
@@ -291,7 +293,7 @@ function armSilence(){
 function cancelElementaryCapture(s){
   const p=s?.capture;if(!p)return;
   s.capture=null;p.cancelled=true;clearInterval(p.detector);clearTimeout(p.limit);
-  try{p.source?.disconnect();p.analyser?.disconnect();}catch{}
+  try{p.source?.disconnect();p.analyser?.disconnect();p.zero?.disconnect();}catch{}
   if(p.rec?.state==='recording')try{p.rec.stop()}catch{}
 }
 function submitElementaryCapture(s,manual=false){
@@ -300,58 +302,69 @@ function submitElementaryCapture(s,manual=false){
   // Don't disable the mic until MediaRecorder has flushed the actual last syllable.
   try{p.rec.stop()}catch{cancelElementaryCapture(s);elementaryUnclear();}
 }
+function createElementaryRecorder(stream){
+ const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
+ try{return type?new MediaRecorder(stream,{mimeType:type}):new MediaRecorder(stream);}catch(e){return new MediaRecorder(stream);}
+}
+async function postElementaryAudio(blob,signal){
+ const mime=String(blob.type||'').split(';')[0];
+ const resp=await fetch('/api/elementary/transcribe',{method:'POST',signal,headers:{'Content-Type':mime},body:blob});
+ if(!resp.ok){const result=await resp.json().catch(()=>({}));throw Error(result.error||'음성 인식 연결 오류 ('+resp.status+')');}
+ return await resp.json();
+}
 function beginElementaryCapture(s){
   if(!valid(s)||phase!=='listen'||s.muted||s.micHold||s.transcribing||s.capture)return;
   if(!s.stream?.getAudioTracks().some(t=>t.readyState==='live'))return interrupt(s,'마이크 연결이 끊겼어요.');
   let p;
   try{
-    const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg;codecs=opus'].find(t=>typeof MediaRecorder.isTypeSupported==='function'&&MediaRecorder.isTypeSupported(t));
-    const rec=type?new MediaRecorder(s.stream,{mimeType:type}):new MediaRecorder(s.stream);
+    const rec=createElementaryRecorder(s.stream);
     p=s.capture={rec,chunks:[],heard:false,manual:false,cancelled:false,finishing:false,start:Date.now(),last:0,hot:0,noise:.002};
     rec.ondataavailable=e=>{if(e.data.size)p.chunks.push(e.data);};
     rec.onerror=()=>{if(valid(s)&&s.capture===p){cancelElementaryCapture(s);elementaryUnclear();}};
     rec.onstop=async()=>{
       clearInterval(p.detector);clearTimeout(p.limit);
-      try{p.source?.disconnect();p.analyser?.disconnect();}catch{}
+      try{p.source?.disconnect();p.analyser?.disconnect();p.zero?.disconnect();}catch{}
       if(!valid(s)||s.capture!==p||p.cancelled||phase!=='listen'||s.muted)return;
       s.capture=null;
-      if(!p.heard&&!p.manual){beginElementaryCapture(s);return;} // silence never gets submitted
-      const mime=String(rec.mimeType||type||p.chunks[0]?.type||'').split(';')[0];
+      if(!p.heard&&!p.manual){beginElementaryCapture(s);status('음성 감지가 안 되면 말씀하신 뒤 답변 보내기를 눌러 주세요.','active');return;} // silence never gets submitted
+      const mime=String(rec.mimeType||p.chunks[0]?.type||'').split(';')[0];
       const blob=new Blob(p.chunks,{type:mime});
       if(blob.size<500){elementaryUnclear();return;}
       s.transcribing=true;controls();status('답변을 확인하고 있어요.');
       try{
-        const resp=await fetch('/api/intermediate/transcribe',{method:'POST',signal:s.abort.signal,headers:{'Content-Type':mime},body:blob});
-        if(!resp.ok)throw Error('stt '+resp.status);
-        const result=await resp.json();
+        const result=await postElementaryAudio(blob,s.abort.signal);
         if(!valid(s)||phase!=='listen')return;
         s.transcribing=false;
         if(!String(result.text||'').trim()){elementaryUnclear();return;}
         answer(result.text);
-      }catch{
-        if(valid(s)&&phase==='listen'){s.transcribing=false;elementaryUnclear();}
+      }catch(e){
+        if(valid(s)&&phase==='listen'){s.transcribing=false;listen();status('음성 인식 오류: '+(e.message||'네트워크 연결 실패')+' 다시 말해 주세요.','error');}
       }finally{
         if(valid(s)){s.transcribing=false;controls();}
       }
     };
     rec.start(200);controls();
     const ctx=audioContext;
-    if(ctx&&ctx.state==='running'){
-      p.source=ctx.createMediaStreamSource(s.stream);p.analyser=ctx.createAnalyser();p.analyser.fftSize=1024;p.source.connect(p.analyser);
+    const attachDetector=()=>{
+    if(!valid(s)||s.capture!==p||p.finishing||p.detector||ctx?.state!=='running')return;
+    {
+      p.source=ctx.createMediaStreamSource(s.stream);p.analyser=ctx.createAnalyser();p.analyser.fftSize=1024;p.source.connect(p.analyser);if(ctx.createGain){p.zero=ctx.createGain();p.zero.gain.value=0;p.analyser.connect(p.zero);p.zero.connect(ctx.destination);}
       const samples=new Float32Array(p.analyser.fftSize);
       p.detector=setInterval(()=>{
         if(!valid(s)||s.capture!==p||p.finishing||s.muted)return;
         p.analyser.getFloatTimeDomainData(samples);
         let sum=0;for(const v of samples)sum+=v*v;
         const rms=Math.sqrt(sum/samples.length),now=Date.now();
-        const threshold=Math.max(.006,Math.min(.025,p.noise*2.8));
+        const threshold=Math.max(.003,Math.min(.02,p.noise*2.5));
         if(rms>threshold){
           p.hot++;p.last=now;
-          if(p.hot>=2&&!p.heard){p.heard=true;p.voiceStart=now;status('듣고 있어요.','active');}
+          if((p.hot>=2||rms>.025)&&!p.heard){p.heard=true;p.voiceStart=now;status('목소리가 감지됐어요. 듣고 있어요.','active');}
         }else{p.hot=0;if(!p.heard)p.noise=p.noise*.95+Math.min(rms,.008)*.05;}
-        if(p.heard&&((now-p.last>=1000&&now-p.voiceStart>=250)||now-p.voiceStart>20000))submitElementaryCapture(s);
-      },80);
-    }else status('말씀하신 뒤 답변 보내기를 눌러 주세요.','active');
+        if(p.heard&&((now-p.last>=850&&now-p.voiceStart>=160)||now-p.voiceStart>20000))submitElementaryCapture(s);
+      },60);
+    }
+    };
+    if(ctx?.state==='running')attachDetector();else{status('말씀하신 뒤 답변 보내기를 눌러 주세요.','active');try{ctx?.resume().then(attachDetector).catch(()=>{});}catch{}}
     p.limit=setTimeout(()=>{if(valid(s)&&s.capture===p)submitElementaryCapture(s);},25000);
   }catch(e){
     cancelElementaryCapture(s);interrupt(s,'마이크 녹음을 시작하지 못했어요. '+explainError(e));
@@ -360,7 +373,7 @@ function beginElementaryCapture(s){
 function listen() {
   phase='listen';controls();armSilence();
   if(!session.muted)resumeTime();
-  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':current().opening==='greeting'&&elementary?'편하게 말씀해 주세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
+  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':current().opening==='greeting'&&elementary?'편하게 말씀해 주세요.':studyActive()?'따라 말하거나 한국어로 질문하세요.':'이제 영어로 대답하세요.',session.muted?'':'active');
   if(elementary&&!session.muted)beginElementaryCapture(session);
 }
 // Elementary speech is verified server-side and delivered as a normal WAV.
@@ -490,16 +503,21 @@ function voiceFailed(turn) {
     interrupt(session,'음성 재생이 멈춰 시간을 일시 정지했어요.');
   }
 }
-function finishVideoStudyModel(){
-  const s=session;if(!valid(s))return;
-  phase='video-study';s.micHold=true;controls();
-  status('익힌 표현을 소리 내어 따라 말해 보세요.');
-  clearTimeout(s.micTimer);
-  s.micTimer=setTimeout(()=>{
-    if(!valid(s)||phase!=='video-study'||pending)return;
-    s.micHold=false;videoStudyIndex++;
-    showVideoStudy();
-  },3500);
+function studyActive(){return videoDay06()&&!videoStudyDone&&!current()?.opening;}
+function advanceVideoStudy(){
+ const s=session;if(!valid(s)||!studyActive())return;
+ clearTimeout(s.micTimer);cancelElementaryCapture(s);s.studyManual=false;s.micHold=false;
+ videoStudyIndex++;showVideoStudy();
+}
+function finishVideoStudyModel(manual=false){
+ const s=session;if(!valid(s))return;
+ s.studyManual=manual;s.micHold=false;clearTimeout(s.micTimer);listen();
+ const wait=()=>{
+  if(!valid(s)||!studyActive()||phase!=='listen'||s.studyManual)return;
+  if(s.muted||s.transcribing||s.capture?.heard){s.micTimer=setTimeout(wait,500);return;}
+  advanceVideoStudy();
+ };
+ if(!manual)s.micTimer=setTimeout(wait,6000);
 }
 function speechFinished(turn) {
   if(!turn.done || !turn.played || pending!==turn)return;
@@ -508,6 +526,7 @@ function speechFinished(turn) {
   if(turn.kind==='teach-next'){current().taught=true;ask();return;}
   if(turn.kind==='video-guide'){playVideoStudyModel();return;}
   if(turn.kind==='video-study-model'){finishVideoStudyModel();return;}
+  if(turn.kind==='korean-dialogue'&&studyActive()){finishVideoStudyModel(true);return;}
   if(elementary){
     const s=session;s.micHold=true;
     clearTimeout(s.micTimer);
@@ -737,6 +756,12 @@ function answer(text) {
   clearTimeout(session.answerTimeout);clearTimeout(session.silenceTimer);
   if(elementary&&!String(text||'').trim()){elementaryUnclear();return;}
   if(elementary&&current().opening==='greeting'){elementaryGreeting(text);return;}
+  if(elementary&&studyActive()){
+    const s=session,item=videoStudyCards()[videoStudyIndex];clearTimeout(s.micTimer);
+    if(askedNext(text)){advanceVideoStudy();return;}
+    if(/[가-힣]/.test(text)){s.studyManual=true;requestVoice('korean-dialogue',JSON.stringify({student:String(text).slice(0,130),scene:item.title,question:item.explanation,example:item.examples}).slice(0,420));return;}
+    status('잘 들었어요. 다음 표현을 연습해 볼까요?','active');advanceVideoStudy();return;
+  }
   if(elementary&&askedAnswer(text)){revealElementaryAnswer(current());return;}
   if(elementary&&askedNext(text)){helpPractice=null;elementaryDefer(current());return;}
   if(hearStudent(text))return;
@@ -869,7 +894,7 @@ function maybeStartKorean(s){
   if(earned)countdown();else if(helpPractice)showHelpRound(true);else if(reviews)review();else ask();
 }
 async function start() {
-  if(session||!loaded)return;
+  if(session||!loaded||micTestBusy)return;
   if(!paused)selectDay(day,false);
   if(level===11&&day===6){mediaStep='finished';mediaEpoch++;}
   const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
@@ -940,6 +965,7 @@ $('end').onclick=()=>{
 $('repeat').onclick=()=>{
   if(phase!=='listen'||session.muted)return;
   clearTimeout(session.answerTimeout);
+  if(studyActive()){clearTimeout(session.micTimer);showVideoStudy();return;}
   if(reviews)review();else explain(true);
 };
 $('mute').onclick=()=>{
@@ -949,7 +975,14 @@ $('mute').onclick=()=>{
   if(session.muted){pauseTime();if(elementary)cancelElementaryCapture(session);}
   listen();
 };
-if(elementary&&$('submitAnswer'))$('submitAnswer').onclick=()=>{if(session&&phase==='listen'&&!session.muted)submitElementaryCapture(session,true);};
+if(elementary&&$('submitAnswer'))$('submitAnswer').onclick=()=>{if(session&&phase==='listen'&&!session.muted){try{audioContext?.resume().catch(()=>{});}catch{}submitElementaryCapture(session,true);}};
+if(elementary&&$('studyQuestion'))$('studyQuestion').onclick=()=>{
+ const s=session;if(!s||!studyActive()||s.transcribing)return;
+ if(s.studyManual&&phase==='listen'){advanceVideoStudy();return;}
+ clearTimeout(s.micTimer);clearTimeout(s.retryTimer);clearPending();s.muted=false;
+ try{audioContext?.resume().catch(()=>{});}catch{}
+ finishVideoStudyModel(true);
+};
 $('sound').onclick=async()=>{
   const s=session;
   if(!s?.blocked)return;
@@ -989,3 +1022,32 @@ async function boot(){
 }
 boot();
 
+
+// An explicit, optional microphone diagnosis; no transcription appears during class.
+var micTestBusy=false,micTestRecorder=null;
+if(elementary&&$('micTest')){
+ const result=$('micTestResult'),startButton=$('micTestStart'),sendButton=$('micTestSend'),sampleButton=$('micTestSample');
+ const statusTest=v=>{result.textContent=v;};
+ function testControls(busy){micTestBusy=busy;startButton.disabled=busy;sampleButton.disabled=busy;sendButton.disabled=!micTestRecorder;$('start').disabled=busy||!!session||!loaded;}
+ async function testBlob(blob){statusTest('서버 음성인식 확인 중…');try{const r=await postElementaryAudio(blob);statusTest(r.text?'인식 결과: '+r.text:'서버 응답은 정상이나 목소리가 인식되지 않았어요.');}catch(e){statusTest('인식 실패: '+e.message);}finally{testControls(false);}}
+ startButton.onclick=async()=>{
+  if(session||micTestBusy)return;testControls(true);$('lessonTutorVideo')?.pause();
+  let stream;try{
+   stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+   const rec=createElementaryRecorder(stream),chunks=[];micTestRecorder=rec;sendButton.disabled=false;
+   rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data);};
+   rec.onstop=()=>{clearTimeout(timer);stream.getTracks().forEach(t=>t.stop());micTestRecorder=null;sendButton.disabled=true;void testBlob(new Blob(chunks,{type:rec.mimeType||chunks[0]?.type}));};
+   rec.onerror=()=>{stream.getTracks().forEach(t=>t.stop());micTestRecorder=null;testControls(false);statusTest('마이크 녹음 오류. 다시 시도해 주세요.');};
+   rec.start(200);const timer=setTimeout(()=>{if(rec.state==='recording')rec.stop();},10000);
+   statusTest('말씀하세요: 안녕하세요, 시다 선생님. 말한 뒤 녹음 보내기를 눌러 주세요.');
+  }catch(e){stream?.getTracks().forEach(t=>t.stop());micTestRecorder=null;testControls(false);statusTest(explainError(e));}
+ };
+ sendButton.onclick=()=>{if(micTestRecorder?.state==='recording')micTestRecorder.stop();};
+ sampleButton.onclick=async()=>{
+  if(session||micTestBusy)return;
+  const sample=level===11?days?.[5]?.missions?.find(m=>m.videoAudio)?.videoAudio:null;
+  if(!sample){statusTest('서버 예문 검사는 초급 8단계에서 사용할 수 있어요.');return;}
+  testControls(true);$('lessonTutorVideo')?.pause();
+  await testBlob(new Blob([Uint8Array.from(atob(sample),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
+ };
+}
