@@ -233,7 +233,7 @@ window.MomoQuest=(()=>{
     11:{name:'생활 회화 탐험대',icon:'🗺️',verb:'생활 상황 회화 단서',reward:'생활 회화 마스터',rewardIcon:'🎫',stops:[['☕','주문'],['🚆','교통·감사'],['🤝','제안·초대'],['🎫','실생활 회화']],dest:['카페와 식당','버스와 기차','가족의 주말','상점과 친구','직장과 예약','카페 주문 연습','교통과 감사 연습','휴식과 제안 연습','반품과 초대 연습','동료와 약속 연습','카페와 식당 응용','교통 상황 응용','가족과 휴식 응용','쇼핑과 초대 응용','직장과 예약 응용','정중한 주문 종합','교통·감사 종합','휴식·가족 활동 종합','반품·친구 초대 종합','동료 소개·약속 취소 종합']},
     12:{name:'비밀의 방 탈출',icon:'🚪',verb:'의견·이유 회화 단서',reward:'최종 탈출 성공',rewardIcon:'🏆',stops:[['🗝️','선택의 열쇠'],['💡','이유의 암호'],['🧩','대화 퍼즐'],['🚪','탈출문 열기']],dest:['선택의 방','취향의 방','커피의 방','이유의 방','첫 번째 탈출문','초대의 방','의견의 방','여행의 방','음식의 방','취미의 방','비밀 카페','선물의 방','친구의 방','도서관의 방','대화의 관문','논리의 방','빛의 미로','마지막 암호','최종 관문','중급으로 가는 문']}
   };
-  const get=(level,day)=>level===11&&day===6?{...worlds[level],destination:'식당에서 주문하기',verb:'영상 표현',stops:[['🥗','샐러드 표현'],['🍚','식사 표현'],['💧','물과 응대'],['🍽️','문장 연결']]}:({...worlds[level],destination:worlds[level].dest[day-1]});
+  const get=(level,day)=>level===11&&day===6?{...worlds[level],destination:'식당에서 주문하기',verb:'영상 표현',stops:[['🥗','샐러드 표현'],['🍚','식사 표현'],['💧','물과 응대'],['🍽️','문장 연결']]}:level===11&&day===7?{...worlds[level],destination:'기차에서 만난 친구',verb:'영상 표현',stops:[['🚆','교통·감사'],['🤝','제안·초대'],['📅','약속'],['🍵','주문·대화 연결']]}:({...worlds[level],destination:worlds[level].dest[day-1]});
   const create=(level,day)=>({level,day,found:[],ids:new Set(),conversations:0,last:null});
   function award(state,m){
     if(m.role){state.conversations++;return {note:'시다와 대화 성공!',voice:null};}

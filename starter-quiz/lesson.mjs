@@ -75,6 +75,17 @@ const day06Turns=day06VideoCards.map((m,i)=>{
 });
 day06LessonBank.days[5]=['식당에서 주문하기 · 6일차','식당에서 주문하기 · 영상 복습',day06Turns];
 day06LessonBank.videoStudyByDay={'6':day06VideoData.study};
+/* Stage 8 / day 7: use the approved final train-friends video and its own recorded review. */
+const day07VideoData=JSON.parse(readFile('./stage08-day07-video-review.json'));
+const day07LessonBank=ELEMENTARY['11'];
+const day07FirstIndex=Math.max(...Object.keys(day07LessonBank.bank).map(Number))+1;
+const day07Turns=day07VideoData.cards.map((m,i)=>{
+ const id=day07FirstIndex+i;
+ day07LessonBank.bank[id]=['🚆',m.ko,'영상에서 배운 표현을 영어로 말해 보세요: '+m.ko,[m.en],{videoSource:m.source,videoAudio:m.audio}];
+ return [id,i<10?'영상 의미 군단':i<15?'영상 문장 연결':'영상 대화 연결'];
+});
+day07LessonBank.days[6]=['기차에서 만난 친구 · 7일차','기차에서 만난 친구 · 영상 복습',day07Turns];
+day07LessonBank.videoStudyByDay['7']=day07VideoData.study;
 const elementaryHTML = readFile('./elementary.html').toString('utf8');
 for (const level of Object.keys(ELEMENTARY)) {
   pages.set('./level-'+level+'.html',elementaryHTML.replaceAll('{{LEVEL}}',level).replaceAll('{{STAGE}}',String(Number(level)-3)));
@@ -563,6 +574,7 @@ if(req.method==='GET' && (path==='/move' || path==='/move/')) {
  return serve(res, /^[1-3]$/.test(level||'')?'./starter-v2.html':'./index.html','text/html; charset=utf-8');
 }
 if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
+ if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day07-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day07');
 if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21|22)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day(21|22|[1234])/)[1]));
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && ['/intermediate/pilot-bgm-mid.mp3','/intermediate/pilot-bgm-final.mp3'].includes(path)){const audio=Buffer.from(pilotMusic[path],'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'});return res.end(audio)}
