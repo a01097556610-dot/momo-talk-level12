@@ -43,6 +43,598 @@ const STORY_BONUS=[
 const meaning=q=>({ 'Is it a dog?':'강아지니?', 'Is it a rabbit?':'토끼니?', 'Dog?':'강아지니?', 'Rabbit?':'토끼니?' }[q]||'');
 const storyDay=()=>level===1&&day===1;
 const lessonAt=n=>level===1&&n===1?{...days[0],title:STORY_TITLE,missions:STORY_BASE}:days[n-1];
+// Starter-only story context. Existing lesson titles, photos, questions and answers stay intact.
+const EPISODES=[
+ {
+  "intro": "동물 친구들의 사진첩이 뒤섞였어요. 시다와 사진첩을 완성해요!",
+  "beats": [
+   "사진첩을 펼쳐요.",
+   "이름표를 살펴봐요.",
+   "다른 사진도 확인해요.",
+   "이름표를 정리해요.",
+   "마지막 장을 완성해요."
+  ],
+  "ending": "친구들의 사진첩이 완성됐어요!",
+  "stops": [
+   [
+    "📖",
+    "사진첩"
+   ],
+   [
+    "🏷️",
+    "이름표"
+   ],
+   [
+    "🧩",
+    "사진 조각"
+   ],
+   [
+    "🐾",
+    "친구들"
+   ]
+  ]
+ },
+ {
+  "intro": "정글에서 길을 잃은 탐험대가 지도를 찾고 있어요. 단서를 모아 길을 찾아요!",
+  "beats": [
+   "정글 입구에 도착했어요.",
+   "발자국 단서를 찾아요.",
+   "나뭇잎 사이를 살펴봐요.",
+   "지도를 맞춰 가요.",
+   "마지막 길을 확인해요."
+  ],
+  "ending": "정글 탐험대가 길을 찾았어요!",
+  "stops": [
+   [
+    "🐾",
+    "발자국"
+   ],
+   [
+    "🌿",
+    "나뭇잎"
+   ],
+   [
+    "🗺️",
+    "지도"
+   ],
+   [
+    "🏕️",
+    "안전한 길"
+   ]
+  ]
+ },
+ {
+  "intro": "바다 탐정에게 보물 지도가 도착했어요. 항해 중 사진 단서를 확인해요!",
+  "beats": [
+   "잠수 탐험을 시작해요.",
+   "바다 단서를 발견했어요.",
+   "탐정 시다의 말을 확인해요.",
+   "지도 조각을 찾아요.",
+   "마지막 단서예요."
+  ],
+  "ending": "바다 탐정의 지도가 완성됐어요!",
+  "stops": [
+   [
+    "🤿",
+    "탐험 장비"
+   ],
+   [
+    "🫧",
+    "바다 단서"
+   ],
+   [
+    "🗺️",
+    "지도 조각"
+   ],
+   [
+    "🐚",
+    "바다 보물"
+   ]
+  ]
+ },
+ {
+  "intro": "과일 가게의 주문표가 엉뚱하게 섞였어요. 영어로 가게를 도와줘요!",
+  "beats": [
+   "가게 문을 열었어요.",
+   "주문표를 확인해요.",
+   "시다의 착각을 잡아볼까요?",
+   "사진과 주문표를 비교해요.",
+   "마지막 주문이에요."
+  ],
+  "ending": "과일 가게의 주문표를 정리했어요!",
+  "stops": [
+   [
+    "🧺",
+    "장바구니"
+   ],
+   [
+    "📝",
+    "주문표"
+   ],
+   [
+    "✅",
+    "확인 도장"
+   ],
+   [
+    "🎁",
+    "가게 보상"
+   ]
+  ]
+ },
+ {
+  "intro": "첫 주의 보물 상자가 잠겼어요. 오늘은 기억력 탐정의 날이에요!",
+  "beats": [
+   "첫 기억 단서예요.",
+   "전에 배운 사진을 떠올려요.",
+   "다른 단서와 비교해요.",
+   "자물쇠에 가까워졌어요.",
+   "마지막 기억을 확인해요."
+  ],
+  "ending": "첫 주의 보물 상자를 열었어요!",
+  "stops": [
+   [
+    "🔎",
+    "기억 단서"
+   ],
+   [
+    "🧩",
+    "그림 조각"
+   ],
+   [
+    "🗝️",
+    "열쇠"
+   ],
+   [
+    "🏆",
+    "첫 주 보물"
+   ]
+  ]
+ },
+ {
+  "intro": "시장에 장을 보러 왔어요. 장바구니 목록을 영어로 확인해요!",
+  "beats": [
+   "시장 입구에 도착했어요.",
+   "첫 가게를 살펴봐요.",
+   "목록과 사진을 비교해요.",
+   "계산 전에 확인해요.",
+   "마지막 목록이에요."
+  ],
+  "ending": "장보기를 무사히 마쳤어요!",
+  "stops": [
+   [
+    "📝",
+    "장보기 목록"
+   ],
+   [
+    "🧺",
+    "바구니"
+   ],
+   [
+    "✅",
+    "확인 도장"
+   ],
+   [
+    "🛍️",
+    "장보기 성공"
+   ]
+  ]
+ },
+ {
+  "intro": "간식 가게의 메뉴 사진이 바뀌었어요. 메뉴 탐정이 되어 봐요!",
+  "beats": [
+   "메뉴판을 발견했어요.",
+   "주문을 확인해요.",
+   "시다가 헷갈리는 사진이에요.",
+   "메뉴판을 정리해요.",
+   "마지막 메뉴예요."
+  ],
+  "ending": "간식 가게의 메뉴판이 완성됐어요!",
+  "stops": [
+   [
+    "📋",
+    "메뉴판"
+   ],
+   [
+    "🍪",
+    "간식 단서"
+   ],
+   [
+    "🧩",
+    "메뉴 조각"
+   ],
+   [
+    "🎁",
+    "간식 보상"
+   ]
+  ]
+ },
+ {
+  "intro": "역의 안내 사진이 뒤섞였어요. 영어로 단서를 확인해 길을 찾아요!",
+  "beats": [
+   "역에 도착했어요.",
+   "안내판을 살펴봐요.",
+   "사진을 확인해요.",
+   "여행 지도를 맞춰요.",
+   "출발 전 마지막 확인이에요."
+  ],
+  "ending": "여행 안내 지도를 완성했어요!",
+  "stops": [
+   [
+    "🎫",
+    "여행 표"
+   ],
+   [
+    "🧭",
+    "방향 단서"
+   ],
+   [
+    "🗺️",
+    "여행 지도"
+   ],
+   [
+    "🚏",
+    "길 찾기"
+   ]
+  ]
+ },
+ {
+  "intro": "옷장 이름표가 섞였어요. 시다와 사진을 보고 정리해요!",
+  "beats": [
+   "첫 서랍을 열어요.",
+   "이름표를 확인해요.",
+   "엉뚱한 사진을 찾아요.",
+   "다음 이름표를 정리해요.",
+   "마지막 이름표예요."
+  ],
+  "ending": "옷장 이름표를 정리했어요!",
+  "stops": [
+   [
+    "🏷️",
+    "이름표"
+   ],
+   [
+    "🧺",
+    "정리 바구니"
+   ],
+   [
+    "🧩",
+    "정리 단서"
+   ],
+   [
+    "✅",
+    "정리 성공"
+   ]
+  ]
+ },
+ {
+  "intro": "두 번째 보물 상자가 기다려요. 시장과 여행의 기억을 모아 봐요!",
+  "beats": [
+   "이번 주 첫 기억이에요.",
+   "사진을 잘 기억해요.",
+   "시다의 말을 확인해요.",
+   "두 번째 열쇠를 찾아요.",
+   "마지막 단서예요."
+  ],
+  "ending": "두 번째 주의 보물을 찾았어요!",
+  "stops": [
+   [
+    "🔎",
+    "추억 단서"
+   ],
+   [
+    "🧩",
+    "그림 조각"
+   ],
+   [
+    "🗝️",
+    "두 번째 열쇠"
+   ],
+   [
+    "🏆",
+    "두 번째 보물"
+   ]
+  ]
+ },
+ {
+  "intro": "새집의 물건 목록이 뒤섞였어요. 영어로 확인하면서 집을 꾸며요!",
+  "beats": [
+   "집의 문을 열어요.",
+   "물건 목록을 확인해요.",
+   "사진을 살펴봐요.",
+   "물건을 정리해요.",
+   "마지막 물건이에요."
+  ],
+  "ending": "집 꾸미기 목록을 완성했어요!",
+  "stops": [
+   [
+    "🏠",
+    "집 열기"
+   ],
+   [
+    "📋",
+    "물건 목록"
+   ],
+   [
+    "🧩",
+    "정리 단서"
+   ],
+   [
+    "🔑",
+    "새집 열쇠"
+   ]
+  ]
+ },
+ {
+  "intro": "동네 안내 지도가 엉망이 됐어요. 사진 단서를 확인해서 복구해요!",
+  "beats": [
+   "동네 산책을 시작해요.",
+   "안내 사진을 확인해요.",
+   "다음 단서를 찾아요.",
+   "갈 곳을 확인해요.",
+   "마지막 안내 사진이에요."
+  ],
+  "ending": "동네 지도를 복구했어요!",
+  "stops": [
+   [
+    "🧭",
+    "방향 단서"
+   ],
+   [
+    "📍",
+    "장소 표시"
+   ],
+   [
+    "🗺️",
+    "지도 조각"
+   ],
+   [
+    "✅",
+    "지도 완성"
+   ]
+  ]
+ },
+ {
+  "intro": "자연 관찰 일기에서 사진이 빠졌어요. 관찰 기록을 완성해요!",
+  "beats": [
+   "관찰을 시작해요.",
+   "사진을 자세히 살펴봐요.",
+   "관찰 기록을 확인해요.",
+   "다음 단서를 찾아요.",
+   "마지막 기록이에요."
+  ],
+  "ending": "자연 관찰 일기를 완성했어요!",
+  "stops": [
+   [
+    "🔎",
+    "관찰 시작"
+   ],
+   [
+    "📷",
+    "사진 단서"
+   ],
+   [
+    "📒",
+    "관찰 기록"
+   ],
+   [
+    "🌿",
+    "관찰 성공"
+   ]
+  ]
+ },
+ {
+  "intro": "가방 속 물건의 이름표가 섞였어요. 잃어버린 목록을 되찾아요!",
+  "beats": [
+   "가방을 열었어요.",
+   "이름표를 확인해요.",
+   "엉뚱한 이름표를 찾아요.",
+   "다음 물건을 확인해요.",
+   "마지막 목록이에요."
+  ],
+  "ending": "가방 속 목록을 되찾았어요!",
+  "stops": [
+   [
+    "🎒",
+    "가방"
+   ],
+   [
+    "🏷️",
+    "이름표"
+   ],
+   [
+    "🔑",
+    "물건 단서"
+   ],
+   [
+    "✅",
+    "목록 완성"
+   ]
+  ]
+ },
+ {
+  "intro": "세 번째 보물 상자의 암호를 찾아요. 지난주 사진을 기억하는 특별 미션이에요!",
+  "beats": [
+   "첫 기억 단서예요.",
+   "지난 탐험을 떠올려요.",
+   "이번 사진을 확인해요.",
+   "세 번째 열쇠를 찾아요.",
+   "마지막 기억이에요."
+  ],
+  "ending": "세 번째 주의 보물을 찾았어요!",
+  "stops": [
+   [
+    "🔎",
+    "기억 단서"
+   ],
+   [
+    "🧩",
+    "암호 조각"
+   ],
+   [
+    "🗝️",
+    "세 번째 열쇠"
+   ],
+   [
+    "🏆",
+    "세 번째 보물"
+   ]
+  ]
+ },
+ {
+  "intro": "농장 친구들의 사진첩을 정리해요. 시다와 이름표를 찾아줘요!",
+  "beats": [
+   "농장에 도착했어요.",
+   "친구의 사진을 살펴봐요.",
+   "이름표를 확인해요.",
+   "다른 친구의 단서를 찾아요.",
+   "마지막 친구예요."
+  ],
+  "ending": "농장 사진첩을 완성했어요!",
+  "stops": [
+   [
+    "🚜",
+    "농장 입구"
+   ],
+   [
+    "🐾",
+    "친구 흔적"
+   ],
+   [
+    "🏷️",
+    "이름표"
+   ],
+   [
+    "📖",
+    "사진첩"
+   ]
+  ]
+ },
+ {
+  "intro": "동물 왕국에서 사라진 안내 표지판을 찾고 있어요. 시다와 확인해요!",
+  "beats": [
+   "왕국에 도착했어요.",
+   "수수께끼 사진을 확인해요.",
+   "엉뚱한 단서를 찾아요.",
+   "표지판을 맞춰 가요.",
+   "마지막 단서예요."
+  ],
+  "ending": "동물 왕국의 안내판을 찾았어요!",
+  "stops": [
+   [
+    "🏰",
+    "왕국 입구"
+   ],
+   [
+    "🐾",
+    "동물 단서"
+   ],
+   [
+    "🧩",
+    "표지판 조각"
+   ],
+   [
+    "👑",
+    "왕국 보물"
+   ]
+  ]
+ },
+ {
+  "intro": "마트 계산대의 목록이 섞였어요. 빠뜨린 물건이 없도록 확인해요!",
+  "beats": [
+   "마트에 들어왔어요.",
+   "물건 사진을 확인해요.",
+   "장바구니 목록과 비교해요.",
+   "계산대에 가까워졌어요.",
+   "마지막 물건이에요."
+  ],
+  "ending": "마트 장보기를 성공했어요!",
+  "stops": [
+   [
+    "🛒",
+    "장바구니"
+   ],
+   [
+    "📋",
+    "물건 목록"
+   ],
+   [
+    "✅",
+    "계산 확인"
+   ],
+   [
+    "🛍️",
+    "장보기 성공"
+   ]
+  ]
+ },
+ {
+  "intro": "하루의 사진 일기가 뒤섞였어요. 사진을 확인해 일기를 완성해요!",
+  "beats": [
+   "하루의 첫 사진이에요.",
+   "다음 기억을 확인해요.",
+   "시다의 착각을 바로잡아요.",
+   "일기의 다음 장이에요.",
+   "마지막 추억이에요."
+  ],
+  "ending": "사진 일기를 완성했어요!",
+  "stops": [
+   [
+    "📅",
+    "하루 시작"
+   ],
+   [
+    "📷",
+    "사진 단서"
+   ],
+   [
+    "📒",
+    "일기 조각"
+   ],
+   [
+    "🌟",
+    "일기 완성"
+   ]
+  ]
+ },
+ {
+  "intro": "마지막 탐험이에요! 지금까지 모은 기억을 꺼내 최종 보물을 열어 봐요!",
+  "beats": [
+   "첫 기억 단서예요.",
+   "이전에 배운 사진을 확인해요.",
+   "마지막 수수께끼를 풀어요.",
+   "최종 열쇠가 가까워졌어요.",
+   "마지막 단서예요."
+  ],
+  "ending": "최종 보물을 찾았어요!",
+  "stops": [
+   [
+    "🔎",
+    "기억 단서"
+   ],
+   [
+    "🧩",
+    "수수께끼"
+   ],
+   [
+    "🗝️",
+    "최종 열쇠"
+   ],
+   [
+    "🏆",
+    "최종 보물"
+   ]
+  ]
+ }
+];
+const episodeAt=n=>EPISODES[n-1];
+function teachingPreview(n){
+  const lesson=lessonAt(n),prior=new Set(days.slice(0,n-1).flatMap(d=>lessonAt(d.day).missions.map(m=>m.noun)));
+  const distinct=[...new Map(lesson.missions.filter(m=>m.noun&&m.scene&&m.photo).map(m=>[m.noun,m])).values()];
+  const chosen=[...distinct.filter(m=>!prior.has(m.noun)),...distinct.filter(m=>prior.has(m.noun))].slice(0,2);
+  return chosen.map(m=>({...m,opening:'teach',type:'단어 미리 배우기',teachOnly:true,teachScript:(prior.has(m.noun)?'기억해 볼까요? ':'새 단어를 배워요. ')+m.scene+'는 영어로 '+m.noun+'. '+m.noun+'.',question:'',baseIndex:undefined,bonus:false,retry:false}));
+}
+function missionBeat(m){return episodeAt(day).beats[Math.min(4,m.baseIndex??0)]+' '+m.question;}
+
 // Starter adventure: four basic answers unlock the treasure, five earn mastery.
 // Normal lesson progress is the only source of treasure credit; bonus practice is separate.
 const StarterQuest=(()=>{
@@ -53,19 +645,20 @@ const StarterQuest=(()=>{
  };
  const get=(level,lesson)=>({...worlds[level],...(level===1&&lesson.day===1?{
    name:'숲속 구조대',icon:'🌳',reward:'토끼 구조의 보물',rewardIcon:'🐰',stops:[['🐕','강아지 친구'],['🐾','탐색 단서'],['🐰','토끼 발견'],['🐰','구조 성공']],voice:['첫 번째 단서를 찾았어요!','탐색 단서를 모았어요!','토끼 단서를 얻었어요!','축하해요! 구조 보물을 얻었어요!']
- }:{}),destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
- function create(level,lesson){return {world:get(level,lesson),level,day:lesson.day,found:[],ids:new Set(),bonus:0,last:null}}
- function award(q,m){
+ }:{stops:episodeAt(lesson.day).stops,reward:episodeAt(lesson.day).stops[3][1],rewardIcon:episodeAt(lesson.day).stops[3][0],voice:['첫 번째 단서 발견!','두 번째 단서를 찾았어요!','열쇠에 가까워졌어요!','축하해요! 보물을 찾았어요!']}),destination:lesson.title,weekly:lesson.assessment,final:lesson.day===20});
+ function create(level,lesson){return {world:get(level,lesson),level,day:lesson.day,found:[],ids:new Set(),practiceIds:new Set(),bonus:0,last:null}}
+ function award(q,m,practiced=false){
    if(m.opening)return null;
    if(m.bonus){
-     if(q.ids.size<4)return null;
+     if(practiced||q.ids.size<4)return null;
      q.bonus++;
      return {note:q.bonus===5?'별 5개! 보너스 탐험 성공!':'보너스 별 '+q.bonus+'개',voice:q.bonus===5?'보너스 별도 다섯 개를 모았어요!':null};
    }
-   if(!Number.isInteger(m.baseIndex)||q.ids.has(m.baseIndex))return null;
-   q.ids.add(m.baseIndex);q.found.push({visual:m.visual,scene:m.scene});q.last=m.scene;
+   if(!Number.isInteger(m.baseIndex))return null;
+   if(q.ids.has(m.baseIndex)){if(!practiced)q.practiceIds.delete(m.baseIndex);return null;}
+   q.ids.add(m.baseIndex);if(practiced)q.practiceIds.add(m.baseIndex);q.found.push({visual:m.visual,scene:m.scene});q.last=m.scene;
    const n=q.ids.size,w=q.world;
-   if(n===5)return {note:'완벽한 탐험! 단서 5개 모두 발견!',voice:'모든 단서를 찾았어요! 완벽해요!'};
+   if(n===5)return q.practiceIds.size?{note:'정답과 연습으로 단서 5개 발견!',voice:'연습까지 해내며 모든 단서를 찾았어요!'}:{note:'완벽한 탐험! 단서 5개 모두 발견!',voice:'모든 단서를 찾았어요! 완벽해요!'};
    if(n===4)return {note:w.reward+'!',voice:q.day===20?'축하해요! 마지막 탐험 성공!':w.voice[n-1]};
    return {note:w.stops[n-1][1]+' 획득!',voice:w.voice[n-1]};
  }
@@ -76,7 +669,7 @@ const StarterQuest=(()=>{
    node('starterQuest').setAttribute('data-win',n>=4?'true':'false');
    node('questWorld').textContent=w.icon+' '+w.name;
    node('questDestination').textContent=w.destination;
-   node('questCount').textContent=n===5?'완벽 5/5':n>=4?'보물 획득!':'단서 '+n+'/4';
+   node('questCount').textContent=n===5?(q.practiceIds.size?'단서 5/5':'완벽 5/5'):n>=4?'보물 획득!':'단서 '+n+'/4';
    node('questTrack').setAttribute('aria-valuenow',String(Math.min(n,4)));
    node('questTrack').style.width=Math.min(100,n/4*100)+'%';
    for(let i=0;i<4;i++){
@@ -92,7 +685,7 @@ const StarterQuest=(()=>{
      token.setAttribute('data-found',item?'true':'false');
      token.setAttribute('aria-label',item?'발견한 단서 '+item.scene:'아직 닫힌 단서');
    }
-   node('questGoal').textContent=n===5?'🌟 완벽한 탐험!':n>=4?w.rewardIcon+' '+w.reward+'!':w.stops[n][0]+' '+w.stops[n][1]+'까지 1개';
+   node('questGoal').textContent=n===5?(q.practiceIds.size?'🌟 연습까지 단서 5개!':'🌟 완벽한 탐험!'):n>=4?w.rewardIcon+' '+w.reward+'!':w.stops[n][0]+' '+w.stops[n][1]+'까지 1개';
    node('questLast').textContent=reward?reward.note:q.last?'최근 발견: '+q.last:'영어로 답하면 단서가 열려요.';
    node('questBonus').textContent=n>=4?'별 '+q.bonus+'개':'';
    node('questBonus').hidden=n<4;
@@ -126,7 +719,7 @@ function nextPraise(){
 }
 let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
 let helpPractice=null, practicedBase=new Set();
-let solvedBase=new Set(),skipped=false,score=0,lastGame="",completionTimer;
+let solvedBase=new Set(),skipped=false,score=0,completionTimer,weeklyBonusStarted=false;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, audioContext;
 const current = () => queue[index];
@@ -139,10 +732,11 @@ function teachBefore(m){
   return {...m,opening:'teach',type:'먼저 배우기',teachOnly:true,teachScript:script,question:'',baseIndex:undefined,bonus:false,retry:false};
 }
 function prepareCards(n){
- const review=n>1?shuffled(lessonAt(n-1).missions).slice(0,2).map(m=>({...m,storyClip:undefined,opening:'review',game:'전날 복습',type:'전날 복습'})):[];
- if(level!==1)return [greetingCard(),...review];
- const greet={...greetingCard(),opening:'teach',type:'먼저 배우기',teachOnly:true,question:'',teachScript:'안녕하세요! 모모톡의 영어 선생님 시다입니다. 맞으면 Yes, 아니면 No라고 말해요. 설명을 듣고 질문이 끝나면 말해 주세요.'};
- return [greet,...review];
+ const review=n>1?shuffled(lessonAt(n-1).missions).slice(0,2).map((m,i)=>({...m,storyClip:undefined,opening:'review',reviewNo:i+1,game:'전날 복습',type:'전날 복습'})):[];
+ const preview=teachingPreview(n);
+ if(level!==1)return [greetingCard(),...review,...preview];
+ const greet={...greetingCard(),opening:'teach',type:'먼저 배우기',teachOnly:true,question:'',teachScript:'안녕하세요! 모모톡의 영어 선생님 시다입니다. '+episodeAt(n).intro+' 맞으면 Yes, 아니면 No. 질문이 끝나면 말해 주세요.'};
+ return [greet,...review,...preview];
 }
 const track = () => session?.stream?.getAudioTracks()[0];
 const valid = s => !!s && s === session;
@@ -212,7 +806,9 @@ function replenish() {
   const pool=level===1?days.slice(0,day).flatMap(d=>lessonAt(d.day).missions.map(m=>({...m,storyClip:undefined}))):days.slice(0,day).flatMap(d=>d.missions);
   const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
   const batch=(fresh.length?fresh:shuffled(pool)).slice(0,8);
-  queue.push(...batch.map(m=>({...m,bonus:true,type:'보너스 복습'})));
+  const special=lessonAt(day).assessment&&quest.ids.size>=4&&!weeklyBonusStarted;
+  if(special)weeklyBonusStarted=true;
+  queue.push(...batch.map((m,i)=>({...m,bonus:true,memory:special&&i<3,memoryRevealed:false,type:special&&i<3?'기억력 특별 미션':'보너스 복습'})));
 }
 function photoURL(m) {
   return (m.photo==='momo-tiger-card.webp'?'/':'/starter-original-photos/')+m.photo;
@@ -244,6 +840,21 @@ function renderStoryMedia(m){
   $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':'동화 장면을 보고 영어로 대답하세요.';
   return true;
 }
+function updateScore(){ $('missionScore').textContent=score+'점 · 직접 정답 '+solvedBase.size+'/5'; }
+function revealMemoryPhoto(){
+  const m=current();if(!m?.memory||!m.memoryHidden)return;
+  m.memoryHidden=false;m.memoryRevealed=true;
+  $('missionPhoto').hidden=false;$('missionFallback').hidden=true;
+  $('missionVisual').setAttribute('aria-label','다시 보여 주는 사진');
+  $('missionScene').textContent='사진을 다시 보며 대답하세요.';
+}
+function hideMemoryPhoto(){
+  const m=current(),img=$('missionPhoto');
+  if(!m?.memory||m.memoryRevealed||img.hidden||!img.complete||!img.naturalWidth)return;
+  m.memoryHidden=true;img.hidden=true;$('missionFallback').hidden=false;$('missionFallback').textContent='🧠 기억한 사진을 떠올려요';
+  $('missionVisual').setAttribute('aria-label','기억력 미션 사진 가림');
+  $('missionScene').textContent='기억한 사진을 떠올리고 대답하세요. 어려우면 다시 보여 드려요.';
+}
 function render() {
   const m=current(), count=saved().filter(n=>n>offset&&n<=offset+20).length;
   $('levelBadge').textContent='왕초보 '+level+'단계';
@@ -253,10 +864,10 @@ function render() {
   $('lessonTarget').textContent=target+' · '+(saved().includes(offset+day)?'복습':'10분 수업');
   $('day').value=String(day);
   $('missionKind').textContent=m.opening?m.type:days[day-1].assessment&&!m.bonus?'주차 보물찾기':m.retry?'다시 도전':m.type;
-  $('missionCounter').textContent=m.opening==='teach'?'배우기':m.opening==='greeting'?'인사':m.opening==='review'?(level===1?'전날 복습':'전날 복습 '+index+' / '+(openingCount-1)):m.bonus?'보너스':m.retry?'재도전':'기본 '+(m.baseIndex+1)+' / 5';
+  $('missionCounter').textContent=m.opening==='teach'?'배우기':m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습 '+m.reviewNo+' / 2':m.memory?'기억 도전':m.bonus?'보너스':m.retry?'재도전':'기본 '+(m.baseIndex+1)+' / 5';
   $('missionQuestion').textContent=m.question;
-  $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':m.opening==='greeting'?'시다 선생님':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
-  $('missionScore').textContent=score+'점 · '+solvedBase.size+'/5';
+  $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':m.opening==='greeting'?'시다 선생님':m.memory?'사진을 기억해 두세요. 질문이 끝나면 사진이 잠시 가려져요.':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
+  updateScore();
   StarterQuest.render(quest);
   if(renderStoryMedia(m))return;
   const img=$('missionPhoto');
@@ -275,7 +886,7 @@ function selectDay(n) {
   const lesson=lessonAt(n);
   const base=(storyDay()?lesson.missions:shuffled(lesson.missions)).map((m,i)=>({...m,baseIndex:i}));
   queue=storyDay()?[...opening,...base.slice(0,2),STORY_WALK,...base.slice(2)]:[...opening,...base];
-  solvedBase=new Set();score=0;lastGame='';skipped=false;quest=StarterQuest.create(level,lesson);
+  solvedBase=new Set();score=0;weeklyBonusStarted=false;skipped=false;quest=StarterQuest.create(level,lesson);
   index=0;solved=0;wrong=reviews=misses=0;helpPractice=null;practicedBase=new Set();
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
   $('start').textContent='🎤 10분 탐험 시작';$('lessonPicker').open=false;
@@ -311,7 +922,7 @@ function finish() {
     },1800);
   }
   session.finishMove=move;
-  requestVoice('closing',storyDay()?'아기 토끼가 친구를 찾았어요! 영어로 도와줘서 고마워요. 정말 멋진 구조대예요!':'와, 오늘의 탐험 성공! 정말 멋져요. 다음 탐험에서 만나요!');
+  requestVoice('closing',storyDay()?'아기 토끼가 친구를 찾았어요! 영어로 도와줘서 고마워요. 정말 멋진 구조대예요!':episodeAt(completed).ending+' 영어로 도와줘서 고마워요! 다음 탐험에서 만나요!');
 }
 function tick() {
   displayTime();
@@ -443,9 +1054,10 @@ function speechFinished(turn) {
   if(!turn.done || !turn.played || pending!==turn)return;
   session.finished.add(turn.id); clearPending();
   if(turn.kind==='closing'){session.finishMove?.();return;}
-  if(['praise','skip'].includes(turn.kind)){countdown();return;}
+  if(['praise','skip','greeted'].includes(turn.kind)){countdown();return;}
   if(turn.kind==='teach'){earned=true;skipped=false;countdown();return;}
   if(turn.kind==='teach-next'){current().taught=true;ask();return;}
+  if(turn.kind==='question')hideMemoryPhoto();
   listen();
 }
 function ask() {
@@ -454,17 +1066,15 @@ function ask() {
   // Quiz cards always ask before exposing an answer. Explicit help and post-attempt review remain available.
   let script=m.question;
   if(storyDay()&&m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 숲에서 아기 토끼가 길을 잃었어요. 우리 함께 찾아봐요! 영어로 인사해 볼까요? Hello!';
-  else if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 '+quest.world.destination+' 탐험이에요! Hello!';
+  else if(m.opening==='greeting')script='안녕하세요! 모모톡의 영어 선생님 시다입니다. '+episodeAt(day).intro+' Hello!';
   else if(storyDay()&&m.storyClip){
     script=(m.retry?'놓친 단서를 다시 찾아요. ':m.narration+' ')+m.question;
   }
   else if(m.opening==='review')script='어제 배운 표현을 다시 말해 볼까요? '+m.question;
-  else if(m.retry)script='다시 단서를 찾아볼까요? '+m.question;
-  else if(m.baseIndex===0){lastGame=m.type;script='영어로 답하고 단서를 찾아요! '+m.question;}
-  else if(lastGame!==m.type){
-    lastGame=m.type;
-    script=({ '사진 탐정':'사진을 자세히 볼까요? ', '시다 말 확인':'시다의 말이 맞는지 확인해 볼까요? ', '보물 미션':'보물 미션에 도전해요! ', '이름 찾기':'사진 속 이름을 영어로 말해 볼까요? ', '보너스 복습':'보너스 별을 찾아봐요! ' }[m.type]||'')+m.question;
-  }
+  else if(m.retry)script='놓친 단서를 다시 찾아볼까요? '+m.question;
+  else if(m.memory)script='특별 기억력 미션! 사진을 기억해요. '+m.question;
+  else if(m.bonus)script='보너스 별을 찾아봐요! '+m.question;
+  else if(Number.isInteger(m.baseIndex))script=missionBeat(m);
   requestVoice('question',script);
 }
 function review() {
@@ -487,6 +1097,7 @@ function deferCard(){
 }
 function repeatUnclear(text='') {
   if(!session||phase!=='listen'||session.muted||earned)return;
+  revealMemoryPhoto();
   clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
   if(helpPractice){hearStudent(text);return;}
   // Recognition failure/silence is not an incorrect answer and does not deduct points.
@@ -519,9 +1130,10 @@ function hearStudent(text){
    if(H.match(text,helpPractice.target)){
      if(++helpPractice.round>H.total){
        helpPractice=null;wrong=reviews=misses=0;
-       if(Number.isInteger(m.baseIndex)&&!m.bonus)practicedBase.add(m.baseIndex);
-       earned=true;skipped=true;feedback('다섯 번 연습했어요!');
-       requestVoice('skip','잘 따라 하셨어요! 다섯 번 연습했으니 이제 다음 표현을 배워요.');return true;
+       let reward=null;
+       if(Number.isInteger(m.baseIndex)&&!m.bonus){practicedBase.add(m.baseIndex);reward=StarterQuest.award(quest,m,true);StarterQuest.render(quest,reward?{...reward,note:'연습으로 단서 획득! '+reward.note}:null);updateScore();}
+       earned=true;skipped=true;feedback('다섯 번 연습했어요!'+(reward?' 연습 단서 획득!':''));
+       requestVoice('skip','잘 따라 하셨어요! 다섯 번 연습했어요.'+(reward?.voice?' '+reward.voice:'')+' 다음 표현을 배워요.');return true;
      }
      helpPractice.misses=0;showHelpRound();return true;
    }
@@ -547,6 +1159,7 @@ function hearStudent(text){
 }
 function answer(text) {
   if(!session||phase!=='listen'||session.muted||earned)return;
+  revealMemoryPhoto();
   clearTimeout(session.answerTimeout);clearTimeout(session.silenceTimer);
   if(hearStudent(text))return;
   const ok=judge(text,current());
@@ -564,15 +1177,17 @@ function answer(text) {
     return;
   }
   const m=current();
-  if(Number.isInteger(m.baseIndex)&&!solvedBase.has(m.baseIndex)){solvedBase.add(m.baseIndex);solved=solvedBase.size;score=solved*20;$('missionScore').textContent=score+'점 · '+solved+'/5';}
+  if(Number.isInteger(m.baseIndex)&&!solvedBase.has(m.baseIndex)){solvedBase.add(m.baseIndex);solved=solvedBase.size;score=solved*20;updateScore();}
   const reward=StarterQuest.award(quest,m);StarterQuest.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
-  requestVoice('praise',nextPraise()+(reward?.voice&&(!storyDay()||quest.ids.size===4&&m.baseIndex!==undefined)?' '+reward.voice:''));
+  const praise=nextPraise();
+  const reaction=!storyDay()&&!m.opening&&m.answerType==='polarity'&&m.correct===false?['앗, 제가 헷갈렸네요! ','오, 잘 찾아냈어요! ','앗, 제 착각을 잡아냈네요! '][(m.baseIndex??index)%3]:'';
+  requestVoice('praise',reaction+praise+(reward?.voice&&(!storyDay()||quest.ids.size===4&&m.baseIndex!==undefined)?' '+reward.voice:''));
 }
 function countdown() {
   phase='countdown';controls();resumeTime();
-  const deadline=performance.now()+(level===1?(current().teachOnly?300:700):current().opening?1000:3000);
+  const deadline=performance.now()+(storyDay()?(current().teachOnly?300:700):current().teachOnly?350:level===1?700:current().opening?800:1200);
   status('잠시 후 다음 문제가 시작됩니다.');
   const update=()=>{
     if(!session||phase!=='countdown')return;
@@ -763,6 +1378,7 @@ $('end').onclick=()=>{
 $('repeat').onclick=()=>{
   if(phase!=='listen'||session.muted)return;
   clearTimeout(session.answerTimeout);
+  revealMemoryPhoto();
   if(reviews)review();else explain(true);
 };
 $('mute').onclick=()=>{
