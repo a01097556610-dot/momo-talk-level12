@@ -274,6 +274,7 @@ function tick() {
 }
 function disconnect(canResume) {
   const s=session;session=null;
+  cancelPreparedQuestion(s);
   if(elementary&&s)cancelElementaryCapture(s);
   pauseTime();clearInterval(clockTimer);clearInterval(nextTimer);clearPending();
   clearTimeout(s?.connectTimeout);clearTimeout(s?.answerTimeout);clearTimeout(s?.retryTimer);clearTimeout(s?.silenceTimer);clearTimeout(s?.micTimer);
@@ -452,13 +453,47 @@ function listen() {
 }
 // Elementary speech is verified server-side and delivered as a normal WAV.
 // Student speech is captured locally and transcribed by the existing STT endpoint.
-function elementaryVoiceData(kind,script){
-  const m=current();
+function elementaryVoiceData(kind,script,m=current()){
   const data={kind,opening:m.opening||'',scene:String(m.scene||'').slice(0,160),question:String(m.question||'').slice(0,280)};
   if(kind==='help-practice')data.round=String(helpPractice?.round||1);
   if(kind==='korean-dialogue'||!['question','hint','review','help-practice'].includes(kind)){data.script=String(script||'').slice(0,420);delete data.scene;delete data.question;}
   if(day07Speech())data.speechMode='stage08-day07-ko-en';
   return data;
+}
+// Day 7 only: prepare the already-decided next question during the preceding
+// praise/skip/greeting response. Reuse that single request, never play it early.
+function cancelPreparedQuestion(s){
+  if(!s?.preparedQuestion)return;
+  const job=s.preparedQuestion;s.preparedQuestion=null;job.controller.abort();
+}
+async function loadElementaryQuestion(data,signal){
+  const response=await fetch('/api/elementary/voice-ko',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
+  if(!response.ok)throw Error('voice '+response.status);
+  const blob=await response.blob();
+  if(!blob.size||!blob.type.includes('audio/'))throw Error('invalid audio');
+  return blob;
+}
+function prepareDay07NextQuestion(s){
+  if(!day07Speech()||!valid(s)||!earned||total()>=LIMIT)return;
+  const card=queue[index+1];if(!card)return;
+  const data=elementaryVoiceData('question','',card),key=JSON.stringify(data);
+  const prior=s.preparedQuestion;
+  if(prior?.card===card&&prior.index===index+1&&prior.key===key)return;
+  cancelPreparedQuestion(s);
+  const controller=new AbortController();
+  const job={card,index:index+1,key,controller,promise:null};
+  s.preparedQuestion=job;
+  job.promise=loadElementaryQuestion(data,controller.signal).catch(()=>null);
+}
+function takeDay07Question(s,t,data){
+  if(!day07Speech()||t.kind!=='question')return null;
+  const job=s.preparedQuestion;if(!job)return null;
+  if(job.card!==current()||job.index!==index||job.key!==JSON.stringify(data)){
+    cancelPreparedQuestion(s);return null;
+  }
+  s.preparedQuestion=null;
+  t.abort=job.controller;
+  return job.promise;
 }
 function playKorean(s,t){
   audio.play().then(()=>{if(valid(s)&&pending===t){$('sound').hidden=true;s.blocked=false;if(day07Speech()&&t.kind==='korean-dialogue')status('시다 선생님이 말하고 있어요.','speaking');}}).catch(()=>{
@@ -499,7 +534,16 @@ async function fetchKorean(s,t){
     t.abort=new AbortController();const signal=t.abort.signal;
     let blob;
     if(t.kind==='video-guide')blob=await preloadVideoGuide(s,videoStudyIndex);
-    else{
+    else if(day07Speech()&&t.kind==='question'){
+      const data=elementaryVoiceData(t.kind,t.script);
+      const prepared=takeDay07Question(s,t,data);
+      if(prepared){
+        blob=await prepared;
+        if(!valid(s)||pending!==t)return;
+        if(!blob)t.abort=new AbortController();
+      }
+      if(!blob)blob=await loadElementaryQuestion(data,t.abort.signal);
+    }else{
       const response=await fetch('/api/elementary/voice-ko',{method:'POST',signal,headers:{'Content-Type':'application/json'},body:JSON.stringify(elementaryVoiceData(t.kind,t.script))});
       if(!response.ok)throw Error('voice '+response.status);blob=await response.blob();
     }
@@ -540,7 +584,9 @@ function requestVoice(kind,script,retry=0) {
       }catch{voiceFailed(speech);}
       return;
     }
-    void fetchKorean(s,speech);return;
+    void fetchKorean(s,speech);
+    if(day07Speech()&&['praise','skip','greeted'].includes(kind))prepareDay07NextQuestion(s);
+    return;
   }
   try{
     s.dc.send(JSON.stringify({type:'response.create',response:{
@@ -864,7 +910,11 @@ function answer(text) {
 function countdown() {
   phase='countdown';controls();resumeTime();
   if(videoReviewDay()){clearInterval(nextTimer);nextTimer=setTimeout(()=>{if(session&&phase==='countdown')advance();},650);return;}
-  const deadline=performance.now()+(elementary?(day07Speech()&&current().opening==='greeting'?1000:3000):current().opening?1000:5000);
+  if(day07Speech()){
+    // The praise has already played: no extra countdown between committed scenes.
+    clearInterval(nextTimer);nextTimer=setTimeout(()=>{if(session&&phase==='countdown')advance();},100);return;
+  }
+  const deadline=performance.now()+(elementary?3000:current().opening?1000:5000);
   status('잠시 후 다음 문제가 시작됩니다.');
   const update=()=>{
     if(!session||phase!=='countdown')return;

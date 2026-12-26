@@ -173,6 +173,8 @@ function renderMiddleUtterance(text,speed,language,customInstructions=null,voice
 }
 
 const elementaryKoCache=new Map(),elementaryKoPending=new Map();
+// Keep completed day-7 question audio separate from other lessons' cache.
+const day07QuestionCache=new Map();
 const onlyKoreanVoice=text=>{const v=String(text||'').normalize('NFKC').trim();return /[가-힣]/u.test(v)&&/^[\p{Script=Hangul}\p{P}\p{Z}\s0-9]+$/u.test(v);};
 const ELEMENTARY_KO_RULE='한국인 영어 선생님 시다입니다. 학생에게 한국어로만 말하세요. 영어 단어, 영어 문장, 영어 인사와 알파벳 낭독도 금지합니다. 정답은 먼저 말하지 마세요. 한두 문장으로 밝고 짧게 말한 다음 멈추세요. ';
 function elementaryKoPrompt(b){
@@ -205,7 +207,9 @@ async function elementaryKoVoice(req,res){
  const day07Voice=b.speechMode==='stage08-day07-ko-en';
  const day07Dialogue=day07Voice&&['korean-dialogue','greeted'].includes(b.kind),voiceStarted=Date.now();
  const prompt=elementaryKoPrompt(b)+(day07Dialogue?' 학생의 한국어 질문이나 안부에 곧바로 핵심을 한 문장으로 답하세요. 필요한 설명이 있을 때만 짧은 두 번째 문장을 말하고 멈추세요. 불필요한 인사, 감탄사와 반복은 생략하세요. 영어 표현이나 알파벳을 반복하지 말고 한국어로 말하세요. 발화가 불분명하면 추측하지 말고 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
- const key=JSON.stringify([VOICE,prompt]);let audio=cacheable?elementaryKoCache.get(key):null;
+ const key=JSON.stringify([VOICE,prompt]);
+ const voiceCache=day07Voice&&b.kind==='question'?day07QuestionCache:elementaryKoCache;
+ let audio=cacheable?voiceCache.get(key):null;
  const cacheHit=Boolean(audio);
  try{
   if(!audio){
@@ -220,7 +224,7 @@ async function elementaryKoVoice(req,res){
    if(elementaryKoPending.size>=4&&!elementaryKoPending.has(key))return json(res,429,{error:'잠시 후 다시 시도하세요.'});
    if(!elementaryKoPending.has(key))elementaryKoPending.set(key,make());
    try{audio=await elementaryKoPending.get(key)}finally{elementaryKoPending.delete(key)}
-   if(cacheable){if(elementaryKoCache.size>=24)elementaryKoCache.delete(elementaryKoCache.keys().next().value);elementaryKoCache.set(key,audio);}
+   if(cacheable){if(voiceCache.size>=24)voiceCache.delete(voiceCache.keys().next().value);voiceCache.set(key,audio);}
   }
   if(day07Voice)console.info('MOMO_DAY07_VOICE timing',b.kind,Date.now()-voiceStarted,'ms cache',cacheHit);
   res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(audio);

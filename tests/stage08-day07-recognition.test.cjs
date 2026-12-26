@@ -43,13 +43,13 @@ function setup(level,day){
  const x=setup(11,7);x.step(24600,0);x.step(60,.04);x.limit();assert.equal(x.stops(),0);
  x.step(1500,0);assert.equal(x.stops(),1);console.log('PASS late-starting Korean sentence is not cut at time limit');
  const y=setup(11,7);y.step(60,.04);y.step(3000,.04);y.step(1100,0);assert.equal(y.stops(),0);y.step(130,0);assert.equal(y.stops(),1);console.log('PASS extended pause protection for longer utterances');
- for(const [level,day,opening,seconds] of [[11,7,'greeting',1],[11,7,'',3],[11,8,'greeting',3],[10,7,'greeting',3]]){
-  let shown='';
-  const c=vm.createContext({elementary:{},level,day,phase:'listen',session:{},skipped:false,nextTimer:0,performance:{now:()=>0},current:()=>({opening}),controls(){},resumeTime(){},videoReviewDay:()=>false,day07Speech:()=>level===11&&day===7,clearInterval(){},setInterval:()=>1,setTimeout:()=>1,advance(){},status(){},feedback:x=>{shown=x;}});
+ for(const [level,day,opening] of [[11,7,'greeting'],[11,7,''],[11,8,'greeting'],[10,7,'greeting']]){
+  let shown='',delay,advanced=0,action;
+  const c=vm.createContext({elementary:{},level,day,phase:'listen',session:{},skipped:false,nextTimer:0,performance:{now:()=>0},current:()=>({opening}),controls(){},resumeTime(){},videoReviewDay:()=>false,day07Speech:()=>level===11&&day===7,clearInterval(){},setInterval:()=>1,setTimeout(fn,ms){action=fn;delay=ms;return 1;},advance(){advanced++;},status(){},feedback:x=>{shown=x;}});
   vm.runInContext(chunk(js,'function countdown()','function advance()')+'\ncountdown();',c);
-  assert.match(shown,new RegExp('다음 문제까지 '+seconds+'초'));
+  if(level===11&&day===7){assert.equal(delay,100);action();assert.equal(advanced,1);}else{assert.match(shown,/다음 문제까지 3초/);}
  }
- console.log('PASS only day 7 greeting pause is shortened; graded-answer pauses remain unchanged');
+ console.log('PASS day 7 scene advance waits only 100ms; other days retain countdown');
  const forms=[],received=[];
  const c=vm.createContext({configured:true,sameOrigin:()=>true,Date,Map,FormData,Blob,AbortSignal,OPENAI_API_KEY:'mock',
  console:{info(){},warn(){}},json:(res,code,payload)=>{received.push({code,payload});return payload},
