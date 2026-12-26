@@ -76,7 +76,8 @@ function controls() {
   const canSkip=!!(elementary&&ready&&session&&current()?.skipOffer);
   $('nextMission').hidden=phase!=='manual'&&!canSkip;
   $('nextMission').disabled=phase!=='manual'&&!canSkip;
-  $('start').disabled=!!session || !loaded;
+  $('start').disabled=!!session || !loaded || !!micTestBusy;
+  if(elementary) $('start').hidden=!!session||(videoLessonDay()&&!liveRecovery);
   $('chatSection').hidden=!session;
   $('course').disabled=$('day').disabled=!!session;
   $('lessonPicker').hidden=!!session;
@@ -130,43 +131,92 @@ function render() {
   if(queue[index+1]?.photo) new Image().src=photoURL(queue[index+1]);
 }
 
-/* Approved stage 8 video lessons: one player, welcome -> lesson -> existing live lesson. */
+/* Approved stage 8 videos: welcome -> lesson -> live teaching.
+   Handle standard and native mobile completion exactly once per selected day. */
 const WELCOME_MEDIA='/elementary-welcome.mp4?v=20261223';
-let mediaStep='none',mediaEpoch=0;
+let mediaStep='none',mediaEpoch=0,liveHandoffPending=false,liveRecovery=false,teacherAudioPrimed=false;
 function playLessonMedia(v,stamp,notice) {
   if(session||!videoLessonDay()||stamp!==mediaEpoch)return;
   v.play().catch(()=>{if(!session&&videoLessonDay()&&stamp===mediaEpoch)status(notice);});
+}
+function prepareTeacherAudio(){
+  if(!videoLessonDay()||session||teacherAudioPrimed)return;
+  // Only an explicit interaction with the video enables the teacher audio.
+  // No microphone or server request is involved.
+  teacherAudioPrimed=true;
+  try{audioContext ||= new (window.AudioContext||window.webkitAudioContext)();audioContext.resume().catch(()=>{});}catch{}
+  try{
+    const wav=new Uint8Array(844),d=new DataView(wav.buffer);
+    for(const [offset,str] of [[0,'RIFF'],[8,'WAVE'],[12,'fmt '],[36,'data']])for(let i=0;i<str.length;i++)wav[offset+i]=str.charCodeAt(i);
+    d.setUint32(4,836,true);d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,16000,true);d.setUint16(32,2,true);d.setUint16(34,16,true);d.setUint32(40,800,true);
+    audio.src='data:audio/wav;base64,'+btoa(String.fromCharCode(...wav));
+    audio.play().catch(()=>{teacherAudioPrimed=false;});
+  }catch{teacherAudioPrimed=false;}
 }
 function configureLessonMedia(n,playMedia=true){
   if(level!==11)return;
   const v=$('lessonTutorVideo');if(!v)return;
   if(!videoLessonDay(n)){
-    if(mediaStep!=='none'){mediaEpoch++;mediaStep='none';v.pause();v.classList.remove('stage08-day06-lesson');v.src=WELCOME_MEDIA;v.poster='/elementary-welcome.webp?v=20261223';v.setAttribute('aria-label','시다 선생님 초급 환영 영상');v.load();}
-    return;
+    if(mediaStep!=='none'){
+      mediaEpoch++;mediaStep='none';liveHandoffPending=false;liveRecovery=false;v.pause();v.hidden=false;
+      v.classList.remove('stage08-day06-lesson');v.src=WELCOME_MEDIA;v.poster='/elementary-welcome.webp?v=20261223';
+      v.setAttribute('aria-label','시다 선생님 초급 환영 영상');v.load();
+    }
+    controls();return;
   }
   if(!playMedia)return;
-  const stamp=++mediaEpoch;mediaStep='welcome';v.pause();
+  const stamp=++mediaEpoch;mediaStep='welcome';liveHandoffPending=false;liveRecovery=false;v.pause();v.hidden=false;
   v.classList.remove('stage08-day06-lesson');v.src=WELCOME_MEDIA;v.poster='/elementary-welcome.webp?v=20261223';
-  v.setAttribute('aria-label','시다 선생님 환영 인사');v.load();
+  v.setAttribute('aria-label','시다 선생님 환영 인사');v.load();controls();
   status('환영 인사 후 '+n+'일차 영상이 자동 재생됩니다.');
   playLessonMedia(v,stamp,'환영 영상의 재생 버튼을 눌러 주세요. 이후 수업 영상은 자동으로 이어집니다.');
 }
+function recoverLiveLesson(message){
+  liveRecovery=true;liveHandoffPending=false;
+  $('start').textContent='🎤 시다 본 수업 연결';
+  controls();status(message,'error');
+}
+function beginLiveHandoff(){
+  if(!liveHandoffPending||session||!videoLessonDay()||mediaStep!=='finished')return;
+  if(micTestBusy){status('마이크 검사 완료 후 시다 본 수업이 자동으로 시작됩니다.');return;}
+  liveHandoffPending=false;
+  if(!loaded){recoverLiveLesson('수업 서버를 준비 중입니다. 잠시 후 다시 열어 주세요.');return;}
+  status('영상 수업 완료! 시다와 실시간 수업을 시작합니다.');
+  void start().catch(e=>{
+    if(session)disconnect(false);
+    recoverLiveLesson(explainError(e));
+  });
+}
+function checkLessonMediaEnd(v,eventType){
+  if(!v||session||!videoLessonDay()||!['welcome','lesson'].includes(mediaStep)||v.seeking)return;
+  const config=VIDEO_LESSONS[day];
+  const atTail=Number.isFinite(v.duration)&&v.duration>0&&v.currentTime>=v.duration-0.15;
+  // Handle an ended event before the native player's flag changes and a paused
+  // player at the real tail; do not interrupt an ordinary playing video.
+  if(!v.ended&&!(atTail&&(eventType==='ended'||v.paused)))return;
+  if(mediaStep==='welcome'&&v.currentSrc.includes('/elementary-welcome.mp4')){
+    mediaStep='lesson';const stamp=++mediaEpoch;
+    v.removeAttribute('poster');v.classList.add('stage08-day06-lesson');
+    v.setAttribute('aria-label','초급 8단계 '+day+'일차 '+config.title+' 수업 영상');
+    v.src=config.src;v.load();status(day+'일차 · '+config.title);
+    playLessonMedia(v,stamp,'수업 영상의 재생 버튼을 눌러 주세요. 영상 종료 후 실시간 수업이 이어집니다.');
+  }else if(mediaStep==='lesson'&&v.currentSrc.includes(config.src)){
+    mediaStep='finished';mediaEpoch++;liveHandoffPending=true;liveRecovery=false;
+    try{if(v.webkitDisplayingFullscreen)v.webkitExitFullscreen();}catch{}
+    try{if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});}catch{}
+    v.pause();v.hidden=true;
+    controls();beginLiveHandoff();
+  }
+}
 if(level===11){
   const v=$('lessonTutorVideo');
-  v?.addEventListener('ended',()=>{
-    if(session||!videoLessonDay()||!v.ended)return;
-     const config=VIDEO_LESSONS[day];
-    if(mediaStep==='welcome'&&v.currentSrc.includes('/elementary-welcome.mp4')){
-      mediaStep='lesson';const stamp=++mediaEpoch;
-      v.removeAttribute('poster');v.classList.add('stage08-day06-lesson');
-      v.setAttribute('aria-label','초급 8단계 '+day+'일차 '+config.title+' 수업 영상');
-      v.src=config.src;v.load();status(day+'일차 · '+config.title);
-      playLessonMedia(v,stamp,'수업 영상의 재생 버튼을 눌러 주세요. 영상 종료 후 실시간 수업이 이어집니다.');
-    }else if(mediaStep==='lesson'&&v.currentSrc.includes(config.src)){
-      mediaStep='finished';mediaEpoch++;
-      if(loaded&&!session){status('영상 수업 완료! 시다와 실시간 수업을 시작합니다.');void start();}
-    }
-  });
+  if(v){
+    for(const event of ['ended','timeupdate','pause','seeked','webkitendfullscreen','fullscreenchange'])v.addEventListener(event,()=>checkLessonMediaEnd(v,event));
+    document.addEventListener('visibilitychange',()=>{if(!document.hidden)checkLessonMediaEnd(v,'visibilitychange');});
+    window.addEventListener('pageshow',()=>checkLessonMediaEnd(v,'pageshow'));
+    setInterval(()=>checkLessonMediaEnd(v,'watchdog'),750);
+    for(const event of ['pointerdown','touchstart','keydown','click'])v.addEventListener(event,prepareTeacherAudio,{passive:true});
+  }
 }
 
 function selectDay(n,playMedia=true) {
@@ -174,7 +224,7 @@ function selectDay(n,playMedia=true) {
   day=n;videoStudyIndex=0;videoStudyDone=false;const opening=prepareCards(n);openingCount=opening.length;queue=[...opening,...(elementary?days[day-1].missions.map((m,i)=>({...m,baseIndex:i})):days[day-1].missions)];
   if(elementary){if(!videoLessonDay(n))queue.splice(openingCount+8,0,{...G.roleFor(level),game:'시다에게 질문하기'});solvedBase=new Set();seenBase=new Set();branchDone=false;skipped=false;quest=Q.create(level,n);}index=0;solved=0;wrong=reviews=misses=0;helpPractice=null;practicedBase=new Set();
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
-  $('start').textContent=elementary?'🎤 10분 탐험 시작':'🎤 10분 수업 시작';
+  $('start').textContent=elementary?'🎤 시다와 수업 시작':'🎤 10분 수업 시작';
   $('lessonPicker').open=false;
   feedback();render();displayTime();controls();
   status(elementary?'영어로 답하고 단서를 모아 보세요. 12개면 보물을 발견해요!':'질문을 듣고 Yes 또는 No로 대답하세요.');
@@ -223,7 +273,8 @@ function disconnect(canResume) {
   audio.pause(); audio.onended=null;audio.onerror=null;audio.srcObject=null; if(elementary){audio.removeAttribute('src');audio.load();}
   $('sound').hidden=true;
   paused=canResume;phase='idle';
-  $('start').textContent=paused?'🔁 남은 수업 이어하기':'🎤 10분 수업 다시 시작';
+  if(videoLessonDay())liveRecovery=true;
+  $('start').textContent=paused?'🔁 남은 수업 이어하기':elementary?'🎤 시다 본 수업 연결':'🎤 10분 수업 다시 시작';
   document.body.classList.remove('celebrating');
   feedback();controls();displayTime();
 }
@@ -897,7 +948,7 @@ function maybeStartKorean(s){
 async function start() {
   if(session||!loaded||micTestBusy)return;
   if(!paused)selectDay(day,false);
-  if(videoLessonDay()){mediaStep='finished';mediaEpoch++;}
+  if(videoLessonDay()){mediaStep='finished';mediaEpoch++;liveHandoffPending=false;liveRecovery=false;const v=$('lessonTutorVideo');if(v)v.hidden=true;}
   const s=session={abort:new AbortController(),muted:false,finished:new Set(),items:new Map()};
   phase='connecting';controls();
   $('lessonTutorVideo')?.pause();$('lessonPicker').open=false;
@@ -956,12 +1007,12 @@ async function start() {
     if(valid(s))await pc.setRemoteDescription({type:'answer',sdp});
   }catch(e){
     if(!valid(s))return;
-    disconnect(paused||elapsed>0);status(explainError(e),'error');
+    disconnect(paused||elapsed>0);if(videoLessonDay())recoverLiveLesson(explainError(e));else status(explainError(e),'error');
   }
 }
 $('start').onclick=start;
 $('end').onclick=()=>{
-  disconnect(false);selectDay(day,false);status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
+  disconnect(false);selectDay(day,false);if(videoLessonDay()){$('start').textContent='🎤 시다 본 수업 연결';controls();}status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
 };
 $('repeat').onclick=()=>{
   if(phase!=='listen'||session.muted)return;
@@ -988,6 +1039,7 @@ $('sound').onclick=async()=>{
   const s=session;
   if(!s?.blocked)return;
   try {
+    audioContext?.resume().catch(()=>{});
     if(elementary&&pending?.url){const t=pending;clearTimeout(t.timer);t.timer=setTimeout(()=>{if(valid(s)&&pending===t)voiceFailed(t);},60000);playKorean(s,t);return;}
     await audio.play();
     if(!valid(s))return;
@@ -1029,7 +1081,7 @@ var micTestBusy=false,micTestRecorder=null;
 if(elementary&&$('micTest')){
  const result=$('micTestResult'),startButton=$('micTestStart'),sendButton=$('micTestSend'),sampleButton=$('micTestSample');
  const statusTest=v=>{result.textContent=v;};
- function testControls(busy){micTestBusy=busy;startButton.disabled=busy;sampleButton.disabled=busy;sendButton.disabled=!micTestRecorder;$('start').disabled=busy||!!session||!loaded;}
+ function testControls(busy){micTestBusy=busy;startButton.disabled=busy;sampleButton.disabled=busy;sendButton.disabled=!micTestRecorder;controls();if(!busy)beginLiveHandoff();}
  async function testBlob(blob){statusTest('서버 음성인식 확인 중…');try{const r=await postElementaryAudio(blob);statusTest(r.text?'인식 결과: '+r.text:'서버 응답은 정상이나 목소리가 인식되지 않았어요.');}catch(e){statusTest('인식 실패: '+e.message);}finally{testControls(false);}}
  startButton.onclick=async()=>{
   if(session||micTestBusy)return;testControls(true);$('lessonTutorVideo')?.pause();
