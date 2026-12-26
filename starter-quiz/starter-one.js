@@ -373,7 +373,11 @@ function createElementaryRecorder(stream){
 async function postElementaryAudio(blob,signal){
  const mime=String(blob.type||'').split(';')[0];
  const headers={'Content-Type':mime};
- if(day07Speech())headers['X-Momo-Recognition']='stage08-day07-ko-en';
+ if(day07Speech()){
+   headers['X-Momo-Recognition']='stage08-day07-ko-en';
+   let card;try{card=current();}catch{}
+   if(card?.opening==='review'&&card.videoSource)headers['X-Momo-STT-Topic']='food-order';
+ }
  const resp=await fetch('/api/elementary/transcribe',{method:'POST',signal,headers,body:blob});
  if(!resp.ok){const result=await resp.json().catch(()=>({}));throw Error(result.error||'음성 인식 연결 오류 ('+resp.status+')');}
  return await resp.json();
@@ -534,6 +538,7 @@ async function fetchKorean(s,t){
     t.abort=new AbortController();const signal=t.abort.signal;
     let blob;
     if(t.kind==='video-guide')blob=await preloadVideoGuide(s,videoStudyIndex);
+    else if(day07Speech()&&t.kind==='hint-example'&&s.day07RetryAudio)blob=s.day07RetryAudio;
     else if(day07Speech()&&t.kind==='question'){
       const data=elementaryVoiceData(t.kind,t.script);
       const prepared=takeDay07Question(s,t,data);
@@ -549,6 +554,7 @@ async function fetchKorean(s,t){
     }
     if(!valid(s)||pending!==t)return;
     if(!blob.size||!blob.type.includes('audio/'))throw Error('invalid audio');
+    if(day07Speech()&&t.kind==='hint-example')s.day07RetryAudio=blob;
     clearTimeout(t.timer);t.done=true;t.url=URL.createObjectURL(blob);
     audio.srcObject=null;audio.src=t.url;
     audio.onended=()=>{if(valid(s)&&pending===t){t.played=true;speechFinished(t);}};
@@ -760,8 +766,16 @@ function elementaryUnclear(){
   listen();
   status('학생의 대답을 기다리고 있어요.','active');
 }
+// The day 6 review card in the restored day 7 room is a dietary restriction
+// phrase, not an exact-string dictation test. Accept only equivalent meanings.
+function day07FishReviewGrade(a,m,res){
+  if(!day07Speech()||res.ok||m.opening!=='review'||m.videoSource!=='U02'||G.clean(m.answers?.[0])!=='without fish')return res;
+  const heard=G.clean(a).replace(/\bwith out\b/g,'without');
+  const equivalent=/^(?:(?:(?:do you have|could i have|can i have|may i have|i would like|i want) (?:a |any |some |the )?salad )?(?:without (?:any |a |the )?fish|with no fish|no fish|fish free)(?: please)?)$/;
+  return equivalent.test(heard)?{ok:true,kind:'variant'}:res;
+}
 function elementaryAnswer(text){
-  const m=current(),a=String(text||'').trim(),res=G.grade(a,m);
+  const m=current(),a=String(text||'').trim(),res=day07FishReviewGrade(a,m,G.grade(a,m));
   clearTimeout(session.silenceTimer);
   if(res.kind==='silent'){elementaryUnclear();return;}
   misses=0;
@@ -771,8 +785,11 @@ function elementaryAnswer(text){
     m.skipOffer=true;
     const example=practiceTarget(m);
     feedback(example?'예시: '+example+' · 직접 말하거나 다음 미션을 선택하세요.':'도움이 필요하거나 다음 문제로 가고 싶으면 말씀해 주세요.');
-    if(wrong===2){requestVoice('hint-example','화면에 있는 예시를 참고해서 말해 보세요. 다음 문제로 넘어가도 괜찮아요.');return;}
-    // No endless hint loop: wait for a response or explicit skip.
+    if(wrong===2||day07Speech()){
+      if(day07Speech())feedback('말씀은 들었어요. '+(example?'예시: '+example+' · 직접 말하거나 다음 미션을 선택하세요.':'다시 말씀해 주세요.'));
+      requestVoice('hint-example','화면에 있는 예시를 참고해서 말해 보세요. 다음 문제로 넘어가도 괜찮아요.');return;
+    }
+    // Other days keep the original non-repeating hint behavior.
     listen();
     return;
   }

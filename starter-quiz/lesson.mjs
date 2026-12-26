@@ -206,9 +206,10 @@ async function elementaryKoVoice(req,res){
  for(const key of ['opening','scene','question','script','round'])if(b[key]!==undefined&&(typeof b[key]!=='string'||b[key].length>440))return json(res,400,{error:'수업 데이터 오류'});
  const day07Voice=b.speechMode==='stage08-day07-ko-en';
  const day07Dialogue=day07Voice&&['korean-dialogue','greeted'].includes(b.kind),voiceStarted=Date.now();
- const prompt=elementaryKoPrompt(b)+(day07Dialogue?' 학생의 한국어 질문이나 안부에 곧바로 핵심을 한 문장으로 답하세요. 필요한 설명이 있을 때만 짧은 두 번째 문장을 말하고 멈추세요. 불필요한 인사, 감탄사와 반복은 생략하세요. 영어 표현이나 알파벳을 반복하지 말고 한국어로 말하세요. 발화가 불분명하면 추측하지 말고 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
+ const day07HeardRetry=day07Voice&&b.kind==='hint-example';
+ const prompt=(day07HeardRetry?ELEMENTARY_KO_RULE+'다음 안내만 그대로 말하세요: 말씀은 들었어요. 예시처럼 다시 말하거나 다음 문제로 넘어가세요.':elementaryKoPrompt(b))+(day07Dialogue?' 학생의 한국어 질문이나 안부에 곧바로 핵심을 한 문장으로 답하세요. 필요한 설명이 있을 때만 짧은 두 번째 문장을 말하고 멈추세요. 불필요한 인사, 감탄사와 반복은 생략하세요. 영어 표현이나 알파벳을 반복하지 말고 한국어로 말하세요. 발화가 불분명하면 추측하지 말고 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
  const key=JSON.stringify([VOICE,prompt]);
- const voiceCache=day07Voice&&b.kind==='question'?day07QuestionCache:elementaryKoCache;
+ const voiceCache=day07Voice&&['question','hint-example'].includes(b.kind)?day07QuestionCache:elementaryKoCache;
  let audio=cacheable?voiceCache.get(key):null;
  const cacheHit=Boolean(audio);
  try{
@@ -272,7 +273,7 @@ async function elementaryTranscribe(req,res){
   const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
   const bilingualDay07=req.headers['x-momo-recognition']==='stage08-day07-ko-en';
   // No single language constraint or expected answer: accept Korean and English verbatim.
-  if(bilingualDay07)form.append('prompt','한국어로 영어를 배우는 학습자의 발화입니다. 한국어는 말한 그대로 한글로 받아쓰고, 영어는 영어 철자 그대로 받아쓰세요. 실제 발화의 언어를 유지하고 번역이나 추측으로 보완하지 마세요. Korean and English learner speech; transcribe verbatim without translation.');
+  if(bilingualDay07)form.append('prompt','한국어로 영어를 배우는 학습자의 발화입니다. 한국어는 말한 그대로 한글로 받아쓰고, 영어는 영어 철자 그대로 받아쓰세요. 짧은 구도 들리는 그대로 받아쓰고, 번역이나 추측으로 보완하지 마세요. Korean and English learner speech; transcribe verbatim without translation.'+(req.headers['x-momo-stt-topic']==='food-order'?' 식당 주문과 음식 선택에 관한 짧은 대화입니다. Restaurant ordering and dietary preferences.':''));
   const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(20000)});
   if(!r.ok){console.warn('MOMO_ELEMENTARY_STT provider',r.status);return reject(r.status===429?429:502,'음성 인식 서버 연결 실패');}
   const text=String((await r.json()).text||'').trim();console.info('MOMO_ELEMENTARY_STT completed',!!text);
