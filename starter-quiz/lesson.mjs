@@ -75,17 +75,6 @@ const day06Turns=day06VideoCards.map((m,i)=>{
 });
 day06LessonBank.days[5]=['식당에서 주문하기 · 6일차','식당에서 주문하기 · 영상 복습',day06Turns];
 day06LessonBank.videoStudyByDay={'6':day06VideoData.study};
-/* Stage 8 / day 7: use the approved final train-friends video and its own recorded review. */
-const day07VideoData=JSON.parse(readFile('./stage08-day07-video-review.json'));
-const day07LessonBank=ELEMENTARY['11'];
-const day07FirstIndex=Math.max(...Object.keys(day07LessonBank.bank).map(Number))+1;
-const day07Turns=day07VideoData.cards.map((m,i)=>{
- const id=day07FirstIndex+i;
- day07LessonBank.bank[id]=['🚆',m.ko,'영상에서 배운 표현을 영어로 말해 보세요: '+m.ko,[m.en],{videoSource:m.source,videoAudio:m.audio}];
- return [id,i<10?'영상 의미 군단':i<15?'영상 문장 연결':'영상 대화 연결'];
-});
-day07LessonBank.days[6]=['기차에서 만난 친구 · 7일차','기차에서 만난 친구 · 영상 복습',day07Turns];
-day07LessonBank.videoStudyByDay['7']=day07VideoData.study;
 const elementaryHTML = readFile('./elementary.html').toString('utf8');
 for (const level of Object.keys(ELEMENTARY)) {
   pages.set('./level-'+level+'.html',elementaryHTML.replaceAll('{{LEVEL}}',level).replaceAll('{{STAGE}}',String(Number(level)-3)));

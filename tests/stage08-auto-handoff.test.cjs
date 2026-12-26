@@ -38,7 +38,8 @@ async function main(){
    v.emit('pause');v.emit('timeupdate');call("checkLessonMediaEnd($('lessonTutorVideo'),'watchdog')");
    await settle();
    assert.deepEqual(stats(),{micCalls:1,liveStarts:1,exits:1});
-   assert.equal(v.hidden,true);assert.equal(elt('start').hidden,true);
+   assert.equal(v.hidden,day!==7);assert.equal(elt('start').hidden,true);
+   if(day===7){assert.ok(v.src.includes('welcome'));assert.equal(call('videoReviewDay()'),false);assert.equal(call('videoLessonDay()'),true);}else assert.equal(call('videoReviewDay()'),true);
    console.log('PASS day '+day+': welcome -> lesson -> live, no early/duplicate starts, fullscreen exit');
  }
  {
@@ -68,5 +69,18 @@ async function main(){
    assert.equal(stats().micCalls,0);assert.equal(v.hidden,false);assert.equal(elt('start').hidden,false);
    console.log('PASS day switch cancels previous handoff; days with no lesson video retain manual class access');
  }
+ {
+   const {call}=setup({day:7});
+   call("days=Array.from({length:20},()=>({missions:[{question:'Previous 1',type:'review'},{question:'Previous 2',type:'review'}]}));");
+   assert.equal(call('prepareCards(7).length'),3);
+   assert.equal(call("prepareCards(7)[1].opening"),'review');
+   assert.equal(call('prepareCards(6).length'),1);
+   call("queue=[{question:'Could you introduce Lisa?',scene:'소개',baseIndex:0}];index=0;var requested;requestVoice=(kind,script)=>{requested={kind,script};};ask();");
+   assert.equal(call('requested.kind'),'question');
+   assert.match(call('requested.script'),/Could you introduce Lisa/);
+   assert.equal(call('studyActive()'),false);
+   console.log('PASS restored day 7 original previous-day review, ordinary live question and no prerecorded study loop');
+ }
+
 }
 main().catch(e=>{console.error(e);process.exitCode=1});
