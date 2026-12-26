@@ -202,9 +202,11 @@ async function elementaryKoVoice(req,res){
  let b;try{b=await readJSON(req)}catch{return json(res,400,{error:'입력을 다시 확인하세요.'})}
  if(!['question','hint','korean-dialogue','review','help-practice','praise','greeted','skip','unclear','greeting-followup','hint-example','answer-example','video-guide'].includes(b?.kind))return json(res,400,{error:'수업 음성 종류 오류'});
  for(const key of ['opening','scene','question','script','round'])if(b[key]!==undefined&&(typeof b[key]!=='string'||b[key].length>440))return json(res,400,{error:'수업 데이터 오류'});
- const day07Dialogue=b.speechMode==='stage08-day07-ko-en'&&['korean-dialogue','greeted'].includes(b.kind);
- const prompt=elementaryKoPrompt(b)+(day07Dialogue?' 학생의 한국어 질문과 안부에 직접 답하세요. 영어 표현, 고유명사, 알파벳을 소리 내어 반복하지 말고 한국어로만 뜻을 전달하세요. 발화가 불분명하면 추측하지 말고 한국어로 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
+ const day07Voice=b.speechMode==='stage08-day07-ko-en';
+ const day07Dialogue=day07Voice&&['korean-dialogue','greeted'].includes(b.kind),voiceStarted=Date.now();
+ const prompt=elementaryKoPrompt(b)+(day07Dialogue?' 학생의 한국어 질문이나 안부에 곧바로 핵심을 한 문장으로 답하세요. 필요한 설명이 있을 때만 짧은 두 번째 문장을 말하고 멈추세요. 불필요한 인사, 감탄사와 반복은 생략하세요. 영어 표현이나 알파벳을 반복하지 말고 한국어로 말하세요. 발화가 불분명하면 추측하지 말고 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
  const key=JSON.stringify([VOICE,prompt]);let audio=cacheable?elementaryKoCache.get(key):null;
+ const cacheHit=Boolean(audio);
  try{
   if(!audio){
    const make=async()=>{
@@ -220,8 +222,9 @@ async function elementaryKoVoice(req,res){
    try{audio=await elementaryKoPending.get(key)}finally{elementaryKoPending.delete(key)}
    if(cacheable){if(elementaryKoCache.size>=24)elementaryKoCache.delete(elementaryKoCache.keys().next().value);elementaryKoCache.set(key,audio);}
   }
+  if(day07Voice)console.info('MOMO_DAY07_VOICE timing',b.kind,Date.now()-voiceStarted,'ms cache',cacheHit);
   res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(audio);
- }catch(e){console.warn('MOMO_ELEMENTARY_KO_VOICE',String(e.message).slice(0,100));return json(res,502,{error:'한국어 음성 재생 실패'});}
+ }catch(e){if(day07Voice)console.warn('MOMO_DAY07_VOICE failed',b.kind,Date.now()-voiceStarted,'ms');console.warn('MOMO_ELEMENTARY_KO_VOICE',String(e.message).slice(0,100));return json(res,502,{error:'한국어 음성 재생 실패'});}
 }
 
 async function verifyMiddleKoreanSample(pcm){

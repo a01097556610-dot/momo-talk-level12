@@ -19,7 +19,7 @@ function setup(level,day){
  fetch:async(url,opt)=>{requests.push(opt);return {ok:true,json:async()=>({text:'안녕하세요'})}},
  current:()=>({opening:'',scene:'장면',question:'질문'}),helpPractice:null
  });
- const code=js.split('\n').filter(l=>l.startsWith('const day07Speech=')||l.startsWith('const speechTiming=')).join('\n')+'\n'+
+ const code=js.split('\n').filter(l=>l.startsWith('const day07Speech=')||l.startsWith('const speechTiming=')||l.startsWith('const speechEndDelay=')).join('\n')+'\n'+
  chunk(js,'function submitElementaryCapture(','function createElementaryRecorder(')+'\n'+
  chunk(js,'async function postElementaryAudio(','function listen()')+'\n'+
  chunk(js,'function elementaryVoiceData(','function playKorean(');
@@ -29,7 +29,7 @@ function setup(level,day){
 }
 (async()=>{
  for(const [level,day] of [[11,6],[11,8],[10,7],[12,7],[11,7]]){
-  const x=setup(level,day),special=level===11&&day===7,expected=special?1450:850;
+  const x=setup(level,day),special=level===11&&day===7,expected=special?1050:850;
   assert.equal(x.run('speechTiming().silence'),expected);
   x.step(60,.04);x.step(60,.04);x.step(1000,0);
   assert.equal(x.stops(),special?0:1);
@@ -37,11 +37,19 @@ function setup(level,day){
   await x.run("postElementaryAudio(new Blob(['test'],{type:'audio/webm'}))");
   assert.equal(x.requests[0].headers['X-Momo-Recognition'],special?'stage08-day07-ko-en':undefined);
   assert.equal(x.run("elementaryVoiceData('korean-dialogue','한국어 질문').speechMode"),special?'stage08-day07-ko-en':undefined);
-  assert.equal(x.run("elementaryVoiceData('question','').speechMode"),undefined);
+  assert.equal(x.run("elementaryVoiceData('question','').speechMode"),special?'stage08-day07-ko-en':undefined);
  }
  console.log('PASS only stage 8/day 7 has longer pause and bilingual mode; other days/stages unchanged');
  const x=setup(11,7);x.step(24600,0);x.step(60,.04);x.limit();assert.equal(x.stops(),0);
  x.step(1500,0);assert.equal(x.stops(),1);console.log('PASS late-starting Korean sentence is not cut at time limit');
+ const y=setup(11,7);y.step(60,.04);y.step(3000,.04);y.step(1100,0);assert.equal(y.stops(),0);y.step(130,0);assert.equal(y.stops(),1);console.log('PASS extended pause protection for longer utterances');
+ for(const [level,day,opening,seconds] of [[11,7,'greeting',1],[11,7,'',3],[11,8,'greeting',3],[10,7,'greeting',3]]){
+  let shown='';
+  const c=vm.createContext({elementary:{},level,day,phase:'listen',session:{},skipped:false,nextTimer:0,performance:{now:()=>0},current:()=>({opening}),controls(){},resumeTime(){},videoReviewDay:()=>false,day07Speech:()=>level===11&&day===7,clearInterval(){},setInterval:()=>1,setTimeout:()=>1,advance(){},status(){},feedback:x=>{shown=x;}});
+  vm.runInContext(chunk(js,'function countdown()','function advance()')+'\ncountdown();',c);
+  assert.match(shown,new RegExp('다음 문제까지 '+seconds+'초'));
+ }
+ console.log('PASS only day 7 greeting pause is shortened; graded-answer pauses remain unchanged');
  const forms=[],received=[];
  const c=vm.createContext({configured:true,sameOrigin:()=>true,Date,Map,FormData,Blob,AbortSignal,OPENAI_API_KEY:'mock',
  console:{info(){},warn(){}},json:(res,code,payload)=>{received.push({code,payload});return payload},
