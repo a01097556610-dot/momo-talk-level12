@@ -16,6 +16,19 @@ window.momoElementary = (() => {
       };
     });
   }
+  // Preserve a picture when it is the object of the exercise, not a decorative
+  // illustration. Use the original Korean cue for translation/role-play tasks.
+  function questionLayout(m,level) {
+    const q=String(m.question||'').trim(),scene=String(m.scene||'').trim();
+    if(m.opening==='greeting'||!q)return {mode:'default',text:''};
+    if(m.videoSource||m.role||level===11||/[가-힣]/.test(q))return {mode:'text',text:scene||q,source:scene?'scene':'question'};
+    const picture=(level===4&&/^what (?:time|number)/i.test(q))||
+      (level===5&&!/^do you like/i.test(q))||
+      (level===6&&/^(?:who |is this |what does )/i.test(q))||
+      (level===7&&/^(?:what color|which color|describe |is the )/i.test(q))||
+      (level===9&&/^(?:what is |what body part|which body part)/i.test(q));
+    return {mode:picture?'picture':'text',text:q,source:'question'};
+  }
   function render(lesson,m,index,count,level,solved=0) {
     const total=lesson.missions.length;
     el('lessonLabel').textContent='초급 '+(level-3)+'단계 · '+lesson.day+'회 · '+lesson.theme;
@@ -27,9 +40,16 @@ window.momoElementary = (() => {
     el('missionCounter').textContent=m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습':m.role?'대화 미션':m.retry?'다시 도전':m.bonus?'보너스 복습':'미션 '+(m.baseIndex+1)+' / '+total;
     el('missionScore').textContent=Math.round(solved/total*100)+'점';
     el('missionQuestion').textContent=m.question;
-    el('missionIcon').textContent=m.visual;
     el('missionScene').textContent=m.scene;
-    el('missionVisual').setAttribute('aria-label',m.scene);
+    const layout=questionLayout(m,level),board=el('missionBoard'),visual=el('missionVisual'),icon=el('missionIcon');
+    board.dataset.questionLayout=layout.mode;
+    board.dataset.questionSource=layout.source||'';
+    icon.textContent=layout.mode==='text'?layout.text:m.visual;
+    if(layout.mode==='text'){
+      visual.removeAttribute('role');visual.removeAttribute('aria-label');icon.removeAttribute('aria-hidden');
+    }else{
+      visual.setAttribute('role','img');visual.setAttribute('aria-label',m.scene);icon.setAttribute('aria-hidden','true');
+    }
   }
   function normalize(s) {
     return String(s||'').normalize('NFKC').toLowerCase().replace(/[’‘']/g,'')
@@ -343,4 +363,5 @@ window.MomoQuest=(()=>{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
   else mount();
 })();
+
 

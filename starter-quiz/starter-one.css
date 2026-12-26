@@ -54,6 +54,9 @@
 
 /* Starter-only quest styles: served as a stylesheet for CSP compatibility. */
 .starter-v2 .missionQuestion{text-align:left}.starter-v2 .missionMeta{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.starter-v2 #missionScore{color:#087956;margin-left:auto;font-variant-numeric:tabular-nums}.starter-v2 .chathead{flex-direction:row-reverse;justify-content:space-between}.starter-v2 .missionScene{text-align:left}.starter-v2 #messages{display:none!important}.is-playing .starter-v2 #missionQuestion{display:none}
+/* Starter questions need their real animal/colour/number images. Display the
+   existing question prominently without hiding the material needed to answer. */
+.is-playing .starter-v2 #missionQuestion:not(:empty){display:block;font-size:clamp(26px,7vw,36px);font-weight:850;line-height:1.42;text-align:left;overflow-wrap:anywhere;margin:10px 0}
 
 .starter-v2 .questBoard{
   --quest:#184f72;--questDeep:#153747;--questPale:#edf7f1;--questLight:#cce8c7;--questGold:#ffce65;
@@ -140,3 +143,4 @@
 /* First-day fairy tale: the existing visual slot shows a silent live-action clip. */
 .starter-v2 #storyVideo{display:block;width:100%;height:100%;object-fit:contain;border-radius:12px;background:#10281c}
 .starter-v2 #storyVideo[hidden]{display:none!important}
+

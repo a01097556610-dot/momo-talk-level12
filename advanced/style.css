@@ -33,7 +33,7 @@ p{margin:6px 0 0;font-size:18px;line-height:1.52}
 #phrase{color:#2447a4}
 #meaning{font-size:13px;color:#425b80}
 #activity{margin-top:18px}
-#task{font-weight:680}
+#task{font-weight:800;font-size:clamp(26px,6.9vw,36px);line-height:1.45;padding:18px;border:1px solid #dae4f7;border-radius:14px;background:#edf5ff;color:#173f7b;text-align:left;word-break:keep-all;overflow-wrap:anywhere}
 #status{font-size:14px;color:#364d73;line-height:1.5;margin:14px 0}
 #status.warn{color:#a0332b}
 #ready,#finish,#live{display:grid;gap:9px}
@@ -54,3 +54,4 @@ body.play #live{position:sticky;bottom:0;background:white;padding-block:8px calc
 header .stage-select-actions{display:flex;flex-direction:column;align-items:flex-end;gap:4px;min-width:0;text-align:right}header .stage-select-actions small{line-height:1.15}header .stage-select-link{font-size:12px;font-weight:750;line-height:1.15;padding:4px 8px;border:1px solid #ffffff55;border-radius:8px;white-space:nowrap;color:white}header{height:auto;min-height:69px;padding-block:8px}header #home{flex-shrink:0}.round-select{display:grid;grid-template-columns:40px minmax(0,1fr) 40px;gap:6px}.round-select button{font-size:23px;line-height:1;padding:0}.round-select select{min-width:0}
 
 nav{grid-template-columns:repeat(3,minmax(0,1fr))}nav .pending-stage{font-size:15px;display:grid;place-items:center;gap:1px;line-height:1.2;padding:4px;border-style:dashed;background:#f7f7fb;color:#625d72;opacity:.7}nav .pending-stage small{display:block;font-size:10px;font-weight:650}
+

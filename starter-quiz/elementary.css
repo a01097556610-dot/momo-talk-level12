@@ -108,5 +108,28 @@
 /* Intro video is shown before voice practice, just as in the Starter room. */
 @media(max-height:450px) and (min-width:510px){.elementary .lesson-tutor-photo{grid-column:1/-1;}}
 
+/* Large, readable prompts throughout the live elementary course. The original
+   picture remains only for exercises that actually depend on a visual cue. */
+.elementary #missionBoard[data-question-layout="text"] #missionQuestion{display:none}
+.elementary #missionBoard[data-question-layout="text"] .missionVisual{
+  display:flex;align-items:center;justify-content:flex-start;box-sizing:border-box;
+  height:auto;min-height:clamp(120px,22svh,225px);width:100%;max-width:100%;
+  padding:18px;overflow:visible
+}
+.elementary #missionBoard[data-question-layout="text"] #missionIcon{
+  position:static;display:block;width:100%;min-width:0;
+  font-family:inherit;font-size:clamp(28px,8vw,42px);font-weight:850;line-height:1.42;
+  color:#173f7b;text-align:left;word-break:keep-all;overflow-wrap:anywhere;white-space:normal
+}
+.elementary #missionBoard[data-question-layout="text"][data-question-source="scene"] #missionScene{display:none}
+.elementary #missionBoard[data-question-layout="text"][data-question-source="question"] #missionScene{
+  font-size:clamp(18px,4.8vw,23px);line-height:1.4
+}
+.is-playing .elementary #missionBoard[data-question-layout="picture"] #missionQuestion{
+  display:block;font-size:clamp(26px,7vw,36px);font-weight:850;line-height:1.42;
+  text-wrap:wrap;word-break:keep-all;overflow-wrap:anywhere;text-align:left;margin:10px 0
+}
+
 /* Only the approved Day 06 full screen lesson uses the 16:9 player. */
 .elementary .lesson-tutor-photo.stage08-day06-lesson{width:100%;height:auto;max-height:none;aspect-ratio:16/9;object-fit:contain;background:#000;}
+

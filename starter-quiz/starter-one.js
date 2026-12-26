@@ -524,6 +524,11 @@ function showVideoStudy(){
   const s=session;
   $('missionKind').textContent='영상 핵심 학습';
   $('missionCounter').textContent=(videoStudyIndex+1)+' / '+videoStudyCards().length;
+  // This is a model-teaching card, not a learner question.
+  $('missionBoard').dataset.questionLayout='default';
+  $('missionBoard').dataset.questionSource='';
+  $('missionVisual').setAttribute('role','img');
+  $('missionIcon').setAttribute('aria-hidden','true');
   $('missionQuestion').textContent=item.pattern;
   $('missionIcon').textContent='📖';
   $('missionScene').textContent=item.title+' · '+item.explanation;
@@ -1206,4 +1211,5 @@ if(elementary&&$('micTest')){
   await testBlob(new Blob([Uint8Array.from(atob(sample),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
  };
 }
+
 

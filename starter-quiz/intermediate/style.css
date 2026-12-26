@@ -50,7 +50,7 @@ button:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px sol
 .progress-track{height:7px;background:#eee8f8;border-radius:9px;overflow:hidden}
 .progress-fill{height:100%;width:0;background:linear-gradient(90deg,#83d1ee,#8b47ee);transition:width .2s}
 .teacher-label{color:#7841bc;font-size:13px;font-weight:800}
-.teacher-prompt{background:#f6f0ff;border:1px solid #e8ddff;border-radius:13px;padding:14px;line-height:1.66;font-size:14px}
+.teacher-prompt{background:#f6f0ff;border:1px solid #e8ddff;border-radius:13px;padding:18px;line-height:1.45;font-size:clamp(26px,6.9vw,36px);font-weight:800;word-break:keep-all;overflow-wrap:anywhere;text-align:left}
 .phrase{font-weight:850;font-size:clamp(22px,5.6vw,31px);line-height:1.45;letter-spacing:-.4px;word-break:break-word;margin:13px 0;color:#11174a}
 .phrase-note{font-size:clamp(18px,4.8vw,22px);font-weight:650;color:#243d61;line-height:1.65;white-space:pre-line;overflow-wrap:anywhere}
 .card-control{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
@@ -94,3 +94,4 @@ select, textarea, .panel {min-width:0;max-width:100%}
 .header-nav{display:flex;justify-content:space-between;align-items:center;gap:8px}.header-nav .stage-select-link{display:inline-block;padding:8px 12px;border-radius:100px;border:1px solid #ffffff65;background:#ffffff21;color:white;text-decoration:none;font-size:13px;font-weight:700;white-space:nowrap}
 
 .stage-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.stage-tab.pending-stage{border-style:dashed;opacity:.65;cursor:not-allowed;padding-block:7px}.stage-tab.pending-stage span{font-size:15px}
+
