@@ -459,7 +459,10 @@ function listen() {
 // Student speech is captured locally and transcribed by the existing STT endpoint.
 function elementaryVoiceData(kind,script,m=current()){
   const data={kind,opening:m.opening||'',scene:String(m.scene||'').slice(0,160),question:String(m.question||'').slice(0,280)};
-  if(kind==='help-practice')data.round=String(helpPractice?.round||1);
+  if(kind==='help-practice'){
+    data.round=String(helpPractice?.round||1);
+    if(day07Speech())data.practiceResult=helpPractice?.misses?'retry':helpPractice?.round>1?'matched':'start';
+  }
   if(kind==='korean-dialogue'||!['question','hint','review','help-practice'].includes(kind)){data.script=String(script||'').slice(0,420);delete data.scene;delete data.question;}
   if(day07Speech())data.speechMode='stage08-day07-ko-en';
   return data;
@@ -816,7 +819,9 @@ function teachModel(m){
 }
 function showHelpRound(retry=false){
  const h=helpPractice;if(!h)return;
- feedback('따라 말하기 '+h.round+' / 5'+(elementary?' · '+h.target:''));
+ if(day07Speech()&&retry)feedback('아직 예시와 다르게 인식됐어요. 다시 말해 보세요. · '+h.round+' / 5 · '+h.target);
+ else if(day07Speech()&&h.round>1)feedback('정확히 들었어요! '+(h.round-1)+' / 5 완료 · 다음: '+h.round+' / 5 · '+h.target,'correct');
+ else feedback('따라 말하기 '+h.round+' / 5'+(elementary?' · '+h.target:''));
  requestVoice('help-practice',MomoHelp.script(h.round,h.target,retry));
 }
 function hearStudent(text){
@@ -830,8 +835,15 @@ function hearStudent(text){
      if(++helpPractice.round>H.total){
        helpPractice=null;wrong=reviews=misses=0;
        if(elementary&&Number.isInteger(m.baseIndex)&&!m.bonus)practicedBase.add(m.baseIndex);else if(!elementary&&index>=openingCount&&index-openingCount<days[day-1].missions.length)practicedBase.add(index-openingCount);
-       earned=true;skipped=true;feedback('다섯 번 연습했어요!');
-       requestVoice('skip','잘 따라 하셨어요! 다섯 번 연습했으니 이제 다음 표현을 배워요.');return true;
+       earned=true;skipped=true;
+       if(day07Speech()){
+         feedback('정확히 들었어요! 5 / 5 완료','correct');
+         requestVoice('skip','다섯 번 모두 정확히 말했어요! 이제 다음 표현을 배워요.');
+       }else{
+         feedback('다섯 번 연습했어요!');
+         requestVoice('skip','잘 따라 하셨어요! 다섯 번 연습했으니 이제 다음 표현을 배워요.');
+       }
+       return true;
      }
      helpPractice.misses=0;showHelpRound();return true;
    }
@@ -1194,3 +1206,4 @@ if(elementary&&$('micTest')){
   await testBlob(new Blob([Uint8Array.from(atob(sample),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
  };
 }
+

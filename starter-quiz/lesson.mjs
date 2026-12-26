@@ -175,6 +175,18 @@ function renderMiddleUtterance(text,speed,language,customInstructions=null,voice
 const elementaryKoCache=new Map(),elementaryKoPending=new Map();
 // Keep completed day-7 question audio separate from other lessons' cache.
 const day07QuestionCache=new Map();
+// Apply only to the delivery copy, keeping the original shared WAV cache intact.
+function conditionDay07Wav(wav){
+ if(wav.length<44||wav.toString('ascii',0,4)!=='RIFF'||wav.toString('ascii',36,40)!=='data'||wav.readUInt16LE(20)!==1||wav.readUInt16LE(22)!==1||wav.readUInt16LE(34)!==16)return wav;
+ const rate=wav.readUInt32LE(24);if(rate!==24000)return wav;
+ const copy=Buffer.from(wav),gain=Math.pow(10,-4/20),rc=1/(2*Math.PI*105),alpha=rc/(rc+1/rate);
+ let lastX=0,lastY=0;
+ for(let i=44;i+1<copy.length;i+=2){
+  const x=wav.readInt16LE(i),y=alpha*(lastY+x-lastX);lastX=x;lastY=y;
+  copy.writeInt16LE(Math.round(Math.max(-22937,Math.min(22937,y*gain))),i);
+ }
+ return copy;
+}
 const onlyKoreanVoice=text=>{const v=String(text||'').normalize('NFKC').trim();return /[가-힣]/u.test(v)&&/^[\p{Script=Hangul}\p{P}\p{Z}\s0-9]+$/u.test(v);};
 const ELEMENTARY_KO_RULE='한국인 영어 선생님 시다입니다. 학생에게 한국어로만 말하세요. 영어 단어, 영어 문장, 영어 인사와 알파벳 낭독도 금지합니다. 정답은 먼저 말하지 마세요. 한두 문장으로 밝고 짧게 말한 다음 멈추세요. ';
 function elementaryKoPrompt(b){
@@ -192,7 +204,9 @@ function elementaryKoPrompt(b){
  if(b.kind==='hint-example')return ELEMENTARY_KO_RULE+'다음 안내만 읽으세요: 화면에 나온 예시를 보고 한 번 말해 보세요. 다음 문제로 넘어가도 괜찮아요.';
  if(b.kind==='help-practice'){
   const cues=['먼저 화면의 표현을 정확하게 말해 보세요.','이번에는 천천히 또박또박 말해 보세요.','뜻을 생각하며 말해 보세요.','자연스러운 리듬으로 말해 보세요.','마지막으로 자신 있게 말해 보세요.'];
-  return ELEMENTARY_KO_RULE+'다음 안내만 읽으세요: '+cues[Math.min(4,Math.max(0,(Number(b.round)||1)-1))];
+  const cue=cues[Math.min(4,Math.max(0,(Number(b.round)||1)-1))];
+  const prefix=b.speechMode==='stage08-day07-ko-en'?(b.practiceResult==='matched'?'정확히 들었어요! ':b.practiceResult==='retry'?'예시와 다르게 인식됐어요. 다시 말해 보세요. ':''):'';
+  return ELEMENTARY_KO_RULE+'다음 안내만 읽으세요: '+prefix+(b.speechMode==='stage08-day07-ko-en'&&b.practiceResult==='retry'?'':cue);
  }
  if(b.kind==='review')return ELEMENTARY_KO_RULE+'화면에 나온 예문을 영어로 말해 보라고 한국어로 안내하세요. 예문은 읽지 마세요.';
  return ELEMENTARY_KO_RULE+'다음 안내의 뜻을 한국어로만 말하세요. 영어 예문은 그대로 읽지 마세요. 자료: '+JSON.stringify(b.script);
@@ -228,7 +242,8 @@ async function elementaryKoVoice(req,res){
    if(cacheable){if(voiceCache.size>=24)voiceCache.delete(voiceCache.keys().next().value);voiceCache.set(key,audio);}
   }
   if(day07Voice)console.info('MOMO_DAY07_VOICE timing',b.kind,Date.now()-voiceStarted,'ms cache',cacheHit);
-  res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':audio.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(audio);
+  const delivered=day07Voice?conditionDay07Wav(audio):audio;
+  res.writeHead(200,{'Content-Type':'audio/wav','Content-Length':delivered.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','X-Momo-Voice':VOICE});return res.end(delivered);
  }catch(e){if(day07Voice)console.warn('MOMO_DAY07_VOICE failed',b.kind,Date.now()-voiceStarted,'ms');console.warn('MOMO_ELEMENTARY_KO_VOICE',String(e.message).slice(0,100));return json(res,502,{error:'한국어 음성 재생 실패'});}
 }
 
@@ -673,6 +688,7 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 
 
