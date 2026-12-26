@@ -21,7 +21,7 @@ let session = null, paused = false, loaded = false, phase = 'idle', pending = nu
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, praiseIndex = 0, audioContext;
 const current = () => queue[index];
 const greetingCard=()=>({opening:'greeting',visual:'👋',scene:elementary?'시다 선생님과 안부 나누기':'시다 선생님',game:'인사',type:'인사',question:elementary?'How are you today?':'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
-const VIDEO_LESSONS={6:{src:'/elementary/stage08-day06-v5.mp4',title:'식당에서 주문하기'},7:{src:'/elementary/stage08-day07-v1.mp4',title:'기차에서 만난 친구'}};
+const VIDEO_LESSONS={1:{src:'/elementary/stage08-day01-v1.mp4',title:'카페에서 주문하기'},6:{src:'/elementary/stage08-day06-v5.mp4',title:'식당에서 주문하기'},7:{src:'/elementary/stage08-day07-v1.mp4',title:'기차에서 만난 친구'}};
 const videoLessonDay=(n=day)=>Boolean(elementary&&level===11&&VIDEO_LESSONS[n]);
 // The live-review specialization belongs only to day 6. Day 7 keeps its original free-talking lesson.
 const videoReviewDay=(n=day)=>Boolean(elementary&&level===11&&n===6);

@@ -24,7 +24,7 @@ function setup({day=7,blocked=false,busy=false}={}){
 }
 const settle=()=>new Promise(r=>setImmediate(r));
 async function main(){
- for(const day of [6,7]){
+ for(const day of [1,6,7]){
    const {v,doc,elt,call,stats}=setup({day});
    assert.equal(elt('start').hidden,true);
    assert.ok(v.src.includes('welcome'));
@@ -39,13 +39,13 @@ async function main(){
    await settle();
    assert.deepEqual(stats(),{micCalls:1,liveStarts:1,exits:1});
    assert.equal(v.hidden,day!==7);assert.equal(elt('start').hidden,true);
-   if(day===7){assert.ok(v.src.includes('welcome'));assert.equal(call('videoReviewDay()'),false);assert.equal(call('videoLessonDay()'),true);}else assert.equal(call('videoReviewDay()'),true);
+   if(day===7){assert.ok(v.src.includes('welcome'));assert.equal(call('videoReviewDay()'),false);assert.equal(call('videoLessonDay()'),true);}else assert.equal(call('videoReviewDay()'),day===6);
    console.log('PASS day '+day+': welcome -> lesson -> live, no early/duplicate starts, fullscreen exit');
  }
  {
-   const {v,elt,call,stats}=setup({blocked:true});
+   const {v,elt,call,stats}=setup({day:1,blocked:true});
    v.currentTime=v.duration;v.paused=true;v.emit('pause');
-   assert.ok(v.src.includes('day07'));
+   assert.ok(v.src.includes('day01'));
    v.currentTime=v.duration-.05;v.paused=true;call("checkLessonMediaEnd($('lessonTutorVideo'),'watchdog')");
    await settle();
    assert.equal(stats().micCalls,1);assert.equal(stats().liveStarts,0);
@@ -72,6 +72,9 @@ async function main(){
  {
    const {call}=setup({day:7});
    call("days=Array.from({length:20},()=>({missions:[{question:'Previous 1',type:'review'},{question:'Previous 2',type:'review'}]}));");
+   assert.equal(call('prepareCards(1).length'),1);
+   assert.equal(call('videoReviewDay(1)'),false);
+   assert.equal(call('videoLessonDay(1)'),true);
    assert.equal(call('prepareCards(7).length'),3);
    assert.equal(call("prepareCards(7)[1].opening"),'review');
    assert.equal(call('prepareCards(6).length'),1);
