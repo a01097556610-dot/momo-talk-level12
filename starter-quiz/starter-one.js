@@ -25,6 +25,9 @@ const VIDEO_LESSONS={6:{src:'/elementary/stage08-day06-v5.mp4',title:'식당에�
 const videoLessonDay=(n=day)=>Boolean(elementary&&level===11&&VIDEO_LESSONS[n]);
 // The live-review specialization belongs only to day 6. Day 7 keeps its original free-talking lesson.
 const videoReviewDay=(n=day)=>Boolean(elementary&&level===11&&n===6);
+// Recognition tuning is intentionally restricted to stage 8/day 7.
+const day07Speech=()=>Boolean(elementary&&level===11&&day===7);
+const speechTiming=()=>day07Speech()?{silence:1450,thresholdFloor:.0025,thresholdCap:.015,noiseFactor:2.3}:{silence:850,thresholdFloor:.003,thresholdCap:.02,noiseFactor:2.5};
 let videoStudyIndex=0,videoStudyDone=false;
 const videoStudyCards=()=>days?.[day-1]?.videoStudy||[];
 function prepareCards(n){if(videoReviewDay(n))return [greetingCard()];return [greetingCard(),...(n>1?days[n-2].missions.slice(0,2).map(m=>({...m,opening:'review',game:'전날 복습',type:'전날 복습'})):[])];}
@@ -367,7 +370,9 @@ function createElementaryRecorder(stream){
 }
 async function postElementaryAudio(blob,signal){
  const mime=String(blob.type||'').split(';')[0];
- const resp=await fetch('/api/elementary/transcribe',{method:'POST',signal,headers:{'Content-Type':mime},body:blob});
+ const headers={'Content-Type':mime};
+ if(day07Speech())headers['X-Momo-Recognition']='stage08-day07-ko-en';
+ const resp=await fetch('/api/elementary/transcribe',{method:'POST',signal,headers,body:blob});
  if(!resp.ok){const result=await resp.json().catch(()=>({}));throw Error(result.error||'음성 인식 연결 오류 ('+resp.status+')');}
  return await resp.json();
 }
@@ -377,6 +382,7 @@ function beginElementaryCapture(s){
   let p;
   try{
     const rec=createElementaryRecorder(s.stream);
+    const timing=speechTiming();
     p=s.capture={rec,chunks:[],heard:false,manual:false,cancelled:false,finishing:false,start:Date.now(),last:0,hot:0,noise:.002};
     rec.ondataavailable=e=>{if(e.data.size)p.chunks.push(e.data);};
     rec.onerror=()=>{if(valid(s)&&s.capture===p){cancelElementaryCapture(s);elementaryUnclear();}};
@@ -414,17 +420,25 @@ function beginElementaryCapture(s){
         p.analyser.getFloatTimeDomainData(samples);
         let sum=0;for(const v of samples)sum+=v*v;
         const rms=Math.sqrt(sum/samples.length),now=Date.now();
-        const threshold=Math.max(.003,Math.min(.02,p.noise*2.5));
+        const threshold=Math.max(timing.thresholdFloor,Math.min(timing.thresholdCap,p.noise*timing.noiseFactor));
         if(rms>threshold){
           p.hot++;p.last=now;
           if((p.hot>=2||rms>.025)&&!p.heard){p.heard=true;p.voiceStart=now;status('목소리가 감지됐어요. 듣고 있어요.','active');}
         }else{p.hot=0;if(!p.heard)p.noise=p.noise*.95+Math.min(rms,.008)*.05;}
-        if(p.heard&&((now-p.last>=850&&now-p.voiceStart>=160)||now-p.voiceStart>20000))submitElementaryCapture(s);
+        if(p.heard&&((now-p.last>=timing.silence&&now-p.voiceStart>=160)||now-p.voiceStart>20000))submitElementaryCapture(s);
       },60);
     }
     };
     if(ctx?.state==='running')attachDetector();else{status('말씀하신 뒤 답변 보내기를 눌러 주세요.','active');try{ctx?.resume().then(attachDetector).catch(()=>{});}catch{}}
-    p.limit=setTimeout(()=>{if(valid(s)&&s.capture===p)submitElementaryCapture(s);},25000);
+    const stopAtLimit=()=>{
+      if(!valid(s)||s.capture!==p)return;
+      // Only on day 7, don't cut a sentence that began near the original
+      // recording deadline; the existing 20-second speech cap still applies.
+      const now=Date.now();
+      if(day07Speech()&&p.heard&&now-p.last<timing.silence&&now-p.voiceStart<20000){p.limit=setTimeout(stopAtLimit,500);return;}
+      submitElementaryCapture(s);
+    };
+    p.limit=setTimeout(stopAtLimit,25000);
   }catch(e){
     cancelElementaryCapture(s);interrupt(s,'마이크 녹음을 시작하지 못했어요. '+explainError(e));
   }
@@ -442,6 +456,7 @@ function elementaryVoiceData(kind,script){
   const data={kind,opening:m.opening||'',scene:String(m.scene||'').slice(0,160),question:String(m.question||'').slice(0,280)};
   if(kind==='help-practice')data.round=String(helpPractice?.round||1);
   if(kind==='korean-dialogue'||!['question','hint','review','help-practice'].includes(kind)){data.script=String(script||'').slice(0,420);delete data.scene;delete data.question;}
+  if(day07Speech()&&['korean-dialogue','greeted'].includes(kind))data.speechMode='stage08-day07-ko-en';
   return data;
 }
 function playKorean(s,t){

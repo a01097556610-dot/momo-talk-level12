@@ -202,7 +202,8 @@ async function elementaryKoVoice(req,res){
  let b;try{b=await readJSON(req)}catch{return json(res,400,{error:'입력을 다시 확인하세요.'})}
  if(!['question','hint','korean-dialogue','review','help-practice','praise','greeted','skip','unclear','greeting-followup','hint-example','answer-example','video-guide'].includes(b?.kind))return json(res,400,{error:'수업 음성 종류 오류'});
  for(const key of ['opening','scene','question','script','round'])if(b[key]!==undefined&&(typeof b[key]!=='string'||b[key].length>440))return json(res,400,{error:'수업 데이터 오류'});
- const prompt=elementaryKoPrompt(b),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
+ const day07Dialogue=b.speechMode==='stage08-day07-ko-en'&&['korean-dialogue','greeted'].includes(b.kind);
+ const prompt=elementaryKoPrompt(b)+(day07Dialogue?' 학생의 한국어 질문과 안부에 직접 답하세요. 영어 표현, 고유명사, 알파벳을 소리 내어 반복하지 말고 한국어로만 뜻을 전달하세요. 발화가 불분명하면 추측하지 말고 한국어로 짧게 다시 물어보세요.':''),cacheable=!['korean-dialogue','greeted'].includes(b.kind);
  const key=JSON.stringify([VOICE,prompt]);let audio=cacheable?elementaryKoCache.get(key):null;
  try{
   if(!audio){
@@ -262,9 +263,13 @@ async function elementaryTranscribe(req,res){
   if(size<500)return reject(400,'녹음이 너무 짧습니다.');
   console.info('MOMO_ELEMENTARY_STT received',type,size);
   const form=new FormData();form.append('model','gpt-4o-transcribe');form.append('file',new Blob(chunks,{type}),'answer.'+ext);
+  const bilingualDay07=req.headers['x-momo-recognition']==='stage08-day07-ko-en';
+  // No single language constraint or expected answer: accept Korean and English verbatim.
+  if(bilingualDay07)form.append('prompt','한국어로 영어를 배우는 학습자의 발화입니다. 한국어는 말한 그대로 한글로 받아쓰고, 영어는 영어 철자 그대로 받아쓰세요. 실제 발화의 언어를 유지하고 번역이나 추측으로 보완하지 마세요. Korean and English learner speech; transcribe verbatim without translation.');
   const r=await fetch('https://api.openai.com/v1/audio/transcriptions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY},body:form,signal:AbortSignal.timeout(20000)});
   if(!r.ok){console.warn('MOMO_ELEMENTARY_STT provider',r.status);return reject(r.status===429?429:502,'음성 인식 서버 연결 실패');}
   const text=String((await r.json()).text||'').trim();console.info('MOMO_ELEMENTARY_STT completed',!!text);
+  if(bilingualDay07)console.info('MOMO_DAY07_STT result',text.length,'ko',/[가-힣]/.test(text),'en',/[a-z]/i.test(text));
   return json(res,200,{text});
  }catch(e){return reject(e.name==='TimeoutError'||e.name==='AbortError'?504:502,'음성 인식 서버 응답 실패');}
 }
