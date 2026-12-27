@@ -3,6 +3,7 @@ const $=id=>document.getElementById(id);
 const params=new URLSearchParams(location.search);
 const level=Number(params.get('level'));
 const key='momo_advanced_v1_'+level;
+const publicStage=n=>n>=23?n+8:n+4;
 const limit=20*60;
 const group=level>=23?'최고급':'고급', groupIndex=level>=23?level-22:level-17;
 const welcomeCourse=level>=18&&level<=22?'advanced':level>=23&&level<=27?'expert':'';
@@ -66,7 +67,12 @@ function choose(day) {
   step=Number.isInteger(storedStep)&&turns[storedStep]?storedStep:0;
   elapsed=Number.isFinite(position?.elapsed)&&position.elapsed>=0&&position.elapsed<limit?position.elapsed:0;
   const url=new URL(location.href);
+  url.pathname='/lesson/';
+  url.searchParams.set('stage',String(publicStage(level)));
+  url.searchParams.set('level',String(level));
   url.searchParams.set('day',lesson.day);
+  url.searchParams.set('source','momo-39course');
+  url.searchParams.set('course',level>=23?'native-fluency':'advanced');
   history.replaceState(null,'',url);
   draw();
   status(step?'저장한 연습부터 이어집니다.':level===22?'제목을 보고 기사를 예상한 뒤 본문을 들어 보세요.':'시다 선생님의 설명과 질문을 듣고 영어로 답하세요.');
@@ -74,19 +80,19 @@ function choose(day) {
 async function init(){
   $('level').textContent=group+' '+groupIndex+'단계';
   document.title='모모 TALK · '+group+' '+groupIndex+'단계';
-  if(params.get('source')==='momo-26course'){
+  if(['momo-39course','momo-26course'].includes(params.get('source'))){
     $('home').href='https://momo-level21-layout-preview.onrender.com/';
   }
   document.querySelector('nav').setAttribute('aria-label',group+' 단계 선택');
   for(let i=level>=23?23:18;i<=(level>=23?27:22);i++){
     const a=document.createElement('a');
-    a.href='?level='+i+'&course=advanced&source=momo-26course';
+    a.href='/lesson/?stage='+publicStage(i);
     a.textContent=(i-(level>=23?22:17))+'단계';
     a.setAttribute('aria-label',group+' '+(i-(level>=23?22:17))+'단계');
     if(i===level)a.setAttribute('aria-current','page');
     document.querySelector('nav').append(a);
   }
-  for(let i=6;i<=9;i++){const b=document.createElement('button');b.type='button';b.className='pending-stage';b.disabled=true;b.innerHTML=`<span>${i}단계</span><small>준비 중</small>`;b.setAttribute('aria-label',group+' '+i+'단계 준비 중');document.querySelector('nav').append(b);}
+  for(let i=6;i<=9;i++){const b=document.createElement('a');b.href='/lesson/?stage='+((level>=23?30:21)+i);b.className='pending-stage';b.textContent=i+'단계';b.setAttribute('aria-label',group+' '+i+'단계');document.querySelector('nav').append(b);}
   try {
     const item=JSON.parse(localStorage.getItem(key));
     if(Array.isArray(item?.done)&&item.positions&&typeof item.positions==='object')progress=item;
@@ -157,7 +163,7 @@ function nextStageReady(){return level<22||(level>=23&&level<27);}
 function nextCompletedLesson(){
   cancelAdvance();
   if(lesson.day<20){choose(lesson.day+1);window.scrollTo(0,0);return;}
-  if(nextStageReady()){const url=new URL(location.href);url.searchParams.set('level',String(level+1));url.searchParams.set('day','1');url.searchParams.set('source','momo-26course');url.searchParams.delete('courseStage');url.searchParams.delete('curriculum39Level');location.assign(url.href);}
+  if(nextStageReady())location.assign('/lesson/?stage='+publicStage(level+1)+'&day=1');
 }
 function finish(s) {
   if(!s.solo&&!progress.done.includes(lesson.day))progress.done.push(lesson.day);
@@ -360,4 +366,5 @@ $('repeat').onclick=()=>{if(session?.phase==='listen'){session.item=null;session
 $('next').onclick=()=>{if(session?.solo&&!session.paused)advance(session);};
 window.addEventListener('pagehide',()=>{cancelAdvance();if(session)stop('수업을 일시 정지했어요.');});
 init().catch(()=>{status('수업을 불러오지 못했어요. 화면을 새로고침해 주세요.',true);$('title').textContent=group+' '+groupIndex+'단계';});
+
 

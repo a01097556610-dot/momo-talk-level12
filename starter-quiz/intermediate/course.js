@@ -72,8 +72,12 @@ function leave(){
 }
 function syncSelection(){
   const url = new URL(location.href);
-  url.searchParams.set('level', String(state.level));
-  url.searchParams.set('day', String(state.day));
+  url.pathname='/lesson/';
+  url.searchParams.set('stage',String(state.level));
+  url.searchParams.set('level',String(state.level));
+  url.searchParams.set('day',String(state.day));
+  url.searchParams.set('source','momo-39course');
+  url.searchParams.set('course','intermediate');
   history.replaceState({fromPreview: returnToPreview}, '', url);
 }
 function openCourse(){openingPrefetch=null;leave();state.phase=0;state.task=0;state.answerReady=false;buildCourse();shown('course')}
@@ -84,8 +88,9 @@ function goHome(){
   location.assign(returnToPreview ? previewMenu : '/');
 }
 function buildCourse(){
- const info=LEVELS[state.level];$('stageTabs').innerHTML=Object.keys(LEVELS).map(v=>`<button type="button" class="stage-tab ${state.level===+v?'active':''}" data-stage="${v}" aria-pressed="${state.level===+v}"><span>${+v-12}단계</span></button>`).join('')+[6,7,8,9].map(i=>`<button type="button" class="stage-tab pending-stage" disabled><span>${i}단계</span>준비 중</button>`).join('');
+ const info=LEVELS[state.level];$('stageTabs').innerHTML=Object.keys(LEVELS).map(v=>`<button type="button" class="stage-tab ${state.level===+v?'active':''}" data-stage="${v}" aria-pressed="${state.level===+v}"><span>${+v-12}단계</span></button>`).join('')+[6,7,8,9].map(i=>`<button type="button" class="stage-tab pending-stage" data-stage39="${12+i}"><span>${i}단계</span></button>`).join('');
  document.querySelectorAll('[data-stage]').forEach(b=>b.onclick=()=>{state.level=Number(b.dataset.stage);state.day=1;buildCourse()});
+ document.querySelectorAll('[data-stage39]').forEach(b=>b.onclick=()=>{leave();location.assign('/lesson/?stage='+b.dataset.stage39)});
  $('stageName').textContent=info.name;
  $('stageDescription').textContent=info.desc;
  $('daySelect').innerHTML=LESSONS.filter(x=>x.stage===state.level).map(x=>`<option value="${x.day}">${x.day}일차 · ${safe(!PILOT&&state.level===13&&VIDEO_PRACTICE[x.day]&&x.day<=4?VIDEO_PRACTICE[x.day][0].topic:x.topic)}</option>`).join('')+(!PILOT&&state.level===17?'<option value="21">보충 수업 · 영어를 배우는 이유</option>':!PILOT&&state.level===16?'<option value="21">보충 수업 · 하루를 돌아보는 습관</option>':'');
@@ -357,6 +362,7 @@ if (Number.isInteger(day) && day >= 1 && (day <= 20 || (!PILOT && (state.level =
 openCourse();
 void $('courseWelcome').play().catch(()=>{});
 })();
+
 
 
 

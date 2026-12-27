@@ -917,8 +917,8 @@ function finish() {
     disconnect(false);
     status('수업 완료! '+finalScore+'점. 다음 수업으로 이동합니다.','active');
     completionTimer=setTimeout(()=>{
-      if(next.level!==level)location.assign('/move/?level='+next.level+'&day=1');
-      else {selectDay(next.day);history.replaceState(null,'','/move/?level='+level+'&day='+day);status(completed+'회 탐험 완료! 다음은 '+days[day-1].title+'입니다.','active');}
+      if(next.level!==level)location.assign('/lesson/?stage='+next.level+'&day=1');
+      else {selectDay(next.day);history.replaceState(null,'','/lesson/?stage='+level+'&level='+level+'&day='+day+'&source=momo-39course&course=starter');status(completed+'회 탐험 완료! 다음은 '+days[day-1].title+'입니다.','active');}
     },1800);
   }
   session.finishMove=move;
@@ -1402,9 +1402,9 @@ $('sound').onclick=async()=>{
   } catch {if(valid(s))status('브라우저의 소리 권한을 확인해 주세요.','error');}
 };
 $('nextMission').onclick=()=>{if(phase==='manual')advance();};
-$('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
+$('course').onchange=()=>{if(!session)location.assign('/lesson/?stage='+$('course').value+'&day=1');};
 $('day').onchange=()=>{
-  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);}
+  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/lesson/?stage='+level+'&level='+level+'&day='+day+'&source=momo-39course&course=starter');}
 };
 window.addEventListener('pagehide',()=>{if(session)disconnect(true);});
 async function boot(){
@@ -1424,6 +1424,7 @@ async function boot(){
   }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
 }
 boot();
+
 
 
 

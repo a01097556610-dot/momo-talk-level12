@@ -12,6 +12,7 @@ import {videoPracticeTurn, fixedVideoAnswer, videoPracticePolarityOK} from './in
 import {serveLessonVideo} from './intermediate/video-stream.mjs';
 import { pilotMusic } from './intermediate/pilot-music.mjs';
 import { PRACTICE_EXAMPLES, staticGuide } from './intermediate/guide-data.mjs';
+import { SELECTOR39, stageInfo, stageForLegacy, lesson39URL, redirectLegacyLesson, pendingLesson39 } from './curriculum39.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
 const readFile = name => readFileSync(new URL(name, import.meta.url));
@@ -577,18 +578,34 @@ if(req.method==='POST'&&path==='/api/intermediate/coach')return middleCoach(req,
 if(req.method==='POST'&&path==='/api/intermediate/voice')return middleAudio(req,res,false);
 if(req.method==='POST'&&path==='/api/intermediate/transcribe')return middleAudio(req,res,true);
 if(await handleFreeTalk(req,res,path,{sameOrigin,apiKey:OPENAI_API_KEY,model:MODEL})) return;
-if(req.method==='GET' && (path==='/' || path==='/index.html')) return await serve(res,'./stage-home.html','text/html; charset=utf-8');
+// Retire the duplicate course entrance; the public 39-stage selector is canonical.
+const move39=location=>{res.writeHead(302,{'Location':location,'Cache-Control':'no-store'});return res.end();};
+if((req.method==='GET'||req.method==='HEAD')&&(path==='/'||path==='/index.html'))return move39(SELECTOR39);
 if(req.method==='GET' && path==='/volume-trial')return serve(res,'./starter-volume-trial.html','text/html; charset=utf-8');
 if(req.method==='GET' && path==='/lesson-teaching.js')return serve(res,'./lesson-teaching.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/help-practice.js')return serve(res,'./help-practice.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/voice-output.js')return serve(res,'./voice-output.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/starter-volume-trial.js')return serve(res,'./starter-volume-trial.js','text/javascript; charset=utf-8');
-if(req.method==='GET' && (path==='/move' || path==='/move/')) {
- const level=new URL(req.url,'http://local').searchParams.get('level');
- if(Object.hasOwn(ELEMENTARY,level)) return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
- if (/^1[3-7]$/.test(level)) return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
- if(isAdvanced(Number(level)))return serve(res,'./advanced.html','text/html; charset=utf-8');
- return serve(res, /^[1-3]$/.test(level||'')?'./starter-v2.html':'./index.html','text/html; charset=utf-8');
+if((req.method==='GET'||req.method==='HEAD')&&(path==='/move'||path==='/move/')){
+ return move39(redirectLegacyLesson(new URL(req.url,'http://local').searchParams));
+}
+if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson/')){
+ const url=new URL(req.url,'http://local'),params=url.searchParams;
+ const info=stageInfo(params.get('stage'));
+ if(!info)return move39(params.has('stage')?SELECTOR39:redirectLegacyLesson(params));
+ const canonical=lesson39URL(info.stage,params);
+ if(url.pathname+url.search!==canonical)return move39(canonical);
+ if(info.legacy===null){
+  const bytes=Buffer.from(pendingLesson39(info,params.get('day')));
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+  return res.end(req.method==='HEAD'?undefined:bytes);
+ }
+ const level=String(info.legacy);
+ if(Object.hasOwn(ELEMENTARY,level))return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
+ if(/^1[3-7]$/.test(level))return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
+ if(isAdvanced(info.legacy))return serve(res,'./advanced.html','text/html; charset=utf-8');
+ if(/^[1-3]$/.test(level))return serve(res,'./starter-v2.html','text/html; charset=utf-8');
+ return move39(SELECTOR39);
 }
 if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day01-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day01');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
@@ -689,6 +706,7 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 
 

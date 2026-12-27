@@ -261,11 +261,11 @@ function finish() {
   }
   const following=days.find(d=>d.day>completed&&!done.includes(d.day)) || days.find(d=>!done.includes(d.day));
   if(!following) {
-    location.assign('/move/?level='+(level+1)+(elementary?'&day=1':''));
+    location.assign('/lesson/?stage='+(level+1)+(elementary?'&day=1':''));
     return;
   }
   selectDay(following.day);
-  history.replaceState(null,'','/move/?level='+level+'&day='+day);
+  history.replaceState(null,'','/lesson/?stage='+level+'&level='+level+'&day='+day+'&source=momo-39course&course='+(elementary?'elementary':'starter'));
   status(elementary?'보물 획득! 다음 탐험: '+Q.get(level,day).destination:completed+'회 완료! 다음은 '+day+'회 '+days[day-1].title+'입니다.','active');
 }
 function tick() {
@@ -1158,9 +1158,9 @@ $('sound').onclick=async()=>{
   } catch {if(valid(s))status('브라우저의 소리 권한을 확인해 주세요.','error');}
 };
 $('nextMission').onclick=()=>{if(phase==='manual')advance();else if(elementary&&phase==='listen'&&current()?.skipOffer){helpPractice=null;elementaryDefer(current());}};
-$('course').onchange=()=>{if(!session)location.assign('/move/?level='+$('course').value+'&day=1');};
+$('course').onchange=()=>{if(!session)location.assign('/lesson/?stage='+$('course').value+'&day=1');};
 $('day').onchange=()=>{
-  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/move/?level='+level+'&day='+day);if(videoLessonDay())window.scrollTo(0,0);}
+  if(!session){selectDay(Number($('day').value));history.replaceState(null,'','/lesson/?stage='+level+'&level='+level+'&day='+day+'&source=momo-39course&course='+(elementary?'elementary':'starter'));if(videoLessonDay())window.scrollTo(0,0);}
 };
 window.addEventListener('pagehide',()=>{if(session)disconnect(true);});
 async function boot(){
@@ -1211,5 +1211,6 @@ if(elementary&&$('micTest')){
   await testBlob(new Blob([Uint8Array.from(atob(sample),x=>x.charCodeAt(0))],{type:'audio/mpeg'}));
  };
 }
+
 
 
