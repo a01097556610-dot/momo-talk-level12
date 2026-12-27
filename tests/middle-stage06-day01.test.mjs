@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import { readFileSync, statSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { stageInfo, lesson39URL } from '../starter-quiz/curriculum39.mjs';
+import { lessonVideoRange } from '../starter-quiz/intermediate/video-stream.mjs';
+const h=readFileSync(new URL('../starter-quiz/intermediate/middle-stage06-day01.html',import.meta.url),'utf8');
+const s=readFileSync(new URL('../starter-quiz/lesson.mjs',import.meta.url),'utf8');
+assert.equal(stageInfo(18).legacy,null);
+assert.equal(stageInfo(22).legacy,18);
+assert.equal(stageInfo(18).label,'중급 6단계');
+assert.match(lesson39URL(18,new URLSearchParams('day=1')),/stage=18&day=1/);
+assert.match(s,/familyDay1=info\.stage===18&&\(!params\.has\('day'\)\|\|params\.get\('day'\)==='1'\)/);
+assert.match(h,/src="\/intermediate\/middle-stage06-day01-v9\.mp4"/);
+assert.match(h,/controls playsinline/);
+const media=[{"file":"middle-stage06-day01-v9-00.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-01.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-02.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-03.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-04.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-05.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-06.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-07.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-08.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-09.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-10.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-11.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-12.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-13.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-14.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-15.bin","bytes":2949120},{"file":"middle-stage06-day01-v9-16.bin","bytes":637217}];
+const digest=createHash('sha256');let length=0;
+for(const part of media){const u=new URL('../starter-quiz/intermediate/media/'+part.file,import.meta.url);assert.equal(statSync(u).size,part.bytes);digest.update(readFileSync(u));length+=part.bytes}
+assert.equal(length,47823137);assert.equal(digest.digest('hex'),'d0daa0f96821fac49a3d319845f85fec2267b194e24b7c657774f92edc43f2bb');
+assert.deepEqual(lessonVideoRange('bytes=0-1023',length),{start:0,end:1023,status:206});
+assert.equal(lessonVideoRange('bytes='+length+'-',length),null);
+console.log('PASS — new stage 18 day 1, isolated from legacy lessons, exact V9 file and range checks');

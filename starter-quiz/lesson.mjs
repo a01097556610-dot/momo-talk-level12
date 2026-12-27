@@ -596,8 +596,11 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
  const canonical=lesson39URL(info.stage,params);
  if(url.pathname+url.search!==canonical)return move39(canonical);
  if(info.legacy===null){
-  const bytes=Buffer.from(pendingLesson39(info,params.get('day')));
-  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+  // Stage 18 is a new public stage, not legacy level 18 (advanced).
+  // Only its approved first regular lesson is ready; never borrow a legacy lesson.
+  const familyDay1=info.stage===18&&(!params.has('day')||params.get('day')==='1');
+  const bytes=familyDay1?readFile('./intermediate/middle-stage06-day01.html'):Buffer.from(pendingLesson39(info,params.get('day')));
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':familyDay1?"default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
   return res.end(req.method==='HEAD'?undefined:bytes);
  }
  const level=String(info.legacy);
@@ -607,6 +610,7 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
  if(/^[1-3]$/.test(level))return serve(res,'./starter-v2.html','text/html; charset=utf-8');
  return move39(SELECTOR39);
 }
+if((req.method==='GET'||req.method==='HEAD')&&path==='/intermediate/middle-stage06-day01-v9.mp4')return serveLessonVideo(req,res,'middle-stage06-day01-v9');
 if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day01-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day01');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day07-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day07');
