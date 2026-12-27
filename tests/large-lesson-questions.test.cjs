@@ -9,6 +9,9 @@ const cases=[
  [11,{visual:'📅',scene:'내일 피아노 수업 취소 요청하기',question:'Ask to cancel your piano lesson tomorrow.'},'text','내일 피아노 수업 취소 요청하기','scene'],
  [4,{visual:'🕘',scene:'9시 정각',question:'What time is it?'},'picture','🕘','question'],
  [5,{visual:'🍎',scene:'사과',question:'Do you like apples?'},'text','Do you like apples?','question'],
+ [5,{visual:'📅',scene:'월요일',question:'What day is it?'},'text','What day is it?','question'],
+ [5,{visual:'📅',scene:'토요일 기준',question:'What day comes after Saturday?'},'text','What day comes after Saturday?','question'],
+ [5,{visual:'📅📚',scene:'월요일 · 책 읽기',question:'What day is it?'},'picture','📅📚','question'],
  [6,{visual:'👩',scene:'Alex의 엄마',question:"Who is this in Alex’s family?"},'picture','👩','question'],
  [7,{visual:'🟥책',scene:'빨강 책',question:'What color is the book?'},'picture','🟥책','question'],
  [8,{visual:'🏃',scene:'뛰기',question:'Can you run?'},'text','Can you run?','question'],
@@ -36,3 +39,4 @@ assert.match(fs.readFileSync(__dirname+'/../starter-quiz/starter-one.css','utf8'
 assert.match(fs.readFileSync(__dirname+'/../starter-quiz/intermediate/style.css','utf8'),/\.teacher-prompt\{[^}]*font-size:clamp\(26px/);
 assert.match(fs.readFileSync(__dirname+'/../advanced/style.css','utf8'),/#task\{[^}]*font-size:clamp\(26px/);
 console.log('PASS every elementary stage: screenshot prompt replaces decorative plate, visual-dependent question keeps original image, original card content untouched; starter/middle/advanced/expert large prompt styles present.');
+

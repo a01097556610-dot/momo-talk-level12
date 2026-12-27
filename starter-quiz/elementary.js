@@ -22,8 +22,11 @@ window.momoElementary = (() => {
     const q=String(m.question||'').trim(),scene=String(m.scene||'').trim();
     if(m.opening==='greeting'||!q)return {mode:'default',text:''};
     if(m.videoSource||m.role||level===11||/[가-힣]/.test(q))return {mode:'text',text:scene||q,source:scene?'scene':'question'};
+    // The plain calendar emoji never identifies a weekday; the original
+    // scene cue does. Keep illustrated activity calendars, not decoration.
+    const decorativeCalendar=level===5&&String(m.visual||'').trim()==='📅'&&/^what day (?:is it|comes)/i.test(q);
     const picture=(level===4&&/^what (?:time|number)/i.test(q))||
-      (level===5&&!/^do you like/i.test(q))||
+      (level===5&&!/^do you like/i.test(q)&&!decorativeCalendar)||
       (level===6&&/^(?:who |is this |what does )/i.test(q))||
       (level===7&&/^(?:what color|which color|describe |is the )/i.test(q))||
       (level===9&&/^(?:what is |what body part|which body part)/i.test(q));
@@ -363,5 +366,6 @@ window.MomoQuest=(()=>{
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount,{once:true});
   else mount();
 })();
+
 
 
