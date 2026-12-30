@@ -3,8 +3,9 @@
 const $ = id => document.getElementById(id);
 const level = [1,2,3].includes(Number(new URLSearchParams(location.search).get('level'))) ? Number(new URLSearchParams(location.search).get('level')) : 1;
 const STORE = 'momo_beginner_4week_progress_v1';
+const ACHIEVEMENT_STORE = 'momo_starter_independent_v1';
 const offset = (level-1)*20;
-const target = ['','Yes 또는 No','Yes, it is. 또는 No, it isn’t.','이름 또는 존재 표현'][level];
+const target = ['','사진을 보고 Yes 또는 No','사진을 확인하거나 기억해 Yes 또는 No','동물 이름 한 단어'][level];
 const LIMIT = 600000;
 const audio = $('remoteAudio');
 // First-day live-action fairy tale. Other days retain their original curriculum.
@@ -626,12 +627,22 @@ const EPISODES=[
   ]
  }
 ];
-const episodeAt=n=>EPISODES[n-1];
+const episodeAt=n=>lessonAt(n)?.episode||EPISODES[n-1];
+function lessonWords(n){
+  return [...new Set(lessonAt(n).missions.flatMap(m=>[m.noun,m.questionNoun||askedNoun(m.question)].filter(w=>w&&nounMeaning(w))))];
+}
 function teachingPreview(n){
-  const lesson=lessonAt(n),prior=new Set(days.slice(0,n-1).flatMap(d=>lessonAt(d.day).missions.map(m=>m.noun)));
-  const distinct=[...new Map(lesson.missions.filter(m=>m.noun&&m.scene&&m.photo).map(m=>[m.noun,m])).values()];
-  const chosen=[...distinct.filter(m=>!prior.has(m.noun)),...distinct.filter(m=>prior.has(m.noun))].slice(0,2);
-  return chosen.map(m=>({...m,opening:'teach',type:'단어 미리 배우기',teachOnly:true,teachScript:(prior.has(m.noun)?'기억해 볼까요? ':'새 단어를 배워요. ')+m.scene+'는 영어로 '+m.noun+'. '+m.noun+'.',question:'',baseIndex:undefined,bonus:false,retry:false}));
+  const lesson=lessonAt(n);
+  const prior=new Set(Array.from({length:n-1},(_,i)=>lessonWords(i+1)).flat());
+  // Assessment must not introduce or disclose its answers before the test.
+  if(lesson.assessment)return [];
+  const words=lessonWords(n),newWords=words.filter(w=>!prior.has(w));
+  // Teach every new word (including the noun in a No question).
+  const chosen=newWords.length>=2?newWords:[...newWords,...words.filter(w=>prior.has(w)).slice(0,2-newWords.length)];
+  return chosen.map(word=>{
+    const m=days.flatMap(d=>d.missions).find(m=>m.noun===word)||STORY_BASE.find(m=>m.noun===word);
+    return {...m,opening:'teach',type:'단어 미리 배우기',teachOnly:true,teachScript:(prior.has(word)?'기억해 볼까요? ':'새 단어를 배워요. ')+m.scene+'는 영어로 '+word+'. '+word+'.',question:'',baseIndex:undefined,bonus:false,retry:false,memory:false};
+  });
 }
 function missionBeat(m){return episodeAt(day).beats[Math.min(4,m.baseIndex??0)]+' '+m.question;}
 
@@ -719,23 +730,26 @@ function nextPraise(){
 }
 let days, day, queue, index, solved, wrong, reviews, misses, handled, earned, elapsed, openingCount=0;
 let helpPractice=null, practicedBase=new Set();
-let solvedBase=new Set(),skipped=false,score=0,completionTimer,weeklyBonusStarted=false;
+let solvedBase=new Set(),guidedBase=new Set(),skipped=false,score=0,completionTimer,weeklyBonusStarted=false;
 let session = null, paused = false, loaded = false, phase = 'idle', pending = null;
 let clockStart = null, clockTimer, nextTimer, turnSeq = 0, audioContext;
 const current = () => queue[index];
 const greetingCard=()=>({opening:'greeting',visual:'👋',scene:'시다 선생님',game:'인사',type:'인사',question:'Hello!',expected:'Hello!',answers:['Hello!','Hi!']});
 const nounMeaning=n=>days.flatMap(d=>d.missions).find(m=>m.noun===n)?.scene||({dog:'강아지',rabbit:'토끼'}[n]);
-const askedNoun=q=>clean(q).replace(/^is it (?:a |an |the )?/,'');
+const askedNoun=q=>clean(q).replace(/^(?:is (?:it|this|that|there)|can you see) (?:a |an |the )?/,'').replace(/ in the picture$/,'');
 function teachBefore(m){
   const asked=askedNoun(m.question),ko=nounMeaning(asked);
   const script=m.scene+'는 영어로 '+m.noun+'. '+m.noun+'. '+(asked!==m.noun?ko+'는 '+asked+'. ':'')+m.question+' '+ko+'인지 묻는 말이에요. 맞으면 Yes, 아니면 No예요.';
   return {...m,opening:'teach',type:'먼저 배우기',teachOnly:true,teachScript:script,question:'',baseIndex:undefined,bonus:false,retry:false};
 }
 function prepareCards(n){
- const review=n>1?shuffled(lessonAt(n-1).missions).slice(0,2).map((m,i)=>({...m,storyClip:undefined,opening:'review',reviewNo:i+1,game:'전날 복습',type:'전날 복습'})):[];
+ const lesson=lessonAt(n);
+ const review=n>1&&!lesson.assessment?shuffled(lessonAt(n-1).missions).slice(0,2).map((m,i)=>({...m,question:m.answerType==='name'?'What animal is this?':m.question,storyClip:undefined,memory:false,opening:'review',reviewNo:i+1,game:'전날 복습',type:'전날 복습'})):[];
  const preview=teachingPreview(n);
- if(level!==1)return [greetingCard(),...review,...preview];
- const greet={...greetingCard(),opening:'teach',type:'먼저 배우기',teachOnly:true,question:'',teachScript:'안녕하세요! 모모톡의 영어 선생님 시다입니다. '+episodeAt(n).intro+' 맞으면 Yes, 아니면 No. 질문이 끝나면 말해 주세요.'};
+ const instructions=level===3?'동물 이름을 영어로 한 단어만 말해 주세요.':'맞으면 Yes, 아니면 No로 짧게 답해 주세요.';
+ // Korean welcome is automatic once the learner starts the existing voice session.
+ // Do not require the learner to pass a Hello question to enter the lesson.
+ const greet={...greetingCard(),opening:'teach',type:'먼저 배우기',teachOnly:true,question:'',teachScript:'안녕하세요! 모모톡의 영어 선생님 시다입니다. '+episodeAt(n).intro+' '+instructions+' 질문이 끝나면 말해 주세요.'};
  return [greet,...review,...preview];
 }
 const track = () => session?.stream?.getAudioTracks()[0];
@@ -745,6 +759,31 @@ function saved() {
     const list = JSON.parse(localStorage.getItem(STORE) || '{}').done;
     return Array.isArray(list) ? [...new Set(list.filter(n => Number.isInteger(n) && n>=1 && n<=60))] : [];
   } catch { return []; }
+}
+function achievements(){
+  try{
+    const a=JSON.parse(localStorage.getItem(ACHIEVEMENT_STORE)||'{}');
+    return a&&typeof a==='object'&&!Array.isArray(a)?a:{};
+  }catch{return {};}
+}
+function saveCompletion(key,direct,guided){
+  const done=saved();
+  if(!done.includes(key))done.push(key);
+  let previous={};
+  try{const raw=JSON.parse(localStorage.getItem(STORE)||'{}');if(raw&&typeof raw==='object'&&!Array.isArray(raw))previous=raw;}catch{}
+  localStorage.setItem(STORE,JSON.stringify({...previous,done:done.sort((a,b)=>a-b)}));
+  if(!saved().includes(key))throw Error('completion not saved');
+  // Never manufacture scores for older completions; keep progress and new evidence separate.
+  const a=achievements(),old=a[key]||{};
+  const oldBest=Number.isInteger(old.bestDirect)&&old.bestDirect>=0&&old.bestDirect<=5?old.bestDirect:0;
+  a[key]={bestDirect:Math.max(oldBest,direct),lastDirect:direct,lastGuided:guided,lastCompletedAt:new Date().toISOString()};
+  try{localStorage.setItem(ACHIEVEMENT_STORE,JSON.stringify(a));return true;}catch{return false;}
+}
+function renderAchievement(){
+  const a=achievements(),record=a[offset+day],done=saved();
+  const count=Array.from({length:20},(_,i)=>a[offset+i+1]).filter(r=>r&&r.bestDirect>=4).length;
+  $('achievementStatus').textContent='직접 정답 4개 이상 달성 '+count+' / 20회';
+  $('lessonAchievement').textContent=record?'지난 수업: 직접 '+record.lastDirect+'/5 · 도움 연습 '+record.lastGuided+'/5 (최고 직접 '+record.bestDirect+'/5)':done.includes(offset+day)?'기존 완료 기록 있음 · 직접 정답 기록 없음':'직접 정답과 도움 연습은 별도로 기록합니다.';
 }
 function status(text, mode='') {
   $('status').textContent = text;
@@ -783,6 +822,8 @@ function controls() {
   $('mute').textContent=session?.muted?'🎤 마이크 켜기':'🔇 마이크 끄기';
   $('nextMission').hidden=phase!=='manual';
   $('nextMission').disabled=phase!=='manual';
+  const canFinish=!!session&&quest?.ids.size===5&&!helpPractice&&!pending&&['listen','countdown','manual'].includes(phase);
+  $('finishToday').hidden=!canFinish;$('finishToday').disabled=!canFinish;
   $('start').disabled=!!session || !loaded;
   $('chatSection').hidden=!session;
   $('course').disabled=$('day').disabled=!!session;
@@ -796,19 +837,22 @@ function shuffled(cards) {
 }
 function replenish() {
   if(storyDay()){
-    // All recap questions use only the two explicitly taught nouns.
     if(!queue.some(m=>m===STORY_RECAP))queue.push(STORY_RECAP);
-    const cards=STORY_BONUS;
-    queue.push(...cards.map(m=>({...m,bonus:true,type:'보너스 복습'})));
+    queue.push(...STORY_BONUS.map(m=>({...m,bonus:true,type:'보너스 복습'})));
     return;
   }
-  // Only material from today's lesson or earlier; repeat missed base cards before bonus.
-  const pool=level===1?days.slice(0,day).flatMap(d=>lessonAt(d.day).missions.map(m=>({...m,storyClip:undefined}))):days.slice(0,day).flatMap(d=>d.missions);
-  const fresh=shuffled(pool.filter(m=>!queue.slice(-5).some(q=>q.scene===m.scene)));
-  const batch=(fresh.length?fresh:shuffled(pool)).slice(0,8);
-  const special=lessonAt(day).assessment&&quest.ids.size>=4&&!weeklyBonusStarted;
+  const weekly=lessonAt(day).assessment;
+  const first=weekly&&day!==20?Math.max(1,day-4):1;
+  const pool=Array.from({length:day-first+1},(_,i)=>lessonAt(first+i).missions).flat();
+  const unique=[...new Map(pool.map(m=>[m.noun+'|'+m.question+'|'+m.expected,m])).values()];
+  const recent=new Set(queue.slice(-5).map(q=>q.noun));
+  const batch=[...shuffled(unique.filter(m=>!recent.has(m.noun))),...shuffled(unique.filter(m=>recent.has(m.noun)))].slice(0,8);
+  const special=weekly&&quest.ids.size>=4&&!weeklyBonusStarted;
   if(special)weeklyBonusStarted=true;
-  queue.push(...batch.map((m,i)=>({...m,bonus:true,memory:special&&i<3,memoryRevealed:false,type:special&&i<3?'기억력 특별 미션':'보너스 복습'})));
+  queue.push(...batch.map((m,i)=>{
+    const memory=special&&i<3;
+    return {...m,storyClip:undefined,bonus:true,memory,memoryRevealed:false,memoryHidden:false,question:m.answerType==='name'?(memory?'What animal did you see?':'What animal is this?'):m.question,type:memory?'기억력 특별 미션':'보너스 복습'};
+  }));
 }
 function photoURL(m) {
   return (m.photo==='momo-tiger-card.webp'?'/':'/starter-original-photos/')+m.photo;
@@ -840,7 +884,7 @@ function renderStoryMedia(m){
   $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':'동화 장면을 보고 영어로 대답하세요.';
   return true;
 }
-function updateScore(){ $('missionScore').textContent=score+'점 · 직접 정답 '+solvedBase.size+'/5'; }
+function updateScore(){ $('missionScore').textContent=score+'점 · 직접 '+solvedBase.size+'/5 · 도움 '+[...practicedBase].filter(i=>!solvedBase.has(i)).length+'/5'; }
 function revealMemoryPhoto(){
   const m=current();if(!m?.memory||!m.memoryHidden)return;
   m.memoryHidden=false;m.memoryRevealed=true;
@@ -861,9 +905,10 @@ function render() {
   $('lessonLabel').textContent='왕초보 '+level+'단계 · '+day+'회 · '+lessonAt(day).title;
   $('progressLabel').textContent=count+' / 20회 완료';
   $('lessonTitle').textContent=lessonAt(day).title;
+  renderAchievement();
   $('lessonTarget').textContent=target+' · '+(saved().includes(offset+day)?'복습':'10분 수업');
   $('day').value=String(day);
-  $('missionKind').textContent=m.opening?m.type:days[day-1].assessment&&!m.bonus?'주차 보물찾기':m.retry?'다시 도전':m.type;
+  $('missionKind').textContent=m.opening?m.type:m.memory?m.type:days[day-1].assessment&&!m.bonus?'주차 보물찾기':m.retry?'다시 도전':m.type;
   $('missionCounter').textContent=m.opening==='teach'?'배우기':m.opening==='greeting'?'인사':m.opening==='review'?'전날 복습 '+m.reviewNo+' / 2':m.memory?'기억 도전':m.bonus?'보너스':m.retry?'재도전':'기본 '+(m.baseIndex+1)+' / 5';
   $('missionQuestion').textContent=m.question;
   $('missionScene').textContent=m.teachOnly?'시다의 설명을 먼저 들어 보세요.':m.opening==='greeting'?'시다 선생님':m.memory?'사진을 기억해 두세요. 질문이 끝나면 사진이 잠시 가려져요.':m.answerType==='name'?'사진을 보고 영어로 말하세요.':'사진을 보고 영어로 대답하세요.';
@@ -886,7 +931,7 @@ function selectDay(n) {
   const lesson=lessonAt(n);
   const base=(storyDay()?lesson.missions:shuffled(lesson.missions)).map((m,i)=>({...m,baseIndex:i}));
   queue=storyDay()?[...opening,...base.slice(0,2),STORY_WALK,...base.slice(2)]:[...opening,...base];
-  solvedBase=new Set();score=0;weeklyBonusStarted=false;skipped=false;quest=StarterQuest.create(level,lesson);
+  solvedBase=new Set();guidedBase=new Set();score=0;weeklyBonusStarted=false;skipped=false;quest=StarterQuest.create(level,lesson);
   index=0;solved=0;wrong=reviews=misses=0;helpPractice=null;practicedBase=new Set();
   elapsed=0;earned=false;paused=false;phase='idle';handled=new Set();
   $('start').textContent='🎤 10분 탐험 시작';$('lessonPicker').open=false;
@@ -903,16 +948,15 @@ function finish() {
   if(!session)return;
   const passed=new Set([...solvedBase,...practicedBase]).size>=required;
   if(!passed){disconnect(false);selectDay(completed);status('오늘 '+finalScore+'점. 단서 4개를 모으면 보물을 발견해요. 다시 도전해요.','error');return;}
-  const done=saved(),key=offset+completed;
-  if(!done.includes(key))done.push(key);
-  try {
-    localStorage.setItem(STORE,JSON.stringify({done:done.sort((a,b)=>a-b)}));
-    if(!saved().includes(key))throw Error();
-  } catch {disconnect(false);status('진도를 저장하지 못했어요. 저장 설정을 확인해 주세요.','error');return;}
+  const key=offset+completed,finalGuided=[...practicedBase].filter(i=>!solvedBase.has(i)).length;
+  let evidenceSaved=false;
+  try{evidenceSaved=saveCompletion(key,finalSolved,finalGuided);}
+  catch{disconnect(false);status('진도를 저장하지 못했어요. 저장 설정을 확인해 주세요.','error');return;}
+  const done=saved();
   const next=nextLesson(done,completed);
   // Close the voice connection only after the final praise has drained.
   phase='closing';controls();pauseTime();
-  status(quest.world.reward+'! '+finalScore+'점 · '+finalSolved+'/5 정답','active');
+  status('수업 완료! 직접 '+finalSolved+'/5 · 도움 '+finalGuided+'/5'+(finalSolved>=4?' · 직접 정답 목표 달성':' · 연습 완료')+(evidenceSaved?'':' · 별도 성취 기록 저장 실패'),'active');
   function move(){
     disconnect(false);
     status('수업 완료! '+finalScore+'점. 다음 수업으로 이동합니다.','active');
@@ -962,12 +1006,12 @@ function judge(text,m) {
   const parts=answer.split(' ');let lead=null,phrase=answer;
   if(yes.includes(parts[0])||no.includes(parts[0])){
     lead=yes.includes(parts[0]);phrase=parts.slice(1).join(' ');
-    if(!phrase||parts.every(w=>(lead?yes:no).includes(w)))return level===1?lead===m.correct:false;
+    if(!phrase||parts.every(w=>(lead?yes:no).includes(w)))return lead===m.correct;
   }
-  const there=/there/.test(m.expected);
-  const noun=clean(m.question).replace(/^is (?:it|this|there) /,'').replace(/^is /,'').replace(/ in the picture$/,'');
-  const pos=there?['there is',"there's"]:['it is',"it's"];
-  const neg=there?["there isn't",'there isnt','there is not']:["it isn't",'it isnt','it is not',"it's not",'its not'];
+  const q=clean(m.question);
+  const noun=q.replace(/^(?:is (?:it|this|that|there)|can you see) /,'').replace(/ in the picture$/,'');
+  const pos=q.startsWith('is there ')?['there is',"there's"]:q.startsWith('can you see ')?['i can']:['it is',"it's"];
+  const neg=q.startsWith('is there ')?["there isn't",'there isnt','there is not']:q.startsWith('can you see ')?["i can't",'i cant','i cannot','i can not']:["it isn't",'it isnt','it is not',"it's not",'its not'];
   const positive=pos.some(x=>phrase===x||phrase===x+' '+noun);
   const negative=neg.some(x=>phrase===x||phrase===x+' '+noun);
   if(!positive&&!negative)return null;
@@ -1009,7 +1053,7 @@ function armSilence(){
 function listen() {
   phase='listen';controls();armSilence();
   if(!session.muted)resumeTime();
-  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':level===1?'지금 말하세요: Yes 또는 No':'이제 영어로 대답하세요.',session.muted?'':'active');
+  status(session.muted?'마이크를 켜면 수업이 이어집니다.':reviews?'정답을 따라 말해 보세요.':level<=2?'지금 말하세요: Yes 또는 No':'동물 이름을 영어로 한 단어 말하세요.',session.muted?'':'active');
 }
 function requestVoice(kind,script,retry=0) {
   const s=session;
@@ -1078,8 +1122,9 @@ function ask() {
   requestVoice('question',script);
 }
 function review() {
+  if(Number.isInteger(current().baseIndex))guidedBase.add(current().baseIndex);
   feedback('따라 말하기 '+(4-reviews)+' / 3');
-  requestVoice('review','따라 말해 보세요. '+current().expected);
+  requestVoice('review','따라 말해 보세요. '+practiceTarget(current()));
 }
 function explain(repeat=false) {
   const m=current();
@@ -1090,7 +1135,7 @@ function explain(repeat=false) {
 }
 function deferCard(){
   const m=current();
-  if(Number.isInteger(m.baseIndex)&&!m.retry&&!solvedBase.has(m.baseIndex))queue.push({...m,retry:true});
+  if(Number.isInteger(m.baseIndex)&&!m.retry&&!solvedBase.has(m.baseIndex))queue.push({...m,retry:true,memory:false,memoryHidden:false,memoryRevealed:true,question:m.answerType==='name'?'What animal is this?':m.question});
   earned=true;skipped=true;phase='skip';controls();
   feedback('괜찮아요. 다음에 다시 도전해요.');
   requestVoice('skip','괜찮아요, 다음 문제에서 다시 도전해요!');
@@ -1106,7 +1151,7 @@ function repeatUnclear(text='') {
   else if(misses===2||/no idea|don[’']?t know|모르겠/i.test(text))explain(true);
   else requestVoice('unclear',level===1?'잘 못 들었어요. 다시 말해 주세요. '+current().question:'잘 못 들었어요. 천천히 다시 말해 주세요. '+current().question);
 }
-function practiceTarget(m){return String(m.expected||m.answers?.[0]||'').trim();}
+function practiceTarget(m){return m.answerType==='polarity'&&level<=2?(m.correct?'Yes.':'No.'):String(m.expected||m.answers?.[0]||'').trim();}
 function teachModel(m){
   const answer=practiceTarget(m);
   if(!answer)return '';
@@ -1143,6 +1188,7 @@ function hearStudent(text){
  }
  if(H.requested(text,target)&&target){
    clearTimeout(session.silenceTimer);clearTimeout(session.answerTimeout);
+   if(Number.isInteger(m.baseIndex))guidedBase.add(m.baseIndex);
    wrong=reviews=misses=0;helpPractice={round:1,target,misses:0};showHelpRound();return true;
  }
  const intent=H.intent(text);
@@ -1153,6 +1199,7 @@ function hearStudent(text){
  if(intent==='greet'){requestVoice('hint','안녕하세요! 반가워요. 함께 다시 들어볼까요? '+m.question);return true;}
  if(intent==='repeat'){requestVoice('hint','물론이죠! 천천히 다시 질문할게요. '+m.question);return true;}
  if(/[가-힣]/.test(String(text||''))&&!/^(?:예스|예쓰|노|노우)[.!? ]*$/.test(String(text||'').trim())&&!H.match(text,target)){
+   if(Number.isInteger(m.baseIndex))guidedBase.add(m.baseIndex);
    requestVoice('korean-dialogue',JSON.stringify({student:String(text).slice(0,400),scene:m.scene,question:m.question,example:target}));return true;
  }
  return false;
@@ -1177,8 +1224,9 @@ function answer(text) {
     return;
   }
   const m=current();
-  if(Number.isInteger(m.baseIndex)&&!solvedBase.has(m.baseIndex)){solvedBase.add(m.baseIndex);solved=solvedBase.size;score=solved*20;updateScore();}
-  const reward=StarterQuest.award(quest,m);StarterQuest.render(quest,reward);
+  const assisted=Number.isInteger(m.baseIndex)&&guidedBase.has(m.baseIndex)&&!solvedBase.has(m.baseIndex);
+  if(Number.isInteger(m.baseIndex)&&!solvedBase.has(m.baseIndex)){if(assisted)practicedBase.add(m.baseIndex);else solvedBase.add(m.baseIndex);solved=solvedBase.size;score=solved*20;updateScore();}
+  const reward=StarterQuest.award(quest,m,assisted);StarterQuest.render(quest,reward);
   earned=true;skipped=false;phase='praise';controls();
   celebrate();feedback('정답이에요!','correct');
   const praise=nextPraise();
@@ -1372,6 +1420,7 @@ async function start() {
   }
 }
 $('start').onclick=start;
+$('finishToday').onclick=()=>{if(session&&quest?.ids.size===5&&!helpPractice&&!pending&&['listen','countdown','manual'].includes(phase))finish();};
 $('end').onclick=()=>{
   disconnect(false);selectDay(day);status('수업을 종료했어요. 이번 수업은 완료로 기록하지 않았습니다.');
 };
@@ -1424,6 +1473,7 @@ async function boot(){
   }catch{status('수업을 불러오지 못했어요. 새로고침해 주세요.','error');}
 }
 boot();
+
 
 
 
