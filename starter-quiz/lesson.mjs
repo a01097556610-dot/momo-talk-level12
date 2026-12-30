@@ -612,6 +612,7 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
 }
 if((req.method==='GET'||req.method==='HEAD')&&path==='/intermediate/middle-stage06-day01-v9.mp4')return serveLessonVideo(req,res,'middle-stage06-day01-v9');
 if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day01-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day01');
+if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day01-c53.mp4')return serveLessonVideo(req,res,'beginner-stage08-day01-c53');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day07-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day07');
 if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21|22)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day(21|22|[1234])/)[1]));
