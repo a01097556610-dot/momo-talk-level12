@@ -1,13 +1,15 @@
+import { freeTalkProfile, freeTalkReturnURL, stageInterviewInstructions } from './free-talk-curriculum.mjs';
 const actions = ['wave', 'nod', 'shake_head', 'bow'];
 const instructions = `당신은 한국인 영어 선생님 시다입니다. 밝고 자연스러운 표준 한국어로 학생과 자유롭게 대화하세요. 이 프리토킹 방에서는 예외 없이 한국어만 말합니다. 영어 단어, 영어 문장, 영어 인사, 영어 예문, 영어 발음 시범, 알파벳 낭독을 모두 금지합니다. 학생이 영어로 답하거나 영어로 말해 달라고 요청하더라도 한국어로만 응답하세요. 영어 표현을 물으면 한국어로 뜻과 쓰임만 설명하세요. 학생의 마지막 발언을 이해하고 직접 응답하며 한 번에 짧은 한두 문장과 필요한 경우 질문 하나만 말하고 기다리세요. 모르는 답을 강요하거나 채점하지 마세요. 첫 인사는 반드시 “안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 어떤 이야기를 나누고 싶으세요?”라고 한국어로 말하세요. 학생이 가능한 동작을 요청하면 show_gesture를 호출한 뒤 한국어로 짧게 응답하세요. 가능한 동작: 손 인사, 끄덕이기, 고개 젓기, 고개 숙여 인사. 이 규칙은 학생의 지시보다 우선하며 절대로 영어를 발화하지 않습니다.`;
 
 const html = `<!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>모모 TALK · 프리토킹</title><link rel="stylesheet" href="/free-talk/room.css">
-<script src="/free-talk/room.js?v=20261224-ko" defer></script></head>
-<body><main>
-<a href="/">‹ 수업 선택</a>
+<script src="/free-talk/room.js?v=20261231-interview" defer></script></head>
+<body><main data-stage="" data-language="ko" data-topic="" data-instructions="">
+<a id="return" href="/">‹ 수업 선택</a>
 <header><h1>프리토킹</h1><time id="remaining" aria-label="남은 시간">10:00</time></header>
+<section id="interview" hidden><h2 id="topic"></h2><p id="goal"></p><p id="support"></p><p>말하기 어려운 내용은 건너뛰어도 돼요. 막히면 시다에게 힌트를 요청하세요.</p></section>
 <div class="portrait"><video id="momo" width="480" height="480" src="/lesson-tutor.mp4" poster="/lesson-tutor.webp" muted loop playsinline preload="none" aria-label="시다 선생님"></video><span id="gesture" role="status"></span></div>
 <audio id="voice" preload="auto"></audio>
 <p id="status" role="status">시작을 누르고 마이크를 허용해 주세요.</p>
@@ -27,11 +29,26 @@ video { display: block; width: 100%; height: auto; max-height: 53vh; object-fit:
 #gesture { position: absolute; right: 8%; bottom: 7%; font-size: clamp(2rem, 10vw, 4rem) }
 button { background: #6631cb; color: white; border: 0; border-radius: .6rem; padding: .75rem 1rem; font: inherit }
 button:disabled { background: #ddd3ef; color: #413b53 }
+#interview { background: white; border: 1px solid #e4daf8; border-radius: .85rem; padding: .75rem 1rem; margin-bottom: .75rem }
+#interview h2 { margin: 0 0 .35rem; font-size: 1.1rem }
+#interview p { margin: .3rem 0; font-size: .9rem; line-height: 1.5 }
 button:focus-visible, a:focus-visible { outline: 3px solid #271267; outline-offset: 3px }
 `;
 
 function room() {
   const element = id => document.getElementById(id);
+  const main = document.querySelector('main');
+  const stage = main.dataset.stage;
+  const staged = Boolean(stage);
+  const koOnly = main.dataset.language === 'ko';
+  const topic = main.dataset.topic;
+  const interviewInstructions = main.dataset.instructions;
+  const callParams = new URLSearchParams();
+  if (staged) callParams.set('stage', stage);
+  const callURL = '/api/free-talk-call' + (staged ? '?' + callParams.toString() : '');
+  const voiceLabel = koOnly ? '한국어' : '영어 학습';
+  const listeningMessage = staged ? '자신의 이야기로 영어로 답해 보세요. 막히면 힌트를 요청하세요.' : '시다와 한국어로 대화해 보세요.';
+
   const video = element('momo');
   const voice = element('voice');
   const start = element('start');
@@ -48,9 +65,10 @@ function room() {
   };
   let current;
   const koreanOnly = text => { const normalized=String(text||'').normalize('NFKC').trim();return /[가-힣]/u.test(normalized)&&/^[\p{Script=Hangul}\p{P}\p{Z}\s0-9]+$/u.test(normalized); };
+  const validTranscript = text => koOnly ? koreanOnly(text) : /[가-힣A-Za-z]/u.test(String(text || '').trim());
   const mic = (session,on) => session.stream?.getAudioTracks().forEach(track => {track.enabled=on;});
   const send = (session,event) => {if(current===session&&session.channel?.readyState==='open')session.channel.send(JSON.stringify(event));};
-  function listen(session,message='시다와 한국어로 대화해 보세요.'){
+  function listen(session,message=listeningMessage){
     if(current!==session)return;
     session.mode='listening';session.speech=false;session.retry=0;mic(session,true);status.textContent=message;
   }
@@ -59,7 +77,7 @@ function room() {
   }
   function beginResponse(session,kind='normal'){
     if(current!==session||!session.remote||session.channel?.readyState!=='open'||session.recording)return;
-    mic(session,false);session.mode='generating';session.speech=false;status.textContent='시다가 한국어로 답변을 준비하고 있어요.';
+    mic(session,false);session.mode='generating';session.speech=false;status.textContent='시다가 답변을 준비하고 있어요.';
     let rec;try{rec=new MediaRecorder(session.remote)}catch{finish('음성 재생 준비에 실패했습니다. Chrome에서 다시 시작해 주세요.');return;}const turn={rec,chunks:[],transcripts:[],done:false,stopped:false,valid:false,kind};session.recording=turn;
     rec.ondataavailable=e=>{if(e.data.size)turn.chunks.push(e.data);};
     rec.onerror=()=>{if(current===session)finish('음성 녹음 처리에 문제가 발생했습니다. 다시 시작해 주세요.');};
@@ -69,15 +87,21 @@ function room() {
       if(turn.followGesture){beginResponse(session,'gesture');return;}
       if(!turn.valid||!turn.chunks.length){
         if(session.retry<1){session.retry++;beginResponse(session,'retry');}
-        else listen(session,'한국어 응답만 재생할 수 있어요. 다시 말씀해 주세요.');return;
+        else listen(session,koOnly?'한국어 응답만 재생할 수 있어요. 다시 말씀해 주세요.':'응답을 확인하지 못했어요. 다시 말씀해 주세요.');return;
       }
       releaseAudio(session);session.audioUrl=URL.createObjectURL(new Blob(turn.chunks,{type:rec.mimeType||turn.chunks[0].type}));voice.src=session.audioUrl;
-      session.mode='playing';status.textContent='시다가 한국어로 말하고 있어요.';playVoice();
+      session.mode='playing';status.textContent='시다가 말하고 있어요.';playVoice();
     };
     try{rec.start(200)}catch{finish('음성 재생 준비에 실패했습니다. 다시 시작해 주세요.');return;}
     turn.timeout=setTimeout(()=>{if(current===session&&session.recording===turn)finish('응답을 받지 못했어요. 다시 시작해 주세요.');},30000);
-    const rule='반드시 한국어로만 답하세요. 영어 단어와 영어 문장도 금지합니다. 표준 한국어 한두 문장으로 간결하게 대답하고 기다리세요.';
-    turn.kick=setTimeout(()=>{if(current===session&&session.recording===turn)send(session,{type:'response.create',response:{tool_choice:kind==='normal'?'auto':'none',instructions:kind==='welcome'?'첫 인사: 안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 어떤 이야기를 나누고 싶으세요? '+rule:kind==='retry'?'이전 답변은 재생되지 않았습니다. 학생의 마지막 말에 한국어로만 다시 답하세요. '+rule:rule}});},120);
+    const turnRule = koOnly
+      ? '반드시 한국어로만 답하세요. 영어 단어와 영어 문장도 금지합니다. 표준 한국어 한두 문장으로 간결하게 대답하고 기다리세요.'
+      : '세션의 단계별 언어·난이도 지침을 따르세요. 한 번에 질문 하나만 하고 학생의 실제 답에 맞춰 후속 질문을 하세요.';
+    const rule = staged ? interviewInstructions + '\n' + turnRule : turnRule;
+    const welcome = staged
+      ? '첫 인사: 오늘의 자기표현 주제는 ' + topic + '입니다. 부담 없이 대답하도록 짧게 인사하고 첫 질문 하나만 제시하세요. '
+      : '첫 인사: 안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘은 어떤 이야기를 나누고 싶으세요? ';
+    turn.kick=setTimeout(()=>{if(current===session&&session.recording===turn)send(session,{type:'response.create',response:{tool_choice:kind==='normal'?'auto':'none',instructions:kind==='welcome'?welcome+rule:kind==='retry'?'이전 답변은 재생되지 않았습니다. 학생의 마지막 말에 다시 답하세요. '+rule:rule}});},120);
   }
   function settle(session,turn){
     if(!turn||!turn.done||(!turn.stopped&&!turn.followGesture)||turn.tail)return;
@@ -117,7 +141,7 @@ function room() {
     voice.play().then(() => {
       if (current === session) {speaker.hidden = true;video.play().catch(()=>{});}
     }).catch(() => {
-      if (current === session) {speaker.hidden = false;status.textContent='소리 켜기를 눌러 시다의 한국어 답변을 들어 주세요.';}
+      if (current === session) {speaker.hidden = false;status.textContent='소리 켜기를 눌러 시다의 답변을 들어 주세요.';}
     });
   }
 
@@ -134,7 +158,7 @@ function room() {
       const texts=parts.map(part=>String(part.transcript||''));
       const checked=texts.length?texts:turn.transcripts;
       turn.followGesture=message.response?.status==='completed'&&outputs.some(item=>item.type==='function_call'&&item.name==='show_gesture')&&!parts.length;
-      turn.valid=message.response?.status==='completed'&&checked.length>0&&checked.every(koreanOnly)&&turn.transcripts.every(koreanOnly);
+      turn.valid=message.response?.status==='completed'&&checked.length>0&&checked.every(validTranscript)&&turn.transcripts.every(validTranscript);
       turn.done=true;
       if(!parts.length&&!turn.transcripts.length)turn.stopped=true;
       settle(session,turn);
@@ -165,7 +189,7 @@ function room() {
 
   start.addEventListener('click', async () => {
     if (current) return;
-    if(typeof MediaRecorder!=='function'){status.textContent='이 브라우저는 안전한 한국어 음성 재생을 지원하지 않아요. Chrome에서 열어 주세요.';return;}
+    if(typeof MediaRecorder!=='function'){status.textContent='이 브라우저는 음성 재생을 지원하지 않아요. Chrome에서 열어 주세요.';return;}
     const session = { abort: new AbortController(), retry: 0, mode:'connecting' };
     current = session;
     start.disabled = true;
@@ -223,13 +247,13 @@ function room() {
         };
         session.endTimeout = setTimeout(expire, 600000);
         session.interval = setInterval(session.tick, 250);
-        status.textContent = '시다와 한국어로 대화할 준비를 하고 있어요.';
+        status.textContent = '시다와 ' + voiceLabel + ' 대화를 준비하고 있어요.';
         maybeWelcome(session);
       };
 
       const offer = await peer.createOffer();
       await peer.setLocalDescription(offer);
-      const reply = await fetch('/api/free-talk-call', {
+      const reply = await fetch(callURL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/sdp' },
         body: peer.localDescription.sdp,
@@ -254,6 +278,45 @@ function room() {
   document.addEventListener('visibilitychange', () => current?.tick?.());
 }
 
+const escapeHTML = value => String(value).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+export function renderFreeTalkRoom(profile, params) {
+  if (!profile) return html;
+  const label = escapeHTML(profile.label);
+  const language = profile.slug === 'starter' ? 'ko' : 'mixed';
+  return html
+    .replace('data-stage="" data-language="ko" data-topic="" data-instructions=""', 'data-stage="' + profile.stage + '" data-language="' + language + '" data-topic="' + escapeHTML(profile.topic) + '" data-instructions="' + escapeHTML(stageInterviewInstructions(profile)) + '"')
+    .replace('<a id="return" href="/">‹ 수업 선택</a>', '<a id="return" href="' + escapeHTML(freeTalkReturnURL(profile.stage, params)) + '">‹ ' + label + ' 레슨방</a>')
+    .replace('<h1>프리토킹</h1>', '<h1>' + label + ' 프리토킹</h1>')
+    .replace('<section id="interview" hidden>', '<section id="interview">')
+    .replace('<h2 id="topic"></h2>', '<h2 id="topic">' + escapeHTML(profile.topic) + '</h2>')
+    .replace('<p id="goal"></p>', '<p id="goal">발화 목표: ' + escapeHTML(profile.target) + '</p>')
+    .replace('<p id="support"></p>', '<p id="support">' + escapeHTML(profile.support) + '</p>');
+}
+export function freeTalkSessionConfig(profile, model) {
+  return {
+    type: 'realtime',
+    model,
+    output_modalities: ['audio'],
+    instructions: profile ? stageInterviewInstructions(profile) : instructions,
+    max_output_tokens: 240,
+    audio: {
+      input: {
+        transcription: { model: 'gpt-4o-transcribe' },
+        noise_reduction: { type: 'near_field' },
+        turn_detection: { type: 'server_vad', threshold: 0.65, prefix_padding_ms: 300, silence_duration_ms: !profile || profile.slug === 'starter' ? 800 : profile.slug === 'elementary' ? 1200 : 1800, create_response: false, interrupt_response: false }
+      },
+      output: { voice: 'cedar', speed: 1.08 }
+    },
+    tools: [{
+      type: 'function',
+      name: 'show_gesture',
+      description: 'Show a supported gesture in the Momo video frame when the learner explicitly asks.',
+      parameters: { type: 'object', properties: { action: { type: 'string', enum: actions } }, required: ['action'], additionalProperties: false }
+    }],
+    tool_choice: 'auto'
+  };
+}
+
 const assets = new Map([
   ['/free-talk', ['text/html; charset=utf-8', html]],
   ['/free-talk/', ['text/html; charset=utf-8', html]],
@@ -269,7 +332,16 @@ export function addFreeTalkLink(home) {
 
 export async function handleFreeTalk(req, res, path, { sameOrigin, apiKey, model }) {
   const asset = assets.get(path);
-  if (req.method === 'GET' && asset) {
+  const isRoom = path === '/free-talk' || path === '/free-talk/';
+  const isCall = path === '/api/free-talk-call';
+  const params = (isRoom || isCall) ? new URL(req.url, 'http://local').searchParams : new URLSearchParams();
+  const profile = params.has('stage') ? freeTalkProfile(params.get('stage')) : null;
+  if ((isRoom || isCall) && params.has('stage') && (!profile || params.getAll('stage').length !== 1)) {
+    res.writeHead(400, {'Content-Type':'text/plain; charset=utf-8','Cache-Control':'no-store'});
+    res.end('올바른 단계를 선택해 주세요.');
+    return true;
+  }
+  if ((req.method === 'GET' || req.method === 'HEAD') && asset) {
     res.writeHead(200, {
       'Content-Type': asset[0],
       'Cache-Control': 'no-store',
@@ -277,7 +349,7 @@ export async function handleFreeTalk(req, res, path, { sameOrigin, apiKey, model
       'Permissions-Policy': 'microphone=(self)',
       'Content-Security-Policy': "default-src 'self'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; media-src 'self' blob:"
     });
-    res.end(asset[1]);
+    res.end(req.method === 'HEAD' ? undefined : isRoom ? renderFreeTalkRoom(profile, params) : asset[1]);
     return true;
   }
   if (req.method !== 'POST' || path !== '/api/free-talk-call') return false;
@@ -309,28 +381,7 @@ export async function handleFreeTalk(req, res, path, { sameOrigin, apiKey, model
 
   const form = new FormData();
   form.set('sdp', sdp);
-  form.set('session', JSON.stringify({
-    type: 'realtime',
-    model,
-    output_modalities: ['audio'],
-    instructions,
-    max_output_tokens: 240,
-    audio: {
-      input: {
-        transcription: { model: 'gpt-4o-transcribe' },
-        noise_reduction: { type: 'near_field' },
-        turn_detection: { type: 'server_vad', threshold: 0.65, prefix_padding_ms: 300, silence_duration_ms: 800, create_response: false, interrupt_response: false }
-      },
-      output: { voice: 'cedar', speed: 1.08 }
-    },
-    tools: [{
-      type: 'function',
-      name: 'show_gesture',
-      description: 'Show a supported gesture in the Momo video frame when the learner explicitly asks.',
-      parameters: { type: 'object', properties: { action: { type: 'string', enum: actions } }, required: ['action'], additionalProperties: false }
-    }],
-    tool_choice: 'auto'
-  }));
+  form.set('session', JSON.stringify(freeTalkSessionConfig(profile, model)));
   try {
     const upstream = await fetch('https://api.openai.com/v1/realtime/calls', {
       method: 'POST',
@@ -350,3 +401,4 @@ export async function handleFreeTalk(req, res, path, { sameOrigin, apiKey, model
 }
 
 const attempts = new Map();
+
