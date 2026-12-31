@@ -4,6 +4,7 @@ import { readFileSync } from 'node:fs';
 import './help-practice.js';
 import './lesson-teaching.js';
 import { addFreeTalkLink, handleFreeTalk } from './free-talk.mjs';
+import { addStageFreeTalkLink } from './free-talk-curriculum.mjs';
 import { createHash, timingSafeEqual, randomUUID } from 'node:crypto';
 import { gunzipSync } from 'node:zlib';
 import { voiceScript, feedbackScript, lessonTurn } from './intermediate/voice-data.mjs';
@@ -111,12 +112,13 @@ buf += b.toString('utf8');
 }
 return JSON.parse(buf);
 }
-async function serve(res,path,mime){
+async function serve(res,path,mime,stageContext=null){
 let content = pages.get(path) ?? gunzipSync(Buffer.from(ASSETS[path], 'base64'));
 // Apply the same teacher output route across all normal lesson room templates.
 if(mime.startsWith('text/html') && (['./one.html','./index.html','./starter-v2.html','./intermediate/index.html','./advanced.html'].includes(path)||/^\.\/level-\d+\.html$/.test(path))) {
  content=content.toString('utf8').replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script src="/voice-output.js?v=20261223" defer></script><script src="/help-practice.js?v=20261223" defer></script><script src="/lesson-teaching.js?v=20261223" defer></script>');
 }
+if(stageContext && mime.startsWith('text/html')) content=addStageFreeTalkLink(content.toString('utf8'),stageContext.info.stage,stageContext.params);
 res.writeHead(200,{
 'Content-Type':mime,
 'Cache-Control':'no-store',
@@ -599,15 +601,16 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
   // Stage 18 is a new public stage, not legacy level 18 (advanced).
   // Only its approved first regular lesson is ready; never borrow a legacy lesson.
   const familyDay1=info.stage===18&&(!params.has('day')||params.get('day')==='1');
-  const bytes=familyDay1?readFile('./intermediate/middle-stage06-day01.html'):Buffer.from(pendingLesson39(info,params.get('day')));
+  const page=familyDay1?readFile('./intermediate/middle-stage06-day01.html').toString('utf8'):pendingLesson39(info,params.get('day'));
+  const bytes=Buffer.from(addStageFreeTalkLink(page,info.stage,params));
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':familyDay1?"default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
   return res.end(req.method==='HEAD'?undefined:bytes);
  }
  const level=String(info.legacy);
- if(Object.hasOwn(ELEMENTARY,level))return serve(res,'./level-'+level+'.html','text/html; charset=utf-8');
- if(/^1[3-7]$/.test(level))return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
- if(isAdvanced(info.legacy))return serve(res,'./advanced.html','text/html; charset=utf-8');
- if(/^[1-3]$/.test(level))return serve(res,'./starter-v2.html','text/html; charset=utf-8');
+ if(Object.hasOwn(ELEMENTARY,level))return serve(res,'./level-'+level+'.html','text/html; charset=utf-8',{info,params});
+ if(/^1[3-7]$/.test(level))return serve(res,'./intermediate/index.html','text/html; charset=utf-8',{info,params});
+ if(isAdvanced(info.legacy))return serve(res,'./advanced.html','text/html; charset=utf-8',{info,params});
+ if(/^[1-3]$/.test(level))return serve(res,'./starter-v2.html','text/html; charset=utf-8',{info,params});
  return move39(SELECTOR39);
 }
 if((req.method==='GET'||req.method==='HEAD')&&path==='/intermediate/middle-stage06-day01-v9.mp4')return serveLessonVideo(req,res,'middle-stage06-day01-v9');
@@ -711,6 +714,7 @@ body:JSON.stringify(payload),signal:AbortSignal.timeout(20000)
 } catch(e) {console.error('upstream unavailable',e.name);return json(res,502,{error:'OpenAI 서버에 연결할 수 없습니다.'});}
 if(!upstream.ok){console.error('OpenAI token error',upstream.status);return json(res,502,{error:`OpenAI 인증에 실패했습니다. API 계정의 사용 한도·모델 권한을 확인하세요. (${upstream.status})`});} const result=await upstream.json(); if(!String(result.value||'').startsWith('ek_'))return json(res,502,{error:'임시 연결 정보가 올바르지 않습니다.'}); return json(res,200,{value:result.value,expires_at:result.expires_at}); } json(res,404,{error:'Not found'}); } catch(e) { console.error('Unexpected server error',e.message);json(res,500,{error:'서버 오류가 발생했습니다.'}); }
 }
+
 
 
 
