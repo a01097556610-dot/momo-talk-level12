@@ -1,0 +1,2115 @@
+{
+  "version": "2027-01-01-upper-v1",
+  "source": {
+    "questions": "모모톡-누락12단계-신규문제은행-180문항.md",
+    "privateAnswers": "모모톡-누락12단계-표본답안지-180문항.md",
+    "date": "2026-12-26",
+    "note": "Recovered draft question text preserved; new parallel teaching content; private answer key on Render only."
+  },
+  "stages": {
+    "27": {
+      "stage": 27,
+      "course": "advanced",
+      "local": 6,
+      "title": "비교·협상·정중한 반론",
+      "target": "B2",
+      "passTarget": 14,
+      "lessons": [
+        {
+          "id": "L27-01",
+          "day": 1,
+          "bankId": "A06-01",
+          "title": "출판 일정 협상",
+          "model": "A local newspaper could publish its digital special edition on Friday and release a large-print version two weeks later. I would protect the original launch while reserving funding for the accessible edition, provided the later date is announced clearly.",
+          "task": "출시 속도와 접근성을 모두 살리는 절충안을 제안하라.",
+          "structure": "provided that / while",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-02",
+          "day": 2,
+          "bankId": "A06-02",
+          "title": "공동주택 소음 조정",
+          "model": "A residential building needs a rule that protects daytime sleepers as well as families at night. Rather than imposing silence around the clock, management could establish predictable quiet periods and allow reasonable exceptions for essential household activities.",
+          "task": "서로 다른 생활 시간에 맞는 원칙과 예외를 제안하라.",
+          "structure": "rather than / as well as",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-03",
+          "day": 3,
+          "bankId": "A06-03",
+          "title": "공연 구성 협상",
+          "model": "A film society wants to screen several emerging directors' work without reducing each film to a short extract. I would combine a few complete screenings with a separate preview session, so audiences can discover new artists without sacrificing depth.",
+          "task": "다양성과 작품 완성도를 함께 확보할 방안을 설명하라.",
+          "structure": "without sacrificing / so that",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-04",
+          "day": 4,
+          "bankId": "A06-04",
+          "title": "녹화 동의와 평가",
+          "model": "A language school plans to record mock interviews for individual feedback. Participants should be able to choose private written feedback instead, but all learners could complete the same speaking task and be assessed against identical criteria.",
+          "task": "개인정보 보호와 평가 비교 가능성을 조율하라.",
+          "structure": "should be able to / instead",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-05",
+          "day": 5,
+          "bankId": "A06-05",
+          "title": "신제품 시험 출시",
+          "model": "A neighborhood restaurant wants to introduce unfamiliar dishes while retaining customers who depend on its daily menu. A rotating special would allow the owner to test demand, gather feedback and limit waste before deciding whether to change the menu permanently.",
+          "task": "기존 고객과 신규 고객을 위한 단계적 도입을 설득하라.",
+          "structure": "while / before deciding whether",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-06",
+          "day": 6,
+          "bankId": "A06-06",
+          "title": "일정과 품질",
+          "model": "An exhibition installer has been asked to finish early, although final electrical checks cannot be rushed. I would deliver the completed display areas first and negotiate a later opening for the remaining sections, rather than risk an unsafe installation.",
+          "task": "일정을 앞당기되 양보할 수 없는 핵심 조건을 명시하라.",
+          "structure": "although / rather than",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-07",
+          "day": 7,
+          "bankId": "A06-07",
+          "title": "공간의 공정한 배정",
+          "model": "A pottery studio has fewer workstations than interested members. Reserving some time for beginners while allowing experienced members to book longer sessions would balance access and continuity; unused reservations could be released automatically.",
+          "task": "제한된 공간의 배분 기준과 취소 규칙을 제안하라.",
+          "structure": "while allowing / could be",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-08",
+          "day": 8,
+          "bankId": "A06-08",
+          "title": "이용 시간 조정",
+          "model": "A public reading room has become popular with people working on laptops, leaving few places for short visits. Designating some desks for extended use and others for short stays would preserve both purposes without excluding regular visitors.",
+          "task": "이용 목적이 다른 두 집단을 위한 운영안을 설명하라.",
+          "structure": "leaving / without excluding",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-09",
+          "day": 9,
+          "bankId": "A06-09",
+          "title": "예산 우선순위",
+          "model": "A sports association could use a donation to repair its changing rooms or offer reduced fees to members on tight budgets. I would reserve a minimum amount for essential maintenance and distribute the remainder according to actual demand.",
+          "task": "필수 지출과 접근성 지원을 조율하라.",
+          "structure": "according to / reserve",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-10",
+          "day": 10,
+          "bankId": "A06-10",
+          "title": "형식 통일과 자율성",
+          "model": "A consulting firm needs consistent reports, but its teams present very different kinds of evidence. A shared introduction and summary template would establish a recognizable identity, while flexible sections would allow specialists to explain their findings appropriately.",
+          "task": "공통 형식과 유연한 구성의 경계를 정하라.",
+          "structure": "while / would allow",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-11",
+          "day": 11,
+          "bankId": "A06-11",
+          "title": "정보 전달 수단",
+          "model": "A hospital waiting area is introducing a digital queue display, although some visitors may not be able to read the screen. Keeping audible announcements alongside the display would improve efficiency without making access dependent on a single channel.",
+          "task": "새 기술 도입 시 소외되는 이용자를 보호하라.",
+          "structure": "although / alongside",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-12",
+          "day": 12,
+          "bankId": "A06-12",
+          "title": "공간 디자인의 우선순위",
+          "model": "A conference foyer could feature an impressive art installation or additional chairs for delegates. I would retain a smaller installation and provide seating near meeting rooms, since an attractive first impression is less valuable if visitors cannot rest comfortably.",
+          "task": "첫인상과 실사용 편의 사이의 절충안을 설명하라.",
+          "structure": "since / less valuable if",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-13",
+          "day": 13,
+          "bankId": "A06-13",
+          "title": "회의 참여",
+          "model": "A volunteer association wants broader participation without extending its monthly meetings. Asking members to submit short proposals in advance would allow the chair to group related suggestions and reserve discussion time for unresolved disagreements.",
+          "task": "참여 기회를 늘리면서 토론 시간을 관리하라.",
+          "structure": "in advance / would allow",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-14",
+          "day": 14,
+          "bankId": "A06-14",
+          "title": "제품 소개의 균형",
+          "model": "A software company wants to demonstrate its most sophisticated features, while customers mainly need to understand ordinary workflows. The presentation could begin with a realistic task and then introduce advanced options where they offer a measurable advantage.",
+          "task": "현실적인 시범과 인상적인 기능의 배치 순서를 제안하라.",
+          "structure": "while / where",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-15",
+          "day": 15,
+          "bankId": "A06-15",
+          "title": "보존과 공개",
+          "model": "A historical library wants readers to experience rare manuscripts without exposing the originals to repeated handling. High-resolution reproductions could be available every day, with supervised access to original documents reserved for research requiring physical examination.",
+          "task": "원본 보존과 이용자 접근을 함께 설명하라.",
+          "structure": "with / reserved for",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-16",
+          "day": 16,
+          "bankId": "A06-16",
+          "title": "후원 조건 비교",
+          "model": "A youth orchestra receives competing sponsorship offers, one of which demands exclusive publicity. I would compare the funding against restrictions on future partnerships and seek written limits on branding before accepting the more generous offer.",
+          "task": "금액 외의 계약 조건을 비교하고 협상 기준을 제시하라.",
+          "structure": "one of which / before accepting",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-17",
+          "day": 17,
+          "bankId": "A06-17",
+          "title": "피드백 방식의 선택",
+          "model": "A workplace could collect confidential comments before holding individual feedback meetings. Anonymous submissions may reveal recurring problems that staff hesitate to raise directly, whereas scheduled conversations help clarify misunderstandings and agree on specific improvements.",
+          "task": "두 피드백 방식의 서로 다른 역할을 설명하라.",
+          "structure": "whereas / help clarify",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-18",
+          "day": 18,
+          "bankId": "A06-18",
+          "title": "운영비와 이용 기회",
+          "model": "A community swimming facility needs to reduce staffing costs without excluding people who work during the day. Testing shorter weekday opening periods alongside selected evening sessions would reveal whether savings can be achieved without reducing access disproportionately.",
+          "task": "운영 비용과 이용 기회를 동시에 고려하라.",
+          "structure": "whether / without",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-19",
+          "day": 19,
+          "bankId": "A06-19",
+          "title": "부서 간 책임 배분",
+          "model": "Two university offices receive enquiries about applications, and neither wants to duplicate the other's work. I would categorize common enquiries, assign ownership for each category and review response times after a month to identify any unreasonable distribution of work.",
+          "task": "책임 구분과 확인 가능한 지표를 제시하라.",
+          "structure": "assign ownership / to identify",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L27-20",
+          "day": 20,
+          "bankId": "A06-20",
+          "title": "혼합 행사 참여",
+          "model": "A seminar combines remote attendees with people in the room. A moderator could alternate between online and in-person questions, while encouraging both groups to submit written comments when discussion time is limited.",
+          "task": "온·오프라인 참석자의 참여를 공정하게 운영하라.",
+          "structure": "alternate between / while",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "A06-01",
+          "question": "A small publisher can release an affordable electronic edition immediately or delay the release to produce an accessible print edition as well. The sales team favors speed; the editor favors access. Propose a negotiated agreement and defend it."
+        },
+        {
+          "id": "A06-02",
+          "question": "A housing committee is considering a quiet-hours rule. Some residents work night shifts; others have young children. Give a balanced proposal and respond to the objection that a single rule is easier to enforce."
+        },
+        {
+          "id": "A06-03",
+          "question": "A local arts festival can offer many short performances or a few longer ones. Artists want depth; organizers want variety. Negotiate a program structure with a clear rationale."
+        },
+        {
+          "id": "A06-04",
+          "question": "A training provider proposes recording every participant's practice session for feedback. Some participants find recording useful, while others prefer privacy. Suggest a policy and answer the provider's concern that optional recording reduces comparability."
+        },
+        {
+          "id": "A06-05",
+          "question": "A bakery is considering replacing its familiar products with more unusual ones. Regular customers want consistency, while the owner wants to attract new customers. Recommend a strategy and defend the cost of experimentation."
+        },
+        {
+          "id": "A06-06",
+          "question": "A project partner requests a faster delivery date, but your team cannot shorten every task safely. Negotiate a revised scope and explain what must not be compromised."
+        },
+        {
+          "id": "A06-07",
+          "question": "A community garden has limited space. Experienced gardeners want larger plots, while newcomers want a chance to participate. Propose an allocation system and address fairness."
+        },
+        {
+          "id": "A06-08",
+          "question": "A café owner wants to allow laptop users all day; other customers complain that they cannot find a seat. Suggest a workable operating policy and respond to the owner's fear of losing regulars."
+        },
+        {
+          "id": "A06-09",
+          "question": "A club has received funding that can be used for either lower membership fees or better facilities. Recommend a mixed policy and explain how to decide the proportions."
+        },
+        {
+          "id": "A06-10",
+          "question": "A company is considering requiring all staff to use the same presentation template. Some value a coherent brand; others need flexibility. Propose a compromise and answer both concerns."
+        },
+        {
+          "id": "A06-11",
+          "question": "A neighborhood wants to install a public notice screen, but some residents prefer printed notices. Recommend a transition that does not exclude either group."
+        },
+        {
+          "id": "A06-12",
+          "question": "A design team has two proposals: a visually striking entrance with limited seating, and a simpler entrance with more seating. Make a recommendation and respond to a client who values first impressions above comfort."
+        },
+        {
+          "id": "A06-13",
+          "question": "A committee wants every member to speak during a meeting. The chair worries that this will make meetings too long. Suggest a way to increase participation without losing focus."
+        },
+        {
+          "id": "A06-14",
+          "question": "A client wants a product demonstration to emphasize impressive features, but the support team wants realistic examples. Suggest a presentation that serves both interests."
+        },
+        {
+          "id": "A06-15",
+          "question": "A museum is debating whether to display fragile objects or use high-quality replicas. Curators want authenticity, while visitors want close access. Recommend a display strategy."
+        },
+        {
+          "id": "A06-16",
+          "question": "A small event has two potential sponsors. One offers more funding but requests prominent branding. Another offers less funding and fewer conditions. Explain how you would negotiate and choose."
+        },
+        {
+          "id": "A06-17",
+          "question": "A team wants an anonymous feedback form; its manager believes face-to-face feedback is more constructive. Propose a process that uses both approaches."
+        },
+        {
+          "id": "A06-18",
+          "question": "A community hall can reduce costs by limiting opening hours, but several small groups rely on evening access. Recommend an approach and address the budget objection."
+        },
+        {
+          "id": "A06-19",
+          "question": "Two departments disagree about who should respond to routine enquiries. Each fears extra workload. Explain how they could reach an agreement with measurable criteria."
+        },
+        {
+          "id": "A06-20",
+          "question": "An educational event is offered both online and in person. Online participants want equal access to questions; in-person attendees want a natural discussion. Propose a facilitation method and justify it."
+        }
+      ],
+      "privateKeySha256": "a0ba9cbe72231f8044128f5d34f55cdfeacf9940793f040663c8d170f1c2be7d"
+    },
+    "28": {
+      "stage": 28,
+      "course": "advanced",
+      "local": 7,
+      "title": "새 자료 분석·비판적 요약",
+      "target": "B2",
+      "passTarget": 14,
+      "lessons": [
+        {
+          "id": "L28-01",
+          "day": 1,
+          "bankId": "A07-01",
+          "title": "방문 증가와 비용",
+          "model": "A fictional museum extended its opening hours. Evening visits increased from 150 to 240 a month, while daytime visits remained stable and electricity costs rose by 12 percent. The increase suggests demand, but visitor spending and staffing costs still need investigation.",
+          "task": "수치와 한계를 구분해 운영자에게 보고하라.",
+          "structure": "suggests / but",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-02",
+          "day": 2,
+          "bankId": "A07-02",
+          "title": "만족도와 성과",
+          "model": "A fictional online seminar received positive feedback from 64 of 80 respondents, but only 24 participants submitted the final assignment. The survey indicates satisfaction among respondents; it does not establish that participants acquired the intended skills.",
+          "task": "만족도와 실제 학습 성과가 다른 이유를 설명하라.",
+          "structure": "indicates / does not establish",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-03",
+          "day": 3,
+          "bankId": "A07-03",
+          "title": "조사 집단 비교",
+          "model": "A fictional transport survey found support for a new route among 24 of 60 drivers and 90 of 120 passengers. The results represent different groups rather than a contradiction. A decision should consider how each group would be affected.",
+          "task": "표본 차이를 근거로 의견 차이를 해석하라.",
+          "structure": "rather than / how",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-04",
+          "day": 4,
+          "bankId": "A07-04",
+          "title": "이용률과 가치",
+          "model": "A fictional community center reports that its main hall accounts for 70 percent of visits, while a small quiet room accounts for just 8 percent. Low usage alone does not justify closure because the room may serve needs that cannot be met elsewhere.",
+          "task": "낮은 이용률이 폐쇄 근거로 충분한지 검토하라.",
+          "structure": "alone / because",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-05",
+          "day": 5,
+          "bankId": "A07-05",
+          "title": "속도와 해결률",
+          "model": "A fictional advice service shortened its average waiting time from ten to six minutes, but repeat calls rose from 9 to 16 percent. The new system may improve initial access while weakening resolution; both measures merit further review.",
+          "task": "상반되는 지표를 종합하고 추가 확인 방법을 제안하라.",
+          "structure": "while / merit",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-06",
+          "day": 6,
+          "bankId": "A07-06",
+          "title": "참여 단계 분석",
+          "model": "A fictional course attracted 240 registrations, 156 initial attendees and 78 participants who completed the final activity. Registration measures interest, attendance measures entry, and completion provides a more demanding indication of sustained participation.",
+          "task": "등록·출석·완료를 각각 구분하고 평가하라.",
+          "structure": "provides an indication of",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-07",
+          "day": 7,
+          "bankId": "A07-07",
+          "title": "수용량과 만족도",
+          "model": "A fictional coworking room has 32 desks and an average comfort score of 3.1. A redesigned version has 24 desks and scores 4.6. The preferable layout depends on whether demand exceeds capacity and whether comfort affects productive use.",
+          "task": "수용 인원과 만족도의 상충을 분석하라.",
+          "structure": "depends on whether",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-08",
+          "day": 8,
+          "bankId": "A07-08",
+          "title": "비율과 실제 수",
+          "model": "A fictional mailing list raised its click rate from 20 to 30 percent while subscriptions fell from 900 to 500. Actual clicks declined from 180 to 150, so the improved percentage must be interpreted alongside the smaller audience.",
+          "task": "비율 상승과 실제 감소의 차이를 설명하라.",
+          "structure": "alongside / must be interpreted",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-09",
+          "day": 9,
+          "bankId": "A07-09",
+          "title": "정성 자료의 한계",
+          "model": "A fictional workshop received 30 voluntary comments: 20 appreciated the examples, seven requested clearer instructions and three disliked the schedule. The comments identify practical issues, but we cannot assume that these opinions represent every attendee.",
+          "task": "정성 의견과 전체 이용자 의견을 구분하라.",
+          "structure": "cannot assume that",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-10",
+          "day": 10,
+          "bankId": "A07-10",
+          "title": "동등한 비율",
+          "model": "A fictional event invited 80 members by email and 40 by telephone. Forty email recipients attended, as did twenty telephone recipients. The attendance rate was identical, so cost, accessibility and participant preferences may guide the choice.",
+          "task": "실제 인원과 비율을 비교하여 결론을 도출하라.",
+          "structure": "as did / identical",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-11",
+          "day": 11,
+          "bankId": "A07-11",
+          "title": "인과관계 검토",
+          "model": "A fictional town recorded a 25 percent rise in visitor numbers during a food exhibition, but a nearby rail station reopened that week. Without comparing similar periods, we cannot determine how much of the rise was caused by the exhibition.",
+          "task": "동시 발생 요인과 인과 추론의 한계를 지적하라.",
+          "structure": "without comparing / was caused by",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-12",
+          "day": 12,
+          "bankId": "A07-12",
+          "title": "완료율의 함정",
+          "model": "A fictional development team completed eleven of twelve deliverables, yet the missing item was the only feature required for direct payments. Its reported completion rate therefore conceals a substantial operational limitation that should be explicitly acknowledged.",
+          "task": "완료율 뒤에 숨은 핵심 미완료 항목을 설명하라.",
+          "structure": "yet / therefore",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-13",
+          "day": 13,
+          "bankId": "A07-13",
+          "title": "평균과 표본",
+          "model": "A fictional speaking course reports average results of 76 for 50 learners and 85 for a group of eight. The second result is promising, but group size, prior experience and selection procedures must be examined before conclusions are drawn.",
+          "task": "평균 차이만으로 우월성을 판단할 수 없는 이유를 말하라.",
+          "structure": "before conclusions are drawn",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-14",
+          "day": 14,
+          "bankId": "A07-14",
+          "title": "건수와 발생률",
+          "model": "A fictional service received 30 complaints from 300 visits last quarter and 42 from 700 visits this quarter. Although the number of complaints increased, the complaint rate fell from ten to six percent. Both indicators should be reported.",
+          "task": "절대 건수와 발생률을 동시에 해석하라.",
+          "structure": "although / fell from",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-15",
+          "day": 15,
+          "bankId": "A07-15",
+          "title": "소규모 실험",
+          "model": "A fictional design trial found that six of eight volunteers completed a task using one interface and seven completed it using another. A difference of one person is insufficient evidence for a sweeping claim; a larger trial would be more informative.",
+          "task": "소규모 결과에 적절한 신중한 결론을 말하라.",
+          "structure": "insufficient evidence for",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-16",
+          "day": 16,
+          "bankId": "A07-16",
+          "title": "접근 수단의 표본 편향",
+          "model": "A fictional consultation received 75 online responses and 18 responses by telephone. The higher online count may reflect convenience rather than universal preference, especially if some residents lack reliable internet access. Alternative channels should remain available during evaluation.",
+          "task": "응답 채널에 따른 편향과 대안을 설명하라.",
+          "structure": "may reflect / especially if",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-17",
+          "day": 17,
+          "bankId": "A07-17",
+          "title": "평균 밖의 사례",
+          "model": "A fictional courier reports that 88 percent of parcels arrived within three days, yet a small group waited more than ten days. A useful service promise should describe typical delivery times and identify circumstances that may cause substantial delays.",
+          "task": "전형적 성과와 긴 지연 사례를 구분해 전달하라.",
+          "structure": "yet / circumstances that",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-18",
+          "day": 18,
+          "bankId": "A07-18",
+          "title": "서로 다른 평가 척도",
+          "model": "A fictional meeting room scores highly for daylight but poorly for acoustic privacy, while another has limited daylight and excellent privacy. These measures should not be combined into a single ranking without considering the intended use.",
+          "task": "다른 척도를 사용 목적에 맞추어 설명하라.",
+          "structure": "without considering",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-19",
+          "day": 19,
+          "bankId": "A07-19",
+          "title": "수요 감소 원인의 가설",
+          "model": "A fictional information center handled 100 requests in its first week and 65 in its fifth, after clearer signs were installed. The decline could indicate improved self-service or reduced visitor demand; comparing visitor totals and unresolved requests would help distinguish the explanations.",
+          "task": "두 가지 가능한 원인과 확인 방법을 제안하라.",
+          "structure": "could indicate / would help",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L28-20",
+          "day": 20,
+          "bankId": "A07-20",
+          "title": "자발적 설문의 대표성",
+          "model": "A fictional concert survey found that 45 of 50 respondents would return, although 400 people attended the event. The finding describes the respondents favorably, but does not establish that ninety percent of the entire audience shares their opinion.",
+          "task": "응답률과 대표성을 구분하라.",
+          "structure": "although / does not establish",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "A07-01",
+          "question": "A fictional library trial reports: evening visits rose from 200 to 320 per month; daytime visits stayed near 800; staffing costs increased by 15%. Summarize the findings for a manager and say what is still unknown."
+        },
+        {
+          "id": "A07-02",
+          "question": "A fictional training survey found that 72 of 100 participants preferred recorded lessons, but only 35 completed the final exercise. Summarize the contrast and explain why preference is not proof of effective learning."
+        },
+        {
+          "id": "A07-03",
+          "question": "Two fictional community surveys report different levels of support for a market relocation: Survey A asked 80 current stallholders and 30 supported it; Survey B asked 200 nearby shoppers and 140 supported it. Explain the difference without declaring either survey incorrect."
+        },
+        {
+          "id": "A07-04",
+          "question": "A fictional park audit reports that 60 percent of visitors use the central path, while only 10 percent visit the quieter eastern garden. The report recommends closing the garden. Summarize the evidence and challenge the recommendation."
+        },
+        {
+          "id": "A07-05",
+          "question": "A fictional customer-service trial reduced average waiting time from twelve minutes to seven, but unresolved enquiries rose from 8 to 14 percent. Present both outcomes and recommend a balanced next step."
+        },
+        {
+          "id": "A07-06",
+          "question": "A fictional event team reports that 300 online viewers registered, 180 joined, and 90 stayed to the end. Explain the difference between sign-ups, attendance, and sustained engagement."
+        },
+        {
+          "id": "A07-07",
+          "question": "A fictional study room tested two layouts. Layout A had 40 seats and users rated comfort 3.2 out of 5. Layout B had 30 seats and comfort 4.4. Brief a decision-maker on the trade-off and propose another measurement."
+        },
+        {
+          "id": "A07-08",
+          "question": "A fictional newsletter claims that its new format is successful because its open rate rose from 30 to 45 percent. Its number of subscribers, however, fell from 1,000 to 600. Evaluate the claim using the actual number of opens."
+        },
+        {
+          "id": "A07-09",
+          "question": "A fictional workshop received 25 written comments: 18 praised the speaker, 5 criticized the room, and 2 asked for more practice time. Explain the main findings and caution against overgeneralization."
+        },
+        {
+          "id": "A07-10",
+          "question": "A fictional organization compared printed and digital reminders. Thirty of 50 people receiving printed reminders attended; 54 of 90 receiving digital reminders attended. Explain whether the results support switching formats."
+        },
+        {
+          "id": "A07-11",
+          "question": "A fictional town's weekend footfall increased by 20 percent during a music festival. During the same weekend, a new shopping center opened. Report the finding and explain the problem with attributing the increase to the festival."
+        },
+        {
+          "id": "A07-12",
+          "question": "A fictional project delivered nine of ten promised features on schedule; the remaining feature was described by customers as essential. Summarize performance and explain why the completion percentage can be misleading."
+        },
+        {
+          "id": "A07-13",
+          "question": "A fictional course offers two assessment paths. Group A had an average score of 78 from 40 learners; Group B averaged 84 from 12 learners. Explain why the higher average cannot by itself establish the better path."
+        },
+        {
+          "id": "A07-14",
+          "question": "A fictional venue received 500 visits last month and 40 complaints. This month it received 800 visits and 48 complaints. Interpret both the absolute complaint count and the complaint rate."
+        },
+        {
+          "id": "A07-15",
+          "question": "A fictional product test reports that seven of ten volunteers finished a task using version A and eight finished using version B. The report calls version B a major breakthrough. Give a more cautious summary."
+        },
+        {
+          "id": "A07-16",
+          "question": "A fictional community study records 50 suggestions from an online form and 15 from paper forms. The organizer wants to remove paper forms. Explain what else should be considered."
+        },
+        {
+          "id": "A07-17",
+          "question": "A fictional repair service reports that 85 percent of jobs were finished within two days, but its ten longest jobs took more than two weeks. Summarize the results and suggest how to communicate expectations to customers."
+        },
+        {
+          "id": "A07-18",
+          "question": "A fictional study compared two public rooms. Room X had a noise rating of 2 out of 5 but a lighting rating of 3; Room Y had noise 4 and lighting 5. Higher noise ratings mean louder, while higher lighting ratings mean brighter. Recommend an appropriate use for each room."
+        },
+        {
+          "id": "A07-19",
+          "question": "A fictional team tracked a new information desk. In the first week it handled 120 enquiries, and in the fourth week only 70. Meanwhile, self-service instructions were improved. Give two plausible explanations and say how to distinguish them."
+        },
+        {
+          "id": "A07-20",
+          "question": "A fictional exhibition survey says 90 percent of 60 respondents would recommend the exhibition. The venue had 600 visitors. Write a short balanced spoken briefing that includes what the survey can and cannot tell us."
+        }
+      ],
+      "privateKeySha256": "5e5bcd8d24c9788fcfe0da94534bed16a551a246ab8d837df1e232162958ed4d"
+    },
+    "29": {
+      "stage": 29,
+      "course": "advanced",
+      "local": 8,
+      "title": "전문 개념 설명과 반론 대응",
+      "target": "B2",
+      "passTarget": 14,
+      "lessons": [
+        {
+          "id": "L29-01",
+          "day": 1,
+          "bankId": "A08-01",
+          "title": "백업과 독립성",
+          "model": "Keeping a second photograph on the same memory card protects against accidental editing but not against losing the card itself. A separate copy reduces the chance that one incident destroys both versions. Independence matters more than the number of copies alone.",
+          "task": "전문 용어 없이 백업의 독립성을 설명하라.",
+          "structure": "not against / more than",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-02",
+          "day": 2,
+          "bankId": "A08-02",
+          "title": "점검표의 역할",
+          "model": "An experienced stage technician can still overlook a simple task when several things happen simultaneously. A short checklist makes essential safety steps visible and consistent; it supports professional judgment rather than replacing it.",
+          "task": "숙련자에게도 점검표가 필요한 이유를 설명하라.",
+          "structure": "rather than replacing",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-03",
+          "day": 3,
+          "bankId": "A08-03",
+          "title": "시제품과 완성품",
+          "model": "A working prototype of a portable lamp demonstrates the intended function, but it may not yet have passed durability or quality tests. Before selling it widely, the manufacturer must establish that the design can be produced and used reliably.",
+          "task": "시제품이 작동해도 출시 전에 검증이 필요한 이유를 설명하라.",
+          "structure": "may not yet have / before",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-04",
+          "day": 4,
+          "bankId": "A08-04",
+          "title": "추정과 확정값",
+          "model": "A renovation estimate helps a committee decide whether a proposal fits its budget, even though the final cost depends on details not yet measured. Stating a plausible range and its assumptions makes uncertainty manageable rather than pretending it does not exist.",
+          "task": "추정의 한계와 실용적 가치를 설명하라.",
+          "structure": "even though / depends on",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-05",
+          "day": 5,
+          "bankId": "A08-05",
+          "title": "접근성 장벽",
+          "model": "A community lecture is open to everyone, yet its registration form may be impossible to use with a screen reader. An invitation establishes permission, whereas accessible design determines whether someone can actually participate without unnecessary obstacles.",
+          "task": "허용과 실제 접근 가능성의 차이를 사례로 설명하라.",
+          "structure": "whereas / whether",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-06",
+          "day": 6,
+          "bankId": "A08-06",
+          "title": "사실·해석·예측",
+          "model": "A report may state that forty volunteers attended a workshop, interpret the turnout as a sign of interest, and predict higher attendance next month. These claims have different evidential status and should be labeled separately to avoid confusing observation with expectation.",
+          "task": "사실·해석·예측을 구분하여 보고하라.",
+          "structure": "evidential status / to avoid",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-07",
+          "day": 7,
+          "bankId": "A08-07",
+          "title": "익명화의 목적",
+          "model": "Removing identifying details from employee feedback can encourage more candid comments without preventing management from addressing recurring issues. If individual follow-up is necessary, participants should have a separate voluntary way to provide contact information under clearly explained conditions.",
+          "task": "익명성과 후속 조치의 균형을 설명하라.",
+          "structure": "without preventing / if",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-08",
+          "day": 8,
+          "bankId": "A08-08",
+          "title": "평균의 한계",
+          "model": "Four repairs may take one day each, while a fifth takes six days. Although the average is two days, the longest wait is three times that figure. Reporting the range alongside the average better reflects different customers' experiences.",
+          "task": "평균이 개별 사례를 대표하지 않는 이유를 설명하라.",
+          "structure": "although / alongside",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-09",
+          "day": 9,
+          "bankId": "A08-09",
+          "title": "대기 명단의 공정성",
+          "model": "A free cooking class can use a waiting list to fill cancelled places, but fairness depends on transparent ordering rules and reasonable access to registration. Otherwise, people with faster internet or more flexible schedules may enjoy an unintended advantage.",
+          "task": "대기 명단 외에 필요한 공정한 규칙을 설명하라.",
+          "structure": "depends on / otherwise",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-10",
+          "day": 10,
+          "bankId": "A08-10",
+          "title": "사용자별 지도",
+          "model": "A visitor map should emphasize entrances, accessible routes and landmarks, whereas an emergency maintenance map needs technical access points and service connections. Both maps can be accurate while presenting different information because they support different decisions.",
+          "task": "목적에 맞춘 정보 선택을 옹호하라.",
+          "structure": "whereas / because",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-11",
+          "day": 11,
+          "bankId": "A08-11",
+          "title": "중립적 질문",
+          "model": "Asking customers whether a delivery was wonderfully efficient encourages praise rather than honest evaluation. A neutral question about delivery experience, with balanced response options and room for comments, is more likely to reveal actionable problems.",
+          "task": "편향된 질문을 중립적 질문으로 바꾸어 설명하라.",
+          "structure": "rather than / more likely",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-12",
+          "day": 12,
+          "bankId": "A08-12",
+          "title": "문서 버전 관리",
+          "model": "Email attachments are convenient for sharing a draft, but multiple edited copies can create conflicting versions. Keeping an agreed master document and emailing a link allows colleagues to work from the same information while retaining a traceable revision history.",
+          "task": "공용 원본의 이점과 실용적 공유 방법을 설명하라.",
+          "structure": "while retaining / can create",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-13",
+          "day": 13,
+          "bankId": "A08-13",
+          "title": "목표와 지표",
+          "model": "A campaign may aim to increase attendance at a community event. Printing more leaflets is an activity, not proof that the goal has been achieved. Attendance and the diversity of participants provide more meaningful indicators of progress.",
+          "task": "활동량과 목표 달성 지표를 구분하라.",
+          "structure": "not proof that / indicators of",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-14",
+          "day": 14,
+          "bankId": "A08-14",
+          "title": "시범 사업의 의미",
+          "model": "A small trial can reveal whether a booking system is understandable before it is introduced widely, although it cannot guarantee performance under heavy demand. A responsible next step would test the system with more diverse users and larger volumes.",
+          "task": "시범 사업의 장점과 규모 확대 시 한계를 설명하라.",
+          "structure": "although / a responsible next step",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-15",
+          "day": 15,
+          "bankId": "A08-15",
+          "title": "쉬운 말과 정확성",
+          "model": "A plain-language summary can explain the central findings of a technical study without reproducing every methodological detail. It should retain important qualifications and direct readers to the complete report, so simplification does not turn uncertainty into certainty.",
+          "task": "쉽게 설명하되 정확성을 보존하는 방법을 말하라.",
+          "structure": "without reproducing / qualifications",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-16",
+          "day": 16,
+          "bankId": "A08-16",
+          "title": "표지판의 기능",
+          "model": "Emergency signs must remain immediately recognizable even when people are distracted or stressed, whereas decorative direction signs can accommodate a venue's visual identity. Consistency is useful only when it does not interfere with the primary function of the information.",
+          "task": "디자인 통일보다 기능이 우선할 때를 설명하라.",
+          "structure": "whereas / only when",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-17",
+          "day": 17,
+          "bankId": "A08-17",
+          "title": "병목 현상",
+          "model": "At a conference entrance, tickets are scanned quickly but visitors wait to collect badges. Adding staff to every station may waste resources because badge distribution sets the pace of the entire process. Improving that step should reduce the queue.",
+          "task": "병목 지점에 집중해야 하는 이유를 설명하라.",
+          "structure": "sets the pace / because",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-18",
+          "day": 18,
+          "bankId": "A08-18",
+          "title": "신규 사용자 검증",
+          "model": "A familiar online form may seem intuitive to employees who already know the process. A first-time visitor, however, may not understand specialized labels. Observing new users exposes assumptions that internal staff have learned to overcome without noticing.",
+          "task": "처음 사용하는 사람의 관점이 필요한 이유를 설명하라.",
+          "structure": "however / assumptions",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-19",
+          "day": 19,
+          "bankId": "A08-19",
+          "title": "측정과 개선",
+          "model": "A new weekly report can reveal how often a request is delayed, but it does not itself remove the causes of delay. The team should investigate the underlying process and use only measures that inform a specific improvement decision.",
+          "task": "측정 증가와 실제 개선을 구분하라.",
+          "structure": "does not itself / underlying",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L29-20",
+          "day": 20,
+          "bankId": "A08-20",
+          "title": "완료 기준",
+          "model": "Different departments may use different working methods, yet a shared definition of completion prevents one team from treating an unfinished transfer as a finished task. The standard should specify the required outcome rather than prescribe every internal step.",
+          "task": "방법의 자율성과 결과 기준 통일을 조율하라.",
+          "structure": "yet / rather than prescribe",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "A08-01",
+          "question": "Explain to a nontechnical audience why a digital backup kept in a separate location can be more useful than a second copy on the same device. A listener says, 'But two copies are two copies.' Respond to that objection without using specialist jargon."
+        },
+        {
+          "id": "A08-02",
+          "question": "A workshop has introduced a checklist for routine tasks. Explain to new staff why a checklist helps, then answer the claim that experienced workers do not need one."
+        },
+        {
+          "id": "A08-03",
+          "question": "Explain the difference between a prototype and a finished product to a potential customer. The customer asks why a prototype cannot be sold immediately if it already works. Give a clear response."
+        },
+        {
+          "id": "A08-04",
+          "question": "Explain why an estimate differs from a final measurement to an audience planning a community renovation. Someone objects that estimates are useless because they are uncertain. Respond with an example."
+        },
+        {
+          "id": "A08-05",
+          "question": "Explain the idea of an accessibility barrier to a group planning an exhibition. A colleague says the exhibition is welcoming because everybody is allowed to enter. Respond respectfully."
+        },
+        {
+          "id": "A08-06",
+          "question": "Explain to a new volunteer the difference between a fact, an interpretation and a prediction in an event report. Use a simple example and respond to someone who wants to combine all three in one statement."
+        },
+        {
+          "id": "A08-07",
+          "question": "Explain the purpose of anonymizing survey responses before sharing them with a committee. A member argues that knowing the names would make it easier to act on specific complaints. Address the trade-off."
+        },
+        {
+          "id": "A08-08",
+          "question": "Explain why an average delivery time may not reflect every customer experience. A colleague says an average of two days proves that all customers are served quickly. Use a simple contrasting example."
+        },
+        {
+          "id": "A08-09",
+          "question": "Explain how a waiting list can help allocate limited places at a free workshop. A participant claims that it automatically makes the system fair. Explain why fairness needs additional rules."
+        },
+        {
+          "id": "A08-10",
+          "question": "Explain to a group why a map designed for visitors may look different from a map designed for maintenance workers. A designer says one accurate map should work for everyone. Respond."
+        },
+        {
+          "id": "A08-11",
+          "question": "A fictional store wants to introduce a feedback kiosk. Explain to staff why the questions should be neutral. A manager proposes asking, 'How excellent was our service?' Respond with a better approach."
+        },
+        {
+          "id": "A08-12",
+          "question": "Explain why updating a shared document in one agreed place is useful. Someone argues that emailing copies is faster. Acknowledge their point and explain a workable approach."
+        },
+        {
+          "id": "A08-13",
+          "question": "Explain the distinction between a goal and an indicator to a neighborhood group. Someone says increasing the number of event posters is itself a successful outcome. Respond."
+        },
+        {
+          "id": "A08-14",
+          "question": "Explain how a pilot program can reduce uncertainty for an organization. A colleague objects that a small pilot cannot reproduce the conditions of a full launch. Address the limitation and propose a responsible next step."
+        },
+        {
+          "id": "A08-15",
+          "question": "Explain to a mixed audience why a plain-language summary can be valuable even when the full technical report is available. Someone worries that simplifying the report will distort the findings. Respond."
+        },
+        {
+          "id": "A08-16",
+          "question": "A library is considering separate signs for emergency exits and everyday directions. Explain why these signs might need different design priorities. Someone says visual uniformity is all that matters."
+        },
+        {
+          "id": "A08-17",
+          "question": "Explain the concept of a bottleneck using a simple example from an event entrance. A planner wants to add volunteers everywhere rather than change the busiest step. Explain a more focused solution."
+        },
+        {
+          "id": "A08-18",
+          "question": "Explain why testing instructions with new users can uncover problems that experienced staff miss. A staff member says the instructions are obvious. Respond without criticizing the staff member personally."
+        },
+        {
+          "id": "A08-19",
+          "question": "Explain the difference between improving a process and simply measuring more aspects of it. A manager wants to add five new reports to increase quality. Give a constructive response."
+        },
+        {
+          "id": "A08-20",
+          "question": "Explain why a clear definition of a 'completed task' matters in a team with several departments. A colleague believes each department should decide independently. Acknowledge flexibility while defending a shared standard."
+        }
+      ],
+      "privateKeySha256": "021dc731daf40d1f864b3e6e8eb4ea7a93a1c48ac9e17491e43252055a5b30cc"
+    },
+    "30": {
+      "stage": 30,
+      "course": "advanced",
+      "local": 9,
+      "title": "복합 사회·업무 토론과 조율",
+      "target": "B2",
+      "passTarget": 14,
+      "lessons": [
+        {
+          "id": "L30-01",
+          "day": 1,
+          "bankId": "A09-01",
+          "title": "공간 전환의 단계적 결정",
+          "model": "An unused municipal building could become a workshop or a meeting venue, but repair costs remain uncertain. I would begin with temporary activities serving both groups, monitor demand and publish the evidence before proposing a permanent allocation of space.",
+          "task": "이해관계자와 비용을 고려한 단계적 결정을 발표하라.",
+          "structure": "before proposing / remain uncertain",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-02",
+          "day": 2,
+          "bankId": "A09-02",
+          "title": "예약과 현장 접근",
+          "model": "A community clinic introduces reservations to reduce queues, yet some visitors cannot plan their arrival in advance. Reserving a limited number of walk-in slots would preserve access while allowing the team to evaluate delays and adjust the balance transparently.",
+          "task": "복수 이용자 요구를 반영하는 절차와 수정 기준을 제시하라.",
+          "structure": "yet / while allowing",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-03",
+          "day": 3,
+          "bankId": "A09-03",
+          "title": "초기 연구의 공개",
+          "model": "A university team has identified an encouraging observation in a small preliminary study. A public update should describe the observation as provisional, explain the next investigation and avoid suggesting that a practical benefit has already been established.",
+          "task": "대중 관심과 과학적 신중함을 함께 고려하라.",
+          "structure": "provisional / has already been established",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-04",
+          "day": 4,
+          "bankId": "A09-04",
+          "title": "대표성 있는 의견 수렴",
+          "model": "A council receives strong objections from a handful of residents about a proposed pedestrian zone. Their concerns deserve attention, but the council should also seek perspectives from people who did not attend and explain how conflicting evidence influences its decision.",
+          "task": "침묵을 동의로 볼 수 없는 이유와 절차를 설명하라.",
+          "structure": "deserve attention / who did not",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-05",
+          "day": 5,
+          "bankId": "A09-05",
+          "title": "다층 정보 제공",
+          "model": "An emergency information campaign needs a clear headline for immediate action and accessible details about exceptions. Presenting essential instructions first, followed by specific examples, helps readers respond quickly without concealing circumstances in which the general rule may not apply.",
+          "task": "간결함과 예외 정보의 균형을 제안하라.",
+          "structure": "followed by / in which",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-06",
+          "day": 6,
+          "bankId": "A09-06",
+          "title": "전통과 자원",
+          "model": "A membership organization wants to shorten an annual ceremony that requires extensive preparation. Before eliminating it, I would identify which parts members value most and explore a smaller event preserving those elements, rather than assume the tradition has no practical purpose.",
+          "task": "정체성과 운영 부담을 고려한 변경안을 설명하라.",
+          "structure": "before eliminating / rather than assume",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-07",
+          "day": 7,
+          "bankId": "A09-07",
+          "title": "왜곡된 성과 지표",
+          "model": "A support team rewarded for closing tickets quickly may avoid difficult cases. Combining timeliness with resolution quality and the age of outstanding requests could discourage that behavior, provided the measures are regularly reviewed for new unintended incentives.",
+          "task": "지표가 유발할 수 있는 행동과 개선안을 논증하라.",
+          "structure": "provided / unintended incentives",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-08",
+          "day": 8,
+          "bankId": "A09-08",
+          "title": "다국어 전시 전략",
+          "model": "A gallery with limited translation funds could prioritize essential context and commonly visited exhibits, then provide optional extended translations online. A review by bilingual readers would help ensure that condensed descriptions preserve the meaning of sensitive historical material.",
+          "task": "비용·접근성·의미 보존을 함께 고려하라.",
+          "structure": "then provide / help ensure",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-09",
+          "day": 9,
+          "bankId": "A09-09",
+          "title": "공급업체 검증",
+          "model": "A school considers replacing a reliable equipment supplier with a newcomer offering lower costs and a novel service. A limited trial with clear reliability standards would allow the school to evaluate the proposal without committing its entire budget before sufficient evidence is available.",
+          "task": "검증 기준과 결정을 바꿀 조건을 제시하라.",
+          "structure": "without committing / before",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-10",
+          "day": 10,
+          "bankId": "A09-10",
+          "title": "문화 간 토론 방식",
+          "model": "An international working group includes people who express disagreement openly and others who prefer private discussion. Written comments before meetings and structured opportunities to respond can make criticism visible without requiring everyone to adopt the same conversational style.",
+          "task": "다양한 소통 방식에서 솔직한 이견을 보장하라.",
+          "structure": "without requiring / adopt",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-11",
+          "day": 11,
+          "bankId": "A09-11",
+          "title": "미관과 실질 개선",
+          "model": "A station manager wants attractive new decorations, although several access improvements remain unfinished. I would prioritize functional barriers and test whether smaller aesthetic changes increase user satisfaction before committing major funds, rather than dismissing appearance as irrelevant.",
+          "task": "미관과 실용성의 우선순위를 근거로 결정하라.",
+          "structure": "although / rather than dismissing",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-12",
+          "day": 12,
+          "bankId": "A09-12",
+          "title": "윤리적인 홍보",
+          "model": "A nonprofit may wish to share a beneficiary's story, but consent should cover how the story will be edited, published and reused. Participants should retain the right to decline without losing support, even when a dramatic account might attract more donations.",
+          "task": "동의와 홍보 효과가 충돌할 때의 원칙을 설명하라.",
+          "structure": "retain the right / even when",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-13",
+          "day": 13,
+          "bankId": "A09-13",
+          "title": "의미 있는 서비스 약속",
+          "model": "A public help desk can acknowledge all requests within one working day without promising immediate resolution. Complex cases should receive a realistic estimate and regular updates, and the team should monitor whether its acknowledgments actually lead to meaningful assistance.",
+          "task": "초기 응답과 실제 해결의 약속을 재설계하라.",
+          "structure": "without promising / whether",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-14",
+          "day": 14,
+          "bankId": "A09-14",
+          "title": "이탈한 이용자의 관점",
+          "model": "A transport service reports high satisfaction among regular passengers after redesigning its routes. Former passengers may have stopped using the service because of the changes. Following up with them could identify overlooked barriers without invalidating the experiences of current users.",
+          "task": "응답하지 않은 이용자와 긍정적 결과를 함께 분석하라.",
+          "structure": "may have stopped / without invalidating",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-15",
+          "day": 15,
+          "bankId": "A09-15",
+          "title": "공통 정책과 지역 예외",
+          "model": "A regional organization introduces a shared reporting policy, but remote offices have different staffing capacities. Common outcome standards should remain mandatory, while documented exceptions to the method could be approved temporarily and reviewed against the same accountability requirements.",
+          "task": "공통 원칙과 지역별 예외 승인 구조를 제안하라.",
+          "structure": "while / reviewed against",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-16",
+          "day": 16,
+          "bankId": "A09-16",
+          "title": "단기 투자와 장기 선택",
+          "model": "A neighborhood association can repair a temporary shelter now or save for a permanent facility whose funding remains uncertain. I would compare immediate benefits, likely project timelines and whether interim spending limits future options before committing scarce resources.",
+          "task": "즉시 개선과 미래 계획을 비교할 의사결정 기준을 제시하라.",
+          "structure": "whose / whether",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-17",
+          "day": 17,
+          "bankId": "A09-17",
+          "title": "동기와 비교의 공정성",
+          "model": "A training program wants to recognize outstanding progress, but a public leaderboard may disadvantage beginners who start with less experience. Private progress reports and optional challenges could reward improvement without presenting unequal starting points as evidence of unequal effort.",
+          "task": "동기 부여와 공정한 성과 평가를 조율하라.",
+          "structure": "without presenting / evidence of",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-18",
+          "day": 18,
+          "bankId": "A09-18",
+          "title": "상충하는 성공 지표",
+          "model": "Two service managers prioritize different goals: one wants shorter queues and the other wants consistent individual support. A joint pilot should define minimum standards for both outcomes and document any trade-off rather than combine the figures into a misleading single score.",
+          "task": "충돌하는 지표를 가리는 대신 공개적으로 조율하라.",
+          "structure": "minimum standards / rather than",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-19",
+          "day": 19,
+          "bankId": "A09-19",
+          "title": "번역의 위험 관리",
+          "model": "A university is introducing automated translation for campus notices. Routine updates may need little review, whereas instructions affecting safety or enrollment should receive human checks. A feedback channel can identify recurring errors and guide future investment in reviewed translations.",
+          "task": "번역 효율과 오해 위험에 따른 검토 기준을 세워라.",
+          "structure": "whereas / recurring errors",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        },
+        {
+          "id": "L30-20",
+          "day": 20,
+          "bankId": "A09-20",
+          "title": "성과와 미달의 공개",
+          "model": "A community project can report its achievements honestly while acknowledging targets it has missed. Explaining the evidence behind shortfalls and committing to specific changes demonstrates accountability; suppressing disappointing results would weaken the organization's ability to learn and maintain trust.",
+          "task": "성과를 인정하면서 실패를 투명하게 설명하는 보고를 구성하라.",
+          "structure": "while acknowledging / would weaken",
+          "challenge": "핵심 근거를 유지하면서 새로운 제약 또는 반론을 하나 가정하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "A09-01",
+          "question": "A town plans to convert an unused station building into either a community workspace or a small cultural venue. Local businesses want work facilities, residents want events, and the maintenance budget is uncertain. Recommend a phased decision, identify a limitation, and explain how you would announce it to both groups."
+        },
+        {
+          "id": "A09-02",
+          "question": "A service organization wants to introduce appointments to reduce waiting times. Regular users welcome predictable access, but walk-in visitors may be disadvantaged. Develop a policy, respond to objections from both groups, and identify what would justify changing it."
+        },
+        {
+          "id": "A09-03",
+          "question": "A research team has a promising preliminary finding. A communications officer wants to announce it widely; the researchers want more testing. Propose a communication strategy that maintains public interest without exaggerating certainty."
+        },
+        {
+          "id": "A09-04",
+          "question": "A community consultation received passionate comments from a small number of residents. The committee wants to act quickly, but others say silent residents have been ignored. Propose a fair decision process without treating silence as agreement."
+        },
+        {
+          "id": "A09-05",
+          "question": "A public information campaign must choose between a simple message that everyone can understand and a detailed one that includes important exceptions. Recommend a communication structure and address the risk on either side."
+        },
+        {
+          "id": "A09-06",
+          "question": "An institution wants to remove a longstanding ceremony because it takes staff time. Some members value the tradition as part of their identity. Explain how to assess its value, suggest an alternative, and communicate the change sensitively."
+        },
+        {
+          "id": "A09-07",
+          "question": "A team has found that its performance targets encourage staff to finish easy enquiries before difficult ones. The organization still needs measurable goals. Propose revised indicators and explain potential unintended effects of your own proposal."
+        },
+        {
+          "id": "A09-08",
+          "question": "A cultural center is deciding how to translate its exhibits for international visitors. Full translations of every label are expensive, but short summaries may omit context. Recommend a strategy that protects meaning and access."
+        },
+        {
+          "id": "A09-09",
+          "question": "A team is choosing between an established supplier and a newer one with an innovative proposal. The established supplier is predictable; the newcomer has limited evidence of reliability. Recommend a proportionate way to evaluate the options and explain what would change your recommendation."
+        },
+        {
+          "id": "A09-10",
+          "question": "An international group is planning a meeting. Some participants favor direct criticism; others consider public disagreement impolite. Design a discussion process that allows honest disagreement without making one communication style the standard."
+        },
+        {
+          "id": "A09-11",
+          "question": "A public venue is criticized for spending resources on decoration while practical improvements remain unfinished. The director argues that appearance influences visitor satisfaction. Develop a nuanced recommendation and explain how evidence should guide priorities."
+        },
+        {
+          "id": "A09-12",
+          "question": "A nonprofit group wants to share impressive personal stories to attract support. Some members worry that the storytelling could simplify people's experiences or expose details they would rather keep private. Propose an ethical approach and explain its practical consequences."
+        },
+        {
+          "id": "A09-13",
+          "question": "An organization promises to respond to every public enquiry within one day. Staff argue that complex enquiries require more time. Revise the promise so that it remains meaningful and explain how to prevent the revised promise from becoming empty."
+        },
+        {
+          "id": "A09-14",
+          "question": "A department has adopted a new process and reports high satisfaction among current users. Former users were not surveyed. Explain what may be missing from the evaluation, design a follow-up, and present the finding without discrediting positive feedback."
+        },
+        {
+          "id": "A09-15",
+          "question": "A team wants to introduce a common policy across several locations. Staff in smaller locations argue that the policy was designed around conditions in the main office. Recommend a governance model and explain how exceptions should be managed."
+        },
+        {
+          "id": "A09-16",
+          "question": "A community group must choose whether to spend a limited budget on an immediate temporary improvement or save it for a permanent project that may take years. Develop a decision framework and identify the assumption most likely to affect your judgment."
+        },
+        {
+          "id": "A09-17",
+          "question": "An educational program is considering publicly ranking participants to motivate them. Supporters argue that rankings recognize achievement; critics worry about discouragement and unfair comparisons. Recommend a policy and describe how its effects could be evaluated."
+        },
+        {
+          "id": "A09-18",
+          "question": "Two stakeholders agree on improving a service but use different definitions of success: one values faster access, the other values continuity of support. Develop a shared evaluation plan and explain how to handle a genuine conflict between the metrics."
+        },
+        {
+          "id": "A09-19",
+          "question": "A team plans to launch a multilingual information service. One member proposes automatic translation only; another wants every message reviewed manually. Recommend an approach that recognizes both efficiency and the consequences of misunderstanding."
+        },
+        {
+          "id": "A09-20",
+          "question": "A community association wants to publish a report that celebrates progress, but its reviewers have found several targets were missed. Explain how to present a credible report while preserving motivation and how to respond to allegations that highlighting failures is harmful."
+        }
+      ],
+      "privateKeySha256": "5c27d07ffbfe02aea3d2913a4aa784ab028dad0ffac2fbfdbef1866a1383dc97"
+    },
+    "36": {
+      "stage": 36,
+      "course": "expert",
+      "local": 6,
+      "title": "전문 발표 및 질의응답",
+      "target": "C1–C2",
+      "passTarget": 4,
+      "lessons": [
+        {
+          "id": "L36-01",
+          "day": 1,
+          "bankId": "E06-01",
+          "title": "교육 사업 브리핑",
+          "model": "A fictional weekend workshop offered eight sessions, attracting 64 distinct learners, of whom 39 attended at least three. The figures suggest repeat participation, although they reveal neither the distribution of attendance nor whether the workshop reached its intended population.",
+          "task": "자료 수치를 정확히 요약하고 제한점을 밝혀라.",
+          "structure": "of whom / although",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-02",
+          "day": 2,
+          "bankId": "E06-01",
+          "title": "예산 불확실성 분석",
+          "model": "The venue was provided free of charge during the trial. Consequently, a positive participation record cannot establish the financial viability of the service. A credible forecast must account for possible rental costs, staffing requirements and the availability of alternative premises.",
+          "task": "비용 근거와 아직 모르는 점을 분리하라.",
+          "structure": "consequently / cannot establish",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-03",
+          "day": 3,
+          "bankId": "E06-01",
+          "title": "조건부 사업 제안",
+          "model": "I would recommend a limited extension contingent on an agreed spending ceiling and explicit measures of sustained attendance. Such an extension would generate information that a one-off pilot cannot provide, without committing the organization to an indefinite financial obligation.",
+          "task": "조건부 제안과 새로운 검증 지표를 설명하라.",
+          "structure": "contingent on / without committing",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-04",
+          "day": 4,
+          "bankId": "E06-01",
+          "title": "경영진 질의응답",
+          "model": "The objection that we should postpone all activity until costs are known has considerable force. Nevertheless, some uncertainties can be resolved only through carefully bounded experimentation. The case for an extension therefore rests on its capacity to inform a subsequent decision, not on confidence in its ultimate success.",
+          "task": "비용을 모르는 상황에서 시범 운영을 이어갈 이유를 반론에 답하라.",
+          "structure": "has considerable force / rests on",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-05",
+          "day": 5,
+          "bankId": "E06-02",
+          "title": "사용성 조사 브리핑",
+          "model": "A fictional booking interface was tested by 50 participants: 34 finished unaided, ten required assistance, and six abandoned the task. These outcomes identify potential usability barriers, but they do not demonstrate how the interface compares with its predecessor.",
+          "task": "수치·성과·비교 불가 조건을 명료하게 발표하라.",
+          "structure": "unaided / do not demonstrate",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-06",
+          "day": 6,
+          "bankId": "E06-02",
+          "title": "비교 실험의 설계",
+          "model": "To estimate the effect of the redesign, participants should be allocated to comparable versions under equivalent conditions. Previous experience and task difficulty must be controlled or documented, since differences in either could otherwise be mistaken for the influence of the interface itself.",
+          "task": "공정한 비교 실험의 조건을 설명하라.",
+          "structure": "since / could be mistaken for",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-07",
+          "day": 7,
+          "bankId": "E06-02",
+          "title": "제품 개선 우선순위",
+          "model": "Completion rates alone do not indicate where users encounter difficulty. Observations of assisted attempts and abandonment points would enable the design team to distinguish confusing navigation from shortcomings in the instructions, thereby targeting interventions at the underlying problems rather than superficial symptoms.",
+          "task": "개선 근거와 우선순위를 구체적으로 제시하라.",
+          "structure": "thereby / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-08",
+          "day": 8,
+          "bankId": "E06-02",
+          "title": "우월성 주장 검토",
+          "model": "I would resist describing the new interface as superior until comparable data are available. The trial nevertheless provides actionable evidence about its own strengths and weaknesses. A provisional recommendation can be justified by the need to resolve those problems, rather than by an unsupported claim of comparative success.",
+          "task": "경영진의 우월성 주장에 근거를 갖춰 응답하라.",
+          "structure": "nevertheless / provisional",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-09",
+          "day": 9,
+          "bankId": "E06-03",
+          "title": "기록물 디지털화 분석",
+          "model": "A fictional library has digitized its catalogues, reducing routine requests for physical copies. Researchers, however, report that handwritten marginal notes remain difficult to locate. This distinction matters because improving access to documents is not necessarily equivalent to improving access to the information they contain.",
+          "task": "디지털 자료와 정보 접근의 차이를 보고하라.",
+          "structure": "not necessarily equivalent to",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-10",
+          "day": 10,
+          "bankId": "E06-03",
+          "title": "검색 품질 제안",
+          "model": "Rather than rescanning every volume, the library could prioritize indexing marginal annotations in documents frequently consulted by researchers. This would make the intervention proportionate to demonstrated needs while providing evidence about whether richer metadata improves retrieval across a wider collection.",
+          "task": "색인 개선 우선순위를 제안하라.",
+          "structure": "proportionate to / whether",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-11",
+          "day": 11,
+          "bankId": "E06-03",
+          "title": "보존 정책의 조건",
+          "model": "Digital surrogates can meet most routine research needs, yet they may conceal physical properties such as paper texture or the sequence of annotations. Controlled consultation of originals should therefore remain possible where the research question genuinely requires examination of those properties.",
+          "task": "원본 보존 필요성을 조건부로 설명하라.",
+          "structure": "yet / where",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-12",
+          "day": 12,
+          "bankId": "E06-03",
+          "title": "위원회 반론 대응",
+          "model": "Preserving physical access does not imply that every document must remain available without restriction. A tiered policy could distinguish routine digital consultation from justified examination of originals, maintaining the benefits of digitization while acknowledging that certain kinds of evidence cannot be fully reproduced in a scan.",
+          "task": "스캔만으로 충분하다는 반론에 답하라.",
+          "structure": "does not imply / while acknowledging",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-13",
+          "day": 13,
+          "bankId": "E06-04",
+          "title": "질문 참여의 불균형",
+          "model": "At a fictional professional forum, a small number of experienced attendees accounted for most audience questions. The distribution may reflect confidence or familiarity with the format rather than the absence of questions among other participants. Organizers should distinguish visible participation from underlying engagement.",
+          "task": "참여 불균형과 해석의 한계를 발표하라.",
+          "structure": "may reflect / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-14",
+          "day": 14,
+          "bankId": "E06-04",
+          "title": "포용적 질의응답 설계",
+          "model": "Collecting questions before a discussion could give participants more time to formulate their concerns. The moderator should cluster similar submissions, reserve space for spontaneous questions and make the selection criteria explicit, so the additional channel does not simply transfer control to another narrow group.",
+          "task": "서면과 즉석 질문을 함께 운영하는 방식을 설계하라.",
+          "structure": "so / does not simply",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-15",
+          "day": 15,
+          "bankId": "E06-04",
+          "title": "다른 표현 방식의 접근성",
+          "model": "Written submission can disadvantage participants who express ideas more fluently in speech. Providing a short spoken submission channel alongside written forms would reduce this barrier, although moderators must still monitor whose contributions are selected and whether the resulting discussion reflects a range of perspectives.",
+          "task": "서면 방식의 한계와 대안을 분석하라.",
+          "structure": "alongside / although",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-16",
+          "day": 16,
+          "bankId": "E06-04",
+          "title": "회의 설계 반론",
+          "model": "The goal is not to replace one preferred communication style with another but to widen opportunities for participation. A combination of prepared and spontaneous contributions is defensible only if organizers review the distribution of selected questions and adjust the format in light of observed exclusion.",
+          "task": "참여 방식의 공정성에 대한 반론을 논증하라.",
+          "structure": "not to / but to / in light of",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-17",
+          "day": 17,
+          "bankId": "E06-05",
+          "title": "지역 프로젝트 이해관계",
+          "model": "A fictional cycle-path proposal appears technically feasible and enjoys substantial local support. Responsibilities for its upkeep have not yet been assigned, however. Feasibility and popularity are relevant to approval, but neither resolves the institutional question of who will maintain the route over time.",
+          "task": "기술적 타당성·주민 지지·유지 책임을 구분하라.",
+          "structure": "neither resolves / over time",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-18",
+          "day": 18,
+          "bankId": "E06-05",
+          "title": "실행 책임과 장기 비용",
+          "model": "A facility can be constructed successfully and still deteriorate if maintenance responsibilities remain ambiguous. Identifying the responsible team, required resources and escalation procedure before opening would connect the initial investment to the service it is intended to provide over its lifespan.",
+          "task": "운영 책임을 구체화한 실행 계획을 발표하라.",
+          "structure": "remain ambiguous / over its lifespan",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-19",
+          "day": 19,
+          "bankId": "E06-05",
+          "title": "조건부 승인 제안",
+          "model": "Rather than postpone the entire project, the committee could approve preliminary design work conditional on a signed maintenance arrangement before construction begins. This would preserve momentum without treating unresolved operational responsibilities as a minor detail that can safely be deferred until after opening.",
+          "task": "단계별 승인 조건을 설명하라.",
+          "structure": "conditional on / without treating",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L36-20",
+          "day": 20,
+          "bankId": "E06-05",
+          "title": "인기와 책임의 반론",
+          "model": "Delaying a popular project solely to settle minor administrative details would be difficult to justify. The issue here, however, concerns the continuing availability of the facility itself. A proportionate response is to resolve the minimum operational commitments now while allowing reversible preparatory work to proceed.",
+          "task": "인기 사업을 지연해야 하는가라는 질문에 신중히 답하라.",
+          "structure": "solely / proportionate response",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "E06-01",
+          "question": "Prepare a professional briefing for a fictional community learning center. Its six-week evening pilot offered 12 sessions, attracted 86 distinct learners, and had 54 learners attend at least four sessions. The rooms were donated during the pilot, so future rent is unknown. Recommend a next step. Then answer the director's follow-up: 'Why should we continue if we cannot yet calculate the full cost?'"
+        },
+        {
+          "id": "E06-02",
+          "question": "Brief a fictional product steering committee. A trial of a simplified application involved 40 users: 28 completed the main task without help, 8 needed help, and 4 did not complete it. The previous design was not tested with these users. Present a recommendation, then answer: 'Can we confidently say the new design is superior?'"
+        },
+        {
+          "id": "E06-03",
+          "question": "Present a short conference briefing for a fictional archive. Digitizing documents has reduced requests for physical copies, but researchers report that key handwritten annotations are difficult to find in the digital index. Suggest a strategy. Respond to a board member who asks: 'Why preserve physical access if the scans are already available?'"
+        },
+        {
+          "id": "E06-04",
+          "question": "You are presenting to the organizers of a fictional national conference. Last year, audience questions were dominated by a few confident speakers. This year, organizers plan to collect written questions before discussions. Explain a facilitation strategy and its limitation. Answer: 'Does written submission unfairly favor participants who express themselves well in writing?'"
+        },
+        {
+          "id": "E06-05",
+          "question": "Deliver a briefing on a fictional riverside community project. Engineers say the proposed walking route is feasible; residents support improved access; the maintenance team says responsibilities after opening are not assigned. Recommend a decision and address the challenge: 'Isn't it excessive to delay an otherwise popular project over maintenance arrangements?'"
+        }
+      ],
+      "privateKeySha256": "21a3b4c81b1bd5506a1fb0e197d9c1071516b97f56659e4e8ee294a5d155e43b"
+    },
+    "37": {
+      "stage": 37,
+      "course": "expert",
+      "local": 7,
+      "title": "함축 해석·문체 및 격식 조절",
+      "target": "C1–C2",
+      "passTarget": 4,
+      "lessons": [
+        {
+          "id": "L37-01",
+          "day": 1,
+          "bankId": "E07-01",
+          "title": "완곡한 우려 해석",
+          "model": "When a colleague describes a timetable as ambitious and asks whether the team has adequate capacity, the remark may signal concern about feasibility rather than hostility toward the proposal. Treating the indirect wording as a request for evidence allows a constructive response.",
+          "task": "완곡한 우려를 개인 비난과 구분하라.",
+          "structure": "may signal / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-02",
+          "day": 2,
+          "bankId": "E07-01",
+          "title": "상대방에게 정중하게 답하기",
+          "model": "I appreciate your raising the question of capacity. We have made several assumptions about staff availability that deserve closer scrutiny, and I would welcome your advice on which commitments should be reconsidered before we present the schedule as final.",
+          "task": "상대의 우려를 인정하면서 확인을 제안하라.",
+          "structure": "deserve closer scrutiny / would welcome",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-03",
+          "day": 3,
+          "bankId": "E07-01",
+          "title": "팀에 직접 전달하기",
+          "model": "The concern is that the timetable may exceed what our current resources can support. We need to identify which milestones are realistic, distinguish essential commitments from desirable additions, and confirm the revised plan before making promises to external partners.",
+          "task": "팀 내부에 같은 뜻을 명료하고 직접적으로 전달하라.",
+          "structure": "distinguish / before making promises",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-04",
+          "day": 4,
+          "bankId": "E07-01",
+          "title": "해석의 불확실성 표현",
+          "model": "Although the wording points toward doubts about delivery, it does not establish that the colleague opposes the entire project. A careful summary would report the practical concern and seek clarification rather than attribute motives that the original statement leaves unstated.",
+          "task": "함축을 설명하되 상대 동기를 단정하지 마라.",
+          "structure": "does not establish / attribute motives",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-05",
+          "day": 5,
+          "bankId": "E07-02",
+          "title": "고객 평가의 두 해석",
+          "model": "A client who calls a report thorough but somewhat demanding may be praising its depth while questioning its suitability for the audience. Alternatively, the comment may indicate difficulty identifying the main conclusions. Neither reading should be treated as confirmed without clarification.",
+          "task": "완곡한 평가의 두 해석을 제시하라.",
+          "structure": "alternatively / neither",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-06",
+          "day": 6,
+          "bankId": "E07-02",
+          "title": "실무적 우려 확인",
+          "model": "The most useful interpretation is that the amount or organization of material may have exceeded what the meeting required. This does not mean the underlying analysis was inadequate; it suggests that the presentation should distinguish essential findings from optional detail.",
+          "task": "실무적 우려를 구체화하고 과잉 해석을 피하라.",
+          "structure": "does not mean / suggests",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-07",
+          "day": 7,
+          "bankId": "E07-02",
+          "title": "비방어적인 확인 질문",
+          "model": "Thank you for the feedback. Would a shorter executive overview have made the main findings easier to follow, or was there a particular section that felt unnecessarily detailed? Your clarification would help us retain the necessary evidence while adapting the format to future meetings.",
+          "task": "고객에게 방어적이지 않은 확인 질문을 하라.",
+          "structure": "would have made / while adapting",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-08",
+          "day": 8,
+          "bankId": "E07-02",
+          "title": "후속 문서의 문체",
+          "model": "The client indicated that the analysis was informative but that the presentation may have included more detail than the occasion warranted. We will therefore confirm the intended audience and adjust the level of detail accordingly, without assuming that the substantive findings require revision.",
+          "task": "보고 문서에 신중한 격식으로 재표현하라.",
+          "structure": "may have / accordingly",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-09",
+          "day": 9,
+          "bankId": "E07-03",
+          "title": "합의와 침묵의 차이",
+          "model": "Calling a discussion broadly consensual implies affirmative support from a substantial proportion of participants. Saying that no objections were expressed establishes only the absence of voiced disagreement. Participants may remain silent for reasons that have little to do with their actual position.",
+          "task": "합의와 이견 미표출의 증거 차이를 설명하라.",
+          "structure": "implies / establishes only",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-10",
+          "day": 10,
+          "bankId": "E07-03",
+          "title": "증거가 제한된 기록",
+          "model": "The minutes should record that no participant expressed an objection during the discussion, while noting that individual positions were not formally collected. This wording preserves the observable fact without converting silence into a stronger claim of endorsement than the record supports.",
+          "task": "공식 회의록에 과장 없는 문장을 작성하라.",
+          "structure": "while noting / without converting",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-11",
+          "day": 11,
+          "bankId": "E07-03",
+          "title": "동료에게 자연스럽게 설명",
+          "model": "Nobody challenged the proposal at the meeting, but that is not quite the same as everyone being in favor. Before we describe the outcome as agreement, it would be sensible to check whether participants actually support the decision or merely chose not to comment.",
+          "task": "팀 동료에게 구어체로 차이를 설명하라.",
+          "structure": "not quite the same as / merely",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-12",
+          "day": 12,
+          "bankId": "E07-03",
+          "title": "합의 확인 설계",
+          "model": "A confidential confirmation process after the meeting could distinguish affirmative agreement from unresolved concerns. Such a step would be especially valuable where hierarchy or time pressure may have discouraged disagreement, though the committee should avoid implying that every silence represents concealed opposition.",
+          "task": "침묵의 동기를 단정하지 않는 확인 방법을 제안하라.",
+          "structure": "though / represents",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-13",
+          "day": 13,
+          "bankId": "E07-04",
+          "title": "기관 발표의 제한된 의미",
+          "model": "A statement that an organization is considering revised arrangements and will provide more information indicates an ongoing review. It contains neither a definite commitment to change nor a confirmed implementation date. Readers should therefore distinguish the announcement of a process from the announcement of an outcome.",
+          "task": "발표가 확정적으로 의미하는 것과 아닌 것을 설명하라.",
+          "structure": "neither / nor",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-14",
+          "day": 14,
+          "bankId": "E07-04",
+          "title": "방문객 안심시키기",
+          "model": "I understand why you want to know whether next week's service will be affected. At present, no revised timetable has been confirmed. We will share any changes once they are finalized, but until then the existing published arrangements remain the appropriate reference.",
+          "task": "불확실성을 숨기지 않고 방문객을 안심시켜라.",
+          "structure": "at present / once",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-15",
+          "day": 15,
+          "bankId": "E07-04",
+          "title": "확약 없는 안내문",
+          "model": "The current service arrangements are being reviewed, and further information will be published when decisions have been made. No implementation date has been announced. Users should continue to consult the existing timetable and check official updates before making plans that depend on possible changes.",
+          "task": "공식 안내문을 과장 없이 다시 작성하라.",
+          "structure": "when decisions have been made / depend on",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-16",
+          "day": 16,
+          "bankId": "E07-04",
+          "title": "추론과 사실 구분",
+          "model": "The phrase shortly may create an expectation of a relatively prompt update, but its flexibility prevents it from establishing a specific deadline. An accurate response must therefore acknowledge the expectation while making clear that neither the date nor the substance of any change has been confirmed.",
+          "task": "시간 표현의 화용적 의미와 한계를 설명하라.",
+          "structure": "prevents it from / neither",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-17",
+          "day": 17,
+          "bankId": "E07-05",
+          "title": "조건부 지지 해석",
+          "model": "A partner who supports the overall approach provided that operational questions are resolved has expressed qualified approval. The distinction matters because agreement on direction does not authorize implementation; specific commitments may still alter the partner's willingness to proceed when their implications become clearer.",
+          "task": "조건부 지지와 최종 승인을 구분하라.",
+          "structure": "provided that / does not authorize",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-18",
+          "day": 18,
+          "bankId": "E07-05",
+          "title": "협상자의 응답",
+          "model": "We welcome your support for the overall approach. To make sure the remaining issues are resolved in a way that works for both parties, could we agree on a list of outstanding decisions and specify which of them must be settled before implementation?",
+          "task": "잔여 조건과 기준을 명시하는 협상 응답을 구성하라.",
+          "structure": "to make sure / outstanding decisions",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-19",
+          "day": 19,
+          "bankId": "E07-05",
+          "title": "결정 기록의 문구",
+          "model": "The partner expressed support for the proposed direction, conditional upon satisfactory resolution of outstanding operational matters. No final implementation approval was granted. The parties will identify the remaining requirements and review the proposal again once the relevant issues have been addressed.",
+          "task": "결정 기록에 조건과 미승인 상태를 보존하라.",
+          "structure": "conditional upon / no final",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L37-20",
+          "day": 20,
+          "bankId": "E07-05",
+          "title": "조건 해석의 잠재적 위험",
+          "model": "Describing the partner's position as unconditional approval could lead other stakeholders to begin work before the necessary commitments have been agreed. The most defensible language records both the expressed support and its limitations, thereby preserving the difference between constructive intent and formal authorization.",
+          "task": "조건을 생략할 때의 조직적 위험을 설명하라.",
+          "structure": "could lead / thereby",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "E07-01",
+          "question": "In a fictional meeting, a senior colleague says, 'Your proposal is certainly ambitious. I wonder whether we might be promising more than we can deliver.' Explain the implied concern without treating it as a personal attack. Give a tactful spoken response to the colleague, then restate the concern more directly for your project team."
+        },
+        {
+          "id": "E07-02",
+          "question": "A fictional client writes, 'The presentation was informative, although it may have been a little too comprehensive for the occasion.' Explain two possible readings, identify the most likely practical concern, and give a reply that seeks clarification without becoming defensive."
+        },
+        {
+          "id": "E07-03",
+          "question": "Two fictional colleagues describe the same consultation. One says, 'We reached broad agreement.' The other says, 'Nobody openly objected.' Explain the difference in implied evidence, then give a careful sentence for an official report and a more conversational explanation to the team."
+        },
+        {
+          "id": "E07-04",
+          "question": "An organization says, 'We are reviewing our current arrangements and expect to announce further details shortly.' A visitor asks whether this means the service will definitely change next week. Explain what can and cannot be inferred, then respond in a reassuring but accurate manner."
+        },
+        {
+          "id": "E07-05",
+          "question": "A project partner remarks, 'We're comfortable with the direction of travel, provided the practical details are resolved.' Explain why this is not unconditional approval. Respond as a negotiator, and reformulate the statement for a written decision log without overstating support."
+        }
+      ],
+      "privateKeySha256": "0fc254401cf00d965967e83a08ff25c644e5d5d4ce886dc1fea268508cb979aa"
+    },
+    "38": {
+      "stage": 38,
+      "course": "expert",
+      "local": 8,
+      "title": "정교한 논증·반론·재구성",
+      "target": "C1–C2",
+      "passTarget": 4,
+      "lessons": [
+        {
+          "id": "L38-01",
+          "day": 1,
+          "bankId": "E08-01",
+          "title": "절차와 결과의 개념 구분",
+          "model": "Fair procedures concern the rules and opportunities through which decisions are made, whereas equal outcomes concern the distribution that results. Neither concept fully subsumes the other: consistent procedures may produce unequal results when people enter them with very different resources or constraints.",
+          "task": "절차적 공정성과 결과의 평등을 정의하라.",
+          "structure": "neither / subsumes",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-02",
+          "day": 2,
+          "bankId": "E08-01",
+          "title": "제한된 명제 옹호",
+          "model": "I would give procedural fairness substantial weight because transparent rules allow people to understand decisions and challenge their application. That priority should be conditional on procedures addressing material barriers, rather than assuming that formally identical treatment necessarily produces substantively fair opportunities.",
+          "task": "조건을 갖춘 입장을 논증하라.",
+          "structure": "conditional on / substantively",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-03",
+          "day": 3,
+          "bankId": "E08-01",
+          "title": "강력한 반례 제시",
+          "model": "A competitive scholarship may use the same interview process for all applicants yet favor those who had access to expensive preparation. This example challenges the assumption that procedural uniformity is sufficient, without establishing that equal awards regardless of merit are the only fair alternative.",
+          "task": "동일 절차가 불평등을 재생산하는 반례를 제시하라.",
+          "structure": "without establishing / regardless of",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-04",
+          "day": 4,
+          "bankId": "E08-01",
+          "title": "입장 재구성",
+          "model": "The strongest position is not that fair procedures always outweigh outcomes. Rather, procedures deserve priority when they include meaningful access and mechanisms for reviewing persistent disparities. Evidence of systematic disadvantage should trigger examination of the rules, not an automatic conclusion that every difference in outcome proves unfairness.",
+          "task": "반론을 포용해 기존 명제를 정교하게 재구성하라.",
+          "structure": "rather / trigger examination",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-05",
+          "day": 5,
+          "bankId": "E08-02",
+          "title": "가역적 결정의 가치",
+          "model": "When evidence is incomplete, reversible decisions preserve the possibility of adapting to new information without discarding substantial prior investment. Their value depends on the cost of reversal and the consequences of temporary action; a nominally reversible policy may still create lasting expectations or dependencies.",
+          "task": "가역성의 개념과 제한점을 정의하라.",
+          "structure": "depends on / nominally",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-06",
+          "day": 6,
+          "bankId": "E08-02",
+          "title": "결정 지연의 비용",
+          "model": "Postponing an irreversible investment may appear prudent, but delay can itself impose costs on people who need an improved service. A decision framework should compare the consequences of immediate action, delayed action and limited experimentation rather than consider uncertainty in isolation.",
+          "task": "무결정의 비용까지 비교하라.",
+          "structure": "rather than consider / in isolation",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-07",
+          "day": 7,
+          "bankId": "E08-02",
+          "title": "과도한 신중함 반론",
+          "model": "The claim that reversible choices reward caution identifies a genuine risk if organizations repeatedly defer necessary commitments. A pilot should therefore have an explicit termination point and decision criteria, so reversibility functions as a means of gathering evidence rather than an excuse for avoiding responsibility.",
+          "task": "과도한 신중함이라는 반론을 인정하고 대응하라.",
+          "structure": "genuine risk / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-08",
+          "day": 8,
+          "bankId": "E08-02",
+          "title": "조건부 판단 원칙",
+          "model": "I would favor reversibility when the cost of premature commitment is substantial and further information is likely to change the decision. Where delays entail serious and predictable losses, a well-supported commitment may be preferable. Uncertainty alone should neither prohibit action nor justify an indefinite trial.",
+          "task": "언제 가역성을 선호할지 판단 원칙을 정리하라.",
+          "structure": "where / neither / nor",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-09",
+          "day": 9,
+          "bankId": "E08-03",
+          "title": "투명성의 원칙",
+          "model": "Transparency concerns the ability of relevant parties to understand and scrutinize decisions, not the indiscriminate publication of every document. Some disclosure may compromise legitimate confidentiality or overwhelm readers with irrelevant detail, thereby reducing rather than improving their capacity to hold decision-makers accountable.",
+          "task": "투명성과 무차별 공개를 구분해 정의하라.",
+          "structure": "not / thereby",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-10",
+          "day": 10,
+          "bankId": "E08-03",
+          "title": "정보 공개 대안",
+          "model": "A defensible disclosure policy should make decision criteria, evidence, conflicts of interest and reasons for withholding information available wherever appropriate. Sensitive details may be protected through proportionate redaction, provided that an independent review mechanism prevents confidentiality from becoming an unchecked excuse.",
+          "task": "책임과 기밀을 조율한 공개 정책을 제안하라.",
+          "structure": "provided that / proportionate",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-11",
+          "day": 11,
+          "bankId": "E08-03",
+          "title": "은폐 위험에 대한 반론",
+          "model": "The objection that confidentiality can conceal misconduct is compelling precisely because those controlling the information may have an interest in restricting access. A credible system requires documented reasons for nondisclosure, independent scrutiny and a process through which unjustified restrictions can be challenged.",
+          "task": "기밀이 잘못을 가릴 수 있다는 반론에 답하라.",
+          "structure": "precisely because / through which",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-12",
+          "day": 12,
+          "bankId": "E08-03",
+          "title": "통합된 공개 원칙",
+          "model": "The appropriate standard is therefore meaningful accountability rather than maximal disclosure. Information should be publicly accessible when it enables informed scrutiny, with narrowly defined exceptions subject to review. This approach recognizes legitimate confidentiality without treating it as either inherently suspicious or immune from challenge.",
+          "task": "투명성과 기밀을 통합하는 원칙을 제시하라.",
+          "structure": "rather than / subject to review",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-13",
+          "day": 13,
+          "bankId": "E08-04",
+          "title": "평가 설계의 상충",
+          "model": "A standardized speaking task improves comparability by exposing candidates to similar demands, whereas a range of tasks may better represent the varied communication required outside an examination. Neither design guarantees validity unless the tasks actually elicit the abilities the assessment claims to measure.",
+          "task": "비교 가능성과 실제 수행 능력의 상충을 정의하라.",
+          "structure": "whereas / unless",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-14",
+          "day": 14,
+          "bankId": "E08-04",
+          "title": "혼합 평가 제안",
+          "model": "A defensible assessment could combine a common core task with equivalent alternatives that sample different communicative purposes. Shared performance descriptors and documented moderation would help ensure that candidates are judged against comparable standards while avoiding excessive dependence on a single narrow task.",
+          "task": "공통 과제와 다양한 과제를 결합해 설계하라.",
+          "structure": "while avoiding / moderation",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-15",
+          "day": 15,
+          "bankId": "E08-04",
+          "title": "난이도 불균형 반론",
+          "model": "Diverse tasks can indeed introduce differences in difficulty. This risk should be addressed through piloting, analysis of performance across tasks and moderation where necessary. Standardization of the assessment framework need not entail identical prompts if the demands and scoring criteria are demonstrably comparable.",
+          "task": "과제 간 난이도 차이에 대한 반론에 답하라.",
+          "structure": "need not entail / demonstrably",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-16",
+          "day": 16,
+          "bankId": "E08-04",
+          "title": "평가 설계의 한계 인정",
+          "model": "Even with careful calibration, a brief oral assessment samples only part of a person's communicative competence. Results should therefore be interpreted within the scope of the tasks used, rather than presented as a complete judgment of abilities that the examination has not directly observed.",
+          "task": "평가 결과 해석의 한계를 밝혀라.",
+          "structure": "within the scope of / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-17",
+          "day": 17,
+          "bankId": "E08-05",
+          "title": "정확성과 복잡성의 차이",
+          "model": "Precision refers to how reliably language conveys the intended meaning, whereas complexity concerns the structural or conceptual demands placed on the reader. Technical vocabulary may be necessary for precision in some contexts, but elaborate wording is not inherently more accurate than a simple formulation.",
+          "task": "정확성과 복잡성을 구분해 설명하라.",
+          "structure": "whereas / not inherently",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-18",
+          "day": 18,
+          "bankId": "E08-05",
+          "title": "청중별 정보 구조",
+          "model": "A communication policy could provide an accessible overview containing essential findings and qualifications, supported by a more detailed technical document. Both versions should be reviewed against a common set of substantive claims, so differences in presentation do not create conflicting accounts of the evidence.",
+          "task": "다른 청중에게 동일한 결론을 전달하도록 설계하라.",
+          "structure": "supported by / substantive claims",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-19",
+          "day": 19,
+          "bankId": "E08-05",
+          "title": "다른 해석 위험",
+          "model": "Different audiences may draw distinct conclusions even from identical wording, because they bring different knowledge and expectations. The risk of inconsistent interpretations can be reduced through explicit qualifications, examples of practical implications and clear links to the underlying evidence rather than by relying on complexity alone.",
+          "task": "청중별 다른 결론의 위험을 검토하라.",
+          "structure": "rather than / explicit qualifications",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L38-20",
+          "day": 20,
+          "bankId": "E08-05",
+          "title": "정책 논증 재구성",
+          "model": "Specialists deserve access to methodological detail, but non-specialists also need accurate and usable information. A layered approach is defensible only when each version preserves the limits of the evidence and when disagreements between versions are corrected through a common editorial review process.",
+          "task": "전문성과 대중 접근성을 함께 만족시키는 입장을 제시하라.",
+          "structure": "only when / common editorial review",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "E08-01",
+          "question": "Debate this proposition: 'Procedural fairness matters more than identical outcomes.' Define the distinction, defend a qualified position, consider a serious counterargument, and answer the objection that fair procedures can still reproduce inequality."
+        },
+        {
+          "id": "E08-02",
+          "question": "Defend or challenge the proposition that an organization should prefer reversible decisions when evidence is uncertain. Explain when reversibility may be valuable and when waiting or indecision has its own cost. Respond to a critic who says your approach rewards excessive caution."
+        },
+        {
+          "id": "E08-03",
+          "question": "Consider the claim: 'Transparency requires publishing everything.' Distinguish transparency from indiscriminate disclosure, develop a principled alternative, and address the objection that withholding information can conceal wrongdoing."
+        },
+        {
+          "id": "E08-04",
+          "question": "A fictional university is deciding whether a single standardized oral task or several different tasks better assess language ability. Argue for a design that balances comparability and authenticity. Respond to the objection that diverse tasks create unequal difficulty."
+        },
+        {
+          "id": "E08-05",
+          "question": "A fictional company claims that simplifying its public communications would make it less credible to specialists. Argue for a communication policy that distinguishes precision from complexity. Address the concern that audiences may draw different conclusions from different versions."
+        }
+      ],
+      "privateKeySha256": "e45bea98a064d342ec93544d18d203f199d12fa4396fc7fd193e88ee4472739e"
+    },
+    "39": {
+      "stage": 39,
+      "course": "expert",
+      "local": 9,
+      "title": "복수 자료 종합 및 중재",
+      "target": "C1–C2",
+      "passTarget": 4,
+      "lessons": [
+        {
+          "id": "L39-01",
+          "day": 1,
+          "bankId": "E09-01",
+          "title": "시설 수요 자료 종합",
+          "model": "A fictional sports hall averages 16 weekday bookings and 24 weekend bookings. Five groups report that early closures prevent their participation, while staffing allows extended hours on just two evenings. The numbers describe realized demand, whereas the reported barriers point toward unmet demand.",
+          "task": "세 자료와 실현된 수요·잠재 수요를 구분하라.",
+          "structure": "whereas / unmet demand",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-02",
+          "day": 2,
+          "bankId": "E09-01",
+          "title": "공정한 시범 운영",
+          "model": "A limited evening trial should test whether groups previously excluded actually participate, as well as whether extending hours displaces existing users. Recording attendance, new group registrations and operating costs would furnish evidence for comparing the benefits of additional weekday access with alternative uses of resources.",
+          "task": "시범 운영과 평가 지표를 구체적으로 설계하라.",
+          "structure": "as well as / furnish evidence",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-03",
+          "day": 3,
+          "bankId": "E09-01",
+          "title": "주말 자원 주장에 답하기",
+          "model": "The higher weekend booking count shows greater observed use under present conditions. It does not prove that weekend demand would remain greater if weekday access were improved. A proportionate allocation should therefore reflect both current participation and evidence about barriers to prospective participation.",
+          "task": "주말 이용률만으로 자원 배분을 결정하자는 주장에 반론을 제시하라.",
+          "structure": "under present conditions / prospective",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-04",
+          "day": 4,
+          "bankId": "E09-01",
+          "title": "의사결정자에게 중립적 보고",
+          "model": "The evidence supports neither immediate expansion of all opening hours nor exclusive investment in weekends. The most defensible next step is a constrained weekday trial with predefined evaluation criteria. Its findings should be considered alongside current weekend use before more resources are committed permanently.",
+          "task": "상충 자료를 종합한 최종 브리핑을 전달하라.",
+          "structure": "neither / nor / alongside",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-05",
+          "day": 5,
+          "bankId": "E09-02",
+          "title": "수리 사업 자료 분석",
+          "model": "A fictional maintenance scheme resolved 72 of 90 requests within its target period. Fourteen of the eighteen delayed cases required information from another office, and interviews with five applicants reveal frustration about updates. These facts point toward areas for investigation rather than establish the cause of every delay.",
+          "task": "수치와 관찰 내용, 인과 추론의 한계를 구분하라.",
+          "structure": "rather than establish / point toward",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-06",
+          "day": 6,
+          "bankId": "E09-02",
+          "title": "근거와 책임 구분",
+          "model": "The involvement of another office in delayed cases may reflect the complexity of those cases rather than inefficient performance by that office. Comparing similar requests and examining the timing of information exchanges would help determine whether coordination delays contribute to the observed pattern.",
+          "task": "외부 부서의 책임을 근거 없이 단정하지 않는 분석을 하라.",
+          "structure": "may reflect / rather than",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-07",
+          "day": 7,
+          "bankId": "E09-02",
+          "title": "개선책 우선순위",
+          "model": "Clearer updates to applicants could be introduced immediately, even while the underlying sources of delay are investigated. An agreed information-sharing procedure and case tracking system would enable the two offices to locate recurrent problems without relying solely on participants' perceptions of responsibility.",
+          "task": "확실한 개선점과 추가 조사 사항을 구분하라.",
+          "structure": "even while / without relying",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-08",
+          "day": 8,
+          "bankId": "E09-02",
+          "title": "관리자에게 종합 보고",
+          "model": "The scheme achieved its target in most cases, but delayed requests and unclear communication deserve attention. I recommend monitoring coordination intervals and improving applicant updates while withholding judgments about responsibility until comparable cases have been examined. That approach recognizes both performance and uncertainty.",
+          "task": "성과와 한계를 균형 있게 보고하고 개선책을 제시하라.",
+          "structure": "while withholding / until",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-09",
+          "day": 9,
+          "bankId": "E09-03",
+          "title": "한영 자료의 정확한 중재",
+          "model": "A fictional organizer reports that 36 new participants joined this year and 22 attended at least twice. The venue can accommodate 28 people at once. Volunteer reports suggest that registration takes longer than expected, but neither source establishes the number attending any particular session.",
+          "task": "서로 다른 언어와 수치 자료를 영어로 정확하게 요약하라.",
+          "structure": "at once / neither",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-10",
+          "day": 10,
+          "bankId": "E09-03",
+          "title": "누락 자료 추론",
+          "model": "Knowing the number of returning newcomers does not reveal the attendance patterns of existing members. Without session-level counts, the committee cannot establish whether venue capacity is frequently exceeded. Likewise, informal reports of slow registration warrant measurement before staffing requirements are determined.",
+          "task": "빠진 데이터와 그 영향에 대해 설명하라.",
+          "structure": "without / likewise",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-11",
+          "day": 11,
+          "bankId": "E09-03",
+          "title": "실무적 제안과 조건",
+          "model": "The partner could test a staggered registration process and collect attendance counts for each session. These measures would clarify whether the perceived bottleneck arises from arrival patterns or capacity constraints. A larger venue should be considered only if the additional data demonstrate sustained unmet demand.",
+          "task": "과장 없이 현실적 대응을 제안하라.",
+          "structure": "only if / arises from",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-12",
+          "day": 12,
+          "bankId": "E09-03",
+          "title": "국제 협력자용 브리핑",
+          "model": "The available figures indicate encouraging participation by newcomers, not necessarily an increase in total demand. We have evidence of a registration concern and a documented room limit, but insufficient information to conclude that the current venue is inadequate. A short monitoring period would improve the basis for any expansion decision.",
+          "task": "서로 다른 자료를 영어 브리핑으로 중재하라.",
+          "structure": "not necessarily / insufficient information",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-13",
+          "day": 13,
+          "bankId": "E09-04",
+          "title": "두 성과 측정의 차이",
+          "model": "A fictional course survey found that 32 of 40 respondents reported greater confidence, while an assessor judged nine of sixteen recorded performances to meet the course standard. Confidence and demonstrated performance are distinct outcomes, and neither sample necessarily represents all participants in the program.",
+          "task": "자기 보고와 수행 평가를 분리해 보고하라.",
+          "structure": "while / distinct outcomes",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-14",
+          "day": 14,
+          "bankId": "E09-04",
+          "title": "표본 편향의 설명",
+          "model": "The recordings were obtained from volunteers rather than selected randomly. Participants who consented may differ systematically from those who declined, which limits the extent to which observed performance can be generalized. The same caution applies to respondents who voluntarily completed the confidence survey.",
+          "task": "자발적 표본이 대표성에 미치는 영향을 설명하라.",
+          "structure": "which limits / generalized",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-15",
+          "day": 15,
+          "bankId": "E09-04",
+          "title": "방어 가능한 공개 문구",
+          "model": "A public statement could report that a majority of voluntary survey respondents described increased confidence and that a separate recorded sample showed mixed performance against the assessment standard. The statement should include the denominators and acknowledge the limitations of the selection procedures.",
+          "task": "수치 과장 없이 방어 가능한 홍보 문구를 작성하라.",
+          "structure": "could report / acknowledge",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-16",
+          "day": 16,
+          "bankId": "E09-04",
+          "title": "성공률 홍보 반론",
+          "model": "Advertising an eighty percent success rate would incorrectly convert a self-reported confidence measure into an overall measure of demonstrated achievement. The program can legitimately communicate positive feedback, but it should distinguish that feedback from assessment results and avoid implying a level of effectiveness that the evidence does not establish.",
+          "task": "성공률 과장 홍보 제안에 근거를 들어 답하라.",
+          "structure": "incorrectly convert / does not establish",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-17",
+          "day": 17,
+          "bankId": "E09-05",
+          "title": "다국어 안내 자료 비교",
+          "model": "A fictional bilingual tour achieved average completion of 3.8 of five tasks with one language version and 4.3 with the other. Some users reported unclear instructions, while the tours ran at different hours with different staff. The observed gap cannot be attributed to translation quality alone.",
+          "task": "성과·사용자 의견·교란 요인을 종합하라.",
+          "structure": "while / cannot be attributed",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-18",
+          "day": 18,
+          "bankId": "E09-05",
+          "title": "공정한 비교 설계",
+          "model": "A follow-up comparison should hold task content, staff support and timing as constant as practicable, while recording participants' prior familiarity with the venue. Reviewing comprehension and requests for assistance alongside completion rates would provide stronger evidence about whether particular instructions contribute to the performance gap.",
+          "task": "언어 안내 비교의 실험 설계를 설명하라.",
+          "structure": "as constant as practicable / alongside",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-19",
+          "day": 19,
+          "bankId": "E09-05",
+          "title": "언어별 열등성 주장 반론",
+          "model": "The current results identify a possible problem with the language version used by some visitors, but they cannot demonstrate that the language itself is inherently less effective. Differences in staffing, timing and participant characteristics must be considered before attributing any observed performance gap to the guide.",
+          "task": "언어 자체의 열등성이라는 주장에 반론을 제시하라.",
+          "structure": "inherently / must be considered",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        },
+        {
+          "id": "L39-20",
+          "day": 20,
+          "bankId": "E09-05",
+          "title": "조건부 확장 의사결정",
+          "model": "I would recommend correcting the specific instructions identified as unclear and conducting a more controlled comparison before expanding the bilingual program. The objective is to improve equitable access, not to assign blame to either version on the basis of confounded evidence. Expansion should depend on the results of that evaluation.",
+          "task": "중립적인 국제 위원회 브리핑과 조건부 확장안을 제시하라.",
+          "structure": "on the basis of / depend on",
+          "challenge": "청중 또는 근거의 조건이 달라졌다고 가정하고, 주장·한계·반론을 재구성하여 영어로 대응하세요."
+        }
+      ],
+      "questions": [
+        {
+          "id": "E09-01",
+          "question": "Synthesize three fictional sources for a community hall decision. Source A: weekday bookings average 18 per week and weekend bookings 26. Source B: six groups report they cannot attend because weekday opening hours end at 5 p.m. Source C: the facilities team can extend opening hours on only two weekdays without additional staffing. Give an impartial briefing, recommend a trial with evaluation criteria, and answer a resident who says the figures prove weekends should receive all extra resources."
+        },
+        {
+          "id": "E09-02",
+          "question": "Synthesize conflicting fictional information about a repair scheme. Source A: 80 percent of 100 applications were resolved within the target period. Source B: 15 of 20 late cases required information from an external partner. Source C: interviews with six applicants suggest that explanations of delays were unclear. Present a briefing for the scheme manager, separating evidence from inference, and recommend priorities that do not assign unsupported blame."
+        },
+        {
+          "id": "E09-03",
+          "question": "Combine these three fictional sources into an English briefing. Korean organizer: '올해 새 참여자는 48명이며, 이 중 30명이 두 차례 이상 참석했습니다. 기존 회원의 참석 횟수는 별도로 집계하지 않았습니다.' English venue note: 'The room can hold 35 people at a time.' English volunteer note: 'Several volunteers say registration takes longer than expected.' Explain the findings to an international partner, identify the missing information, and recommend a response that does not overstate demand."
+        },
+        {
+          "id": "E09-04",
+          "question": "Synthesize a fictional program evaluation. Source A: a voluntary follow-up survey of 50 participants found that 40 reported greater confidence. Source B: an independent assessor reviewed 20 recordings and found 12 met the program's performance standard. Source C: the recordings were selected from participants who agreed to be recorded, not randomly. Brief the program board, recommend a defensible public statement, and respond to a proposal to advertise an 80 percent success rate."
+        },
+        {
+          "id": "E09-05",
+          "question": "An international committee must decide whether to expand a fictional bilingual visitor program. Source A: visitors using the English guide completed an average of 4 of 5 activities; visitors using the Korean guide completed 4.5. Source B: English-guide visitors reported that two instructions were unclear. Source C: the groups visited at different times and had different staff available. Give a nuanced briefing, propose a fair comparison, and answer the committee chair who suggests the English guide is inherently less effective."
+        }
+      ],
+      "privateKeySha256": "fe6f1e824ca794d53dd539d084cc099cfc865edad4549e81bd1e2eb330eb6795"
+    }
+  }
+}
