@@ -33,6 +33,7 @@ const pages = new Map([
   ...Array.from(advancedFiles.keys(), path => ['.'+path, readFile('..'+path)]),
   ['./intermediate/index.html', readFile('./intermediate/index.html')],
   ['./intermediate/course.js', readFile('./intermediate/course.js')],
+  ['./intermediate/extension-data.js',readFile('./intermediate/extension-data.js')],
   ['./intermediate/style.css', readFile('./intermediate/style.css')],
   ['./index.html', readFile('./index.html')],
   ['./lesson-tutor.webp', readFile('./welcome-media/intro.webp')],
@@ -314,7 +315,7 @@ async function middleAudio(req,res,recognition){
    return json(res,200,{text:String((await r.json()).text||'')});
   }
   const b=await readJSON(req);const level=Number(b.level),day=Number(b.day),phase=Number(b.phase),task=Number(b.task),speed=Number(b.speed);
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>21||day<1||day>20||phase<0||phase>4||task<0||task>5||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
   const script=b.feedback?feedbackScript(level,day,phase,task,b.feedback):voiceScript(level,day,phase,task);if(!script)return json(res,400,{error:'수업 선택 오류'});
   const key=JSON.stringify([script,speed]);let audio=middleCache.get(key);
   if(!audio){
@@ -327,7 +328,7 @@ async function middleAudio(req,res,recognition){
 }
 // Opening turns are separate from today's lesson (and never change the 10 video-practice questions).
 export function middleOpeningTurn(level,day,phase,task){
- if(!Number.isInteger(level)||level<13||level>17||day<1||day>21||phase!==0||task<0||task>2)return null;
+ if(!Number.isInteger(level)||level<13||level>21||day<1||day>21||phase!==0||task<0||task>2)return null;
  const current=day===21?(level===16||level===17?videoPracticeTurn(level,day,0,0):null):lessonTurn(level,day,1,0);
  if(!current)return null;
  if(task===0)return {mode:'greeting',pattern:'Hello!',korean:'안녕하세요! 모모톡의 영어 선생님 시다입니다. 오늘도 반갑습니다. 영어로 인사해 볼까요?',english:'Hello!',targetKo:'안녕하세요!',mission:'시다와 영어로 인사하기',topic:current.topic,example:'Hello!',examples:[]};
@@ -375,8 +376,14 @@ async function middleGuide(req,res){
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
   const videoPractice=b.videoPractice===true,opening=b.opening===true&&!b.pilot,guided=b.pilot===true||videoPractice;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>21||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed))return json(res,400,{error:'수업 선택 오류'});
   const t=(opening?middleOpeningTurn:videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!t)return json(res,400,{error:'수업 선택 오류'});
+  if(level>=18&&!opening&&phase>=2){
+    const script=[t.korean,t.english||'',''];
+    const ck=JSON.stringify([script,speed]);let audio=middleCache.get(ck);
+    if(!audio){audio=await renderMiddleVoice(script,speed,false);if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(ck,audio);}
+    return json(res,200,{patternKo:t.korean,spoken:t.english||'',spokenKo:'',examples:[],audio:audio.toString('base64')});
+  }
   if(opening&&t.mode==='greeting'){
     const script=[t.korean,t.english,''];const ck=JSON.stringify([script,speed]);let audio=middleCache.get(ck);
     if(!audio){if(!middlePending.has(ck))middlePending.set(ck,renderMiddleVoice(script,speed,false));try{audio=await middlePending.get(ck)}finally{middlePending.delete(ck)}if(middleCache.size>=64)middleCache.delete(middleCache.keys().next().value);middleCache.set(ck,audio);}
@@ -445,7 +452,7 @@ async function middleCoach(req,res){
  try{
   const b=await readJSON(req),{level,day,phase,task,speed}=b;
   const videoPractice=b.videoPractice===true,opening=b.opening===true&&!b.pilot,guided=b.pilot===true||videoPractice;
-  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>17||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
+  if(![level,day,phase,task].every(Number.isInteger)||level<13||level>21||day<1||(day>20&&!(videoPractice&&(level===16||level===17)&&day===21))||phase<0||phase>(guided?6:4)||task<0||task>(guided?9:5)||![.9,1.08,1.25].includes(speed)||typeof b.answer!=='string'||!b.answer.trim()||b.answer.length>400)return json(res,400,{error:'답변 또는 수업 선택 오류'});
   const turn=(opening?middleOpeningTurn:videoPractice?videoPracticeTurn:guided?pilotTurn:lessonTurn)(level,day,phase,task);if(!turn)return json(res,400,{error:'수업 선택 오류'});
 
   const recallVideo=opening&&turn.mode==='substitute';
@@ -515,12 +522,13 @@ async function middleCoach(req,res){
    return json(res,200,{accepted,korean,correction,correctionKo,followup:'',followupKo:'',examples:[],conversationId:null,audio:audio.toString('base64')});
   }
   const canFollowup=!opening&&(useGuided?turn.mode==='roleplay':phase===3)&&(prior?.turns||0)<2;
-  const prompt={topic:turn.topic,phase,pattern:turn.pattern,guide:turn.korean,mission:turn.mission,question:prior?.question||turn.english||turn.mission,example:turn.example,history:prior?.history||[],answer:b.answer.trim(),canFollowup,finalTask:phase===4&&task===1};
+  const prompt={topic:turn.topic,scenario:turn.scenario||'',phase,pattern:turn.pattern,guide:turn.korean,mission:turn.mission,question:prior?.question||turn.english||turn.mission,example:turn.example,history:prior?.history||[],answer:b.answer.trim(),canFollowup,finalTask:phase===4&&task===1};
   if(useGuided)Object.assign(prompt,{practiceMode:turn.mode,targetEnglish:turn.english,targetKorean:turn.targetKo,finalTask:turn.mode==='roleplay'&&!canFollowup});
+  const extensionRule=level>=18&&!opening?' Supplemental intermediate lesson: grade the answer against its scenario and question; do not accept a bare unrelated pattern or invented conflicting details. For independent speaking require the stage objective (sequence and result; clear request and confirmation; compromise with reasons; or accurate time, numerical information and conditions). Accept natural equivalents and relevant variants. In the last task accept a coherent changed condition and adapted response. For follow-ups ask only relevant questions and accept appropriate direct answers. ':'';
   const extra=useGuided?' PILOT: practiceMode repeat requires all words of targetEnglish in correct order, tolerating punctuation, contractions and clearly equivalent transcription. substitute and koen require the target meaning in English and the taught pattern where applicable; accept natural equivalents. enko expects Korean, accepts natural Korean equivalents of targetKorean, and does not require English. For enko errors give the English source as correction and correct Korean meaning as correctionKo, with Korean explanation. The pilot rules override conflicting general instructions. For every accepted pilot answer give the target English and exact Korean in correction and correctionKo except free conversation; this is the answer reveal. Respond to learner content in roleplay and use canFollowup. Never treat a displayed prompt or example as the learner response. Correct only actual transcript differences. A clause such as who shared the same goal is grammatically valid in the past tense: do not claim a subject-verb agreement error. Never claim the learner actually mispronounced a word from a transcript alone. Give at most one specific correction, then encourage continuing the lesson.':'';
   let result=strictVideo?fixedVideoAnswer(turn,b.answer):fixedIntroAnswer(turn,b.answer,useGuided,phase,prior);
   if(!result){
-  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.2,max_tokens:450,response_format:{type:'json_object'},messages:[{role:'system',content:COACH_PROMPT+extra},{role:'user',content:JSON.stringify(prompt)}]}),signal:AbortSignal.timeout(22000)});
+  const r=await fetch('https://api.openai.com/v1/chat/completions',{method:'POST',headers:{Authorization:'Bearer '+OPENAI_API_KEY,'Content-Type':'application/json'},body:JSON.stringify({model:'gpt-4o-mini',temperature:.2,max_tokens:450,response_format:{type:'json_object'},messages:[{role:'system',content:COACH_PROMPT+extra+extensionRule},{role:'user',content:JSON.stringify(prompt)}]}),signal:AbortSignal.timeout(22000)});
   if(!r.ok){console.warn('MOMO_COACH_MODEL',r.status);return json(res,502,{error:'AI 교정 연결 실패'})}
   result=JSON.parse((await r.json()).choices[0].message.content);
   }
@@ -599,6 +607,8 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
   // Stage 18 is a new public stage, not legacy level 18 (advanced).
   // Only its approved first regular lesson is ready; never borrow a legacy lesson.
   const familyDay1=info.stage===18&&(!params.has('day')||params.get('day')==='1');
+  // Public stages 18–21 have independent content, not legacy advanced IDs.
+  if(info.stage>=18&&info.stage<=21&&!familyDay1)return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
   const bytes=familyDay1?readFile('./intermediate/middle-stage06-day01.html'):Buffer.from(pendingLesson39(info,params.get('day')));
   res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':familyDay1?"default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
   return res.end(req.method==='HEAD'?undefined:bytes);
@@ -616,6 +626,7 @@ if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day01-
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day06-v5.mp4')return serveLessonVideo(req,res,'beginner-stage08-day06');
  if((req.method==='GET'||req.method==='HEAD')&&path==='/elementary/stage08-day07-v1.mp4')return serveLessonVideo(req,res,'beginner-stage08-day07');
 if((req.method==='GET'||req.method==='HEAD')&&/^\/intermediate\/video-day(?:[1234]|21|22)\.mp4$/.test(path))return serveLessonVideo(req,res,Number(path.match(/day(21|22|[1234])/)[1]));
+if(req.method==='GET' && path==='/intermediate/extension-data.js')return serve(res,'./intermediate/extension-data.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && path==='/intermediate/course.js') return serve(res,'./intermediate/course.js','text/javascript; charset=utf-8');
 if(req.method==='GET' && ['/intermediate/pilot-bgm-mid.mp3','/intermediate/pilot-bgm-final.mp3'].includes(path)){const audio=Buffer.from(pilotMusic[path],'base64');res.writeHead(200,{'Content-Type':'audio/mpeg','Content-Length':audio.length,'Cache-Control':'no-store'});return res.end(audio)}
 if(req.method==='GET' && path==='/intermediate/style.css') return serve(res,'./intermediate/style.css','text/css; charset=utf-8');
