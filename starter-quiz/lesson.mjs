@@ -13,6 +13,7 @@ import {serveLessonVideo} from './intermediate/video-stream.mjs';
 import { pilotMusic } from './intermediate/pilot-music.mjs';
 import { PRACTICE_EXAMPLES, staticGuide } from './intermediate/guide-data.mjs';
 import {isUpperStage,stagePublic,getExercise,getVoice,getPrivateBank} from './upper/course.mjs';
+import { handleUnified, unifiedHTML } from './unified.mjs';
 import { SELECTOR39, stageInfo, stageForLegacy, lesson39URL, redirectLegacyLesson, pendingLesson39 } from './curriculum39.mjs';
 
 // Lesson assets from the archived starter-recovery server, commit 6847f1f.
@@ -120,6 +121,7 @@ let content = pages.get(path) ?? gunzipSync(Buffer.from(ASSETS[path], 'base64'))
 if(mime.startsWith('text/html') && (['./one.html','./index.html','./starter-v2.html','./intermediate/index.html','./advanced.html'].includes(path)||/^\.\/level-\d+\.html$/.test(path))) {
  content=content.toString('utf8').replace(/<head(?:\s[^>]*)?>/i,m=>m+'<script src="/voice-output.js?v=20261223" defer></script><script src="/help-practice.js?v=20261223" defer></script><script src="/lesson-teaching.js?v=20261223" defer></script>');
 }
+if(mime.startsWith('text/html') && (['./one.html','./index.html','./starter-v2.html','./intermediate/index.html','./advanced.html','./upper/index.html'].includes(path)||/^\.\/level-\d+\.html$/.test(path)))content=unifiedHTML(content);
 res.writeHead(200,{
 'Content-Type':mime,
 'Cache-Control':'no-store',
@@ -626,6 +628,7 @@ let path;
 try { path = new URL(req.url||'/', 'http://local').pathname; }
 catch { return json(res,400,{error:'Bad request'}); }
 try {
+if(handleUnified(req,res,path))return;
 if(path==='/leveltest/'||path.startsWith('/api/upper/')||path.startsWith('/upper/'))return upperRoute(req,res,path);
 if(req.method==='POST'&&path==='/api/elementary/transcribe')return elementaryTranscribe(req,res);
 if(req.method==='POST'&&path==='/api/elementary/voice-ko')return elementaryKoVoice(req,res);
@@ -658,8 +661,8 @@ if((req.method==='GET'||req.method==='HEAD')&&(path==='/lesson'||path==='/lesson
   // Public stages 18–21 have independent content, not legacy advanced IDs.
   if(info.stage>=18&&info.stage<=21&&!familyDay1)return serve(res,'./intermediate/index.html','text/html; charset=utf-8');
   if(isUpperStage(info.stage))return serve(res,'./upper/index.html','text/html; charset=utf-8');
-  const bytes=familyDay1?readFile('./intermediate/middle-stage06-day01.html'):Buffer.from(pendingLesson39(info,params.get('day')));
-  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':familyDay1?"default-src 'none'; style-src 'unsafe-inline'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'"});
+  const bytes=Buffer.from(unifiedHTML(familyDay1?readFile('./intermediate/middle-stage06-day01.html'):pendingLesson39(info,params.get('day'))));
+  res.writeHead(200,{'Content-Type':'text/html; charset=utf-8','Content-Length':bytes.length,'Cache-Control':'no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':familyDay1?"default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; frame-ancestors 'none'":"default-src 'none'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; img-src 'self'; base-uri 'none'; frame-ancestors 'none'"});
   return res.end(req.method==='HEAD'?undefined:bytes);
  }
  const level=String(info.legacy);

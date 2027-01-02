@@ -1,6 +1,6 @@
-import {readFileSync} from 'node:fs';
+import {unified} from '../unified.mjs';
 import {createHash} from 'node:crypto';
-const curriculum=JSON.parse(readFileSync(new URL('./curriculum.json',import.meta.url),'utf8'));
+const curriculum=unified.upper;
 export const stages=curriculum.stages;
 export const version=curriculum.version;
 export const isUpperStage=n=>Object.hasOwn(stages,String(n));
